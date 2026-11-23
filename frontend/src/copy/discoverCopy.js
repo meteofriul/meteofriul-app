@@ -80,7 +80,7 @@ export const DISCOVER_COPY = {
   },
   fur: {
     change: "Cambie",
-    changeLocationLabel: "Cambie localitat",
+    changeLocationLabel: "Cambie localitât",
     languageLabel: "Cjambie lenghe IT/FUR",
     focus: "In evidencie",
     municipalitySectionTitle: "Comun dal dì",

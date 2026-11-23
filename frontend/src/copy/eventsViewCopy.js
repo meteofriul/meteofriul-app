@@ -1,6 +1,7 @@
 export const EVENTS_VIEW_COPY = {
   it: {
     viewTitle: "Eventi",
+    filtersLabel: "Filtri eventi",
     loadMoreLabel: "Mostra altri",
     locationLabel: "Località",
     change: "Cambia",
@@ -37,6 +38,7 @@ export const EVENTS_VIEW_COPY = {
   },
   fur: {
     viewTitle: "Evenis",
+    filtersLabel: "Filtris dai evenis",
     loadMoreLabel: "Mostre altris",
     locationLabel: "Localitât",
     change: "Cambie",

@@ -32,7 +32,7 @@ const EMPTY_SELECTION_FEEDBACK = Object.freeze({
 const COPY = {
   it: {
     close: "Chiudi",
-    current: "Localita attiva",
+    current: "Località attiva",
     eyebrow: "Meteo locale",
     placeholder: "Cerca comune",
     quick: "Comuni rapidi",
@@ -42,16 +42,16 @@ const COPY = {
     selectionError: "Non riesco a caricare i dati meteo per {name}. Riprova.",
     selectionLoading: "Carico i dati meteo per {name}...",
     recent: "Recenti",
-    removeRecent: "Rimuovi localita",
+    removeRecent: "Rimuovi località",
     clearSearch: "Cancella ricerca",
     municipality: "Comune di {name}",
-    title: "Cambia localita",
+    title: "Cambia località",
   },
   fur: {
     close: "Siere",
-    current: "Localitat ative",
+    current: "Localitât ative",
     eyebrow: "Meteo local",
-    placeholder: "Cir comun",
+    placeholder: "Cîr comun",
     quick: "Comuns rapits",
     noResults: "Nissun comun cjatat",
     searching: "Ricercje in cors",
@@ -59,10 +59,10 @@ const COPY = {
     selectionError: "No rivi a cjariâ i dâts meteo par {name}. Torne prove.",
     selectionLoading: "Daûr a cjariâ i dâts meteo par {name}...",
     recent: "Recents",
-    removeRecent: "Gjave localitat",
+    removeRecent: "Gjave localitât",
     clearSearch: "Nete ricercje",
     municipality: "Comun di {name}",
-    title: "Cambie localitat",
+    title: "Cambie localitât",
   },
 };
 

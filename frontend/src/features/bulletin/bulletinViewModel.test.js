@@ -68,7 +68,7 @@ describe("bulletin view model", () => {
       },
     }, { fallbackDays: [], language: "fur" });
 
-    expect(model.source.updatedLabel).toBe("Inzornat 06/06 - 12:19");
+    expect(model.source.updatedLabel).toBe("Inzornât 06/06 - 12:19");
   });
 
   it("derives visible tab labels from forecast dates instead of fixture weekdays", () => {
@@ -799,7 +799,7 @@ describe("bulletin view model", () => {
       hasStructuredMap: false,
       source: "unavailable",
       summary: "Dati OSMER non disponibili",
-      text: "Il bollettino non e' disponibile in questo momento. Consulta la fonte ARPA FVG - OSMER dal link sotto.",
+      text: "Il bollettino non è disponibile in questo momento. Consulta la fonte ARPA FVG - OSMER dal link sotto.",
     });
     expect(model.days[0].mapPoints).toEqual([]);
   });
@@ -850,7 +850,7 @@ describe("bulletin view model", () => {
     expect(model.days[0]).toMatchObject({
       source: "source_unreachable",
       summary: "Dati non raggiungibili",
-      text: "Non riusciamo a raggiungere la fonte ARPA FVG - OSMER. Riprova piu tardi.",
+      text: "Non riusciamo a raggiungere la fonte ARPA FVG - OSMER. Riprova più tardi.",
     });
   });
 

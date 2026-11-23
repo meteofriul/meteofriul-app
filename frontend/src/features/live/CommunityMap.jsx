@@ -701,19 +701,19 @@ export function CommunityMapPhenomenon({
             <div className="mf-live-community-own-report__secondary-actions">
               {onCorrect && !correctionExpired && Number(ownReport.correctionUntil) > 0 ? (
                 <button disabled={updateState === "loading" || withdrawState !== "idle" || replaceState !== "idle"} onClick={() => onCorrect(ownReport)} type="button">
-                  Correggi <small>Entro 5 minuti; scadenza invariata</small>
+                  {copy.reportCorrectIntent} <small>{copy.reportCorrectionHint}</small>
                 </button>
               ) : null}
               {onReplace && ownReport.replacementAvailable === true ? (
                 replaceState === "idle" ? (
-                  <button disabled={updateState === "loading" || withdrawState !== "idle"} onClick={() => setReplaceState("confirm")} type="button">Ritira e sostituisci</button>
+                  <button disabled={updateState === "loading" || withdrawState !== "idle"} onClick={() => setReplaceState("confirm")} type="button">{copy.reportReplaceIntent}</button>
                 ) : (
                   <div className="mf-live-community-own-report__withdraw-confirm">
-                    <small>Ritira questa osservazione e apre un nuovo invio. Una sola sostituzione senza attesa; conta nei limiti di 4/60 minuti e 12/24 ore.</small>
+                    <small>{copy.reportReplacementBody}</small>
                     {replaceError ? <small role="status">{replaceError}</small> : null}
                     <div>
-                      <button disabled={replaceState === "loading"} onClick={() => setReplaceState("idle")} type="button">Indietro</button>
-                      <button disabled={replaceState === "loading"} onClick={confirmReplacement} type="button">{replaceState === "loading" ? "Ritiro…" : "Ritira e continua"}</button>
+                      <button disabled={replaceState === "loading"} onClick={() => setReplaceState("idle")} type="button">{copy.reportManageBack}</button>
+                      <button disabled={replaceState === "loading"} onClick={confirmReplacement} type="button">{replaceState === "loading" ? copy.reportWithdrawing : copy.reportReplacementConfirm}</button>
                     </div>
                   </div>
                 )

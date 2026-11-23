@@ -456,4 +456,19 @@ describe("pilot compact own-observation management", () => {
     await click(copy.reportUpdate);
     expect(actions.onUpdate).toHaveBeenCalledExactlyOnceWith(ownReport);
   });
+
+  it("localizes the noncompact correction and replacement actions", async () => {
+    copy = getLiveViewCopy("fur");
+    await render({ compactManagement: false });
+
+    expect(container.textContent).toContain(copy.reportCorrectIntent);
+    expect(container.textContent).toContain(copy.reportCorrectionHint);
+    expect(button(copy.reportReplaceIntent)).not.toBeNull();
+    expect(container.textContent).not.toContain("Correggi");
+
+    await click(copy.reportReplaceIntent);
+    expect(container.textContent).toContain(copy.reportReplacementBody);
+    expect(button(copy.reportManageBack)).not.toBeNull();
+    expect(button(copy.reportReplacementConfirm)).not.toBeNull();
+  });
 });

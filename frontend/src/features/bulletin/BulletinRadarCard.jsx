@@ -66,7 +66,7 @@ function RadarMap({ activeTime, copy, location, onLayerStatusChange, product, ti
         pane: "tilePane",
         className: "mf-radar-satellite-base",
         interactive: false,
-        attribution: 'Sfondo: <a href="https://science.nasa.gov/earth/earth-observatory/collections/blue-marble/" target="_blank" rel="noopener noreferrer">NASA Earth Observatory</a>',
+        attribution: `${copy.mapAttributionPrefix} <a href="https://science.nasa.gov/earth/earth-observatory/collections/blue-marble/" target="_blank" rel="noopener noreferrer">NASA Earth Observatory</a>`,
       }).addTo(map);
 
       const overlay = createDpcRadarGridLayer(L, {
@@ -145,7 +145,7 @@ function RadarMap({ activeTime, copy, location, onLayerStatusChange, product, ti
       mapRef.current?.remove();
       mapRef.current = null;
     };
-  }, [copy.mapLabel, location, tileBaseUrl, tileSize]);
+  }, [copy.mapAttributionPrefix, copy.mapLabel, location, tileBaseUrl, tileSize]);
 
   useEffect(() => {
     if (!overlayRef.current) return;
