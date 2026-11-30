@@ -6,14 +6,17 @@
 in passi di 5, con default 20 km e conferma esplicita, è nelle Impostazioni e
 alimenta le richieste Eventi e l'anteprima Home. Cache e contatori di
 navigazione distinguono i raggi; il reset comprende le chiavi precedenti e
-conserva la preferenza. Sono passati 173 test mirati, lint e build Vite di
-anteprima. La prima suite frontend completa ha rilevato un test del reset
-cache, corretto; alla ripetizione l'intera suite è verde: 5.113 test superati,
-13 saltati. I controlli
+conserva la preferenza. Le liste Eventi Oggi, Weekend e Prossimi sono ordinate
+per distanza numerica crescente dopo la deduplica; i valori sconosciuti sono
+in fondo e le parità conservano la rilevanza. I gruppi con più date usano la
+prima occorrenza visibile senza perdere le altre. Home conserva la propria
+selezione editoriale. Dopo l'aggiunta dell'ordinamento la suite frontend
+completa è verde: 5.116 test superati, 13 saltati; lint e build Vite di
+anteprima superati. I controlli
 locali hanno usato Node 24/npm 11, invece di 22.17.1/10.9.2 prescritti.
 Il ramo non è integrato in `main`: la candidata Play 300038 resta immutata.
 Nessun versionCode, AAB, installazione o upload; prima di una nuova candidata
-Android servono CI, preflight di release e prova sul telefono. La pubblicazione
+Android servono la CI del nuovo commit, preflight di release e prova sul telefono. La pubblicazione
 Web può essere pianificata separatamente dopo la revisione di parità.
 
 **Eventi, recupero pubblico del 27 novembre 2026.** La PR 69 è in `main`,
