@@ -368,6 +368,8 @@ function Test-PolicyMatches {
                 [string]$Desired.alertStrategy.notificationRateLimit.period
         )
     }
+    $actualChannels = @(Get-MonitoringPropertyValue `
+        $Actual "notificationChannels" @())
     return (
         [string]$Actual.displayName -ceq [string]$Desired.displayName -and
         [string]$Actual.combiner -ceq "OR" -and
@@ -375,8 +377,8 @@ function Test-PolicyMatches {
         [string]$actualCondition.displayName -ceq
             [string]$desiredCondition.displayName -and
         $conditionMatches -and
-        @($Actual.notificationChannels).Count -eq 1 -and
-        [string]@($Actual.notificationChannels)[0] -ceq
+        @($actualChannels).Count -eq 1 -and
+        [string]@($actualChannels)[0] -ceq
             [string]@($Desired.notificationChannels)[0] -and
         [string]$Actual.documentation.content -ceq
             [string]$Desired.documentation.content -and

@@ -1,4 +1,4 @@
-# Eventi: esito del ciclo e salute delle fonti — candidato del 30 novembre 2026
+# Eventi: esito del ciclo e salute delle fonti — attivazione del 30 novembre 2026
 
 ## Perimetro
 
@@ -8,10 +8,9 @@ Il checkout Mercati, le schede Teatro Verdi Pordenone, gli adapter delle fonti,
 il frontend, Web e Android non sono modificati. Galleria Spazzapan è già
 disabilitata nel controllo online dal 19 novembre e non viene riattivata.
 
-Il worker pubblico non è ancora stato aggiornato. La policy per fonte è stata
-attivata e riletta dopo il collaudo QA; il codice pubblico precedente non
-emette ancora il nuovo evento. Il recupero di Magazzino descritto sotto
-riguarda la sola copia QA, non il catalogo pubblico.
+Il worker pubblico usa ora il digest verificato sotto. Il recupero di
+Magazzino descritto nelle prove riguarda la sola copia QA: il catalogo pubblico
+non è stato ricaricato manualmente.
 
 ## Comportamento candidato
 
@@ -37,7 +36,7 @@ riguarda la sola copia QA, non il catalogo pubblico.
   compaiono nel riepilogo. La policy non misura da sola la
   freschezza dell'API né una ripresa riuscita.
 
-## Sequenza di attivazione necessaria
+## Sequenza di attivazione e controllo aperto
 
 1. Test locali, diff, CI della PR, build QA, copia separata del catalogo e
    singola esecuzione cloud sono stati completati come registrato sotto.
@@ -45,13 +44,16 @@ riguarda la sola copia QA, non il catalogo pubblico.
    non è stato provocato su Storage QA. Non esiste un'API QA separata puntata
    alla copia: la visibilità è verificata solo dal gate e dal catalogo letto.
 2. La nuova policy per fonte è stata applicata e riletta `unchanged` prima di
-   cambiare l'immagine del job ordinario. Il codice pubblico precedente non
-   produce il nuovo evento, quindi le segnalazioni esistenti restano attive.
-3. Dopo l'aggiornamento di questo rapporto e un nuovo controllo del diff,
-   aggiornare la sola immagine del job
-   ordinario con il digest già collaudato. Non cambiare Scheduler, IAM, limiti,
-   chiave del catalogo, job condizionale o app.
-4. Controllare il primo ciclo reale: esecuzione, log, generazione del catalogo,
+   cambiare l'immagine del job ordinario. Dopo la CI verde di `main`, la sola
+   immagine è stata sostituita e riletta; i parametri del job sono invariati.
+3. La policy degli errori Eventi era attiva ma priva di canale email. Un difetto
+   nell'audit interrompeva il controllo anziché segnalare questa deriva.
+   L'audit è stato corretto e verificato localmente; la policy ha ora il canale
+   operativo. Sono stati allineati anche i testi delle policy esistenti alla
+   nuova semantica. Tutte e tre le policy Eventi interessate risultano
+   `unchanged/ready=true` al readback.
+4. Controllare il primo ciclo reale programmato per il 1 dicembre alle 04:00
+   UTC: esecuzione, log, generazione del catalogo,
    stati delle 15 fonti, API pubblica e comportamento delle policy. Non
    indurre un guasto del provider per provocare una mail; la consegna su un
    futuro errore reale resta una verifica aperta.
@@ -74,7 +76,8 @@ riguarda la sola copia QA, non il catalogo pubblico.
 
 - `python -m unittest tests.test_pilot_cloud -q`: 42 test superati.
 - `pwsh -NoProfile -File scripts/production-job-operations.contract.tests.ps1`:
-  superato dopo l'aggiunta della policy e del controllo dell'estrattore.
+  superato dopo l'aggiunta della policy, del controllo dell'estrattore e della
+  regressione per una policy priva di `notificationChannels`.
 - `python -m compileall -q app/events/pilot_cloud.py tests/test_pilot_cloud.py`:
   superato.
 - Suite backend completa: 2.122 test, due fallimenti in
@@ -88,6 +91,8 @@ riguarda la sola copia QA, non il catalogo pubblico.
 - La [CI della PR 73](https://github.com/meteofriul/meteofriul-app/actions/runs/46402776398)
   è verde per backend, frontend e strumenti di anteprima hosting sul commit
   `8cf7a3db458ad465be926af9af4078d16b58ac87`.
+- La [CI di `main`](https://github.com/meteofriul/meteofriul-app/actions/runs/46406491358)
+  dopo il merge `34bc8bb02abae721c7f72d5f19eec73723c8990a` è verde.
 - L'archivio `git archive` del solo backend ha SHA-256
   `1E9B83042B227F0246160D7D6BF9B8287CE1A2B69B3E00EEA261131DECB18287`.
   Cloud Build `4596a375-38ef-4968-8072-4816aac2ecae` è riuscito con tag
@@ -116,5 +121,31 @@ riguarda la sola copia QA, non il catalogo pubblico.
 - Il job QA temporaneo è stato eliminato dopo il readback; la copia del
   catalogo e i log restano come evidenza della prova.
 
-Il job pubblico, Scheduler, IAM e app Web/Android restano invariati a questa
-fase. Il job QA temporaneo non aveva Scheduler.
+## Stato pubblico dopo l'attivazione
+
+- `meteofriul-events-refresh` usa il digest
+  `sha256:89cb375905a547215ab3299046e7ce2329c170c49420d3f0d627779f80837da4`,
+  generazione Cloud Run 51. Prima aveva generazione 50 e digest
+  `sha256:8bbafd4454450829eb61f6d6ec8e98b9a07a3757e6782bc4dd67bbce4d7ca3d0`.
+  Account di servizio, 1 task, 0 retry, timeout 900 secondi, variabili
+  d'ambiente e chiave `pilot/events/v1/catalog.json` sono invariati.
+  Scheduler è ancora attivo a `0 4 * * *` UTC sullo stesso job.
+- L'ultima esecuzione pubblica precedente all'attivazione,
+  `meteofriul-events-refresh-72g57`, è terminata con `Completed=False` il
+  30 novembre alle 04:10 UTC. Nessuna esecuzione era in corso al deploy.
+  Non è stato avviato un refresh manuale, per evitare una raccolta duplicata
+  e una chiusura fuorviante dell'allarme di continuità.
+- Il catalogo pubblico è ancora alla generazione `1796011802368066`,
+  aggiornata alle 04:10 UTC del 30 novembre. Il recupero QA di Magazzino non
+  è un aggiornamento live; freschezza e visibilità nell'API pubblica vanno
+  verificate dopo il prossimo ciclo ordinario.
+- La policy `events-failures` mantiene filtro, soglia e finestra di due ore;
+  ora include il canale email operativo e descrive i guasti del job. La policy
+  `events-refresh-last-success` mantiene metrica, soglia e 25 ore; il testo
+  chiarisce che un successo del job non certifica ogni fonte. La nuova
+  `events-sources-unavailable` segnala le fonti non verificate dopo il
+  salvataggio. I tre audit finali risultano `unchanged/ready=true`.
+- Galleria Spazzapan resta in pausa. Teatro Verdi Pordenone non è stato
+  modificato: se resta `stale` nel prossimo ciclo, è previsto un avviso per
+  quella fonte. Il job QA temporaneo è stato eliminato; non aveva Scheduler.
+  L'app Web/Android non è stata compilata né pubblicata.
