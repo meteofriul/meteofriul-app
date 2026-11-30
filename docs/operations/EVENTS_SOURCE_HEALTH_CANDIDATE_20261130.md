@@ -8,8 +8,10 @@ Il checkout Mercati, le schede Teatro Verdi Pordenone, gli adapter delle fonti,
 il frontend, Web e Android non sono modificati. Galleria Spazzapan è già
 disabilitata nel controllo online dal 19 novembre e non viene riattivata.
 
-Questo documento descrive **codice candidato**: non attesta un deploy, un
-nuovo allarme attivo o un recupero della fonte Magazzino delle Idee.
+Il worker pubblico non è ancora stato aggiornato. La policy per fonte è stata
+attivata e riletta dopo il collaudo QA; il codice pubblico precedente non
+emette ancora il nuovo evento. Il recupero di Magazzino descritto sotto
+riguarda la sola copia QA, non il catalogo pubblico.
 
 ## Comportamento candidato
 
@@ -37,14 +39,16 @@ nuovo allarme attivo o un recupero della fonte Magazzino delle Idee.
 
 ## Sequenza di attivazione necessaria
 
-1. Completare test locali, diff e CI su PR. Eseguire un collaudo QA con chiave
-   catalogo separata: una fonte fallita e una riuscita, verifica di salvataggio,
-   log con tutti i nomi, esito del job, fonti visibili nell'API QA. Provare anche
-   fallimento del salvataggio senza falso log `event_sources_unavailable`.
-2. Applicare e rileggere **solo** la nuova policy per fonte prima di cambiare
-   l'immagine del job ordinario. La policy non riceve log dal codice corrente,
-   quindi questa sequenza non nasconde le segnalazioni esistenti.
-3. Solo dopo il readback della policy, aggiornare la sola immagine del job
+1. Test locali, diff, CI della PR, build QA, copia separata del catalogo e
+   singola esecuzione cloud sono stati completati come registrato sotto.
+   Il fallimento del salvataggio senza falso log è coperto dal test offline;
+   non è stato provocato su Storage QA. Non esiste un'API QA separata puntata
+   alla copia: la visibilità è verificata solo dal gate e dal catalogo letto.
+2. La nuova policy per fonte è stata applicata e riletta `unchanged` prima di
+   cambiare l'immagine del job ordinario. Il codice pubblico precedente non
+   produce il nuovo evento, quindi le segnalazioni esistenti restano attive.
+3. Dopo l'aggiornamento di questo rapporto e un nuovo controllo del diff,
+   aggiornare la sola immagine del job
    ordinario con il digest già collaudato. Non cambiare Scheduler, IAM, limiti,
    chiave del catalogo, job condizionale o app.
 4. Controllare il primo ciclo reale: esecuzione, log, generazione del catalogo,
@@ -79,5 +83,38 @@ nuovo allarme attivo o un recupero della fonte Magazzino delle Idee.
   la modifica Eventi il 27 novembre. Non riguardano i file modificati, ma la
   suite locale non può essere dichiarata verde.
 
-Non ci sono ancora prove cloud QA, readback di policy o distribuzione del
-worker per questo candidato.
+## Prove cloud isolate del 30 novembre
+
+- La [CI della PR 73](https://github.com/meteofriul/meteofriul-app/actions/runs/46402776398)
+  è verde per backend, frontend e strumenti di anteprima hosting sul commit
+  `8cf7a3db458ad465be926af9af4078d16b58ac87`.
+- L'archivio `git archive` del solo backend ha SHA-256
+  `1E9B83042B227F0246160D7D6BF9B8287CE1A2B69B3E00EEA261131DECB18287`.
+  Cloud Build `4596a375-38ef-4968-8072-4816aac2ecae` è riuscito con tag
+  unico; digest immutabile
+  `sha256:89cb375905a547215ab3299046e7ce2329c170c49420d3f0d627779f80837da4`.
+- Il catalogo pubblico generazione `1796011802368066` è stato copiato nella
+  sola chiave `pilot/events/qa/source-health-8cf7a3db-20261130/catalog.json`
+  con precondizione di non sovrascrittura: stessa dimensione e stesso MD5
+  iniziali. La singola esecuzione QA
+  `meteofriul-events-source-health-qa-20261130-tjbv4` è terminata
+  `Completed=True` in 11 minuti e 22 secondi; la copia è passata alla
+  generazione `1796036509289883`, mentre il pubblico è rimasto
+  `1796011802368066`.
+- Nel catalogo QA Magazzino delle Idee è `fresh` con zero eventi (fonte
+  verificata senza eventi futuri) e il log `event_source_recovered` registra
+  il recupero della copia. TurismoFVG è `partial` con 1.380 schede e 16 in
+  revisione. Galleria Spazzapan resta in pausa. Teatro Verdi Pordenone è
+  `stale` con `adapter_exception/ValueError`; le 117 pagine in revisione
+  precedenti non diventano schede visibili. Il nuovo log
+  `event_sources_unavailable` nomina esattamente Teatro Verdi Pordenone,
+  dopo la scrittura QA; questo dimostra il percorso di un ciclo completato
+  con una fonte non verificata, senza alterarne il lettore.
+- La policy `events-sources-unavailable` è stata creata con `Apply` e riletta
+  con `Audit` come `unchanged/ready=true` sul canale email operativo.
+  La consegna di una futura email reale non è ancora osservata.
+- Il job QA temporaneo è stato eliminato dopo il readback; la copia del
+  catalogo e i log restano come evidenza della prova.
+
+Il job pubblico, Scheduler, IAM e app Web/Android restano invariati a questa
+fase. Il job QA temporaneo non aveva Scheduler.
