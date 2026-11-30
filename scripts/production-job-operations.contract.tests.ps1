@@ -458,6 +458,11 @@ Assert-Contract ($desired.documentation.content.Contains('NON dimostra il recupe
 )
 $actual = $desired | ConvertTo-Json -Depth 20 | ConvertFrom-Json
 Assert-Contract (Test-PolicyMatches $actual $desired) "readback policy corretta non riconosciuto"
+$actual.PSObject.Properties.Remove('notificationChannels')
+Assert-Contract (-not (Test-PolicyMatches $actual $desired)) (
+    "audit deve segnalare un canale email assente senza interrompersi"
+)
+$actual = $desired | ConvertTo-Json -Depth 20 | ConvertFrom-Json
 $actual.alertStrategy.notificationPrompts = @('OPENED', 'CLOSED')
 Assert-Contract (-not (Test-PolicyMatches $actual $desired)) (
     "audit non rileva riattivazione CLOSED Eventi"
