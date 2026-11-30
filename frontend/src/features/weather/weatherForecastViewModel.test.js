@@ -123,6 +123,25 @@ describe("weather forecast view model", () => {
     });
   });
 
+  it("keeps the forecast visible when daily temperatures are between -1 and 1 degree", () => {
+    const slots = buildSlots().map((slot, index) => ({
+      ...slot,
+      temperature: index === 0 ? -0.4 : index < 14 ? 0.4 : slot.temperature,
+    }));
+    const model = buildWeatherForecastViewModel(buildState({ slots }), {
+      language: "it",
+      location: LOCATION,
+      now: NOW,
+    });
+
+    expect(model.hourly.summaries[0]).toMatchObject({
+      minTemperature: "-0,4°",
+      maxTemperature: "0,4°",
+    });
+    expect(model.hourly.summaries[0].ariaLabel).toContain("min -0,4 gradi");
+    expect(model.hourly.summaries[0].ariaLabel).toContain("max 0,4 gradi");
+  });
+
   it.each([
     ["it", "Modello ICON-2I", "08:00", "ICON-2I · aggiornamento modello 30/08/2026, 08:00"],
     ["fur", "Model ICON-2I", "08:00", "ICON-2I · inzornament dal model 30/08/2026, 08:00"],
