@@ -1,5 +1,16 @@
 # Stato release 0.1.15 e lavoro salvato — aggiornamento sorgenti del 24 ottobre 2026
 
+**Aggiornamento del 30 novembre 2026, correzione 300040.** Il codice Android
+è avanzato a 300040 sul medesimo ramo release; `versionName` resta 0.1.15.
+Preflight Android, provenienza API, TTL e controlli di versione sono passati.
+Il builder protetto ha archiviato AAB firmata, mapping, riserva e manifesto
+`built-not-uploaded` dal commit `855404be`, SHA-256 AAB
+`5860c84e352ab82e7a4b8acc13a795bee50f6f5357b011a09f110485150421c1`.
+La correzione sorgente Meteo aveva CI verde; la nuova identità 300040 richiede
+ancora CI e prova runtime. L'upload nel solo test interno è autorizzato,
+non ancora attestato in questo aggiornamento. Nessuna promozione o Web deploy.
+[Verbale 300040](ANDROID_0.1.15_300040_PREPARATION_20261130.md).
+
 **Aggiornamento del 30 novembre 2026, candidata 300039 nel test interno.**
 La [Console Play](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/releases/overview)
 mostrava 300038 come codice massimo prima di questo caricamento: è nel test

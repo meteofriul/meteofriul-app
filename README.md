@@ -1,5 +1,13 @@
 # Meteo Friûl
 
+**Correzione Meteo, AAB 0.1.15/300040 costruita il 30 novembre 2026.**
+Il builder Play ha archiviato la AAB dal commit `855404be` (SHA-256
+`5860c84e352ab82e7a4b8acc13a795bee50f6f5357b011a09f110485150421c1`).
+Include la correzione del `RangeError` che svuotava Meteo nella 300039.
+La 300040 è `built-not-uploaded` finché Play non accetta il file; manca ancora
+il collaudo sul telefono. La produzione e la Web pubblica sono invariate.
+[Evidenze e limiti](docs/operations/ANDROID_0.1.15_300040_PREPARATION_20261130.md).
+
 **Candidata Play interna 0.1.15/300039: collaudo Meteo FALLITO il 30 novembre 2026.**
 Il ramo `codex/android-0.1.15-300039-events` parte dal `main` `ca9f4bdf` e
 include il raggio Eventi da 5 a 50 km e l'ordinamento delle liste per distanza.

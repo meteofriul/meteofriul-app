@@ -1,5 +1,15 @@
 # Allineamento della Web App con Android
 
+**Piano 300040, 30 novembre 2026.** La nuova AAB Android deriva dal commit
+`855404be`, che include il fix Meteo. La Web pubblica e il vecchio candidato
+`BuildOnly` 300039 non includono il fix. La build Web Android preliminare dalla
+stessa sorgente 300040 ha superato i controlli binding API e Carto; non è un
+artefatto Web da pubblicare. Preparare una nuova candidata Web dalla stessa
+sorgente approvata solo in una fase Web autorizzata, poi registrare hash,
+endpoint, controlli browser e Safari su iPhone reale prima di dichiarare parità.
+La produzione Web e il test Safari non sono stati modificati da questa AAB.
+[Evidenze 300040](ANDROID_0.1.15_300040_PREPARATION_20261130.md).
+
 **Piano della candidata interna 300039, 30 novembre 2026.** Il ramo release
 `codex/android-0.1.15-300039-events` contiene il frontend Eventi approvato e
 il codice Android 300039. La AAB è stata costruita dal commit `75849c12` con
