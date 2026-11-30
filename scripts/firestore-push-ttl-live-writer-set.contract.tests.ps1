@@ -14,7 +14,7 @@ function Copy-Case {
 }
 
 $root = Split-Path -Parent $PSScriptRoot
-foreach ($contractName in @("play-0.1.13-20261009.json", "play-services-notices-20261023.json")) {
+foreach ($contractName in @("play-0.1.13-20261009.json", "play-services-notices-20261023.json", "play-services-20261130.json")) {
     $contractPath = Join-Path $root "release-history\firestore-ttl\runtime-writer-sets\$contractName"
     $contract = Get-Content -LiteralPath $contractPath -Raw | ConvertFrom-Json
     $specs = @(Get-FirestorePushTtlScheduledWriterTargets)
