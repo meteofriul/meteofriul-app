@@ -1,16 +1,17 @@
 # Meteo Friûl
 
-**Candidata Play interna 0.1.15/300039, build del 30 novembre 2026.**
+**Candidata Play interna 0.1.15/300039, disponibile dal 30 novembre 2026.**
 Il ramo `codex/android-0.1.15-300039-events` parte dal `main` `ca9f4bdf` e
 include il raggio Eventi da 5 a 50 km e l'ordinamento delle liste per distanza.
-Mercati è escluso. La Console Play mostra 300038 come codice massimo caricato e
-già [disponibile in produzione](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4697360122570839691/releases/4/details)
-dal 27 ottobre; il prossimo caricamento autorizzato riguarda solo il test
-interno. La AAB è stata generata dal commit `75849c12` e archiviata con SHA-256
+Mercati è escluso. La 300038 resta
+[in produzione](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4697360122570839691/releases/4/details)
+dal 27 ottobre; la 300039 è limitata al test interno. La AAB è stata generata
+dal commit `75849c12` e archiviata con SHA-256
 `1a2a3cebfeca2ba172d4be19e262b8744db2be0ebbc84d95ffa5d82befaa7d5f`;
-la riserva e il manifesto indicano `built-not-uploaded`. La CI della sorgente è
-verde. Il caricamento nel test interno e le prove sul telefono sono i prossimi
-passaggi; Web e promozione restano separati.
+la riserva e il manifesto restano immutabili come evidenza della build. La CI
+del ramo è verde e [Play la mostra disponibile per i tester interni](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4700755128382710882/releases/22/details)
+dal 30 novembre alle 20:03. Il collaudo sul telefono è il prossimo passaggio;
+Web e promozione restano separati.
 [Preparazione e limiti](docs/operations/ANDROID_0.1.15_300039_PREPARATION_20261130.md).
 
 **Raggio di ricerca Eventi, candidato isolato del 30 novembre 2026.** Sul ramo
@@ -23,9 +24,10 @@ minore; le distanze sconosciute seguono quelle note e a parità resta l'ordine
 di rilevanza. La selezione editoriale Home mantiene i propri criteri. Test
 mirati, lint e compilazione Vite di anteprima superati; la suite frontend
 completa è verde: 5.116 test superati e 13 saltati.
-Nessuna versione, AAB, installazione o pubblicazione Web/Android è stata
-preparata. Restano nuova CI, qualifica sul telefono e piano di parità Web prima di
-una release. [Stato della candidata](docs/operations/RELEASE_0.1.15_STATUS_20261021.md).
+Questo ramo funzionale non contiene il codice versione Android. I suoi due
+commit sono stati ripresi nel ramo release 300039 descritto sopra; qualifica
+sul telefono e pubblicazione Web restano aperte.
+[Stato della candidata](docs/operations/RELEASE_0.1.15_STATUS_20261021.md).
 
 **Eventi, TurismoFVG recuperata il 27 novembre 2026 alle 08:34 UTC.** La
 [PR 69](https://github.com/meteofriul/meteofriul-app/pull/69) e la CI di

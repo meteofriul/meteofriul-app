@@ -6,8 +6,9 @@ Il proprietario ha autorizzato la generazione e il caricamento della AAB
 0.1.15/300039 **nel solo test interno Play**. Il test sul telefono seguirà
 l'aggiornamento tramite Play; promozione in produzione e pubblicazione Web sono
 azioni distinte. Il builder protetto ha creato riserva, AAB e manifesto il 30
-novembre. Lo stato registrato è **built-not-uploaded**: il file non è ancora
-stato caricato su Play.
+novembre. La [release 300039](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4700755128382710882/releases/22/details)
+è **disponibile per i tester interni** dal 30 novembre alle 20:03. La
+produzione non è stata modificata.
 
 Il ramo `codex/android-0.1.15-300039-events` deriva da `origin/main`
 `ca9f4bdfe871569760e3948d27d3382fa725bba6` e riprende i due commit del
@@ -96,21 +97,49 @@ eseguita prima del builder; la build protetta è stata avviata fuori sandbox.
   `338c051587d62cdad6f9bd38eaa1e793d3da2d6c30c4270f8450a93a6ecec3b4`,
   coerente con l'ultima AAB accettata da Play.
 - Il builder segnala simboli nativi separati non disponibili per librerie
-  transitive. Il mapping Java/Kotlin R8 è conservato; la segnalazione sui
-  simboli nativi resta da valutare in Play.
+  transitive. Il mapping Java/Kotlin R8 è conservato e Play lo mostra allegato
+  alla AAB; l'anteprima 300039 ha un avviso non bloccante sui simboli di debug
+  nativi mancanti.
+
+## Accettazione Play e controlli aperti
+
+Il proprietario ha caricato la AAB nel canale di test interno. Play l'ha
+registrata nella raccolta come `300039/0.1.15`; è stata associata alla bozza
+`300039 (0.1.15) - Raggio Eventi`, con note italiane sul raggio 5–50 km e
+l'ordine degli eventi più vicini. L'anteprima mostrava un nuovo bundle, zero
+dispositivi precedentemente supportati persi, e un solo avviso sui simboli
+nativi. Dopo `Salva e pubblica`, la Console mostra **Disponibile per i tester
+interni**, data 30 novembre alle 20:03 e 19.671 dispositivi supportati. Il
+record `20261130T190429880Z-play-accepted-5d3c5dbb5d3d474b8e2dbcac6544d040.evidence.json`
+è stato aggiunto al ledger senza modificare riserva o manifesto. Nessuna
+promozione in produzione è stata eseguita.
+
+I quattro controlli Android del runbook restano distinti:
+
+- **Edge-to-edge e inset:** la 300038 aveva una segnalazione Play; il layout
+  della 300039 richiede prova su dispositivo con gesture e tre tasti.
+- **API delle barre di sistema:** Play segnalava su 300038 le chiamate
+  `setStatusBarColor` e `setNavigationBarColor` deprecate. L'origine offuscata
+  e lo stato della 300039 non sono ancora accertati; non sono marcati risolti.
+- **Orientamento, ridimensionamento e schermi grandi:** l'anteprima Play non
+  segnala dispositivi persi, ma portrait smartphone, tablet e multi-window
+  richiedono prova runtime.
+- **R8 e risorse:** bundle minificato, mapping e configurazione nativa passano
+  i controlli statici; avvio e plugin minificati richiedono prova runtime.
+  Play segnala simboli nativi mancanti. Il suggerimento AGP 9.0 visto sulla
+  300038 resta un lavoro separato, non una correzione implicita di questa AAB.
 
 ## Passi ed evidenze ancora aperti
 
-1. Committare e pubblicare riserva, manifesto e questo verbale; attendere la
-   CI della PR sul commit documentale.
-2. Caricare **lo stesso file** nel test interno Play e registrare
-   l'accettazione append-only. Nessuna promozione in produzione.
-3. Il proprietario proverà la versione installata tramite Play. Restano
+1. Committare e pubblicare il record `play-accepted` e l'aggiornamento di
+   questo verbale; verificare la CI della PR.
+2. Il proprietario proverà la versione installata tramite Play. Restano
    **NON VERIFICATI** il runtime del nuovo bundle, Android 15/16 e versione
    precedente, gesture e tre tasti, inset, API deprecate segnalate da Play,
    orientamento e tablet/multi-window, avvio R8/bridge/plugin minificati.
-   Nessuna installazione sul telefono è autorizzata in questa fase.
-4. Il candidato Web `BuildOnly` dal commit `5e91ea78` contiene lo stesso albero
+   Nessuna installazione diretta da parte dell'assistente è autorizzata in
+   questa fase; il proprietario installerà tramite Play per il collaudo.
+3. Il candidato Web `BuildOnly` dal commit `5e91ea78` contiene lo stesso albero
    `frontend/` della AAB (`75849c12` aggiunge solo l'evidenza TTL). I 506 file
    locali hanno `manifest.json` SHA-256
    `37000bfa206afa51e145eefc8911cdc192a3a91f41fdcb308b1238616474931f`.

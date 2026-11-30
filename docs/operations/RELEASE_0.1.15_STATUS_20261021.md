@@ -1,9 +1,9 @@
 # Stato release 0.1.15 e lavoro salvato — aggiornamento sorgenti del 24 ottobre 2026
 
-**Aggiornamento del 30 novembre 2026, candidata 300039 costruita.**
+**Aggiornamento del 30 novembre 2026, candidata 300039 nel test interno.**
 La [Console Play](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/releases/overview)
-mostra 300038 come codice massimo caricato: è disponibile nel test interno dal
-26 ottobre e in **produzione dal 27 ottobre**. Le precedenti fotografie che la
+mostrava 300038 come codice massimo prima di questo caricamento: è nel test
+interno dal 26 ottobre e in **produzione dal 27 ottobre**. Le precedenti fotografie che la
 indicavano solo nel test interno erano incomplete. Il nuovo ramo
 `codex/android-0.1.15-300039-events`, da `main` `ca9f4bdf`, contiene il raggio
 Eventi e l'ordinamento per distanza, senza Mercati. I record Play 300037/300038
@@ -14,9 +14,11 @@ la [CI della PR](https://github.com/meteofriul/meteofriul-app/actions/runs/46474
 è verde. Dal commit `75849c12` il builder protetto ha creato riserva, AAB e
 manifesto `built-not-uploaded`; SHA-256 AAB
 `1a2a3cebfeca2ba172d4be19e262b8744db2be0ebbc84d95ffa5d82befaa7d5f`.
-Il canale richiesto è solo il test interno; caricamento, qualifica sul telefono,
-pubblicazione Web e promozione successiva restano aperti.
-[Dettagli della build](ANDROID_0.1.15_300039_PREPARATION_20261130.md).
+La [Console Play](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4700755128382710882/releases/22/details)
+la mostra **disponibile per i tester interni** dal 30 novembre alle 20:03;
+l'accettazione è nel ledger append-only. Restano aperti qualifica sul telefono,
+pubblicazione Web e promozione successiva. La produzione non è stata toccata.
+[Build e accettazione](ANDROID_0.1.15_300039_PREPARATION_20261130.md).
 
 **Raggio Eventi, proposta separata del 30 novembre 2026.** Il ramo
 `codex/events-radius-android-candidate-20261130` parte da `origin/main`
@@ -32,10 +34,10 @@ selezione editoriale. Dopo l'aggiunta dell'ordinamento la suite frontend
 completa è verde: 5.116 test superati, 13 saltati; lint e build Vite di
 anteprima superati. I controlli
 locali hanno usato Node 24/npm 11, invece di 22.17.1/10.9.2 prescritti.
-Il ramo non è integrato in `main`: la candidata Play 300038 resta immutata.
-Nessun versionCode, AAB, installazione o upload; prima di una nuova candidata
-Android servono la CI del nuovo commit, preflight di release e prova sul telefono. La pubblicazione
-Web può essere pianificata separatamente dopo la revisione di parità.
+Il ramo funzionale non è integrato in `main`: i suoi due commit sono stati
+ripresi nel ramo release 300039, ora nel test interno Play. La 300038 in
+produzione resta immutata. Prova sul telefono e pubblicazione Web restano
+passaggi separati.
 
 **Eventi, recupero pubblico del 27 novembre 2026.** La PR 69 è in `main`,
 CI PR/`main` verdi, job Eventi generazione 50 con la sola immagine aggiornata.

@@ -11,18 +11,17 @@ quello della AAB. I 506 file Web sono archiviati localmente; SHA-256 del
 Binding API/Community e guardia Carto passano. Browser e Safari su iPhone reale
 restano da verificare; nessun deploy Web è stato eseguito. La pubblicazione Web
 è rinviata come richiesto dal proprietario e richiede autorizzazione distinta.
-La AAB 300039 è destinata solo al test interno Play.
-[Build e limiti](ANDROID_0.1.15_300039_PREPARATION_20261130.md).
+La AAB 300039 è [disponibile nel test interno Play](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4700755128382710882/releases/22/details)
+dal 30 novembre alle 20:03; la produzione e la Web pubblica sono invariate.
+[Build, accettazione e limiti](ANDROID_0.1.15_300039_PREPARATION_20261130.md).
 
 **Raggio Eventi, proposta del 30 novembre 2026.** Il frontend condiviso nel
 ramo `codex/events-radius-android-candidate-20261130` aggiunge il controllo
 nelle Impostazioni per Eventi e anteprima Home e l'ordinamento per distanza
-nelle liste Eventi. La selezione editoriale Home non cambia. La candidata Android già nel
-test interno Play 0.1.15/300038 e la Web pubblicata non vengono sostituite.
-Per una futura AAB selettiva, preparare e verificare Web/Android dallo stesso
-commit approvato e registrare il piano di pubblicazione Web; la pubblicazione
-Web e le prove Safari/iPhone possono seguire come passaggi separati. Nessun
-artefatto Web di release, deploy o prova Safari è stato eseguito qui.
+nelle liste Eventi. La selezione editoriale Home non cambia. I due commit
+funzionali sono stati ripresi nel ramo release 300039 descritto sopra; la Web
+pubblica e la 300038 in produzione restano invariate. Il candidato Web locale
+è archiviato, mentre deploy e prove Safari/iPhone restano separati.
 
 **Eventi, dati pubblici del 27 novembre 2026.** La sola immagine del job
 backend è stata aggiornata dopo PR 69, CI e collaudo QA; la ripresa mirata

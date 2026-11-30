@@ -1,0 +1,11 @@
+{
+  "SchemaVersion": 1,
+  "CreatedAtUtc": "2026-11-30T19:04:29.8803904Z",
+  "Event": "play-accepted",
+  "VersionCode": 300039,
+  "VersionName": "0.1.15",
+  "AabSha256": "1a2a3cebfeca2ba172d4be19e262b8744db2be0ebbc84d95ffa5d82befaa7d5f",
+  "UploadCertificateSha256": "338c051587d62cdad6f9bd38eaa1e793d3da2d6c30c4270f8450a93a6ecec3b4",
+  "LatestConsoleVersionCode": 300039,
+  "EvidenceReference": "https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4700755128382710882/releases/22/details"
+}
