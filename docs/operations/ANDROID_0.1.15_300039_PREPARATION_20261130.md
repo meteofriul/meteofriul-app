@@ -5,8 +5,9 @@
 Il proprietario ha autorizzato la generazione e il caricamento della AAB
 0.1.15/300039 **nel solo test interno Play**. Il test sul telefono seguirà
 l'aggiornamento tramite Play; promozione in produzione e pubblicazione Web sono
-azioni distinte. Questo verbale registra la preparazione **prima della riserva**:
-nessuna AAB 300039 esiste ancora.
+azioni distinte. Il builder protetto ha creato riserva, AAB e manifesto il 30
+novembre. Lo stato registrato è **built-not-uploaded**: il file non è ancora
+stato caricato su Play.
 
 Il ramo `codex/android-0.1.15-300039-events` deriva da `origin/main`
 `ca9f4bdfe871569760e3948d27d3382fa725bba6` e riprende i due commit del
@@ -28,7 +29,7 @@ immutabili 300037/300038 dal vecchio ramo release. Audit: **63 record, PASS**.
 Il controllo `Assert-PlayCandidateVersion` accetta 0.1.15/300039, con minimo
 esclusivo 300038. Nessun record successivo è nella cronologia privata. Nel
 Gradle del nuovo ramo `versionCode` è 300039 e `versionName` è 0.1.15; la
-riserva non è ancora stata creata.
+riserva è stata creata dal builder e il codice 300039 è ora consumato.
 
 ## Preflight completato
 
@@ -52,36 +53,68 @@ riserva non è ancora stata creata.
 - Suite frontend: **5.116 test passati, 13 saltati**; lint PASS; 9 controlli
   release guard PASS; contratti R8 PASS; 43 asserzioni della configurazione
   nativa PASS. I test locali usano Node 24/npm 11, mentre il progetto prescrive
-  Node 22.17.1/npm 10.9.2; la CI del ramo Eventi è verde con la toolchain
-  prevista, la CI del ramo release resta da eseguire.
-- Audit TTL Community live: `ready=true`; campioni recenti incompleti sono
-  indicati come non bloccanti. Il controllo TTL push e tutti i gate del builder
-  verranno rieseguiti prima della riserva.
+  Node 22.17.1/npm 10.9.2; la [CI della PR](https://github.com/meteofriul/meteofriul-app/actions/runs/46474950997)
+  è verde con la toolchain prevista.
+- TTL push: il primo tentativo del builder si è fermato **prima della riserva**
+  perché il set di digest dei job mattutino e serale era superato. Un nuovo
+  set append-only, con digest e provenienza Cloud Build verificati, ha chiuso
+  quel gate; il precedente rimane intatto.
+- TTL Community: il secondo tentativo si è fermato **prima della riserva**
+  perché l'evidenza storica aveva più di 30 giorni. Le dieci collection live
+  erano vuote. I due tool QA previsti dal runbook hanno creato dieci campioni
+  privati temporanei, ne hanno verificato la non pubblicazione e li hanno
+  rimossi. L'evidenza aggregata
+  `20261130T173129657Z-community-ttl.evidence.json` è stata attestata in Cloud
+  Logging e registrata append-only; test del validator e dell'audit PASS. Il
+  controllo live dopo la pulizia ha trovato **zero documenti** nelle dieci
+  collection, `ready=true` e nessun problema bloccante. L'assenza di campioni
+  recenti dopo la pulizia è attesa; l'evidenza storica fresca copre quel caso.
 
-Il contratto completo del builder, avviato prima della build, si è fermato
-perché il worktree nuovo non contiene ancora il file Gradle generato da
-Capacitor `cordova.variables.gradle`. Non è un errore del codice Eventi né una
-riserva consumata. Il builder protetto prepara quel file; il contratto sarà
-ripetuto dopo tale preparazione. Il primo tentativo in sandbox non poteva
-scaricare Gradle; la ripetizione fuori sandbox ha raggiunto il prerequisito
-Capacitor. Nessuna sincronizzazione Android manuale è stata eseguita.
+Nel worktree nuovo mancava il file Gradle generato da Capacitor
+`cordova.variables.gradle`: `npx cap update android` ha ricreato i file
+ignorati, senza modificare Gradle tracciato. Il contratto completo del
+builder è poi passato. Nessuna sincronizzazione Android manuale è stata
+eseguita prima del builder; la build protetta è stata avviata fuori sandbox.
+
+## Build e artefatti
+
+- Sorgente pubblicata: `75849c12aadcfb8839bf4f2cf8b93239ef9ca751`,
+  [CI verde](https://github.com/meteofriul/meteofriul-app/actions/runs/46474950997).
+- Gradle `bundleRelease`: **BUILD SUCCESSFUL**, 294 task, 2 minuti e 47 secondi.
+  Il builder ha verificato bundle, firma, `com.meteofriul.app`, versione,
+  configurazione Capacitor, plugin, risorsa Cordova `xml/config`, binding API,
+  Firebase, R8 e mapping.
+- AAB archiviata localmente:
+  `release-artifacts/android-play/meteofriul-300039-0.1.15.aab`, SHA-256
+  `1a2a3cebfeca2ba172d4be19e262b8744db2be0ebbc84d95ffa5d82befaa7d5f`.
+  Mapping R8 SHA-256
+  `1578fd6e78e3f27ea18a568673e571bf6e602f88a7d9bf349a1f34300307e6ff`.
+  Riserva e manifesto sono in `release-history/android-play/`.
+- Bundletool 1.18.3 SHA-256
+  `a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29`;
+  certificato upload SHA-256
+  `338c051587d62cdad6f9bd38eaa1e793d3da2d6c30c4270f8450a93a6ecec3b4`,
+  coerente con l'ultima AAB accettata da Play.
+- Il builder segnala simboli nativi separati non disponibili per librerie
+  transitive. Il mapping Java/Kotlin R8 è conservato; la segnalazione sui
+  simboli nativi resta da valutare in Play.
 
 ## Passi ed evidenze ancora aperti
 
-1. Salvare e pubblicare il commit sorgente, completare la CI della nuova PR.
-2. Eseguire il builder protetto fuori sandbox una sola volta, poi verificare
-   AAB, firma, package, versione, hash, mapping R8, configurazione Capacitor e
-   binding API. Solo il builder crea la riserva 300039.
-3. Conservare AAB e manifesto senza sovrascrittura; caricare lo stesso file
-   nel test interno Play e registrare l'accettazione append-only.
-4. Il proprietario proverà la versione installata tramite Play. Restano
+1. Committare e pubblicare riserva, manifesto e questo verbale; attendere la
+   CI della PR sul commit documentale.
+2. Caricare **lo stesso file** nel test interno Play e registrare
+   l'accettazione append-only. Nessuna promozione in produzione.
+3. Il proprietario proverà la versione installata tramite Play. Restano
    **NON VERIFICATI** il runtime del nuovo bundle, Android 15/16 e versione
    precedente, gesture e tre tasti, inset, API deprecate segnalate da Play,
    orientamento e tablet/multi-window, avvio R8/bridge/plugin minificati.
    Nessuna installazione sul telefono è autorizzata in questa fase.
-5. Preparare il candidato Web dal commit finale della AAB, conservarne gli
-   hash e programmare la pubblicazione separata. Safari/iPhone reale e PWA
-   sono **NON VERIFICATI**; nessun deploy Web è incluso.
+4. Il candidato Web `BuildOnly` dal commit `5e91ea78` contiene lo stesso albero
+   `frontend/` della AAB (`75849c12` aggiunge solo l'evidenza TTL). I 506 file
+   locali hanno `manifest.json` SHA-256
+   `37000bfa206afa51e145eefc8911cdc192a3a91f41fdcb308b1238616474931f`.
+   Safari/iPhone reale e PWA sono **NON VERIFICATI**; nessun deploy Web è incluso.
 
 I quattro gruppi Android del [runbook](PLAY_AAB_RUNBOOK.md#controlli-android-obbligatori-per-ogni-release)
 rimangono aperti quanto alle prove runtime. Test automatici e compilazione non

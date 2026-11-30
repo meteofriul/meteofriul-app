@@ -2,14 +2,17 @@
 
 **Piano della candidata interna 300039, 30 novembre 2026.** Il ramo release
 `codex/android-0.1.15-300039-events` contiene il frontend Eventi approvato e
-il codice Android 300039. La build Web in modalità Android dalla stessa sorgente
-ha superato i controlli API, Community e Carto; non è ancora un artefatto Web
-pubblicabile identificato per hash. Prima di un rilascio coordinato preparare
-il candidato Web dal commit finale della AAB, registrarvi hash e binding,
-verificare il browser e Safari su iPhone reale. La pubblicazione Web è rinviata
-come richiesto dal proprietario e necessita autorizzazione distinta. La AAB
-300039 è destinata solo al test interno Play; nessun deploy Web è incluso.
-[Preparazione](ANDROID_0.1.15_300039_PREPARATION_20261130.md).
+il codice Android 300039. La AAB è stata costruita dal commit `75849c12` con
+SHA-256 `1a2a3cebfeca2ba172d4be19e262b8744db2be0ebbc84d95ffa5d82befaa7d5f`.
+Il candidato Web `BuildOnly` deriva dal commit `5e91ea78`: il commit successivo
+aggiunge soltanto un record TTL, quindi l'albero `frontend/` è identico a
+quello della AAB. I 506 file Web sono archiviati localmente; SHA-256 del
+`manifest.json` `37000bfa206afa51e145eefc8911cdc192a3a91f41fdcb308b1238616474931f`.
+Binding API/Community e guardia Carto passano. Browser e Safari su iPhone reale
+restano da verificare; nessun deploy Web è stato eseguito. La pubblicazione Web
+è rinviata come richiesto dal proprietario e richiede autorizzazione distinta.
+La AAB 300039 è destinata solo al test interno Play.
+[Build e limiti](ANDROID_0.1.15_300039_PREPARATION_20261130.md).
 
 **Raggio Eventi, proposta del 30 novembre 2026.** Il frontend condiviso nel
 ramo `codex/events-radius-android-candidate-20261130` aggiunge il controllo

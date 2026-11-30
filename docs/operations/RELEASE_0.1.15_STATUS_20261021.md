@@ -1,6 +1,6 @@
 # Stato release 0.1.15 e lavoro salvato — aggiornamento sorgenti del 24 ottobre 2026
 
-**Aggiornamento del 30 novembre 2026, candidata 300039 in preparazione.**
+**Aggiornamento del 30 novembre 2026, candidata 300039 costruita.**
 La [Console Play](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/releases/overview)
 mostra 300038 come codice massimo caricato: è disponibile nel test interno dal
 26 ottobre e in **produzione dal 27 ottobre**. Le precedenti fotografie che la
@@ -9,10 +9,14 @@ indicavano solo nel test interno erano incomplete. Il nuovo ramo
 Eventi e l'ordinamento per distanza, senza Mercati. I record Play 300037/300038
 sono stati riportati senza modifica nel ledger append-only; il controllo di
 300039 passa. `versionName` resta 0.1.15 e il `versionCode` nel ramo è 300039.
-Build preliminare, API tagged, firma, Firebase, lint e 5.116 test passano.
-La AAB non è ancora stata generata, riservata o caricata. Il canale richiesto è
-solo il test interno; qualifica sul telefono, parità Web e promozione successiva
-restano aperte. [Dettagli della preparazione](ANDROID_0.1.15_300039_PREPARATION_20261130.md).
+Build preliminare, API tagged, firma, Firebase, lint e 5.116 test passano;
+la [CI della PR](https://github.com/meteofriul/meteofriul-app/actions/runs/46474950997)
+è verde. Dal commit `75849c12` il builder protetto ha creato riserva, AAB e
+manifesto `built-not-uploaded`; SHA-256 AAB
+`1a2a3cebfeca2ba172d4be19e262b8744db2be0ebbc84d95ffa5d82befaa7d5f`.
+Il canale richiesto è solo il test interno; caricamento, qualifica sul telefono,
+pubblicazione Web e promozione successiva restano aperti.
+[Dettagli della build](ANDROID_0.1.15_300039_PREPARATION_20261130.md).
 
 **Raggio Eventi, proposta separata del 30 novembre 2026.** Il ramo
 `codex/events-radius-android-candidate-20261130` parte da `origin/main`
