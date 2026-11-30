@@ -93,6 +93,10 @@ non è stato ricaricato manualmente.
   `8cf7a3db458ad465be926af9af4078d16b58ac87`.
 - La [CI di `main`](https://github.com/meteofriul/meteofriul-app/actions/runs/46406491358)
   dopo il merge `34bc8bb02abae721c7f72d5f19eec73723c8990a` è verde.
+- La [CI della PR 74](https://github.com/meteofriul/meteofriul-app/actions/runs/46408676028)
+  e la [CI di `main` successiva](https://github.com/meteofriul/meteofriul-app/actions/runs/46409468477)
+  sono verdi per backend, frontend e strumenti di anteprima hosting. Il merge
+  documenta il deploy e corregge l'audit di una policy senza canale email.
 - L'archivio `git archive` del solo backend ha SHA-256
   `1E9B83042B227F0246160D7D6BF9B8287CE1A2B69B3E00EEA261131DECB18287`.
   Cloud Build `4596a375-38ef-4968-8072-4816aac2ecae` è riuscito con tag
@@ -148,4 +152,4 @@ non è stato ricaricato manualmente.
 - Galleria Spazzapan resta in pausa. Teatro Verdi Pordenone non è stato
   modificato: se resta `stale` nel prossimo ciclo, è previsto un avviso per
   quella fonte. Il job QA temporaneo è stato eliminato; non aveva Scheduler.
-  L'app Web/Android non è stata compilata né pubblicata.
+  Nessun artefatto Web/Android di release è stato preparato o pubblicato.
