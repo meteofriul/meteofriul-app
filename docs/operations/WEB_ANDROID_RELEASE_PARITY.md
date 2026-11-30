@@ -1,5 +1,15 @@
 # Allineamento della Web App con Android
 
+**Raggio Eventi, proposta del 30 novembre 2026.** Il frontend condiviso nel
+ramo `codex/events-radius-android-candidate-20261130` aggiunge il controllo
+nelle Impostazioni per Eventi e anteprima Home e l'ordinamento per distanza
+nelle liste Eventi. La selezione editoriale Home non cambia. La candidata Android già nel
+test interno Play 0.1.15/300038 e la Web pubblicata non vengono sostituite.
+Per una futura AAB selettiva, preparare e verificare Web/Android dallo stesso
+commit approvato e registrare il piano di pubblicazione Web; la pubblicazione
+Web e le prove Safari/iPhone possono seguire come passaggi separati. Nessun
+artefatto Web di release, deploy o prova Safari è stato eseguito qui.
+
 **Eventi, dati pubblici del 27 novembre 2026.** La sola immagine del job
 backend è stata aggiornata dopo PR 69, CI e collaudo QA; la ripresa mirata
 ha reso TurismoFVG `partial` e visibile tramite l'API usata da Web e Android.

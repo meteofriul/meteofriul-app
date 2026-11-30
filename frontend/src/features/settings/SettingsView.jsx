@@ -51,6 +51,7 @@ import {
 } from "../community/communityIdentity";
 import { normalizeCommunityReputation } from "../community/communityReputation";
 import { CommunityAvatar } from "../community/CommunityAvatar";
+import { SearchRadiusSetting } from "./SearchRadiusSetting";
 
 const COPY = {
   it: {
@@ -1039,6 +1040,8 @@ function getBackgroundLocationQaRuntime(runtime) {
 
 export function SettingsView({
   activeLocation,
+  eventsRadius,
+  onEventsRadiusChange,
   appVersion,
   autoLocationEnabled = false,
   backgroundLocationRuntime,
@@ -1443,6 +1446,7 @@ export function SettingsView({
                 title={copy.rows.defaultLocation}
                 variant="default-location"
               />
+              <SearchRadiusSetting language={language} radius={eventsRadius} onChange={onEventsRadiusChange} />
               <SettingsToggleRow
                 backgroundLocationState={backgroundLocationStatus?.state}
                 checked={automaticLocationChecked}
@@ -1522,6 +1526,7 @@ export function SettingsView({
                 onAction={onLocationSearchOpen}
                 title={activeCity}
               />
+              <SearchRadiusSetting language={language} radius={eventsRadius} onChange={onEventsRadiusChange} />
               <SettingsToggleRow
                 backgroundLocationState={backgroundLocationStatus?.state}
                 checked={automaticLocationChecked}

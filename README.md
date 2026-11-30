@@ -1,5 +1,19 @@
 # Meteo Friûl
 
+**Raggio di ricerca Eventi, candidato isolato del 30 novembre 2026.** Sul ramo
+`codex/events-radius-android-candidate-20261130`, nato dal `main` verificato,
+la scelta persistente da 5 a 50 km è nelle Impostazioni e si applica a Eventi
+e all'anteprima Home. La cache è separata per raggio e il reset elimina anche
+le vecchie chiavi; Mercati resta escluso e il suo ramo non è stato modificato.
+Le liste Eventi Oggi, Weekend e Prossimi mostrano prima le schede con distanza
+minore; le distanze sconosciute seguono quelle note e a parità resta l'ordine
+di rilevanza. La selezione editoriale Home mantiene i propri criteri. Test
+mirati, lint e compilazione Vite di anteprima superati; la suite frontend
+completa è verde: 5.116 test superati e 13 saltati.
+Nessuna versione, AAB, installazione o pubblicazione Web/Android è stata
+preparata. Restano nuova CI, qualifica sul telefono e piano di parità Web prima di
+una release. [Stato della candidata](docs/operations/RELEASE_0.1.15_STATUS_20261021.md).
+
 **Eventi, TurismoFVG recuperata il 27 novembre 2026 alle 08:34 UTC.** La
 [PR 69](https://github.com/meteofriul/meteofriul-app/pull/69) e la CI di
 `main` sono verdi. Il solo job Eventi usa ora il digest QA verificato; una

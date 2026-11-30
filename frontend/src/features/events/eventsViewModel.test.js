@@ -6,6 +6,7 @@ import {
   classifyEventTime,
   formatEventDateChip,
   getEventFilterCategory,
+  groupEventOccurrences,
   rankEventsForLocation,
   sortEventsForTimeTab,
 } from "./eventsViewModel";
@@ -428,13 +429,14 @@ describe("events view model", () => {
     });
   });
 
-  it("sorts future tabs chronologically while preserving rank within the same day", () => {
+  it("preserves relevance when future events have the same distance", () => {
     const records = [
       buildEventRecord({
         category: "musica",
         date: "5 luglio",
         event_city: "Gorizia",
         id: "weekend-music",
+        distance_km: 10,
         source: "TurismoFVG",
         title: "Musica del weekend",
       }, { language: "it", location: { city: "Gorizia" }, now }),
@@ -443,6 +445,7 @@ describe("events view model", () => {
         date: "3 luglio",
         event_city: "Gorizia",
         id: "friday-culture",
+        distance_km: 10,
         source: "TurismoFVG",
         title: "Cultura del venerdi",
       }, { language: "it", location: { city: "Gorizia" }, now }),
@@ -451,6 +454,7 @@ describe("events view model", () => {
         date: "4 luglio",
         event_city: "Gorizia",
         id: "saturday-sagra",
+        distance_km: 10,
         source: "SagreFVG",
         title: "Sagra di sabato",
       }, { language: "it", location: { city: "Gorizia" }, now }),
@@ -460,7 +464,7 @@ describe("events view model", () => {
 
     expect(ranked[0].id).toBe("saturday-sagra");
     expect(sortEventsForTimeTab(ranked, "next", { now }).map((event) => event.id))
-      .toEqual(["friday-culture", "saturday-sagra", "weekend-music"]);
+      .toEqual(["saturday-sagra", "weekend-music", "friday-culture"]);
   });
 
   it("puts a local festival programme first only in its own city", () => {
@@ -537,6 +541,50 @@ describe("events view model", () => {
     expect(sortEventsForTimeTab(weekendEvents, "weekend", { now: scenarioNow }).map((event) => event.id))
       .toEqual(["barcis-23", "claut-23"]);
     expect(sortEventsForTimeTab(nextEvents, "next", { now: scenarioNow }).map((event) => event.id))
-      .toEqual(["barcis-21", "montereale-21", "barcis-23", "claut-23"]);
+      .toEqual(["barcis-23", "barcis-21", "montereale-21", "claut-23"]);
+  });
+});
+
+describe("nearby Eventi ordering", () => {
+  const location = { city: "Udine" };
+  const make = (id, distance_km, fields = {}) => buildEventRecord({
+    id, title: id, event_city: "Udine", category: "cultura",
+    start_date: "2026-06-28", distance_km, ...fields,
+  }, { location, now });
+
+  it("shows a nearer event before a more prominent distant event", () => {
+    const far = make("far-programme", 38, {
+      display_mode: "umbrella", programme_city: "Udine", active_session_count: 2,
+      category: "sagra", image: "poster.jpg",
+    });
+    const near = make("near", 12, { category: "convegni" });
+    const ranked = rankEventsForLocation([far, near], { location, now });
+    expect(ranked[0].id).toBe("far-programme");
+    expect(sortEventsForTimeTab(groupEventOccurrences(ranked), "today").map((event) => event.id))
+      .toEqual(["near", "far-programme"]);
+  });
+
+  it("uses numeric multisite distances and places unknown distances last", () => {
+    const records = [
+      make("unknown", ""),
+      make("far", 42),
+      make("listed", null, { nearest_listed_municipality_distance_km: 6 }),
+      make("session", null, { nearest_session_distance_km: "4" }),
+      make("zero", 0),
+    ];
+    expect(sortEventsForTimeTab(records).map((event) => event.id))
+      .toEqual(["zero", "session", "listed", "far", "unknown"]);
+  });
+
+  it("orders a grouped card by its visible occurrence without losing its other dates", () => {
+    const shared = { title: "Programma comune", url: "https://example.org/programme" };
+    const outside = make("outside", 1, { ...shared, start_date: "2026-06-27" });
+    const visible = make("visible", 38, shared);
+    const nearer = make("nearer", 12);
+    const groups = sortEventsForTimeTab(groupEventOccurrences([visible, nearer], [outside, visible, nearer]));
+    expect(groups.map((event) => event.id)).toEqual(["nearer", "visible"]);
+    expect(groups[1].raw).toBe(visible.raw);
+    expect(groups[1].occurrences).toEqual([outside, visible]);
+    expect(groups[1].visibleOccurrences).toEqual([visible]);
   });
 });
