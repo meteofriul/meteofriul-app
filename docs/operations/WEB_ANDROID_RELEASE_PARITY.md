@@ -2,7 +2,8 @@
 
 **Raggio Eventi, proposta del 30 novembre 2026.** Il frontend condiviso nel
 ramo `codex/events-radius-android-candidate-20261130` aggiunge il controllo
-nelle Impostazioni per Eventi e anteprima Home. La candidata Android già nel
+nelle Impostazioni per Eventi e anteprima Home e l'ordinamento per distanza
+nelle liste Eventi. La selezione editoriale Home non cambia. La candidata Android già nel
 test interno Play 0.1.15/300038 e la Web pubblicata non vengono sostituite.
 Per una futura AAB selettiva, preparare e verificare Web/Android dallo stesso
 commit approvato e registrare il piano di pubblicazione Web; la pubblicazione

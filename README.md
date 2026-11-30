@@ -5,11 +5,13 @@
 la scelta persistente da 5 a 50 km è nelle Impostazioni e si applica a Eventi
 e all'anteprima Home. La cache è separata per raggio e il reset elimina anche
 le vecchie chiavi; Mercati resta escluso e il suo ramo non è stato modificato.
-Test mirati, lint e compilazione Vite di anteprima superati. Dopo la correzione
-del reset cache, la suite frontend completa è verde: 5.113 test superati e
-13 saltati.
+Le liste Eventi Oggi, Weekend e Prossimi mostrano prima le schede con distanza
+minore; le distanze sconosciute seguono quelle note e a parità resta l'ordine
+di rilevanza. La selezione editoriale Home mantiene i propri criteri. Test
+mirati, lint e compilazione Vite di anteprima superati; la suite frontend
+completa è verde: 5.116 test superati e 13 saltati.
 Nessuna versione, AAB, installazione o pubblicazione Web/Android è stata
-preparata. Restano CI, qualifica sul telefono e piano di parità Web prima di
+preparata. Restano nuova CI, qualifica sul telefono e piano di parità Web prima di
 una release. [Stato della candidata](docs/operations/RELEASE_0.1.15_STATUS_20261021.md).
 
 **Eventi, TurismoFVG recuperata il 27 novembre 2026 alle 08:34 UTC.** La
