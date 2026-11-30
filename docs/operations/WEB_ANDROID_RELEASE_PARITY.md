@@ -13,6 +13,12 @@ restano da verificare; nessun deploy Web è stato eseguito. La pubblicazione Web
 è rinviata come richiesto dal proprietario e richiede autorizzazione distinta.
 La AAB 300039 è [disponibile nel test interno Play](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4700755128382710882/releases/22/details)
 dal 30 novembre alle 20:03; la produzione e la Web pubblica sono invariate.
+Il collaudo Android sul telefono ha poi trovato la scheda Meteo vuota nella
+300039: un `RangeError` di formattazione della temperatura è stato riprodotto
+con il payload ICON pubblico. La correzione sorgente successiva non cambia né
+l'AAB caricata né il candidato Web `BuildOnly` già archiviato. Entrambi gli
+artefatti richiedono una nuova preparazione e verifica prima di dichiarare
+parità o pubblicazione.
 [Build, accettazione e limiti](ANDROID_0.1.15_300039_PREPARATION_20261130.md).
 
 **Raggio Eventi, proposta del 30 novembre 2026.** Il frontend condiviso nel

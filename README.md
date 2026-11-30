@@ -1,6 +1,6 @@
 # Meteo Friûl
 
-**Candidata Play interna 0.1.15/300039, disponibile dal 30 novembre 2026.**
+**Candidata Play interna 0.1.15/300039: collaudo Meteo FALLITO il 30 novembre 2026.**
 Il ramo `codex/android-0.1.15-300039-events` parte dal `main` `ca9f4bdf` e
 include il raggio Eventi da 5 a 50 km e l'ordinamento delle liste per distanza.
 Mercati è escluso. La 300038 resta
@@ -10,7 +10,10 @@ dal commit `75849c12` e archiviata con SHA-256
 `1a2a3cebfeca2ba172d4be19e262b8744db2be0ebbc84d95ffa5d82befaa7d5f`;
 la riserva e il manifesto restano immutabili come evidenza della build. La CI
 del ramo è verde e [Play la mostra disponibile per i tester interni](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4700755128382710882/releases/22/details)
-dal 30 novembre alle 20:03. Il collaudo sul telefono è il prossimo passaggio;
+dal 30 novembre alle 20:03. Sul telefono la scheda Meteo svuota l'interfaccia:
+una temperatura fra 0 e 1 °C causa un `RangeError` nel formato del riepilogo.
+La correzione sorgente è nel ramo, ma non nell'AAB 300039 già caricata; questa
+non va promossa. Servono un nuovo artefatto autorizzato e il collaudo runtime.
 Web e promozione restano separati.
 [Preparazione e limiti](docs/operations/ANDROID_0.1.15_300039_PREPARATION_20261130.md).
 

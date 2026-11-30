@@ -16,8 +16,11 @@ manifesto `built-not-uploaded`; SHA-256 AAB
 `1a2a3cebfeca2ba172d4be19e262b8744db2be0ebbc84d95ffa5d82befaa7d5f`.
 La [Console Play](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4700755128382710882/releases/22/details)
 la mostra **disponibile per i tester interni** dal 30 novembre alle 20:03;
-l'accettazione è nel ledger append-only. Restano aperti qualifica sul telefono,
-pubblicazione Web e promozione successiva. La produzione non è stata toccata.
+l'accettazione è nel ledger append-only. **Il collaudo sul telefono è FALLITO:**
+Meteo svuota la UI con una temperatura fra 0 e 1 °C. La correzione del formato
+numerico è nel ramo, ma non nell'AAB 300039 immutabile. Occorrono un nuovo
+artefatto autorizzato e il collaudo prima di qualsiasi promozione. La
+pubblicazione Web resta aperta; la produzione non è stata toccata.
 [Build e accettazione](ANDROID_0.1.15_300039_PREPARATION_20261130.md).
 
 **Raggio Eventi, proposta separata del 30 novembre 2026.** Il ramo

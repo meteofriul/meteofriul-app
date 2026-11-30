@@ -3,12 +3,13 @@
 ## Perimetro e stato
 
 Il proprietario ha autorizzato la generazione e il caricamento della AAB
-0.1.15/300039 **nel solo test interno Play**. Il test sul telefono seguirà
-l'aggiornamento tramite Play; promozione in produzione e pubblicazione Web sono
+0.1.15/300039 **nel solo test interno Play**. Il test sul telefono è stato
+eseguito dopo l'aggiornamento tramite Play; promozione in produzione e pubblicazione Web sono
 azioni distinte. Il builder protetto ha creato riserva, AAB e manifesto il 30
 novembre. La [release 300039](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4700755128382710882/releases/22/details)
 è **disponibile per i tester interni** dal 30 novembre alle 20:03. La
-produzione non è stata modificata.
+produzione non è stata modificata. **Collaudo sul telefono: FAIL.** La scheda
+Meteo della 300039 svuota l'interfaccia; questa AAB non va promossa.
 
 Il ramo `codex/android-0.1.15-300039-events` deriva da `origin/main`
 `ca9f4bdfe871569760e3948d27d3382fa725bba6` e riprende i due commit del
@@ -129,16 +130,46 @@ I quattro controlli Android del runbook restano distinti:
   Play segnala simboli nativi mancanti. Il suggerimento AGP 9.0 visto sulla
   300038 resta un lavoro separato, non una correzione implicita di questa AAB.
 
+## Difetto rilevato sul telefono il 30 novembre
+
+Il proprietario ha installato la versione dal Play Store interno; la lettura
+ADB ha confermato `versionCode=300039` e `versionName=0.1.15`. La Home e le
+Impostazioni si aprono, ma l'accesso a Meteo lascia soltanto lo sfondo, senza
+intestazione, contenuto o navigazione. Dopo chiusura e riapertura la Home
+torna; lo svuotamento della cache non ripristina Meteo. La gerarchia di
+accessibilità della schermata vuota contiene solo il contenitore WebView e un
+`root` senza testo. Nei log filtrati del processo non compare un'eccezione
+JavaScript diagnostica; gli avvisi WebView sui tile grafici non sono prova
+della causa. Non sono conservati log grezzi né identificativi del telefono.
+
+La riproduzione deterministica usa il payload ICON pubblico del 30 novembre
+12Z per Pordenone. Il riepilogo orario passa una temperatura tra 0 e 1 °C a
+`formatMetric` in `weatherForecastViewModel.js`: la funzione richiedeva una
+cifra decimale minima ma manteneva `maximumFractionDigits=0`. Il costruttore
+`Intl.NumberFormat` lancia `RangeError: maximumFractionDigits value is out of
+range`, interrompendo il rendering React. La stessa prova con il codice
+corretto genera 48 ore e l'intera vista Meteo. Il test di regressione copre
+anche i valori fra −1 e 0 °C. Questo difetto di formato è indipendente dalla
+funzione Raggio Eventi; era sfuggito alle prove statiche e al controllo Play.
+
+La correzione sorgente appartiene al ramo release: il test di regressione e la
+prova di rendering con il payload ICON reale passano, così come la suite
+frontend completa (5.117 test passati, 13 saltati), lint e build Web locale.
+La correzione **non** appartiene all'AAB 300039
+immutabile già caricata. Prima di considerare la candidata pronta servono un
+nuovo codice versione e una nuova AAB espressamente autorizzata, quindi una
+prova della scheda Meteo sul telefono e le altre verifiche runtime aperte.
+Nessuna promozione o pubblicazione Web segue automaticamente questa diagnosi.
+
 ## Passi ed evidenze ancora aperti
 
-1. Committare e pubblicare il record `play-accepted` e l'aggiornamento di
-   questo verbale; verificare la CI della PR.
-2. Il proprietario proverà la versione installata tramite Play. Restano
-   **NON VERIFICATI** il runtime del nuovo bundle, Android 15/16 e versione
+1. La CI del commit di correzione sul ramo deve essere verificata; il codice
+   300039 rimane consumato e il suo artefatto resta fallito sul telefono.
+2. Solo dopo un nuovo artefatto e relativo collaudo si potrà rivalutare il
+   runtime. Restano **NON VERIFICATI** Android 15/16 e versione
    precedente, gesture e tre tasti, inset, API deprecate segnalate da Play,
    orientamento e tablet/multi-window, avvio R8/bridge/plugin minificati.
-   Nessuna installazione diretta da parte dell'assistente è autorizzata in
-   questa fase; il proprietario installerà tramite Play per il collaudo.
+   L'avvio parziale della 300039 non supera la qualifica del dispositivo.
 3. Il candidato Web `BuildOnly` dal commit `5e91ea78` contiene lo stesso albero
    `frontend/` della AAB (`75849c12` aggiunge solo l'evidenza TTL). I 506 file
    locali hanno `manifest.json` SHA-256
