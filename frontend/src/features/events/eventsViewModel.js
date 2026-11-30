@@ -485,9 +485,13 @@ export function groupEventOccurrences(records = [], allRecords = records) {
       if (key) groups.set(key, group);
     }
   }
-  const visible = new Set(records);
-  return result.filter((group) => group.occurrences.some((item) => visible.has(item)))
-    .map((group) => ({ ...group, visibleOccurrences: group.occurrences.filter((item) => visible.has(item)) }));
+  const visibleOrder = new Map(records.map((record, index) => [record, index]));
+  return result.flatMap((group) => {
+    const visibleOccurrences = group.occurrences.filter((item) => visibleOrder.has(item))
+      .sort((first, second) => visibleOrder.get(first) - visibleOrder.get(second));
+    if (!visibleOccurrences.length) return [];
+    return [{ ...visibleOccurrences[0], occurrences: group.occurrences, visibleOccurrences }];
+  }).sort((first, second) => visibleOrder.get(first.visibleOccurrences[0]) - visibleOrder.get(second.visibleOccurrences[0]));
 }
 
 export function getContextualEventsSummary(eventRecords = []) {
@@ -501,6 +505,24 @@ export function getContextualEventsSummary(eventRecords = []) {
   return todayCount > 0
     ? { count: todayCount, period: "today", todayCount, upcomingCount }
     : { count: upcomingCount, period: "next", todayCount, upcomingCount };
+}
+
+function getEventDistanceKm(record) {
+  const raw = record?.raw || record;
+  for (const value of [raw?.distance_km, raw?.nearest_session_distance_km, raw?.nearest_listed_municipality_distance_km]) {
+    if (typeof value !== "number" && typeof value !== "string") continue;
+    if (typeof value === "string" && !value.trim()) continue;
+    const distance = Number(value);
+    if (Number.isFinite(distance) && distance >= 0) return distance;
+  }
+  return Infinity;
+}
+
+function compareEventDistance(first, second) {
+  const firstDistance = getEventDistanceKm(first);
+  const secondDistance = getEventDistanceKm(second);
+  if (firstDistance === secondDistance) return 0;
+  return firstDistance < secondDistance ? -1 : 1;
 }
 
 function getLocationRankBoost(record, location) {
@@ -594,19 +616,10 @@ export function rankEventsForLocation(eventRecords = [], { location = null, now 
   });
 }
 
-export function sortEventsForTimeTab(eventRecords = [], tabId = "today", { now = new Date() } = {}) {
-  if (tabId === "today") return eventRecords;
-
-  return eventRecords
-    .map((event, index) => ({ event, index }))
-    .sort((first, second) => {
-      const priorityDelta = Number(second.event.localProgrammePriority) - Number(first.event.localProgrammePriority);
-      if (priorityDelta) return priorityDelta;
-      const dateDelta = getEventDateSortValue(first.event, now) - getEventDateSortValue(second.event, now);
-      if (dateDelta) return dateDelta;
-      return first.index - second.index;
-    })
-    .map(({ event }) => event);
+export function sortEventsForTimeTab(eventRecords = []) {
+  // Deduplication chooses the richer record first; distance orders the visible
+  // cards. Equal or unknown distances retain that established relevance order.
+  return [...eventRecords].sort(compareEventDistance);
 }
 
 export function buildEventRecord(event, { language = "it", location = null, now = new Date() } = {}) {
