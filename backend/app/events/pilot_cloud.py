@@ -89,21 +89,27 @@ def _save_catalog(blob, generation, catalog):
 
 
 def log_unavailable_sources(catalog, selected_sources):
-    """Report selected unavailable sources only after catalog persistence."""
+    """Report unavailable ordinary-cycle sources only after persistence."""
     sources = catalog.get('sources') or {}
+    failures = []
     for name in sorted(selected_sources):
         batch = sources.get(name) or {}
         if batch.get('status') in {'fresh', 'partial'}:
             continue
-        print(json.dumps({
-            'event': 'event_source_unavailable', 'severity': 'WARNING',
+        failures.append({
             'source': name, 'status': batch.get('status'),
             'error_type': batch.get('last_attempt_error_type') or 'source_error',
             'exception_type': batch.get('last_attempt_exception_type'),
             'last_verified_at': batch.get('updated_at'),
             'last_attempted_at': batch.get('last_attempted_at'),
-            'catalog_attempted_at': catalog.get('attempted_at'),
-            'published_count': 0, 'api_verified': False,
+            'published_count': 0,
+        })
+    if failures:
+        print(json.dumps({
+            'event': 'event_sources_unavailable', 'severity': 'WARNING',
+            'source_names': ', '.join(item['source'] for item in failures),
+            'sources': failures, 'catalog_attempted_at': catalog.get('attempted_at'),
+            'api_verified': False,
         }, ensure_ascii=False), flush=True)
 
 
@@ -258,7 +264,6 @@ def publish(client, *, project, adapters=None, retry_failed=False, source=None,
         # The ordinary cycle reports source health separately after persistence.
         _save_catalog(blob, generation, catalog)
         log_source_recovery(previous, catalog, selected_adapters)
-        log_unavailable_sources(catalog, incomplete)
         print(json.dumps({'event_source_verification': report}, ensure_ascii=False), flush=True)
         raise RuntimeError('event source verification failed: ' + ', '.join(sorted(incomplete)))
     watch_failures = []
@@ -359,7 +364,8 @@ def publish(client, *, project, adapters=None, retry_failed=False, source=None,
         catalog['monitors'] = monitor_status
     _save_catalog(blob, generation, catalog)
     log_source_recovery(previous, catalog, selected_adapters)
-    log_unavailable_sources(catalog, incomplete)
+    if ordinary_refresh:
+        log_unavailable_sources(catalog, incomplete)
     if incomplete:
         print(json.dumps({'event_source_verification': report},
                          ensure_ascii=False), flush=True)

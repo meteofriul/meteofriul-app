@@ -172,9 +172,9 @@ function New-DesiredMonitoringPolicy {
             )
         }
         if ([bool](Get-MonitoringPropertyValue `
-            $Definition "extractSourceLabel" $false)) {
+            $Definition "extractSourceNamesLabel" $false)) {
             $condition.conditionMatchedLog.labelExtractors = [ordered]@{
-                source = "EXTRACT(jsonPayload.source)"
+                source_names = "EXTRACT(jsonPayload.source_names)"
             }
         }
     } else {
@@ -321,9 +321,9 @@ function Test-PolicyMatches {
             $extractorsMatch = (
                 @($actualExtractors.PSObject.Properties).Count -eq 1 -and
                 [string](Get-MonitoringPropertyValue `
-                    $actualExtractors "source" "") -ceq
+                    $actualExtractors "source_names" "") -ceq
                     [string](Get-MonitoringPropertyValue `
-                        $desiredExtractors "source" "")
+                        $desiredExtractors "source_names" "")
             )
         }
         $conditionMatches = (
@@ -457,7 +457,7 @@ foreach ($definition in $definitions) {
             throw "monitoring_log_event_invalid"
         }
         if ([bool](Get-MonitoringPropertyValue `
-            $definition "extractSourceLabel" $false) -and
+            $definition "extractSourceNamesLabel" $false) -and
             $conditionType -cne "job_log_match") {
             throw "monitoring_source_extractor_invalid"
         }

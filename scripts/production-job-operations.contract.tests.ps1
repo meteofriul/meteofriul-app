@@ -80,7 +80,7 @@ $expectedPolicyKeys = @(
     "events-refresh-scheduler-failures",
     "events-conditional-failures",
     "events-conditional-scheduler-failures",
-    "events-source-unavailable",
+    "events-sources-unavailable",
     "events-candidate-watch"
 )
 $actualPolicyKeys = @($config.policies | ForEach-Object policyKey)
@@ -318,14 +318,14 @@ Assert-Contract ($monitoringSource.Contains('jsonPayload.event=')) (
     "monitoring senza filtro del log strutturato dei candidati Eventi"
 )
 $eventsSourcePolicy = @(
-    $config.policies | Where-Object policyKey -CEQ "events-source-unavailable"
+    $config.policies | Where-Object policyKey -CEQ "events-sources-unavailable"
 )
 Assert-Contract ($eventsSourcePolicy.Count -eq 1 -and
     [string]$eventsSourcePolicy[0].conditionType -ceq "job_log_match" -and
-    [string]$eventsSourcePolicy[0].logEvent -ceq "event_source_unavailable" -and
-    $eventsSourcePolicy[0].extractSourceLabel -eq $true -and
-    [int]$eventsSourcePolicy[0].notificationRateLimitSeconds -ge 86400) (
-    "allarme per fonte Eventi senza nome o limite di notifica"
+    [string]$eventsSourcePolicy[0].logEvent -ceq "event_sources_unavailable" -and
+    $eventsSourcePolicy[0].extractSourceNamesLabel -eq $true -and
+    [int]$eventsSourcePolicy[0].notificationRateLimitSeconds -ge 3600) (
+    "allarme fonti Eventi senza nomi o limite di notifica"
 )
 
 # Exercise the policy builder locally: extract only its pure functions, never
@@ -350,15 +350,15 @@ foreach ($functionName in @(
 $camsFailure = @($config.policies | Where-Object policyKey -CEQ 'cams-failures')[0]
 $sourceDesired = New-DesiredMonitoringPolicy $eventsSourcePolicy[0] 'synthetic-channel'
 Assert-Contract (
-    [string]$sourceDesired.conditions[0].conditionMatchedLog.labelExtractors.source -ceq
-        'EXTRACT(jsonPayload.source)' -and
-    $sourceDesired.documentation.content.Contains('${log.extracted_label.source}')
-) 'Eventi: il nome della fonte deve comparire nella notifica'
+    [string]$sourceDesired.conditions[0].conditionMatchedLog.labelExtractors.source_names -ceq
+        'EXTRACT(jsonPayload.source_names)' -and
+    $sourceDesired.documentation.content.Contains('${log.extracted_label.source_names}')
+) 'Eventi: i nomi delle fonti devono comparire nella notifica'
 $sourceActual = $sourceDesired | ConvertTo-Json -Depth 20 | ConvertFrom-Json
 Assert-Contract (Test-PolicyMatches $sourceActual $sourceDesired) (
     'Eventi: policy per fonte non riconosciuta al readback'
 )
-$sourceActual.conditions[0].conditionMatchedLog.labelExtractors.source = 'EXTRACT(jsonPayload.status)'
+$sourceActual.conditions[0].conditionMatchedLog.labelExtractors.source_names = 'EXTRACT(jsonPayload.status)'
 Assert-Contract (-not (Test-PolicyMatches $sourceActual $sourceDesired)) (
     'Eventi: estrattore fonte errato non rilevato'
 )

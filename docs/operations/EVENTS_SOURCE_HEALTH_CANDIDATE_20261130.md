@@ -18,8 +18,9 @@ nuovo allarme attivo o un recupero della fonte Magazzino delle Idee.
   esposti dal lettore pubblico; le altre fonti conservano i dati verificati.
 - Se il ciclo ordinario salva il catalogo ma una fonte resta non verificata,
   Cloud Run termina con successo **per il ciclo** e produce, dopo il salvataggio,
-  `event_source_unavailable` per ogni fonte interessata. Il log contiene nome,
-  stato, tipo di errore e date, senza URL di dettaglio. Produce anche il
+  un solo `event_sources_unavailable` con tutti i nomi interessati. Il log
+  contiene per ciascuna fonte stato, tipo di errore e date, senza URL di
+  dettaglio. Produce anche il
   riepilogo `event_source_verification` già esistente.
 - Una fonte assente dal risultato o con stato sconosciuto continua a far
   fallire il job. Fallimenti di Storage e del monitor annuale mantengono
@@ -28,17 +29,18 @@ nuovo allarme attivo o un recupero della fonte Magazzino delle Idee.
 - Il monitor annuale TurismoFVG non viene eseguito contro una fonte `stale`:
   registra `unverified/source_unavailable`; l'allarme della fonte porta la
   causa primaria. I monitor candidati Palazzo Attems/GiroFVG restano separati.
-- La nuova policy `events-source-unavailable` filtra il log del job ordinario,
-  estrae il nome della fonte e limita le notifiche per fonte a una al giorno.
-  Le fonti in pausa non producono quel log. La policy non misura da sola la
+- La nuova policy `events-sources-unavailable` filtra il log del job ordinario,
+  estrae la lista dei nomi e invia al massimo una notifica per ciclo; il limite
+  configurato è un'ora tra notifiche della policy. Le fonti in pausa non
+  compaiono nel riepilogo. La policy non misura da sola la
   freschezza dell'API né una ripresa riuscita.
 
 ## Sequenza di attivazione necessaria
 
 1. Completare test locali, diff e CI su PR. Eseguire un collaudo QA con chiave
    catalogo separata: una fonte fallita e una riuscita, verifica di salvataggio,
-   log per fonte, esito del job, fonti visibili nell'API QA. Provare anche
-   fallimento del salvataggio senza falso log `event_source_unavailable`.
+   log con tutti i nomi, esito del job, fonti visibili nell'API QA. Provare anche
+   fallimento del salvataggio senza falso log `event_sources_unavailable`.
 2. Applicare e rileggere **solo** la nuova policy per fonte prima di cambiare
    l'immagine del job ordinario. La policy non riceve log dal codice corrente,
    quindi questa sequenza non nasconde le segnalazioni esistenti.

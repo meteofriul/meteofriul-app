@@ -248,7 +248,7 @@
       "alignmentPeriodSeconds": 7200,
       "failedExecutionThreshold": 1,
       "notifyOnRecovery": false,
-      "documentation": "Il job Eventi `meteofriul-events-refresh` ha terminato con errore. Controllare crash, salvataggio del catalogo, monitor annuale e eventuali tentativi mirati: un errore di una fonte nel ciclo ordinario viene segnalato separatamente da `events-source-unavailable` dopo il salvataggio. La chiusura di questo incidente indica soltanto che non ci sono fallimenti nella finestra: NON dimostra il recupero dei dati. Cercare `event_source_recovered` e verificare catalogo e API. La notifica CLOSED e disabilitata per evitare un falso messaggio di recupero.",
+      "documentation": "Il job Eventi `meteofriul-events-refresh` ha terminato con errore. Controllare crash, salvataggio del catalogo, monitor annuale e eventuali tentativi mirati: un errore di una fonte nel ciclo ordinario viene segnalato separatamente da `events-sources-unavailable` dopo il salvataggio. La chiusura di questo incidente indica soltanto che non ci sono fallimenti nella finestra: NON dimostra il recupero dei dati. Cercare `event_source_recovered` e verificare catalogo e API. La notifica CLOSED e disabilitata per evitare un falso messaggio di recupero.",
       "labels": {
         "service": "events",
         "threshold": "one-in-2h"
@@ -311,18 +311,18 @@
       }
     },
     {
-      "policyKey": "events-source-unavailable",
+      "policyKey": "events-sources-unavailable",
       "conditionType": "job_log_match",
       "jobName": "meteofriul-events-refresh",
-      "logEvent": "event_source_unavailable",
-      "extractSourceLabel": true,
-      "displayName": "Meteo Friul - fonte Eventi non aggiornata",
-      "conditionDisplayName": "Fonte Eventi non aggiornata dopo il salvataggio del catalogo",
-      "notificationRateLimitSeconds": 86400,
+      "logEvent": "event_sources_unavailable",
+      "extractSourceNamesLabel": true,
+      "displayName": "Meteo Friul - fonti Eventi non aggiornate",
+      "conditionDisplayName": "Fonti Eventi non aggiornate dopo il salvataggio del catalogo",
+      "notificationRateLimitSeconds": 3600,
       "autoCloseSeconds": 86400,
-      "documentation": "Fonte: ${log.extracted_label.source}. Il ciclo ha salvato il catalogo, ma questa fonte non e stata verificata: le sue schede precedenti non sono visibili nell'API. Leggere il log `event_source_unavailable` per tipo di errore e ultimo aggiornamento, poi verificare lo stato della fonte nel catalogo e la visibilita pubblica. Una notifica chiusa o scaduta non prova il recupero; cercare `event_source_recovered`. Le fonti in pausa non producono questo evento.",
+      "documentation": "Fonti: ${log.extracted_label.source_names}. Il ciclo ha salvato il catalogo, ma queste fonti non sono state verificate: le loro schede precedenti non sono visibili nell'API. Leggere il log `event_sources_unavailable` per tipo di errore e ultimo aggiornamento di ciascuna, poi verificare il catalogo e la visibilita pubblica. Una notifica chiusa o scaduta non prova il recupero; cercare `event_source_recovered`. Le fonti in pausa non compaiono nel riepilogo.",
       "labels": {
-        "service": "events-source",
+        "service": "events-sources",
         "threshold": "unavailable-after-save"
       }
     },

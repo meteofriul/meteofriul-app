@@ -236,6 +236,7 @@ class CloudPublicationTests(unittest.TestCase):
             'status': 'stale', 'events': [],
             'last_attempt_error_type': 'adapter_exception',
             'last_attempt_exception_type': 'ReadTimeout'}
+        batches['Azalea'] = {'status': 'stale', 'events': []}
         batches['Galleria Spazzapan'] = {'status': 'stale', 'events': [{}]}
         collect.return_value = {'schema': 'pilot-events-v1',
                                 'attempted_at': '2026-11-30T04:00:00Z',
@@ -248,7 +249,7 @@ class CloudPublicationTests(unittest.TestCase):
 
         def printed(line, **_):
             message = json.loads(line)
-            if message.get('event') == 'event_source_unavailable':
+            if message.get('event') == 'event_sources_unavailable':
                 blob.upload_from_string.assert_called_once()
             messages.append(message)
 
@@ -259,10 +260,14 @@ class CloudPublicationTests(unittest.TestCase):
                          set(APPROVED_SOURCES) - {'Galleria Spazzapan'})
         self.assertEqual(report['Magazzino delle Idee']['status'], 'stale')
         unavailable = [item for item in messages
-                       if item.get('event') == 'event_source_unavailable']
+                       if item.get('event') == 'event_sources_unavailable']
         self.assertEqual(len(unavailable), 1)
-        self.assertEqual(unavailable[0]['source'], 'Magazzino delle Idee')
-        self.assertEqual(unavailable[0]['exception_type'], 'ReadTimeout')
+        self.assertEqual(unavailable[0]['source_names'],
+                         'Azalea, Magazzino delle Idee')
+        self.assertEqual([item['source'] for item in unavailable[0]['sources']],
+                         ['Azalea', 'Magazzino delle Idee'])
+        self.assertEqual(unavailable[0]['sources'][1]['exception_type'],
+                         'ReadTimeout')
         self.assertFalse(unavailable[0]['api_verified'])
         self.assertEqual(len([item for item in messages
                               if 'event_source_verification' in item]), 1)
@@ -284,7 +289,7 @@ class CloudPublicationTests(unittest.TestCase):
         with patch('builtins.print') as output:
             with self.assertRaisesRegex(RuntimeError, 'storage failed'):
                 publish(client, project=PILOT_PROJECT)
-        self.assertFalse(any('event_source_unavailable' in call.args[0]
+        self.assertFalse(any('event_sources_unavailable' in call.args[0]
                              for call in output.call_args_list))
 
     @patch('app.events.pilot_cloud.run_bounded_watch')
