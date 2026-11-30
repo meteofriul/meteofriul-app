@@ -1,5 +1,16 @@
 # Allineamento della Web App con Android
 
+**Piano della candidata interna 300039, 30 novembre 2026.** Il ramo release
+`codex/android-0.1.15-300039-events` contiene il frontend Eventi approvato e
+il codice Android 300039. La build Web in modalità Android dalla stessa sorgente
+ha superato i controlli API, Community e Carto; non è ancora un artefatto Web
+pubblicabile identificato per hash. Prima di un rilascio coordinato preparare
+il candidato Web dal commit finale della AAB, registrarvi hash e binding,
+verificare il browser e Safari su iPhone reale. La pubblicazione Web è rinviata
+come richiesto dal proprietario e necessita autorizzazione distinta. La AAB
+300039 è destinata solo al test interno Play; nessun deploy Web è incluso.
+[Preparazione](ANDROID_0.1.15_300039_PREPARATION_20261130.md).
+
 **Raggio Eventi, proposta del 30 novembre 2026.** Il frontend condiviso nel
 ramo `codex/events-radius-android-candidate-20261130` aggiunge il controllo
 nelle Impostazioni per Eventi e anteprima Home e l'ordinamento per distanza

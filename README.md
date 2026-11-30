@@ -1,5 +1,16 @@
 # Meteo Friûl
 
+**Candidata Play interna 0.1.15/300039, preparazione del 30 novembre 2026.**
+Il ramo `codex/android-0.1.15-300039-events` parte dal `main` `ca9f4bdf` e
+include il raggio Eventi da 5 a 50 km e l'ordinamento delle liste per distanza.
+Mercati è escluso. La Console Play mostra 300038 come codice massimo caricato e
+già [disponibile in produzione](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4697360122570839691/releases/4/details)
+dal 27 ottobre; il prossimo caricamento autorizzato riguarda solo il test
+interno. Dipendenze, build preliminare, API, firma e test frontend sono
+verificati. La AAB 300039 non è ancora stata generata o caricata; prove sul
+telefono, parità Web e promozione restano passaggi successivi.
+[Preparazione e limiti](docs/operations/ANDROID_0.1.15_300039_PREPARATION_20261130.md).
+
 **Raggio di ricerca Eventi, candidato isolato del 30 novembre 2026.** Sul ramo
 `codex/events-radius-android-candidate-20261130`, nato dal `main` verificato,
 la scelta persistente da 5 a 50 km è nelle Impostazioni e si applica a Eventi
