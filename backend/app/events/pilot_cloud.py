@@ -88,6 +88,25 @@ def _save_catalog(blob, generation, catalog):
                             if_generation_match=generation, timeout=30)
 
 
+def log_unavailable_sources(catalog, selected_sources):
+    """Report selected unavailable sources only after catalog persistence."""
+    sources = catalog.get('sources') or {}
+    for name in sorted(selected_sources):
+        batch = sources.get(name) or {}
+        if batch.get('status') in {'fresh', 'partial'}:
+            continue
+        print(json.dumps({
+            'event': 'event_source_unavailable', 'severity': 'WARNING',
+            'source': name, 'status': batch.get('status'),
+            'error_type': batch.get('last_attempt_error_type') or 'source_error',
+            'exception_type': batch.get('last_attempt_exception_type'),
+            'last_verified_at': batch.get('updated_at'),
+            'last_attempted_at': batch.get('last_attempted_at'),
+            'catalog_attempted_at': catalog.get('attempted_at'),
+            'published_count': 0, 'api_verified': False,
+        }, ensure_ascii=False), flush=True)
+
+
 def publish(client, *, project, adapters=None, retry_failed=False, source=None,
             conditional_turismo_recovery=False):
     started = time.monotonic()
@@ -229,16 +248,22 @@ def publish(client, *, project, adapters=None, retry_failed=False, source=None,
     incomplete = [name for name in selected_adapters
                   if catalog['sources'].get(name, {}).get('status')
                   not in {'fresh', 'partial'}]
-    if incomplete:
-        # The catalog retains the last verified source data and detail progress,
-        # but the scheduled job must not appear successful after a partial run.
+    invalid_source_states = [name for name in selected_adapters
+                             if catalog['sources'].get(name, {}).get('status')
+                             not in {'fresh', 'partial', 'stale', 'unavailable'}]
+    ordinary_refresh = (adapters is None and not retry_failed and not source
+                        and not conditional_turismo_recovery)
+    if incomplete and (not ordinary_refresh or invalid_source_states):
+        # Targeted retries retain their failure result when verification fails.
+        # The ordinary cycle reports source health separately after persistence.
         _save_catalog(blob, generation, catalog)
         log_source_recovery(previous, catalog, selected_adapters)
+        log_unavailable_sources(catalog, incomplete)
         print(json.dumps({'event_source_verification': report}, ensure_ascii=False), flush=True)
         raise RuntimeError('event source verification failed: ' + ', '.join(sorted(incomplete)))
     watch_failures = []
     candidate_watch_alerts = []
-    if adapters is None and not retry_failed and not source and not conditional_turismo_recovery:
+    if ordinary_refresh:
         monitored_at = catalog.get('attempted_at') or datetime.now(timezone.utc).isoformat()
         monitor_status = {}
         try:
@@ -297,7 +322,11 @@ def publish(client, *, project, adapters=None, retry_failed=False, source=None,
         annual_name = 'TurismoFVG annual inventory'
         previous_annual = ((previous or {}).get('monitors') or {}).get(annual_name)
         local_today = datetime.now(ZoneInfo('Europe/Rome')).date()
-        if 'TurismoFVG' not in paused and annual_watch_due(local_today, previous_annual):
+        if 'TurismoFVG' in incomplete:
+            monitor_status[annual_name] = {
+                'status': 'unverified', 'tag': 'source_unavailable',
+                'checked_at': monitored_at}
+        elif 'TurismoFVG' not in paused and annual_watch_due(local_today, previous_annual):
             try:
                 if time.monotonic() - started >= 600:
                     raise TimeoutError('insufficient remaining job budget')
@@ -330,6 +359,10 @@ def publish(client, *, project, adapters=None, retry_failed=False, source=None,
         catalog['monitors'] = monitor_status
     _save_catalog(blob, generation, catalog)
     log_source_recovery(previous, catalog, selected_adapters)
+    log_unavailable_sources(catalog, incomplete)
+    if incomplete:
+        print(json.dumps({'event_source_verification': report},
+                         ensure_ascii=False), flush=True)
     if candidate_watch_alerts:
         # A dedicated log alert reports candidate-site changes independently
         # of the publication result for the fifteen approved sources.

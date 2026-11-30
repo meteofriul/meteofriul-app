@@ -80,6 +80,7 @@ $expectedPolicyKeys = @(
     "events-refresh-scheduler-failures",
     "events-conditional-failures",
     "events-conditional-scheduler-failures",
+    "events-source-unavailable",
     "events-candidate-watch"
 )
 $actualPolicyKeys = @($config.policies | ForEach-Object policyKey)
@@ -316,6 +317,16 @@ Assert-Contract (
 Assert-Contract ($monitoringSource.Contains('jsonPayload.event=')) (
     "monitoring senza filtro del log strutturato dei candidati Eventi"
 )
+$eventsSourcePolicy = @(
+    $config.policies | Where-Object policyKey -CEQ "events-source-unavailable"
+)
+Assert-Contract ($eventsSourcePolicy.Count -eq 1 -and
+    [string]$eventsSourcePolicy[0].conditionType -ceq "job_log_match" -and
+    [string]$eventsSourcePolicy[0].logEvent -ceq "event_source_unavailable" -and
+    $eventsSourcePolicy[0].extractSourceLabel -eq $true -and
+    [int]$eventsSourcePolicy[0].notificationRateLimitSeconds -ge 86400) (
+    "allarme per fonte Eventi senza nome o limite di notifica"
+)
 
 # Exercise the policy builder locally: extract only its pure functions, never
 # dot-source the script entrypoint (which reads auth and calls cloud APIs).
@@ -337,6 +348,20 @@ foreach ($functionName in @(
     Invoke-Expression $definition[0].Extent.Text
 }
 $camsFailure = @($config.policies | Where-Object policyKey -CEQ 'cams-failures')[0]
+$sourceDesired = New-DesiredMonitoringPolicy $eventsSourcePolicy[0] 'synthetic-channel'
+Assert-Contract (
+    [string]$sourceDesired.conditions[0].conditionMatchedLog.labelExtractors.source -ceq
+        'EXTRACT(jsonPayload.source)' -and
+    $sourceDesired.documentation.content.Contains('${log.extracted_label.source}')
+) 'Eventi: il nome della fonte deve comparire nella notifica'
+$sourceActual = $sourceDesired | ConvertTo-Json -Depth 20 | ConvertFrom-Json
+Assert-Contract (Test-PolicyMatches $sourceActual $sourceDesired) (
+    'Eventi: policy per fonte non riconosciuta al readback'
+)
+$sourceActual.conditions[0].conditionMatchedLog.labelExtractors.source = 'EXTRACT(jsonPayload.status)'
+Assert-Contract (-not (Test-PolicyMatches $sourceActual $sourceDesired)) (
+    'Eventi: estrattore fonte errato non rilevato'
+)
 $camsDesired = New-DesiredMonitoringPolicy $camsFailure 'synthetic-channel'
 Assert-Contract ($camsDesired.alertStrategy.notificationPrompts.Count -eq 1 -and
     $camsDesired.alertStrategy.notificationPrompts[0] -ceq 'OPENED') (
