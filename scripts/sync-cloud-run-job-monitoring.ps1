@@ -171,6 +171,12 @@ function New-DesiredMonitoringPolicy {
                 [string]$Definition.logEvent + '"'
             )
         }
+        if ([bool](Get-MonitoringPropertyValue `
+            $Definition "extractSourceNamesLabel" $false)) {
+            $condition.conditionMatchedLog.labelExtractors = [ordered]@{
+                source_names = "EXTRACT(jsonPayload.source_names)"
+            }
+        }
     } else {
         throw "monitoring_condition_type_invalid: $conditionType"
     }
@@ -306,10 +312,25 @@ function Test-PolicyMatches {
         $actualMatchedLog = Get-MonitoringPropertyValue `
             $actualCondition "conditionMatchedLog" $null
         $desiredMatchedLog = $desiredCondition.conditionMatchedLog
+        $desiredExtractors = Get-MonitoringPropertyValue `
+            $desiredMatchedLog "labelExtractors" $null
+        $actualExtractors = Get-MonitoringPropertyValue `
+            $actualMatchedLog "labelExtractors" $null
+        $extractorsMatch = $null -eq $desiredExtractors -and $null -eq $actualExtractors
+        if ($null -ne $desiredExtractors -and $null -ne $actualExtractors) {
+            $extractorsMatch = (
+                @($actualExtractors.PSObject.Properties).Count -eq 1 -and
+                [string](Get-MonitoringPropertyValue `
+                    $actualExtractors "source_names" "") -ceq
+                    [string](Get-MonitoringPropertyValue `
+                        $desiredExtractors "source_names" "")
+            )
+        }
         $conditionMatches = (
             $null -ne $actualMatchedLog -and
             [string]$actualMatchedLog.filter -ceq
-                [string]$desiredMatchedLog.filter
+                [string]$desiredMatchedLog.filter -and
+            $extractorsMatch
         )
     }
     $actualLabelProperties = @($Actual.userLabels.PSObject.Properties)
@@ -434,6 +455,11 @@ foreach ($definition in $definitions) {
         if ($conditionType -ceq "job_log_match" -and
             [string]$definition.logEvent -cnotmatch '^[a-z][a-z0-9_]{0,62}$') {
             throw "monitoring_log_event_invalid"
+        }
+        if ([bool](Get-MonitoringPropertyValue `
+            $definition "extractSourceNamesLabel" $false) -and
+            $conditionType -cne "job_log_match") {
+            throw "monitoring_source_extractor_invalid"
         }
     } else {
         throw "monitoring_condition_type_invalid: $conditionType"

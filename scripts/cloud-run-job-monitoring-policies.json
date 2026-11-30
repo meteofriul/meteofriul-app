@@ -248,7 +248,7 @@
       "alignmentPeriodSeconds": 7200,
       "failedExecutionThreshold": 1,
       "notifyOnRecovery": false,
-      "documentation": "Il job Eventi `meteofriul-events-refresh` ha terminato l'esecuzione con errore nelle ultime 2 ore. La chiusura di questo incidente indica soltanto che non ci sono fallimenti nella finestra: NON dimostra il recupero dei dati. La notifica CLOSED e disabilitata per evitare un falso messaggio di recupero; resta attiva la notifica di errore. Le fonti riuscite possono essere aggiornate, mentre quelle obsolete sono escluse dall'API. Per il recupero cercare `event_source_recovered`, emesso solo dopo il salvataggio di un nuovo lotto validato precedentemente fallito; leggere fonti ancora indisponibili, parzialita e schede in revisione. Il log non certifica le API: verificare generazione del catalogo, freschezza e schede effettivamente visibili. Nessuna nuova acquisizione va dedotta dalla scadenza delle 2 ore.",
+      "documentation": "Il job Eventi `meteofriul-events-refresh` ha terminato con errore. Controllare crash, salvataggio del catalogo, monitor annuale e eventuali tentativi mirati: un errore di una fonte nel ciclo ordinario viene segnalato separatamente da `events-sources-unavailable` dopo il salvataggio. La chiusura di questo incidente indica soltanto che non ci sono fallimenti nella finestra: NON dimostra il recupero dei dati. Cercare `event_source_recovered` e verificare catalogo e API. La notifica CLOSED e disabilitata per evitare un falso messaggio di recupero.",
       "labels": {
         "service": "events",
         "threshold": "one-in-2h"
@@ -258,13 +258,13 @@
       "policyKey": "events-refresh-last-success",
       "conditionType": "successful_execution_window",
       "jobName": "meteofriul-events-refresh",
-      "displayName": "Meteo Friul - refresh Eventi senza successi",
-      "conditionDisplayName": "Nessun refresh Eventi riuscito nelle ultime 25 ore",
+      "displayName": "Meteo Friul - job Eventi senza successi",
+      "conditionDisplayName": "Nessuna esecuzione riuscita del job Eventi in 25 ore",
       "alignmentPeriodSeconds": 90000,
       "durationSeconds": 300,
       "notifyOnRecovery": true,
       "autoCloseSeconds": 604800,
-      "documentation": "Il job ordinario `meteofriul-events-refresh` non completa con successo da almeno 25 ore. Controllare Scheduler, log della raccolta, stato delle fonti e freschezza del catalogo pubblico. Una ripresa condizionale riuscita non chiude questo incidente: il ciclo ordinario deve tornare a completarsi. La policy misura le esecuzioni, non sostituisce la verifica dei dati serviti dall'API.",
+      "documentation": "Il job `meteofriul-events-refresh` non registra un'esecuzione riuscita da almeno 25 ore. Controllare Scheduler, log e salvataggio del catalogo. Una singola fonte non aggiornata e segnalata separatamente dopo il salvataggio: il successo del job non significa che tutte le fonti siano fresche. La metrica Cloud Run include anche eventuali esecuzioni manuali sullo stesso job: verificare che vi sia stato il ciclo ordinario e leggere il catalogo pubblico.",
       "labels": {
         "service": "events",
         "threshold": "no-success-25h"
@@ -308,6 +308,22 @@
       "labels": {
         "service": "events-conditional-scheduler",
         "threshold": "scheduler-error"
+      }
+    },
+    {
+      "policyKey": "events-sources-unavailable",
+      "conditionType": "job_log_match",
+      "jobName": "meteofriul-events-refresh",
+      "logEvent": "event_sources_unavailable",
+      "extractSourceNamesLabel": true,
+      "displayName": "Meteo Friul - fonti Eventi non aggiornate",
+      "conditionDisplayName": "Fonti Eventi non aggiornate dopo il salvataggio del catalogo",
+      "notificationRateLimitSeconds": 3600,
+      "autoCloseSeconds": 86400,
+      "documentation": "Fonti: ${log.extracted_label.source_names}. Il ciclo ha salvato il catalogo, ma queste fonti non sono state verificate: le loro schede precedenti non sono visibili nell'API. Leggere il log `event_sources_unavailable` per tipo di errore e ultimo aggiornamento di ciascuna, poi verificare il catalogo e la visibilita pubblica. Una notifica chiusa o scaduta non prova il recupero; cercare `event_source_recovered`. Le fonti in pausa non compaiono nel riepilogo.",
+      "labels": {
+        "service": "events-sources",
+        "threshold": "unavailable-after-save"
       }
     },
     {

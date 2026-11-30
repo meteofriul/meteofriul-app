@@ -222,6 +222,109 @@ class CloudPublicationTests(unittest.TestCase):
         self.assertEqual({name: item['status'] for name, item in saved['monitors'].items()},
                          {'Palazzo Attems': 'checked', 'GiroFVG': 'checked'})
 
+    @patch('app.events.pilot_cloud.attems_watch_changes', return_value=[])
+    @patch('app.events.pilot_cloud.collect_attems_audit')
+    @patch('app.events.pilot_cloud.collect')
+    def test_ordinary_cycle_reports_failed_source_after_save_without_failing_job(
+            self, collect, attems_audit, _):
+        client, blob = self.client()
+        paused = {'schema': 'event-source-controls-v1', 'revision': 1,
+                  'sources': {'Galleria Spazzapan': {'enabled': False}}}
+        batches = {name: {'status': 'fresh', 'events': []}
+                   for name in APPROVED_SOURCES}
+        batches['Magazzino delle Idee'] = {
+            'status': 'stale', 'events': [],
+            'last_attempt_error_type': 'adapter_exception',
+            'last_attempt_exception_type': 'ReadTimeout'}
+        batches['Azalea'] = {'status': 'stale', 'events': []}
+        batches['Galleria Spazzapan'] = {'status': 'stale', 'events': [{}]}
+        collect.return_value = {'schema': 'pilot-events-v1',
+                                'attempted_at': '2026-11-30T04:00:00Z',
+                                'sources': batches}
+        attems_audit.return_value = {'source_complete': True,
+                                     'event_api_count': 0,
+                                     'current_exhibition_count': 0,
+                                     'blockers': []}
+        messages = []
+
+        def printed(line, **_):
+            message = json.loads(line)
+            if message.get('event') == 'event_sources_unavailable':
+                blob.upload_from_string.assert_called_once()
+            messages.append(message)
+
+        with patch('app.events.pilot_cloud.read_controls', return_value=(paused, 1)), \
+             patch('builtins.print', side_effect=printed):
+            report = publish(client, project=PILOT_PROJECT)
+        self.assertEqual(set(collect.call_args.args[1]),
+                         set(APPROVED_SOURCES) - {'Galleria Spazzapan'})
+        self.assertEqual(report['Magazzino delle Idee']['status'], 'stale')
+        unavailable = [item for item in messages
+                       if item.get('event') == 'event_sources_unavailable']
+        self.assertEqual(len(unavailable), 1)
+        self.assertEqual(unavailable[0]['source_names'],
+                         'Azalea, Magazzino delle Idee')
+        self.assertEqual([item['source'] for item in unavailable[0]['sources']],
+                         ['Azalea', 'Magazzino delle Idee'])
+        self.assertEqual(unavailable[0]['sources'][1]['exception_type'],
+                         'ReadTimeout')
+        self.assertFalse(unavailable[0]['api_verified'])
+        self.assertEqual(len([item for item in messages
+                              if 'event_source_verification' in item]), 1)
+
+    @patch('app.events.pilot_cloud.attems_watch_changes', return_value=[])
+    @patch('app.events.pilot_cloud.collect_attems_audit')
+    @patch('app.events.pilot_cloud.collect')
+    def test_failed_catalog_write_never_reports_unavailable_source(
+            self, collect, attems_audit, _):
+        client, blob = self.client()
+        blob.upload_from_string.side_effect = RuntimeError('storage failed')
+        collect.return_value = {'schema': 'pilot-events-v1', 'sources': {
+            name: {'status': 'stale' if name == 'Magazzino delle Idee' else 'fresh',
+                   'events': []} for name in APPROVED_SOURCES}}
+        attems_audit.return_value = {'source_complete': True,
+                                     'event_api_count': 0,
+                                     'current_exhibition_count': 0,
+                                     'blockers': []}
+        with patch('builtins.print') as output:
+            with self.assertRaisesRegex(RuntimeError, 'storage failed'):
+                publish(client, project=PILOT_PROJECT)
+        self.assertFalse(any('event_sources_unavailable' in call.args[0]
+                             for call in output.call_args_list))
+
+    @patch('app.events.pilot_cloud.run_bounded_watch')
+    @patch('app.events.pilot_cloud.attems_watch_changes', return_value=[])
+    @patch('app.events.pilot_cloud.collect_attems_audit')
+    @patch('app.events.pilot_cloud.collect')
+    def test_stale_turismo_skips_dependent_annual_watch(
+            self, collect, attems_audit, _, annual_watch):
+        client, blob = self.client()
+        collect.return_value = {'schema': 'pilot-events-v1', 'sources': {
+            name: {'status': 'stale' if name == 'TurismoFVG' else 'fresh',
+                   'events': []} for name in APPROVED_SOURCES}}
+        attems_audit.return_value = {'source_complete': True,
+                                     'event_api_count': 0,
+                                     'current_exhibition_count': 0,
+                                     'blockers': []}
+        with patch('app.events.pilot_cloud.annual_watch_due', return_value=True):
+            publish(client, project=PILOT_PROJECT)
+        annual_watch.assert_not_called()
+        saved = json.loads(blob.upload_from_string.call_args.args[0])
+        self.assertEqual(saved['monitors']['TurismoFVG annual inventory']['status'],
+                         'unverified')
+        self.assertEqual(saved['monitors']['TurismoFVG annual inventory']['tag'],
+                         'source_unavailable')
+
+    @patch('app.events.pilot_cloud.collect')
+    def test_unclassified_source_state_still_fails_job(self, collect):
+        client, blob = self.client()
+        collect.return_value = {'schema': 'pilot-events-v1', 'sources': {
+            name: {'status': 'fresh', 'events': []}
+            for name in APPROVED_SOURCES if name != 'Magazzino delle Idee'}}
+        with self.assertRaisesRegex(RuntimeError, 'Magazzino delle Idee'):
+            publish(client, project=PILOT_PROJECT)
+        blob.upload_from_string.assert_called_once()
+
     @patch('app.events.pilot_cloud.run_bounded_watch')
     @patch('app.events.pilot_cloud.attems_watch_changes', return_value=[])
     @patch('app.events.pilot_cloud.collect_attems_audit')
