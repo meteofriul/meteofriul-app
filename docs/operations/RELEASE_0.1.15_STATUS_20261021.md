@@ -1,5 +1,21 @@
 # Stato release 0.1.15 e lavoro salvato — aggiornamento sorgenti del 24 ottobre 2026
 
+**Raggio Eventi, proposta separata del 30 novembre 2026.** Il ramo
+`codex/events-radius-android-candidate-20261130` parte da `origin/main`
+`ca9f4bdf`, senza importare le schede o le rotte Mercati. La scelta di 5–50 km
+in passi di 5, con default 20 km e conferma esplicita, è nelle Impostazioni e
+alimenta le richieste Eventi e l'anteprima Home. Cache e contatori di
+navigazione distinguono i raggi; il reset comprende le chiavi precedenti e
+conserva la preferenza. Sono passati 173 test mirati, lint e build Vite di
+anteprima. La prima suite frontend completa ha rilevato un test del reset
+cache, corretto; alla ripetizione l'intera suite è verde: 5.113 test superati,
+13 saltati. I controlli
+locali hanno usato Node 24/npm 11, invece di 22.17.1/10.9.2 prescritti.
+Il ramo non è integrato in `main`: la candidata Play 300038 resta immutata.
+Nessun versionCode, AAB, installazione o upload; prima di una nuova candidata
+Android servono CI, preflight di release e prova sul telefono. La pubblicazione
+Web può essere pianificata separatamente dopo la revisione di parità.
+
 **Eventi, recupero pubblico del 27 novembre 2026.** La PR 69 è in `main`,
 CI PR/`main` verdi, job Eventi generazione 50 con la sola immagine aggiornata.
 Un'esecuzione mirata TurismoFVG è riuscita: catalogo pubblico generazione

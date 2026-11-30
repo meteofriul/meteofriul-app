@@ -107,9 +107,10 @@ async function render(
   activeLocation = location,
   force = true,
   scope = productScope,
+  eventsRadius = 20,
 ) {
   await act(async () => {
-    root.render(<AppRoutes activeTab={tab} activeLocation={activeLocation}
+    root.render(<AppRoutes activeTab={tab} activeLocation={activeLocation} eventsRadius={eventsRadius}
       editorialContext={editorialContext} language="it" productScope={scope}
       copy={{ placeholders: { homeTitle: "Home", weatherTitle: "Weather" } }}
       runtimeRefreshToken={token} runtimeRefreshForce={force}
@@ -197,7 +198,14 @@ describe("refresh ownership across route navigation", () => {
     await render("home", 0, secondLocation);
 
     expect(state.loadHomeEvents).toHaveBeenCalledTimes(1);
-    expect(state.loadHomeEvents).toHaveBeenCalledWith(secondLocation);
+    expect(state.loadHomeEvents).toHaveBeenCalledWith({ ...secondLocation, eventsRadius: 20 });
+  });
+
+  it("uses the selected radius for Eventi and the Home preview", async () => {
+    await render("events", 0, secondLocation, true, productScope, 50);
+    expect(state.loadEvents).toHaveBeenCalledWith({ ...secondLocation, eventsRadius: 50 });
+    await render("home", 0, secondLocation, true, productScope, 50);
+    expect(state.loadHomeEvents).toHaveBeenCalledWith({ ...secondLocation, eventsRadius: 50 });
   });
 
   it("does not replay a completed refresh when Live or Events mounts, including return navigation", async () => {
