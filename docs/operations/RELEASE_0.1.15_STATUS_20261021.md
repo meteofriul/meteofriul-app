@@ -6,9 +6,12 @@ Preflight Android, provenienza API, TTL e controlli di versione sono passati.
 Il builder protetto ha archiviato AAB firmata, mapping, riserva e manifesto
 `built-not-uploaded` dal commit `855404be`, SHA-256 AAB
 `5860c84e352ab82e7a4b8acc13a795bee50f6f5357b011a09f110485150421c1`.
-La correzione sorgente Meteo aveva CI verde; la nuova identità 300040 richiede
-ancora CI e prova runtime. L'upload nel solo test interno è autorizzato,
-non ancora attestato in questo aggiornamento. Nessuna promozione o Web deploy.
+La [CI della nuova candidata](https://github.com/meteofriul/meteofriul-app/actions/runs/46519081050)
+è verde. La [Console Play](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4700755128382710882/releases/23/details)
+mostra la 300040 **disponibile per i tester interni** dal 30 novembre alle
+22:51, con mapping ReTrace; la 300039 è disattivata nel canale. L'accettazione
+è nel ledger append-only. Serve ancora il collaudo Meteo sul telefono dopo
+l'aggiornamento Play. Nessuna promozione o Web deploy.
 [Verbale 300040](ANDROID_0.1.15_300040_PREPARATION_20261130.md).
 
 **Aggiornamento del 30 novembre 2026, candidata 300039 nel test interno.**

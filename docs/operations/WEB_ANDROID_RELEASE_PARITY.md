@@ -8,6 +8,10 @@ artefatto Web da pubblicare. Preparare una nuova candidata Web dalla stessa
 sorgente approvata solo in una fase Web autorizzata, poi registrare hash,
 endpoint, controlli browser e Safari su iPhone reale prima di dichiarare parità.
 La produzione Web e il test Safari non sono stati modificati da questa AAB.
+La [CI della candidata](https://github.com/meteofriul/meteofriul-app/actions/runs/46519081050)
+è verde e la 300040 è [disponibile nel test interno Play](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4700755128382710882/releases/23/details)
+dal 30 novembre alle 22:51. Questo non pubblica la Web né dimostra il runtime
+Android sul telefono.
 [Evidenze 300040](ANDROID_0.1.15_300040_PREPARATION_20261130.md).
 
 **Piano della candidata interna 300039, 30 novembre 2026.** Il ramo release

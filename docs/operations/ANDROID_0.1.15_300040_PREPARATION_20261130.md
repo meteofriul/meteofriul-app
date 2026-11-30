@@ -42,12 +42,24 @@ La correzione è nel commit `53dd6f50`; il `versionCode 300040` è nel commit
   `338c051587d62cdad6f9bd38eaa1e793d3da2d6c30c4270f8450a93a6ecec3b4`.
   I simboli nativi transitivi non sono disponibili, come nella 300039.
 
+## CI e accettazione Play
+
+La riserva e il manifesto sono stati salvati nel ledger append-only. L'audit
+del registro passa con 68 record prima dell'evidenza di accettazione.
+La [CI della candidata 300040](https://github.com/meteofriul/meteofriul-app/actions/runs/46519081050)
+è verde nei job backend, frontend e hosting-preview-tool. La Console Play ha
+ricevuto `meteofriul-300040-0.1.15.aab`, riconosciuto il codice 300040 e il
+mapping ReTrace, senza perdita di dispositivi supportati rispetto alla 300039.
+L'unico avviso non bloccante riguarda i simboli delle librerie native
+transitive. La [release 23 del test interno](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4700755128382710882/releases/23/details)
+è **disponibile per i tester interni** dal 30 novembre alle 22:51. La 300039
+è disattivata nel canale. L'evento `play-accepted` è stato aggiunto senza
+modificare il manifesto storico.
+
 ## Verifiche ancora aperte
 
-Manifesto e riserva devono essere salvati nel ledger, poi serve CI verde sulla
-sorgente 300040 e l'accettazione dell'AAB esatta nel test interno. Il test
-critico è Meteo sul telefono aggiornato via Play, con temperatura che prima
-mandava in errore la vista. Restano aperte le prove runtime del runbook su
+Il test critico è Meteo sul telefono aggiornato via Play, con temperatura che
+prima mandava in errore la vista. Restano aperte le prove runtime del runbook su
 inset/edge-to-edge, API barre deprecate, schermi grandi e R8/plugin minificati.
 La Web richiede nuova preparazione e prove browser/Safari autorizzate; nessun
 deploy Web è incluso.
