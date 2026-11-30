@@ -152,9 +152,11 @@ corretto genera 48 ore e l'intera vista Meteo. Il test di regressione copre
 anche i valori fra −1 e 0 °C. Questo difetto di formato è indipendente dalla
 funzione Raggio Eventi; era sfuggito alle prove statiche e al controllo Play.
 
-La correzione sorgente appartiene al ramo release: il test di regressione e la
+La correzione sorgente appartiene al ramo release (commit `53dd6f50`): il test di regressione e la
 prova di rendering con il payload ICON reale passano, così come la suite
 frontend completa (5.117 test passati, 13 saltati), lint e build Web locale.
+La [CI del commit di correzione](https://github.com/meteofriul/meteofriul-app/actions/runs/46514826093)
+è verde.
 La correzione **non** appartiene all'AAB 300039
 immutabile già caricata. Prima di considerare la candidata pronta servono un
 nuovo codice versione e una nuova AAB espressamente autorizzata, quindi una
@@ -163,8 +165,8 @@ Nessuna promozione o pubblicazione Web segue automaticamente questa diagnosi.
 
 ## Passi ed evidenze ancora aperti
 
-1. La CI del commit di correzione sul ramo deve essere verificata; il codice
-   300039 rimane consumato e il suo artefatto resta fallito sul telefono.
+1. Il codice 300039 rimane consumato e il suo artefatto resta fallito sul
+   telefono, nonostante la correzione sorgente e la CI verdi.
 2. Solo dopo un nuovo artefatto e relativo collaudo si potrà rivalutare il
    runtime. Restano **NON VERIFICATI** Android 15/16 e versione
    precedente, gesture e tre tasti, inset, API deprecate segnalate da Play,

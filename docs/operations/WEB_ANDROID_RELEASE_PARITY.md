@@ -19,6 +19,8 @@ con il payload ICON pubblico. La correzione sorgente successiva non cambia né
 l'AAB caricata né il candidato Web `BuildOnly` già archiviato. Entrambi gli
 artefatti richiedono una nuova preparazione e verifica prima di dichiarare
 parità o pubblicazione.
+La [CI del fix sorgente](https://github.com/meteofriul/meteofriul-app/actions/runs/46514826093)
+è verde; non sostituisce la prova dei nuovi artefatti.
 [Build, accettazione e limiti](ANDROID_0.1.15_300039_PREPARATION_20261130.md).
 
 **Raggio Eventi, proposta del 30 novembre 2026.** Il frontend condiviso nel

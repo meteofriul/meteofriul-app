@@ -18,7 +18,8 @@ La [Console Play](https://play.google.com/console/u/0/developers/731756192445191
 la mostra **disponibile per i tester interni** dal 30 novembre alle 20:03;
 l'accettazione è nel ledger append-only. **Il collaudo sul telefono è FALLITO:**
 Meteo svuota la UI con una temperatura fra 0 e 1 °C. La correzione del formato
-numerico è nel ramo, ma non nell'AAB 300039 immutabile. Occorrono un nuovo
+numerico è nel ramo con [CI verde](https://github.com/meteofriul/meteofriul-app/actions/runs/46514826093),
+ma non nell'AAB 300039 immutabile. Occorrono un nuovo
 artefatto autorizzato e il collaudo prima di qualsiasi promozione. La
 pubblicazione Web resta aperta; la produzione non è stata toccata.
 [Build e accettazione](ANDROID_0.1.15_300039_PREPARATION_20261130.md).

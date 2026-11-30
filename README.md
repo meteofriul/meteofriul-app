@@ -12,7 +12,8 @@ la riserva e il manifesto restano immutabili come evidenza della build. La CI
 del ramo è verde e [Play la mostra disponibile per i tester interni](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4700755128382710882/releases/22/details)
 dal 30 novembre alle 20:03. Sul telefono la scheda Meteo svuota l'interfaccia:
 una temperatura fra 0 e 1 °C causa un `RangeError` nel formato del riepilogo.
-La correzione sorgente è nel ramo, ma non nell'AAB 300039 già caricata; questa
+La [correzione sorgente](https://github.com/meteofriul/meteofriul-app/actions/runs/46514826093)
+ha CI verde nel ramo, ma non è nell'AAB 300039 già caricata; questa
 non va promossa. Servono un nuovo artefatto autorizzato e il collaudo runtime.
 Web e promozione restano separati.
 [Preparazione e limiti](docs/operations/ANDROID_0.1.15_300039_PREPARATION_20261130.md).
