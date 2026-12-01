@@ -16,6 +16,25 @@ Il candidato `BuildOnly` è stato costruito dal commit
 l'AAB 300040. I commit successivi hanno aggiunto solo rapporti ed evidenze.
 La versione frontend e Android è `0.1.15`.
 
+## Cosa cambierebbe rispetto alla Web pubblica
+
+La ricevuta della Web 0.1.14 indica la sorgente `1b0287c1`. Il confronto con
+la sorgente frontend della 300040 interessa 53 file sotto `frontend/`, inclusi
+test, dipendenze e configurazione Android. Le differenze visibili sulla Web
+comprendono:
+
+- raggio Eventi persistente da 5 a 50 km e ordinamento delle liste per distanza;
+- correzione Meteo per temperature prossime a 0 °C, stati di caricamento CAMS
+  e ritorno alle previsioni;
+- navigazione durante lo scorrimento in Bollettino ed Eventi, badge di quota,
+  contrasto radar, icona antenna e altezza della mappa Tempo reale;
+- ritorno dalle Impostazioni con il tasto Indietro del browser, correzioni di
+  alcuni testi friulani e spaziatura delle schede Home;
+- conservazione dei programmi Pordenone Pensa nei dati Eventi.
+
+La candidata allineata porta quindi il frontend 0.1.15 completo, non soltanto
+la regolazione del raggio e la correzione Meteo. Mercati non è incluso.
+
 Archivio locale ignorato da Git:
 `release-artifacts/web-candidates/20261201-0.1.15-bb80a93d/`.
 Contiene 506 file del pacchetto statico e `manifest.json` con gli SHA-256 di
