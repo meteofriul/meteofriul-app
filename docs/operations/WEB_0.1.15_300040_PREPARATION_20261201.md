@@ -5,8 +5,10 @@
 La Web pubblica su `meteofriul.app` serve ancora `main-D-Nry2Xb.js`, HTTP 200,
 SHA-256 `c5ab69f0a4b63df56ea2254b60fcf829e91b30274632653f000962ac1aa010ca`:
 è lo stesso asset della ricevuta del 23 ottobre. La candidata 0.1.15 preparata
-qui **non è pubblicata**. La 300040 Android è disponibile nel test interno Play,
-ma il suo funzionamento Meteo sul telefono non è stato ancora confermato.
+qui **non è pubblicata**. La 300040 Android è disponibile nel test interno Play.
+Il 1° dicembre il proprietario ha confermato che Meteo, Home, Eventi e Scopri
+sono tornate visibili sul telefono; il codice installato non è stato letto
+indipendentemente via ADB.
 
 Il candidato `BuildOnly` è stato costruito dal commit
 `bb80a93db922bcb92f514791617aed52fbd55f9b` del ramo
@@ -82,9 +84,10 @@ deploy va verificato da workspace l'account ID
 La pubblicazione Web richiede autorizzazione distinta; la preparazione
 `BuildOnly` non la implica.
 
-Restano non verificati: la scheda Meteo della 300040 sul telefono aggiornato
-via Play, il bundle Web sul dominio pubblico con dati e cache reali, il
-passaggio da una sessione Web esistente a una nuova, e Safari su un iPhone
+La conferma visiva sul telefono riguarda le quattro schede indicate, non la
+matrice completa di Android. Restano non verificati: il bundle Web sul dominio
+pubblico con dati e cache reali, il passaggio da una sessione Web esistente a
+una nuova, e Safari su un iPhone
 reale in browser e Aggiungi a Home. La prova desktop locale non certifica
 compatibilità iPhone. Nessuna promozione Play, pubblicazione Web, modifica
 Cloudflare o invio di notifiche è stato eseguito.

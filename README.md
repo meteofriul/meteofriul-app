@@ -6,8 +6,9 @@ La build `BuildOnly` contiene lo stesso albero frontend dell'AAB 300040;
 l'apertura delle quattro schede nel browser interno passano; i servizi live
 ICON, Eventi e Community ammettono l'origine pubblica. **La Web non è stata
 pubblicata**: il profilo Cloudflare `meteofriul` richiede una nuova
-autenticazione, Meteo sulla 300040 attende ancora la prova sul telefono e
-Safari/iPhone reale non è stato verificato.
+autenticazione e Safari/iPhone reale non è stato verificato. Il 1° dicembre
+il proprietario ha confermato che Meteo, Home, Eventi e Scopri tornano
+visibili sul telefono dopo la 300040.
 [Preparazione Web e limiti](docs/operations/WEB_0.1.15_300040_PREPARATION_20261201.md).
 
 **Correzione Meteo, 0.1.15/300040 nel test interno dal 30 novembre 2026.**
@@ -16,7 +17,10 @@ Il builder Play ha archiviato la AAB dal commit `855404be` (SHA-256
 Include la correzione del `RangeError` che svuotava Meteo nella 300039.
 La [CI della candidata](https://github.com/meteofriul/meteofriul-app/actions/runs/46519081050)
 è verde e [Play la mostra disponibile ai tester interni](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4700755128382710882/releases/23/details)
-dalle 22:51. Manca ancora il collaudo Meteo sul telefono dopo l'aggiornamento.
+dalle 22:51. Il 1° dicembre il proprietario ha riferito che Meteo mostra di
+nuovo la UI e che Home, Eventi e Scopri si aprono come prima. È una verifica
+visiva dei percorsi indicati; la versione installata non è stata letta via ADB
+e la matrice runtime completa resta aperta.
 La produzione e la Web pubblica sono invariate.
 [Evidenze e limiti](docs/operations/ANDROID_0.1.15_300040_PREPARATION_20261130.md).
 

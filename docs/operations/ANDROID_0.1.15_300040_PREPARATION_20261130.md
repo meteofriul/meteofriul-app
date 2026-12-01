@@ -56,10 +56,13 @@ transitive. La [release 23 del test interno](https://play.google.com/console/u/0
 è disattivata nel canale. L'evento `play-accepted` è stato aggiunto senza
 modificare il manifesto storico.
 
-## Verifiche ancora aperte
+## Riscontro del 1° dicembre e verifiche ancora aperte
 
-Il test critico è Meteo sul telefono aggiornato via Play, con temperatura che
-prima mandava in errore la vista. Restano aperte le prove runtime del runbook su
-inset/edge-to-edge, API barre deprecate, schermi grandi e R8/plugin minificati.
-La Web richiede nuova preparazione e prove browser/Safari autorizzate; nessun
-deploy Web è incluso.
+Il proprietario riferisce che sul telefono Meteo mostra di nuovo l'interfaccia
+e che Home, Eventi e Scopri si aprono come prima. La prova visiva conferma la
+risoluzione del sintomo osservato nella 300039 nei percorsi provati. Il codice
+versione installato non è stato letto indipendentemente via ADB e non sono
+stati ripetuti i casi meteo/dati dell'intera matrice. Restano aperte le prove
+runtime del runbook su inset/edge-to-edge, API barre deprecate, schermi grandi
+e R8/plugin minificati. La candidata Web è stata preparata il 1° dicembre;
+prove sul dominio pubblico e Safari restano aperte. Nessun deploy Web è incluso.

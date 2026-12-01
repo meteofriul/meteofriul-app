@@ -1,13 +1,22 @@
 # Stato release 0.1.15 e lavoro salvato — aggiornamento sorgenti del 24 ottobre 2026
 
+**Verifica sul telefono del 1° dicembre 2026.** Dopo la disponibilità della
+300040 nel test interno, il proprietario conferma che Meteo mostra di nuovo
+l'interfaccia e che Home, Eventi e Scopri si aprono come prima. Il difetto
+visibile della 300039 non si ripresenta nei percorsi riferiti. Non abbiamo
+letto il codice versione installato via ADB né completato la matrice Android;
+la conferma non equivale a promozione in produzione. La candidata Web è pronta
+ma ancora non pubblicata. [Verbale Android](ANDROID_0.1.15_300040_PREPARATION_20261130.md)
+e [stato Web](WEB_0.1.15_300040_PREPARATION_20261201.md).
+
 **Aggiornamento Web del 1° dicembre 2026.** Preparato e archiviato in locale
 un candidato Web `BuildOnly` da `bb80a93d`, con albero `frontend/` identico
 alla sorgente AAB 300040 (`855404be`). Binding API, Carto, service worker e
 manifest dei 506 file passano. La Web pubblica mantiene l'asset precedente
 `main-D-Nry2Xb.js`; non è stato eseguito alcun deploy. Prima della
-pubblicazione servono la prova Meteo della 300040 sul telefono, la
-riautenticazione del profilo Wrangler `meteofriul`, la verifica dell'account
-Cloudflare e l'autorizzazione specifica al deploy. Safari/iPhone reale resta
+pubblicazione servono la riautenticazione del profilo Wrangler `meteofriul`,
+la verifica dell'account Cloudflare e l'autorizzazione specifica al deploy.
+Safari/iPhone reale resta
 non verificato. [Rapporto Web](WEB_0.1.15_300040_PREPARATION_20261201.md).
 
 **Aggiornamento del 30 novembre 2026, correzione 300040.** Il codice Android
@@ -20,8 +29,8 @@ La [CI della nuova candidata](https://github.com/meteofriul/meteofriul-app/actio
 è verde. La [Console Play](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4700755128382710882/releases/23/details)
 mostra la 300040 **disponibile per i tester interni** dal 30 novembre alle
 22:51, con mapping ReTrace; la 300039 è disattivata nel canale. L'accettazione
-è nel ledger append-only. Serve ancora il collaudo Meteo sul telefono dopo
-l'aggiornamento Play. Nessuna promozione o Web deploy.
+è nel ledger append-only. La verifica visiva sul telefono è riportata
+nell'aggiornamento del 1° dicembre qui sopra. Nessuna promozione o Web deploy.
 [Verbale 300040](ANDROID_0.1.15_300040_PREPARATION_20261130.md).
 
 **Aggiornamento del 30 novembre 2026, candidata 300039 nel test interno.**

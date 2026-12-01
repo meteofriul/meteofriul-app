@@ -1,5 +1,12 @@
 # Allineamento della Web App con Android
 
+**Riscontro Android del 1° dicembre 2026.** Il proprietario conferma che sul
+telefono Meteo, Home, Eventi e Scopri sono nuovamente visibili dopo la
+disponibilità della 300040 interna. Il codice installato non è stato letto via
+ADB e la matrice Android completa resta aperta. La Web candidata con lo stesso
+albero frontend rimane soltanto preparata; nessun deploy Web o test Safari è
+stato eseguito. [Verbale Android](ANDROID_0.1.15_300040_PREPARATION_20261130.md).
+
 **Candidata Web 0.1.15/300040, 1° dicembre 2026.** Il `BuildOnly` dal commit
 `bb80a93d` ha albero `frontend/` identico a quello della AAB 300040
 (`855404be`, tree `0237486f`). I 506 file sono archiviati localmente con
@@ -9,9 +16,9 @@ mantiene la UI anche quando il dato è indisponibile. Da origine locale le
 chiamate dati sono limitate da CORS. Dall'origine Web ufficiale gli endpoint
 ICON, Eventi e Community rispondono 200; sponsor disattivati.
 La Web pubblica serve ancora `main-D-Nry2Xb.js`. Nessun deploy: il profilo
-Cloudflare `meteofriul` è scaduto, il test Android 300040 sul telefono e quello
-Safari/iPhone sono aperti. Il rapporto distingue queste prove dalla parità
-effettivamente pubblicata.
+Cloudflare `meteofriul` è scaduto e il test Safari/iPhone è aperto; il riscontro
+Android sul telefono è descritto sopra. Il rapporto distingue queste prove
+dalla parità effettivamente pubblicata.
 [Preparazione Web 300040](WEB_0.1.15_300040_PREPARATION_20261201.md).
 
 **Piano 300040, 30 novembre 2026.** La nuova AAB Android deriva dal commit
