@@ -1,5 +1,16 @@
 # Stato release 0.1.15 e lavoro salvato — aggiornamento sorgenti del 24 ottobre 2026
 
+**Web, 1° dicembre 2026 — pubblicata.** `meteofriul.app` serve 0.1.15 dal
+deploy Cloudflare Pages `d1e82885-5631-4585-b059-95ac1911423b`, con albero
+frontend identico alla AAB Android 300040 del test interno. Le quattro schede
+e le viste Meteo sono state aperte sul dominio pubblico; il raggio Eventi è
+rimasto aperto durante la selezione nel browser. Il test tattile Android e
+Safari/iPhone reale restano aperti. Radar temporaneamente non disponibile
+durante la prova. Nessuna promozione Play. [Identità, verifiche e limiti](WEB_0.1.15_300040_DEPLOYMENT_20261201.md).
+
+Le voci storiche sotto conservano la data della rispettiva osservazione;
+quelle che descrivono la Web non ancora pubblicata precedono il deploy.
+
 **Verifica sul telefono del 1° dicembre 2026.** Dopo la disponibilità della
 300040 nel test interno, il proprietario conferma che Meteo mostra di nuovo
 l'interfaccia e che Home, Eventi e Scopri si aprono come prima. Il difetto

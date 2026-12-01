@@ -1,5 +1,14 @@
 # Meteo Friûl
 
+**Stato Web al 1° dicembre 2026:** `meteofriul.app` serve la Web 0.1.15,
+pubblicata dalla stessa sorgente frontend della AAB Android 300040 nel test
+interno. Home, Meteo, Eventi e Scopri si aprono sul dominio pubblico; durante
+la selezione dei chilometri nel browser il pannello è rimasto aperto. Safari
+su iPhone reale e la riproduzione del gesto sul telefono Android restano da
+verificare. [Deploy, prove e limiti](docs/operations/WEB_0.1.15_300040_DEPLOYMENT_20261201.md).
+
+Le voci datate sotto documentano anche stati precedenti al deploy Web.
+
 **Web 0.1.15 allineata alla sorgente Android 300040: candidata preparata il 1° dicembre 2026.**
 La build `BuildOnly` contiene lo stesso albero frontend dell'AAB 300040;
 506 file e relativi SHA-256 sono archiviati localmente. La verifica statica e
@@ -270,17 +279,17 @@ Meteo Friûl è un'app indipendente dedicata al Friuli-Venezia Giulia. Riunisce
 meteo locale, bollettino regionale, allerte ufficiali, radar, webcam, eventi e
 contenuti culturali; l'interfaccia è disponibile in italiano e friulano.
 
-> Ultima lettura Web del 23 ottobre 2026: `meteofriul.app` serve la
+> Lettura Web del 23 ottobre 2026: `meteofriul.app` serviva la
 > pubblicazione del 21 ottobre, versione `0.1.14`, sorgente `1b0287c1`.
 > La candidata **0.1.15** con le successive correzioni di main, inclusi aria e pollini e Tempo reale, è ora
-> archiviata dalla stessa base della AAB 300036; non è pubblicata. Le quattro
+> archiviata dalla stessa base della AAB 300036; allora non era pubblicata. Le quattro
 > correzioni successive sono nel ramo release e richiedono nuovi pacchetti.
 >
 > La Web App deve seguire la release Android: è anche il canale per chi usa
 > iPhone dal browser. Il [percorso di allineamento Web/Android](docs/operations/WEB_ANDROID_RELEASE_PARITY.md)
 > richiede sorgenti e funzionalità coerenti, oltre alla verifica Safari/iPhone.
 
-**Ultima AAB generata:** **0.1.15 / 300036**, sorgente `9d5ff2f4`, include main `2d8b0c32` e il fix Tempo reale. Firmata e verificata, CI verde; candidata Web dalla stessa sorgente. **Disponibile nel test interno dal 23 ottobre alle 13:37**, con la lista di due account confermata dal proprietario. Sponsor disattivati. La 300036 è stata verificata sul Galaxy A52 Android 14 dopo aggiornamento Play: Tempo reale visibile anche dopo avvio a freddo, Posizione conservata, aria/pollini IT/FUR e percorsi di navigazione osservati PASS. La matrice Android 15/16 e i casi non esercitati restano aperti. [Prova sul dispositivo](docs/operations/ANDROID_0.1.15_300036_DEVICE_CHECK_20261023.md). [Caricamento e limiti](docs/operations/ANDROID_0.1.15_300036_UPLOAD_20261023.md).
+**AAB storica del 23 ottobre:** **0.1.15 / 300036**, sorgente `9d5ff2f4`, include main `2d8b0c32` e il fix Tempo reale. Firmata e verificata, CI verde; candidata Web dalla stessa sorgente. **Disponibile nel test interno dal 23 ottobre alle 13:37**, con la lista di due account confermata dal proprietario. Sponsor disattivati. La 300036 è stata verificata sul Galaxy A52 Android 14 dopo aggiornamento Play: Tempo reale visibile anche dopo avvio a freddo, Posizione conservata, aria/pollini IT/FUR e percorsi di navigazione osservati PASS. La matrice Android 15/16 e i casi non esercitati restano aperti. [Prova sul dispositivo](docs/operations/ANDROID_0.1.15_300036_DEVICE_CHECK_20261023.md). [Caricamento e limiti](docs/operations/ANDROID_0.1.15_300036_UPLOAD_20261023.md).
 
 **Rilievo storico della 300035: Tempo reale mostrava una schermata vuota.
 Difetto riprodotto dopo la segnalazione del proprietario; promozione allora
@@ -354,14 +363,14 @@ e non sostituisce la sua verifica. Evidenze e limiti nel [verbale sul telefono](
 [Apri l'app web](https://meteofriul.app) ·
 [Sostieni il progetto](https://ko-fi.com/meteofriul)
 
-## Canali — sorgenti aggiornate il 24 ottobre; ultima lettura Web e Play il 23 ottobre 2026
+## Canali — Web verificata il 1° dicembre; Play letto il 30 novembre 2026
 
 | Canale | Stato |
 | --- | --- |
-| Web | `0.1.14` pubblicata il 21 ottobre; archivio `0.1.15` da `9d5ff2f4` non distribuito. Quattro correzioni successive verificate anche su Brave/Galaxy IT/FUR, tracciate nella PR 19; nuovi pacchetti ancora da confezionare. Safari/iPhone non verificato |
+| Web | `0.1.15` pubblicata il 1° dicembre dal deploy Pages `d1e82885` con la sorgente frontend della AAB 300040. Browser interno verificato; Safari/iPhone reale ancora aperto. [Ricevuta](docs/operations/WEB_0.1.15_300040_DEPLOYMENT_20261201.md) |
 | API | FastAPI su Cloud Run, chiamata direttamente via HTTPS da Web e Android |
-| Android | `0.1.15` (`300036`) disponibile nel test interno con fix Tempo reale; verifica sul Galaxy Android 14 dei percorsi osservati PASS, incluso Tempo reale dopo avvio a freddo. La qualifica completa resta distinta. Limiti GPS/Android 15–16/grandi schermi espliciti nel verbale. [Esito e limiti](docs/operations/RELEASE_0.1.15_STATUS_20261021.md) |
-| Google Play | Produzione `0.1.14` (`300031`) nella lettura del 23 ottobre; `0.1.15` (`300036`) solo nel test interno, una lista con due account confermata dal proprietario. Sponsor disattivati |
+| Android | `0.1.15` (`300040`) nel test interno; il proprietario conferma le quattro schede visibili. Matrice completa e gesto del raggio sul telefono ancora aperti. [Esito e limiti](docs/operations/RELEASE_0.1.15_STATUS_20261021.md) |
+| Google Play | Produzione `0.1.15` (`300038`) nella lettura del 30 novembre; `300040` disponibile solo nel test interno. Nessuna promozione effettuata con il deploy Web |
 | Landing `meteofriul.it` | Gestita e distribuita da un progetto separato |
 | Push | Generazione `play-beta-v1`, App Check in enforce, Android/Web abilitati e lotti Firestore/FCM da 200 elementi |
 | Sintesi mattutina | Una notifica quotidiana alle 07:30 `Europe/Rome`, con apertura diretta del Bollettino |

@@ -1,5 +1,10 @@
 # Candidata Web 0.1.15 allineata ad Android 300040 — 1° dicembre 2026
 
+**Aggiornamento successivo del 1° dicembre:** la Web 0.1.15 è stata pubblicata
+su `meteofriul.app` dopo l'autorizzazione del proprietario. Questa pagina
+conserva la fotografia della fase `BuildOnly`; [deploy, prove e limiti
+attuali](WEB_0.1.15_300040_DEPLOYMENT_20261201.md).
+
 ## Stato e identità
 
 La Web pubblica su `meteofriul.app` serve ancora `main-D-Nry2Xb.js`, HTTP 200,

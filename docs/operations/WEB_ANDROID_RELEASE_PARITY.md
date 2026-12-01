@@ -1,5 +1,19 @@
 # Allineamento della Web App con Android
 
+**Web pubblicata il 1° dicembre 2026.** `meteofriul.app` serve la Web 0.1.15
+dal deploy Pages `d1e82885-5631-4585-b059-95ac1911423b`, sorgente
+`87154575`, albero `frontend/` `0237486f`, identico a quello della AAB
+Android 300040 nel test interno. HTML e JavaScript sul dominio pubblico
+corrispondono all'archivio di 506 file. Nel browser interno sono passate le
+aperture di Home, Meteo, Bollettino, Tempo reale, Eventi, Scopri e Impostazioni;
+la selezione del raggio non ha chiuso il pannello prima della
+conferma. Radar temporaneamente non disponibile durante la prova. Safari su
+iPhone reale, Aggiungi a Home e il gesto del raggio sul telefono Android sono
+ancora aperti. Nessuna promozione Play. [Ricevuta e limiti](WEB_0.1.15_300040_DEPLOYMENT_20261201.md).
+
+Le sezioni datate sotto riportano lo stato osservato **prima** di questa
+pubblicazione.
+
 **Riscontro Android del 1° dicembre 2026.** Il proprietario conferma che sul
 telefono Meteo, Home, Eventi e Scopri sono nuovamente visibili dopo la
 disponibilità della 300040 interna. Il codice installato non è stato letto via
