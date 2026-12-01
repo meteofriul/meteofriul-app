@@ -1,5 +1,15 @@
 # Meteo Friûl
 
+**Web 0.1.15 allineata alla sorgente Android 300040: candidata preparata il 1° dicembre 2026.**
+La build `BuildOnly` contiene lo stesso albero frontend dell'AAB 300040;
+506 file e relativi SHA-256 sono archiviati localmente. La verifica statica e
+l'apertura delle quattro schede nel browser interno passano; i servizi live
+ICON, Eventi e Community ammettono l'origine pubblica. **La Web non è stata
+pubblicata**: il profilo Cloudflare `meteofriul` richiede una nuova
+autenticazione, Meteo sulla 300040 attende ancora la prova sul telefono e
+Safari/iPhone reale non è stato verificato.
+[Preparazione Web e limiti](docs/operations/WEB_0.1.15_300040_PREPARATION_20261201.md).
+
 **Correzione Meteo, 0.1.15/300040 nel test interno dal 30 novembre 2026.**
 Il builder Play ha archiviato la AAB dal commit `855404be` (SHA-256
 `5860c84e352ab82e7a4b8acc13a795bee50f6f5357b011a09f110485150421c1`).

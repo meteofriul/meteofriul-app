@@ -1,5 +1,15 @@
 # Stato release 0.1.15 e lavoro salvato — aggiornamento sorgenti del 24 ottobre 2026
 
+**Aggiornamento Web del 1° dicembre 2026.** Preparato e archiviato in locale
+un candidato Web `BuildOnly` da `bb80a93d`, con albero `frontend/` identico
+alla sorgente AAB 300040 (`855404be`). Binding API, Carto, service worker e
+manifest dei 506 file passano. La Web pubblica mantiene l'asset precedente
+`main-D-Nry2Xb.js`; non è stato eseguito alcun deploy. Prima della
+pubblicazione servono la prova Meteo della 300040 sul telefono, la
+riautenticazione del profilo Wrangler `meteofriul`, la verifica dell'account
+Cloudflare e l'autorizzazione specifica al deploy. Safari/iPhone reale resta
+non verificato. [Rapporto Web](WEB_0.1.15_300040_PREPARATION_20261201.md).
+
 **Aggiornamento del 30 novembre 2026, correzione 300040.** Il codice Android
 è avanzato a 300040 sul medesimo ramo release; `versionName` resta 0.1.15.
 Preflight Android, provenienza API, TTL e controlli di versione sono passati.

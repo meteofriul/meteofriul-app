@@ -1,5 +1,19 @@
 # Allineamento della Web App con Android
 
+**Candidata Web 0.1.15/300040, 1° dicembre 2026.** Il `BuildOnly` dal commit
+`bb80a93d` ha albero `frontend/` identico a quello della AAB 300040
+(`855404be`, tree `0237486f`). I 506 file sono archiviati localmente con
+manifest SHA-256 `38dd53397059b38aef268642419ca6149820aca0c18c10d6556995866fb2af1a`.
+Le quattro schede si aprono nel browser interno dall'anteprima statica; Meteo
+mantiene la UI anche quando il dato è indisponibile. Da origine locale le
+chiamate dati sono limitate da CORS. Dall'origine Web ufficiale gli endpoint
+ICON, Eventi e Community rispondono 200; sponsor disattivati.
+La Web pubblica serve ancora `main-D-Nry2Xb.js`. Nessun deploy: il profilo
+Cloudflare `meteofriul` è scaduto, il test Android 300040 sul telefono e quello
+Safari/iPhone sono aperti. Il rapporto distingue queste prove dalla parità
+effettivamente pubblicata.
+[Preparazione Web 300040](WEB_0.1.15_300040_PREPARATION_20261201.md).
+
 **Piano 300040, 30 novembre 2026.** La nuova AAB Android deriva dal commit
 `855404be`, che include il fix Meteo. La Web pubblica e il vecchio candidato
 `BuildOnly` 300039 non includono il fix. La build Web Android preliminare dalla
