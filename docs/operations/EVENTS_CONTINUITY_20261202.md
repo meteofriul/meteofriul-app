@@ -73,6 +73,16 @@ state eseguite letture delle fonti né corse dei job durante questi test.
 
 ## Stato della distribuzione
 
-Codice verificato solo localmente. Da compilare dopo CI, eventuale merge e
-verifica delle risorse cloud. Nessun dato live o job è stato modificato da
-questa correzione locale.
+Readback prima della distribuzione, 2 dicembre intorno alle 10:32 CET:
+il reader `meteofriul-events` è alla generazione 25, con 100% del traffico
+alla revisione `00024-vaz` e digest `sha256:fcf3a81c...`; il job ordinario
+è alla generazione 51, digest `sha256:89cb3759...`; il condizionale è alla
+generazione 2, digest `sha256:37360dfb...`. I job hanno timeout 900 secondi
+e zero retry. Il campione API di Udine entro 20 km risponde HTTP 200 con
+`total=91`, `catalog_status=degraded`, TurismoFVG `stale` per
+`incomplete_source` e Galleria Spazzapan in pausa.
+
+Codice verificato localmente e ramo pubblicato; PR e CI ancora da completare.
+Nessun dato live o job è stato modificato da questa correzione. Dopo
+l'eventuale distribuzione occorre rileggere digest, traffico, catalogo e
+prima corsa pianificata prima di dichiarare il problema risolto nel cloud.
