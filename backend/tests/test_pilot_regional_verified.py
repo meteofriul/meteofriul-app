@@ -4,6 +4,7 @@ from datetime import date, datetime, timedelta, timezone
 from unittest.mock import Mock, patch
 
 from app.events.pilot_regional_checkpoint import decode_control, encode_control
+from app.events.pilot_regional_year_control import inspect_batch as inspect_detail_batch
 from app.events.pilot_regional_verified import (collect_regional_verified,
                                                 collect_regional_window_verified,
                                                 detail_age_limit_hours,
@@ -111,6 +112,61 @@ class VerifiedRegionalJobTests(unittest.TestCase):
         damaged['year_control']['calendar_segments'][0]['declared_results'] = 3
         self.assertEqual(gate_batch('TurismoFVG', damaged,
                                     today=self.today)['status'], 'error')
+
+    def test_rolling_window_returns_progress_before_parent_timeout(self):
+        urls = (self.url, self.url + '-seconda')
+        elapsed = [0]
+        inspected = []
+
+        def calendar(start, end, *, max_workers):
+            return {'start': start.isoformat(), 'end': end.isoformat(),
+                    'declared_results': 2, 'cards_seen': 2, 'pages': 1,
+                    'cards': [{'url': url, 'title': 'Festa di prova',
+                               'place': 'Udine', 'badge_date': '2026-10-10'}
+                              for url in urls]}
+
+        def slow_batch(snapshot, **kwargs):
+            inspected.append(kwargs['batch_size'])
+            result = inspect_detail_batch(
+                snapshot, **{**kwargs, 'batch_size': 1})
+            elapsed[0] = 260
+            return result
+
+        with patch('app.events.pilot_regional_verified.inspect_batch',
+                   side_effect=slow_batch):
+            batch = collect_regional_window_verified(
+                today=self.today, fetch_calendar=calendar,
+                fetch_sitemap=lambda: {
+                    'status': 'ok', 'unique_urls': 2,
+                    'detail_urls': [{'url': url, 'lastmod': '2026-10-05'}
+                                    for url in urls]},
+                fetch_html=self.html, clock=lambda: elapsed[0])
+
+        self.assertEqual(inspected, [48])
+        self.assertEqual(batch['status'], 'error')
+        self.assertEqual(batch['error_type'], 'incomplete_source')
+        self.assertEqual(batch['verification']['pending'], 1)
+        self.assertEqual(batch['verification']['detail_health']['stop_reason'],
+                         'budget_reserve')
+        self.assertEqual(len(batch['year_control']['results']), 1)
+        saved = merge_collection(PILOT_PROJECT, None, {'TurismoFVG': batch},
+                                 '2026-10-05T12:00:00+00:00')
+        checkpoint = decode_control(
+            saved['sources']['TurismoFVG']['control_checkpoint'])
+        self.assertEqual(len(checkpoint['results']), 1)
+
+    def test_rolling_window_accepts_single_source_recovery_budget(self):
+        def calendar(start, end, *, max_workers):
+            return {'start': start.isoformat(), 'end': end.isoformat(),
+                    'declared_results': 1, 'cards_seen': 1, 'pages': 1,
+                    'cards': [{'url': self.url, 'title': 'Festa di prova',
+                               'place': 'Udine', 'badge_date': '2026-10-10'}]}
+        batch = collect_regional_window_verified(
+            today=self.today, fetch_calendar=calendar,
+            fetch_sitemap=self.sitemap, fetch_html=self.html,
+            max_seconds=755)
+        self.assertEqual(batch['status'], 'ok')
+        self.assertTrue(batch['verification']['within_budget'])
 
     def test_checkpoint_rejects_corruption(self):
         with self.assertRaises(ValueError):

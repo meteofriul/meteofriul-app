@@ -203,6 +203,8 @@ def publish(client, *, project, adapters=None, retry_failed=False, source=None,
     else:
         selected_adapters = adapters if adapters is not None else {
             name: adapter for name, adapter in registered_adapters.items() if name not in paused}
+    single_turismo_recovery = (source == 'TurismoFVG'
+                               or conditional_turismo_recovery)
     if adapters is None:
         from .pilot_regional_verified import collect_regional_window_verified
         checkpoint = ((previous or {}).get('sources', {}).get('TurismoFVG', {})
@@ -214,14 +216,16 @@ def publish(client, *, project, adapters=None, retry_failed=False, source=None,
         if 'TurismoFVG' in selected_adapters:
             selected_adapters['TurismoFVG'] = partial(
                 collect_regional_window_verified, previous_control,
-                previous_batch=(previous or {}).get('sources', {}).get('TurismoFVG'))
+                previous_batch=(previous or {}).get('sources', {}).get('TurismoFVG'),
+                **({'max_seconds': 755} if single_turismo_recovery else {}))
         if 'Pordenonelegge' in selected_adapters:
             from .pilot_pordenonelegge import collect_pordenonelegge
             selected_adapters['Pordenonelegge'] = partial(
                 collect_pordenonelegge,
                 previous_batch=(previous or {}).get('sources', {}).get('Pordenonelegge'))
     source_timeouts = {name: budget for name, budget in
-                       (("TurismoFVG", 360), ("Paesi in Festa", 90),
+                       (("TurismoFVG", 780 if single_turismo_recovery else 360),
+                        ("Paesi in Festa", 90),
                         ("SagreFVG", 75), ("Pordenonelegge", 20),
                         ("Pordenone Pensa", 25),
                         ("Le Giornate del Cinema Muto", 30),

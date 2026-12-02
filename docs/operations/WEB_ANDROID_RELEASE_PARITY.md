@@ -1,5 +1,15 @@
 # Allineamento della Web App con Android
 
+**TurismoFVG, QA backend del 2 dicembre 2026.** La prima revisione
+aveva lasciato 170 dettagli pendenti nella copia QA. La seconda
+modifica della PR 82 estende il budget delle sole riprese TurismoFVG:
+il QA Cloud ha chiuso tutti i dettagli e salvato 1.489 schede
+verificate in stato `partial`. Non è ancora distribuita al pubblico.
+Contratto API e sorgenti frontend invariati; nessun artefatto
+Web/Android è stato generato o pubblicato, e il QA del job non
+costituisce una nuova prova di parità.
+[Verifiche e limiti](EVENTS_TURISMOFVG_BUDGET_20261202.md).
+
 **Eventi, lettore pubblico del 2 dicembre 2026.** La PR 80 è in `main`,
 con CI verde. Il lettore Eventi `00026-qog` serve il 100% e i due job
 Eventi usano il medesimo digest backend; l'API risponde HTTP 200 e mostra

@@ -1,5 +1,14 @@
 # Stato release 0.1.15 e lavoro salvato — aggiornamento sorgenti del 24 ottobre 2026
 
+**TurismoFVG, QA e seguito del 2 dicembre 2026.** La prima revisione
+aveva lasciato 170 dettagli pendenti nella copia QA. La seconda,
+con budget più lungo solo per riprese TurismoFVG, li ha chiusi tutti:
+la copia QA è `partial` con 1.489 schede verificate. La PR 82 ha
+CI verde; la correzione non è ancora distribuita al pubblico.
+Stato Eventi pubblico, AAB e artefatti Web/Android restano quelli
+descritti sotto.
+[Prova e limiti](EVENTS_TURISMOFVG_BUDGET_20261202.md).
+
 **Eventi, distribuzione del 2 dicembre 2026.** La PR 80 è in `main` con
 CI verde. Il lettore `meteofriul-events-00026-qog` serve il 100% del
 traffico e i due job Eventi usano il digest `sha256:ccd392e1…1d3b20`;

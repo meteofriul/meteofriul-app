@@ -231,6 +231,20 @@ class CloudPublicationTests(unittest.TestCase):
         self.assertEqual({name: item['status'] for name, item in saved['monitors'].items()},
                          {'Palazzo Attems': 'checked', 'GiroFVG': 'checked'})
 
+    @patch('app.events.pilot_cloud.collect')
+    @patch('app.events.pilot_regional_verified.collect_regional_window_verified')
+    def test_targeted_turismofvg_gets_recovery_budget_only(self, regional, collect):
+        client, _ = self.client()
+        collect.return_value = {'schema': 'pilot-events-v1', 'sources': {
+            'TurismoFVG': {'status': 'fresh', 'events': []}}}
+        publish(client, project=PILOT_PROJECT, source='TurismoFVG')
+        selected = collect.call_args.args[1]
+        self.assertEqual(set(selected), {'TurismoFVG'})
+        self.assertIs(selected['TurismoFVG'].func, regional)
+        self.assertEqual(selected['TurismoFVG'].keywords['max_seconds'], 755)
+        self.assertEqual(collect.call_args.kwargs['source_timeouts'],
+                         {'TurismoFVG': 780})
+
     @patch('app.events.pilot_cloud.attems_watch_changes', return_value=[])
     @patch('app.events.pilot_cloud.collect_attems_audit')
     @patch('app.events.pilot_cloud.collect')
@@ -646,6 +660,10 @@ class CloudPublicationTests(unittest.TestCase):
             '2026-11-27T08:00:00Z')
         publish(client, project=PILOT_PROJECT, conditional_turismo_recovery=True)
         self.assertEqual(set(collect.call_args.args[1]), {'TurismoFVG'})
+        self.assertEqual(
+            collect.call_args.args[1]['TurismoFVG'].keywords['max_seconds'], 755)
+        self.assertEqual(collect.call_args.kwargs['source_timeouts'],
+                         {'TurismoFVG': 780})
         claim.assert_called_once()
         saved = json.loads(blob.upload_from_string.call_args.args[0])
         self.assertEqual(saved['sources']['TurismoFVG']['status'], 'fresh')

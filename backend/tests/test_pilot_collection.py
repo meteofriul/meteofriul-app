@@ -40,6 +40,21 @@ class CollectionTests(unittest.TestCase):
             collect(PILOT_PROJECT, {"a": good}, None, "2026-09-06T18:00:00Z",
                     source_timeouts={"other": 300})
 
+    def test_long_budget_is_only_for_single_turismofvg_recovery(self):
+        result = collect(PILOT_PROJECT, {'TurismoFVG': good}, None,
+                         '2026-09-06T18:00:00Z',
+                         source_timeouts={'TurismoFVG': 780})
+        self.assertIn('TurismoFVG', result['sources'])
+        for adapters, budget in [
+                ({'TurismoFVG': good}, 781),
+                ({'TurismoFVG': good, 'Azalea': good}, 780),
+                ({'Azalea': good}, 780)]:
+            with self.subTest(adapters=tuple(adapters), budget=budget):
+                with self.assertRaisesRegex(ValueError, 'source timeout'):
+                    collect(PILOT_PROJECT, adapters, None,
+                            '2026-09-06T18:00:00Z',
+                            source_timeouts={next(iter(adapters)): budget})
+
     def test_success(self):
         result = collect(PILOT_PROJECT, {"a": good}, None, "2026-09-06T18:00:00Z", timeout=5)
         self.assertEqual(result["sources"]["a"]["status"], "fresh")

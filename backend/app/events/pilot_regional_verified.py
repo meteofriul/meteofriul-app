@@ -1,5 +1,6 @@
 """Run the complete TurismoFVG year control inside the shared pilot job."""
 from datetime import date, datetime, timedelta, timezone
+import json
 import time
 from zoneinfo import ZoneInfo
 
@@ -18,6 +19,11 @@ NEAR_HOURS = 48
 FAR_HOURS = 96
 INACTIVE_HOURS = 7 * 24
 NEXT_ORDINARY_REFRESH_HOURS = 24
+# A 48-page batch can require three waves of 16 reads. Each read may make
+# two HTTP attempts with 4s connect / 15s read timeouts. Leave enough time
+# for the result to return to the parent process before its 360s hard limit.
+DETAIL_BATCH_MIN_REMAINING_SECONDS = 90
+FULL_DETAIL_BATCH_MIN_REMAINING_SECONDS = 180
 
 
 def detail_age_limit_hours(result, *, today):
@@ -243,7 +249,8 @@ def collect_regional_window_verified(previous_control=None, previous_batch=None,
                                      *, today=None,
                                      fetch_calendar=fetch_year_resilient,
                                      fetch_sitemap=discover_detail_urls,
-                                     fetch_html=None, max_seconds=335):
+                                     fetch_html=None, max_seconds=335,
+                                     clock=None):
     """Verify the next 45 days, including active events and sitemap changes.
 
     The first run may inspect the full sitemap. Later runs use the saved
@@ -252,9 +259,14 @@ def collect_regional_window_verified(previous_control=None, previous_batch=None,
     current detail evidence before the verified cards can be published.
     """
     today = today or datetime.now(ZoneInfo('Europe/Rome')).date()
-    if not isinstance(today, date) or not 30 <= max_seconds <= 335:
+    if not isinstance(today, date) or not 30 <= max_seconds <= 755:
         raise ValueError('invalid TurismoFVG job bounds')
-    deadline = time.monotonic() + max_seconds
+    if clock is None:
+        clock = time.monotonic
+    deadline = clock() + max_seconds
+    detail_reserve = min(DETAIL_BATCH_MIN_REMAINING_SECONDS, max_seconds - 10)
+    print(json.dumps({'event_turismofvg_progress': {
+        'phase': 'window_started', 'budget_seconds': max_seconds}}), flush=True)
     window_end = today + timedelta(days=45)
     segments, cards, current_year_window_urls = [], [], set()
     cursor = today
@@ -282,6 +294,9 @@ def collect_regional_window_verified(previous_control=None, previous_batch=None,
                 'declared_results': len(unique), 'cards_seen': len(unique),
                 'pages': sum(part['pages'] for part in segments),
                 'cards': list(unique.values())}
+    print(json.dumps({'event_turismofvg_progress': {
+        'phase': 'calendar_verified', 'cards': len(calendar['cards']),
+        'pages': calendar['pages']}}), flush=True)
     sitemap = fetch_sitemap()
     if (sitemap.get('status') != 'ok'
             or sitemap.get('unique_urls') != len(sitemap.get('detail_urls') or [])):
@@ -354,6 +369,11 @@ def collect_regional_window_verified(previous_control=None, previous_batch=None,
         if (retained is None or datetime.fromisoformat(result['checked_at'])
                 > datetime.fromisoformat(retained['checked_at'])):
             control['results'][url] = result
+    print(json.dumps({'event_turismofvg_progress': {
+        'phase': 'inventory_ready', 'entries': len(control['entries']),
+        'verified_details': len(control['results']),
+        'resumed_details': len(resumed),
+        'remaining_seconds': round(deadline - clock(), 1)}}), flush=True)
 
     def detail(url):
         return fetch_html(url) if fetch_html is not None else fetch_detail(url)
@@ -363,7 +383,14 @@ def collect_regional_window_verified(previous_control=None, previous_batch=None,
     refreshed = set()
     fallbacks = {}
     control['detail_observations'] = {}
-    while time.monotonic() < deadline - 20:
+    budget_reserved = False
+    while True:
+        remaining = deadline - clock()
+        if remaining < detail_reserve:
+            budget_reserved = True
+            break
+        batch_size = (48 if remaining >= FULL_DETAIL_BATCH_MIN_REMAINING_SECONDS
+                      else 16)
         pending = [url for url in control['entries']
                    if url not in control['results']
                    and control['attempts'].get(url, {}).get('count', 0) < 3
@@ -386,18 +413,23 @@ def collect_regional_window_verified(previous_control=None, previous_batch=None,
             if not due:
                 break
             due.sort(reverse=True)
-            chosen = {url for _, url in due[:48]}
+            chosen = {url for _, url in due[:batch_size]}
             fallbacks.update({url: control['results'][url] for url in chosen})
             control = {**control, 'results': {
                 url: result for url, result in control['results'].items()
                 if url not in chosen}}
-        updated = inspect_batch(control, batch_size=48, max_workers=16,
+        updated = inspect_batch(control, batch_size=batch_size, max_workers=16,
                                 fetch_html=detail, record_health=True)
         if (updated['results'] == control['results']
                 and updated['attempts'] == control['attempts']):
             raise RuntimeError('TurismoFVG window inspection made no progress')
         refreshed.update(set(updated['results']) - set(control['results']))
         control = updated
+        print(json.dumps({'event_turismofvg_progress': {
+            'phase': 'detail_batch_completed', 'batch_size': batch_size,
+            'verified_details': len(control['results']),
+            'pending_details': len(control['entries']) - len(control['results']),
+            'remaining_seconds': round(deadline - clock(), 1)}}), flush=True)
     # When every attempted read failed, a recent cached card alone is not proof
     # that the provider currently serves details. Probe up to three distinct
     # verified pages within the existing time budget, preserving their evidence.
@@ -406,7 +438,8 @@ def collect_regional_window_verified(previous_control=None, previous_batch=None,
                         if result.get('status') == 'detail_aligned'
                         and url not in control['detail_observations'])[:3]
         for url in probes:
-            if structured_reads(control) or time.monotonic() >= deadline - 20:
+            if (structured_reads(control)
+                    or deadline - clock() < detail_reserve):
                 break
             fallbacks.setdefault(url, control['results'][url])
             probe = {**control, 'results': {u: r for u, r in control['results'].items() if u != url}}
@@ -417,15 +450,21 @@ def collect_regional_window_verified(previous_control=None, previous_batch=None,
             updated['attempts'] = {**control['attempts'],
                                    **{u: r for u, r in updated['attempts'].items() if u == url}}
             control = updated
-    stop_reason = ('budget_reserve' if time.monotonic() >= deadline - 20 else
+    stop_reason = ('budget_reserve' if budget_reserved else
                    'detail_failures' if control['attempts'] else 'complete')
     control = settle_detail_failures(control, fallbacks, today=today, stop_reason=stop_reason)
     if (set(control['results']) == set(control['entries'])
-            and not control['attempts'] and time.monotonic() < deadline - 20):
+            and not control['attempts'] and clock() < deadline - 20):
+        print(json.dumps({'event_turismofvg_progress': {
+            'phase': 'historical_started',
+            'remaining_seconds': round(deadline - clock(), 1)}}), flush=True)
         control = reconcile_same_edition_duplicates(control)
         control = resolve_historical_years(
             control, fetch_window=lambda start, end: fetch_calendar(
                 start, end, max_workers=16), fetch_html=detail)
+        print(json.dumps({'event_turismofvg_progress': {
+            'phase': 'historical_finished',
+            'remaining_seconds': round(deadline - clock(), 1)}}), flush=True)
     future_evidence.update({
         url: {'entry': control['entries'][url], 'result': result}
         for url, result in control['results'].items()
@@ -439,7 +478,11 @@ def collect_regional_window_verified(previous_control=None, previous_batch=None,
         if evidence_has_future_after_window(witness, window_end=window_end)
     }
     stats = summary(control)
-    within_budget = time.monotonic() <= deadline
+    within_budget = clock() <= deadline
+    print(json.dumps({'event_turismofvg_progress': {
+        'phase': 'detail_stage_finished', 'verified_details': len(control['results']),
+        'pending_details': stats['pending'], 'stop_reason': stop_reason,
+        'within_budget': within_budget}}), flush=True)
     healthy = detail_health_verified(control, previous_control=basis, today=today,
                                      resumed_results=resumed)
     complete = (stats['inventory_complete'] and job_results_fresh(control, today=today)
