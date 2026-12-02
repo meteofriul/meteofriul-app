@@ -16,7 +16,8 @@ const now = new Date("2026-10-15T10:00:00Z");
 const location = { city: "Udine", lat: 46.07, lon: 13.23 };
 const event = { id: "concert", title: "Concerto verificato", source: "Azalea",
   start_date: "2026-10-15", date: "15 ottobre 2026", url: "https://example.test/concert", event_city: "Udine" };
-const degraded = { status: "degraded", sourceFailureTags: { TurismoFVG: "source_expired" } };
+const degraded = { status: "degraded", sourceStatus: { TurismoFVG: "stale" },
+  sourceFailureTags: { TurismoFVG: "incomplete_source" } };
 const complete = { status: "complete", sourceFailureTags: {} };
 const offline = async () => { throw new Error("Failed to fetch"); };
 
@@ -50,7 +51,7 @@ describe.each(["it", "fur"])("EV-04 runtime Home and Events availability (%s)", 
     { label: "degraded online", health: degraded, saved: false },
     { label: "degraded offline", health: degraded, saved: true },
     { label: "complete offline", health: complete, saved: true },
-  ])("keeps available events without catalogue diagnostics: $label", async ({ health, saved }) => {
+  ])("keeps available events and explains incomplete data: $label", async ({ health, saved }) => {
     const data = payload([event], health);
     const state = await loadHomeEvents(location, { storage: storageWith(data), now: () => now.getTime(),
       eventsFetcher: saved ? offline : async () => data });
@@ -58,10 +59,30 @@ describe.each(["it", "fur"])("EV-04 runtime Home and Events availability (%s)", 
     expect(home.textContent).toContain(event.title);
     const warning = home.querySelector('[role="status"]');
     expect(home.textContent).not.toContain(copy.degradedTitle);
-    if (!saved) expect(warning).toBeNull();
+    if (!saved && health.status === 'degraded') {
+      expect(warning?.textContent).toContain(copy.degradedBody);
+    } else if (!saved) expect(warning).toBeNull();
     else expect(warning).not.toBeNull();
     if (saved) expect(warning.textContent).toMatch(language === "it" ? /salvati/ : /salv[aâ]ts/);
     expect(home.querySelector(".mf-home-quick-events__count")).toBeNull();
+  });
+
+  it("shows available cards with a plain incomplete-data notice in Events", async () => {
+    const state = await loadEventsData(location, { storage: storageWith(),
+      now: () => now.getTime(), eventsFetcher: async () => payload([event], degraded) });
+    const { events } = renderSurfaces(state, language);
+    expect(events.textContent).toContain(event.title);
+    expect(events.querySelector('.mf-events-hero__meta')?.textContent).toBe(copy.degradedBody);
+  });
+
+  it("does not add that notice for a quarantined partial source", async () => {
+    const partial = { status: "degraded", sourceStatus: { Azalea: "partial" },
+      sourceFailureTags: { Azalea: "quarantined_cards" } };
+    const state = await loadEventsData(location, { storage: storageWith(),
+      now: () => now.getTime(), eventsFetcher: async () => payload([event], partial) });
+    const { events } = renderSurfaces(state, language);
+    expect(events.textContent).toContain(event.title);
+    expect(events.querySelector('.mf-events-hero__meta')).toBeNull();
   });
 
   for (const [name, load] of [["Home", loadHomeEvents], ["Events", loadEventsData]]) {

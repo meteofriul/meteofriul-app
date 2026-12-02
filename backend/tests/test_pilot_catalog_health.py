@@ -40,14 +40,20 @@ class CatalogHealthTests(unittest.TestCase):
         self.assertEqual(expired['source_failure_tags'], {'Azalea': 'source_expired'})
         self.assertEqual(expired['source_updated_at']['Azalea'], batch(age=49)['updated_at'])
 
-    def test_partial_and_failed_sources_do_not_hide_healthy_events(self):
+    def test_failed_source_retains_recent_verified_events_and_reports_degradation(self):
+        other = {**EVENT, 'source': 'failed', 'title': 'Different verified event',
+                 'url': 'https://example.test/other'}
         result = self.request({'Azalea': batch(), 'partial': batch('partial', events=[]),
-                               'failed': batch('stale'), 'new': batch('unavailable')})
-        self.assertEqual(len(result['events']), 1)
+                               'failed': {**batch('stale', events=[other]),
+                                          'last_attempt_error_type': 'timeout'},
+                               'new': batch('unavailable')})
+        self.assertEqual(len(result['events']), 2)
+        self.assertEqual({event['source_status'] for event in result['events']},
+                         {'fresh', 'stale'})
         self.assertEqual(result['catalog_status'], 'degraded')
         self.assertEqual(result['source_status']['partial'], 'partial')
         self.assertEqual(result['source_failure_tags'], {
-            'partial': 'quarantined_cards', 'failed': 'source_error', 'new': 'source_error'})
+            'partial': 'quarantined_cards', 'failed': 'timeout', 'new': 'source_error'})
 
     def test_source_age_boundary_matches_visibility(self):
         for age, visible in [(48, True), (48.0001, False), (-1, False)]:
@@ -55,6 +61,24 @@ class CatalogHealthTests(unittest.TestCase):
                 result = self.request({'Azalea': batch(age=age)})
                 self.assertEqual(bool(result['events']), visible)
                 self.assertEqual(result['catalog_status'], 'complete' if visible else 'degraded')
+
+    def test_failed_source_stops_serving_after_verified_snapshot_expires(self):
+        recent = self.request({'Azalea': {**batch('stale', age=47),
+                                          'last_attempt_error_type': 'incomplete_source'}})
+        self.assertEqual(len(recent['events']), 1)
+        self.assertEqual(recent['events'][0]['source_status'], 'stale')
+        self.assertEqual(recent['catalog_status'], 'degraded')
+        expired = self.request({'Azalea': {**batch('stale', age=49),
+                                           'last_attempt_error_type': 'incomplete_source'}})
+        self.assertEqual(expired['events'], [])
+        self.assertEqual(expired['source_failure_tags'], {'Azalea': 'incomplete_source'})
+
+    def test_retained_snapshot_never_restores_a_past_event(self):
+        past = {**EVENT, 'start_date': '2026-10-14'}
+        result = self.request({'Azalea': {**batch('stale', age=1, events=[past]),
+                                          'last_attempt_error_type': 'timeout'}})
+        self.assertEqual(result['events'], [])
+        self.assertEqual(result['catalog_status'], 'degraded')
 
     def test_invalid_timestamps_cannot_look_like_healthy_empty(self):
         for timestamp in [None, '', 'not-a-date', '2026-10-15T12:00:00']:

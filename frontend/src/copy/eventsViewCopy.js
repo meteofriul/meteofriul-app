@@ -193,13 +193,13 @@ export function getEventsViewCopy(language) {
 export function getDegradedEventsMessage(state, { language = "it", hasItems = false } = {}) {
   if (state?.catalogHealth?.status !== "degraded") return "";
   const copy = getEventsViewCopy(language);
-  // Source health remains in the data/cache for diagnostics and eligibility.
-  // Readers see available events, without internal catalogue audit messages.
+  // Keep the available cards, while saying plainly that the list is incomplete.
   if (!hasItems) return `${copy.unavailableTitle}. ${copy.unavailableBody}`;
   if (state.fromCache && state.error) {
     return language === "fur" ? "O mostri i evenis salvâts." : "Mostro gli eventi salvati.";
   }
-  return "";
+  return Object.values(state.catalogHealth.sourceStatus || {}).includes('stale')
+    ? copy.degradedBody : "";
 }
 
 export function getEventsDateFallbackLabel(language) {

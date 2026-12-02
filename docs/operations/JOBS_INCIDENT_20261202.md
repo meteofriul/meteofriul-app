@@ -1,5 +1,7 @@
 # Controllo dei job e dei dati — 2 dicembre 2026
 
+**Seguito Eventi:** [continuità del catalogo e limite dei ricontrolli](EVENTS_CONTINUITY_20261202.md).
+
 ## Perimetro
 
 Lettura del progetto `meteo-friul` con l'account gcloud atteso. Codice di

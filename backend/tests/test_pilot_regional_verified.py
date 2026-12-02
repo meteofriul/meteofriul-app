@@ -7,6 +7,7 @@ from app.events.pilot_regional_checkpoint import decode_control, encode_control
 from app.events.pilot_regional_verified import (collect_regional_verified,
                                                 collect_regional_window_verified,
                                                 detail_age_limit_hours,
+                                                detail_due_before_next_refresh,
                                                 evidence_has_future_after_window,
                                                 evidence_overlaps_window,
                                                 job_results_fresh)
@@ -142,6 +143,20 @@ class VerifiedRegionalJobTests(unittest.TestCase):
             today=self.today), 96)
         self.assertEqual(detail_age_limit_hours(
             {'status': 'excluded_current_year'}, today=self.today), 168)
+
+    def test_only_details_expiring_by_next_daily_run_are_proactively_read(self):
+        now = datetime(2026, 10, 5, 12, tzinfo=timezone.utc)
+        near = {'status': 'detail_aligned', 'event': {'start_date': '2026-10-10'}}
+        far = {'status': 'detail_aligned', 'event': {'start_date': '2026-11-10'}}
+        inactive = {'status': 'excluded_current_year'}
+        cases = [(near, 23, False), (near, 25, True),
+                 (far, 60, False), (far, 73, True),
+                 (inactive, 100, False), (inactive, 145, True)]
+        for result, age_hours, due in cases:
+            with self.subTest(status=result['status'], age_hours=age_hours):
+                candidate = {**result, 'checked_at': (now - timedelta(hours=age_hours)).isoformat()}
+                self.assertEqual(detail_due_before_next_refresh(
+                    candidate, today=self.today, now=now), due)
 
     def test_rolling_window_reuses_annual_evidence_and_has_independent_gate(self):
         annual = self.collect()
