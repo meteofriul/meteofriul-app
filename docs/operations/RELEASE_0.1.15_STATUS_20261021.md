@@ -1,12 +1,17 @@
 # Stato release 0.1.15 e lavoro salvato — aggiornamento sorgenti del 24 ottobre 2026
 
-**Eventi, preparazione separata del 2 dicembre 2026.** Il ramo
-`codex/events-retention-72h-20261202` ha test locali e CI verdi per archivio
-giornaliero, visibilità di 72 ore nei soli guasti ammessi e filtro della
-cache. La lifecycle Storage limitata agli archivi futuri è attiva. Codice
-non promosso, nessuna AAB, installazione o pubblicazione Web/Android;
-resta la verifica sul dispositivo. La PR 85 è in bozza.
-[Verbale](EVENTS_RETENTION_72H_20261202.md).
+**Eventi, backend pubblico del 2 dicembre 2026.** La PR 85 è in `main`
+con CI PR/`main` verdi. Il lettore `meteofriul-events-00028-xad` serve il
+100% e i due job Eventi usano il digest `sha256:8cbcc402…107c17`.
+Il campione API Udine/20 km resta a 410 eventi e `degraded`; il primo
+archivio giornaliero live è atteso dopo il job ordinario del 3 dicembre.
+Nessuna AAB, installazione o pubblicazione Web/Android: la cache a 72 ore
+è nel sorgente, non negli artefatti distribuiti. La prova nel browser del
+telefono è passata; non costituisce una prova dell'app Android nativa.
+[Readback e limiti](EVENTS_RETENTION_72H_20261202.md).
+
+Le note successive conservano le verifiche precedenti, anche quando
+descrivono immagini o revisioni poi sostituite.
 
 **Eventi, recupero pubblico del 2 dicembre 2026.** PR 82 e CI di
 `main` verdi; i due job Eventi usano il digest collaudato

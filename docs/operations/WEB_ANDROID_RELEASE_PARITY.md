@@ -1,14 +1,17 @@
 # Allineamento della Web App con Android
 
-**Eventi, ramo in preparazione del 2 dicembre 2026.** Il frontend
-`codex/events-retention-72h-20261202` cambia la durata e il filtro della
-cache Eventi e mostra la data di verifica delle fonti trattenute. Build,
-test locali e CI sul commit di codice sono verdi, ma nessun artefatto
-Web/Android è stato generato per la pubblicazione. Il backend 72 ore
-non è distribuito; il Web e Android
-pubblici restano sui contratti correnti. Le prove runtime devono precedere
-un piano di pubblicazione coordinato.
-[Verbale](EVENTS_RETENTION_72H_20261202.md).
+**Eventi, backend pubblico del 2 dicembre 2026.** La PR 85 e le CI
+PR/`main` sono verdi. Il lettore comune alla Web e all'app Android
+pubblicate usa il limite di 72 ore per i soli lotti `stale` con errori
+ammessi; il job ordinario è predisposto per l'archivio giornaliero.
+La cache frontend a 72 ore e l'avviso con data di verifica sono nel
+sorgente `main`, ma nessun nuovo artefatto Web/Android è stato pubblicato.
+Il flusso Eventi è stato provato nel browser del telefono tramite pilot;
+restano da verificare Android nativo e Safari/iPhone prima di dichiarare
+parità di una futura release. [Evidenza e limiti](EVENTS_RETENTION_72H_20261202.md).
+
+Le note successive sono la cronologia delle verifiche precedenti, non lo
+stato del backend Eventi attualmente distribuito.
 
 **Eventi, dati pubblici del 2 dicembre 2026.** Dopo PR 82 e CI
 di `main` verdi, i soli job backend Eventi usano il digest
