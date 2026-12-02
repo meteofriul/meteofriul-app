@@ -1,5 +1,9 @@
 # Inventario dei job di Meteo Friûl — aggiornato il 27 novembre 2026
 
+**Controllo del 2 dicembre 2026:** il quadro live distingue un errore
+transitorio ICON nazionale, CAMS recuperato e il catalogo Eventi degradato
+per fonti non verificate. [Esecuzioni, dati e correzione preparata](JOBS_INCIDENT_20261202.md).
+
 Questo è l'indice corrente di **funzioni, dipendenze e pianificazioni**.
 Il [verbale del 25 novembre](JOBS_READONLY_AUDIT_20261125.md) contiene
 esecuzioni e dati effettivamente osservati; la [mappa dell'app](APP_SYSTEM_MAP_20261125.md)
