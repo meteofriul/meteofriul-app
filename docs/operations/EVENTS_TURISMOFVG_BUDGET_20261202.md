@@ -152,13 +152,58 @@ Fra le 15 fonti, solo il lotto TurismoFVG ha cambiato stato, data
 o numero di schede. Questa prova dimostra un recupero completo
 dell'inventario in QA, non un recupero già avvenuto nel pubblico.
 
-Il job temporaneo è stato eliminato e il readback mostra soltanto
+Al termine del solo QA, il job temporaneo è stato eliminato e il readback mostrava soltanto
 `meteofriul-events-refresh` e
 `meteofriul-events-conditional-recovery`. Il catalogo pubblico è
 rimasto alla generazione `1796209047069468`, con TurismoFVG ancora
 `stale`; il digest dei job pubblici e lo Scheduler non sono stati
-modificati. La PR 82 resta aperta. Non sono stati generati AAB né
+modificati. La PR 82 era ancora aperta. Non sono stati generati AAB né
 artefatti Web/Android. Il singolo esito QA non garantisce la durata
 di ogni corsa futura e il budget massimo più lungo può aumentare
 il costo di una ripresa lenta; il costo effettivo non è stato
 ancora ricavato dalla fatturazione.
+
+## Promozione e recupero pubblico
+
+La PR 82 è stata unita in `main` al commit
+`6e6cd604e8d7e6490385fe70ec83928cba6c17f7` dopo CI verde.
+Anche la [CI di `main`](https://github.com/meteofriul/meteofriul-app/actions/runs/46883794460)
+è verde nei tre job previsti; non risultavano corse duplicate attive.
+Le immagini dei soli job `meteofriul-events-refresh` (generazione 53)
+e `meteofriul-events-conditional-recovery` (generazione 4) sono state
+aggiornate al digest collaudato
+`sha256:69bc2e86b59d49c85086ccd23ac2bb487faa37d5fb2af7d506e4b920ba112986`.
+Il readback conferma chiave pubblica invariata, un task, zero retry,
+timeout di 900 secondi, 1 CPU/1 GiB e lo stesso account di servizio.
+Scheduler è ancora abilitato alle 04:00 e 06:00 UTC giornaliere.
+Il lettore pubblico e gli artefatti Web/Android non sono cambiati.
+
+Una sola ripresa pubblica mirata, l'esecuzione
+[`meteofriul-events-refresh-mcm95`](https://console.cloud.google.com/run/jobs/executions/details/europe-west1/meteofriul-events-refresh-mcm95?project=meteo-friul),
+è iniziata alle 12:49:04 UTC e si è conclusa alle 12:52:03 UTC con
+`Completed=True`. I log di fase indicano 1.525 risultati di dettaglio
+verificati e zero pendenti. Il catalogo pubblico è passato dalla
+generazione `1796209047069468` alla `1796215921113020`.
+TurismoFVG è passato da `stale` con 1.384 schede del 1° dicembre a
+`partial` con **1.494 schede** verificate oggi alle 13:49 CET:
+`source_complete=true`, `within_budget=true`, `failed_reads=0`.
+Restano 15 casi da rivedere e 21 elementi in quarantena; sono
+esclusi dalle schede valide. Fra le 15 fonti solo TurismoFVG ha
+cambiato stato, data o numero di schede.
+
+L'API pubblica ha risposto HTTP 200: nel campione Udine/20 km il
+totale è passato da 374 a **410** e `source_status.TurismoFVG`
+da `stale` a `partial`. I campioni Pordenone e Trieste, entrambi
+entro 20 km, mostrano rispettivamente 278 e 310 eventi con
+TurismoFVG `partial`. `catalog_status=degraded` resta corretto:
+altre fonti, fra cui Barcolana e Magazzino delle Idee, sono ancora
+`stale`. Il recupero TurismoFVG non risolve quelle fonti.
+
+Una lettura futura può ancora superare il budget se la fonte
+rallenta: fra i due QA la preparazione dell'inventario è durata
+circa 248 e 67 secondi. Il ciclo ordinario conserva il limite
+breve; la ripresa condizionale ha il limite lungo solo quando
+TurismoFVG richiede recupero. Non sono stati aggiunti retry o
+job pianificati. Il costo fatturato di build ed esecuzioni non è
+ancora disponibile in questo rapporto; la sola corsa pubblica
+è durata circa tre minuti. Non è stato necessario un rollback.

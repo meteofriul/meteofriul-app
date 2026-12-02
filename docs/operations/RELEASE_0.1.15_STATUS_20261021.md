@@ -1,5 +1,14 @@
 # Stato release 0.1.15 e lavoro salvato — aggiornamento sorgenti del 24 ottobre 2026
 
+**Eventi, recupero pubblico del 2 dicembre 2026.** PR 82 e CI di
+`main` verdi; i due job Eventi usano il digest collaudato
+`sha256:69bc2e86…112986`. La ripresa mirata pubblica è riuscita:
+TurismoFVG è `partial`, aggiornato oggi, con 1.494 schede verificate
+e zero dettagli pendenti. Udine/20 km mostra 410 eventi, da 374;
+il catalogo resta `degraded` per altre fonti stale. Scheduler, risorse,
+retry, AAB e artefatti Web/Android invariati.
+[Readback e limiti](EVENTS_TURISMOFVG_BUDGET_20261202.md).
+
 **TurismoFVG, QA e seguito del 2 dicembre 2026.** La prima revisione
 aveva lasciato 170 dettagli pendenti nella copia QA. La seconda,
 con budget più lungo solo per riprese TurismoFVG, li ha chiusi tutti:
