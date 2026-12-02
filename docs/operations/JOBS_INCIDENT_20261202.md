@@ -95,7 +95,7 @@ L'API riletta dopo il tentativo resta `degraded` con 91 eventi nel medesimo
 campione. Il fallimento del job usato per la ripresa può attivare la policy
 `events-conditional-failures`; la consegna di un'email non è stata verificata.
 
-## Correzione preparata, non distribuita
+## Correzione e distribuzione del solo job condizionale
 
 Il ramo `codex/events-incomplete-recovery-20261202`, nato da `origin/main`,
 estende la decisione della ripresa condizionale solo quando il catalogo
@@ -111,5 +111,28 @@ locale del catalogo reale precedente alla ripresa manuale è passata da
 La modifica evita il salto delle 06:00 ma **non garantisce** che una sola
 corsa di 360 secondi basti quando il sito è lento: il checkpoint con 90
 pendenti e l'esito API devono essere verificati nel ciclo successivo.
-Codice, immagine e job distribuiti restano invariati finché non passano
-revisione, CI e un deploy separato con readback.
+
+La [PR 78](https://github.com/meteofriul/meteofriul-app/pull/78) è stata
+integrata in `main` (`ffaa06996d6a5c82d1122dcd7e628077ddb465a6`) alle
+07:16 UTC. [CI della PR](https://github.com/meteofriul/meteofriul-app/actions/runs/46830614385)
+e [CI di `main`](https://github.com/meteofriul/meteofriul-app/actions/runs/46831347172)
+sono verdi nei tre job. Un archivio dei soli file `backend/` del commit
+promosso, SHA-256 `EF9CCE5C23381CEDFEA1ACA34905EC4DA63499F61A0A2623B1EE205D8978F7B5`,
+ha alimentato la Cloud Build `f2bb3eaf-6b84-45c5-aadb-4bf974099c5b`:
+`SUCCESS`, inclusi i test del Dockerfile Eventi. Digest immutabile:
+`sha256:37360dfbbaf0c9812447cba87e9db4d33f1bc6aac7cc1f5544793c1778caa9fb`.
+
+È stata cambiata **solo l'immagine** di
+`meteofriul-events-conditional-recovery` in `europe-west1`. Readback:
+generazione 2, `Ready=True`, digest nuovo, comando
+`python -m app.events.pilot_cloud --recover-turismofvg-if-stale`, quattro
+nomi di variabili, account di servizio, timeout 900 secondi e zero retry
+invariati. Digest precedente per rollback:
+`sha256:7e9f65565101737ab571358ef6c813a6082d5a3ca72766b2cdcfea33f9f36f5b`.
+Il job ordinario Eventi resta alla generazione 51 e al suo digest
+`sha256:89cb375905a547215ab3299046e7ce2329c170c49420d3f0d627779f80837da4`;
+lo Scheduler condizionale resta `ENABLED`, `0 6 * * *` UTC. Nessuna esecuzione
+è stata avviata dopo il deploy. L'API riletta risponde ancora HTTP 200,
+`degraded`, con 91 eventi nel campione Udine: **il dato non è ancora
+recuperato**. Il prossimo ciclo ordinario e quello condizionale devono
+essere valutati su esecuzione, catalogo e API, non solo su `Completed=True`.

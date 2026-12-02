@@ -1,5 +1,15 @@
 # Meteo Friûl
 
+**Job, 2 dicembre 2026.** ICON nazionale ha recuperato automaticamente il
+ciclo odierno; CAMS aveva recuperato la corsa precedente. Eventi resta
+`degraded`: TurismoFVG, Barcolana e Magazzino delle Idee non hanno un lotto
+verificato visibile. La [PR 78](https://github.com/meteofriul/meteofriul-app/pull/78)
+e le CI di PR/`main` sono verdi; è stata aggiornata soltanto l'immagine del
+job di ripresa condizionale TurismoFVG. Il nuovo codice non è ancora stato
+esercitato dallo Scheduler e l'API Eventi non è stata recuperata. Nessuna
+nuova versione o pubblicazione Web/Android.
+[Diagnosi, esecuzioni e limiti](docs/operations/JOBS_INCIDENT_20261202.md).
+
 **Eventi, TurismoFVG recuperata il 27 novembre 2026 alle 08:34 UTC.** La
 [PR 69](https://github.com/meteofriul/meteofriul-app/pull/69) e la CI di
 `main` sono verdi. Il solo job Eventi usa ora il digest QA verificato; una

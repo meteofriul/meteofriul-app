@@ -1,5 +1,14 @@
 # Stato release 0.1.15 e lavoro salvato — aggiornamento sorgenti del 24 ottobre 2026
 
+**Job backend, 2 dicembre 2026.** La PR 78 e le CI di PR/`main` sono verdi.
+Aggiornata soltanto l'immagine del job di ripresa condizionale Eventi:
+digest `sha256:37360dfb…8caa9fb`, generazione 2; job ordinario e Scheduler
+invariati. ICON nazionale si è recuperato automaticamente, CAMS aveva
+recuperato la corsa precedente. L'API Eventi resta `degraded`; il nuovo
+job non ha ancora eseguito una corsa pianificata. Nessuna nuova versione,
+AAB, upload Play o pubblicazione Web/Android.
+[Evidenze](JOBS_INCIDENT_20261202.md).
+
 **Eventi, recupero pubblico del 27 novembre 2026.** La PR 69 è in `main`,
 CI PR/`main` verdi, job Eventi generazione 50 con la sola immagine aggiornata.
 Un'esecuzione mirata TurismoFVG è riuscita: catalogo pubblico generazione

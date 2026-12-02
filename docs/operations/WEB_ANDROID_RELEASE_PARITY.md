@@ -1,5 +1,14 @@
 # Allineamento della Web App con Android
 
+**Dati e job, 2 dicembre 2026.** Il solo job backend di ripresa Eventi è
+stato aggiornato dopo PR 78 e CI verdi; il refresh ordinario, il contratto
+API, il frontend e gli artefatti Web/Android sono invariati. ICON nazionale
+serve il run `20261202T000000Z`; CAMS aveva recuperato il run precedente.
+L'API Eventi risponde HTTP 200 ma resta `degraded`: questa lettura non
+costituisce un nuovo collaudo di parità su browser o dispositivo e non
+dimostra che le schede mancanti siano tornate visibili.
+[Diagnosi e limiti](JOBS_INCIDENT_20261202.md).
+
 **Eventi, dati pubblici del 27 novembre 2026.** La sola immagine del job
 backend è stata aggiornata dopo PR 69, CI e collaudo QA; la ripresa mirata
 ha reso TurismoFVG `partial` e visibile tramite l'API usata da Web e Android.
