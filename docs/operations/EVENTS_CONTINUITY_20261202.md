@@ -112,7 +112,59 @@ TurismoFVG. Il proxy locale ha restituito `total=375` dallo stesso snapshot
 QA. Non è stato installato alcun APK; la prova copre il flusso mobile Eventi
 nel browser Android, non una nuova release nativa o iPhone.
 
-Il ramo resta aperto: nessun job, Scheduler, dato live o traffico pubblico è
-stato modificato. Occorrono merge e CI di `main`, distribuzione controllata di
-lettore e worker, quindi rilettura di digest, traffico, catalogo e prima corsa
-pianificata prima di dichiarare il problema risolto nel cloud.
+Questa era la prova precedente al merge e alla distribuzione. L'esito
+pubblico e la prima ripresa mirata sono registrati qui sotto.
+
+## Distribuzione autorizzata ed esito
+
+La PR 80 è stata integrata in `main` con merge
+`6b4b1f6ab4ec4539e1570be9b53504cbf0e94092`; la
+[CI di `main`](https://github.com/meteofriul/meteofriul-app/actions/runs/46863870588)
+ha superato i tre controlli. Il backend dell'immagine QA corrisponde a
+quello promosso. Il 2 dicembre, dopo autorizzazione distinta per i tre
+passaggi, il traffico del lettore è passato al 100% sulla revisione
+`meteofriul-events-00026-qog`. Il readback mostra il digest
+`sha256:ccd392e14dca00f7e0f44ee13d69ab084ee6a9c41599ff92aacbf648ce1d3b20`.
+L'immagine dei soli job `meteofriul-events-refresh` (generazione 52)
+e `meteofriul-events-conditional-recovery` (generazione 3) è stata
+aggiornata allo stesso digest. Timeout di task 900 secondi, zero retry,
+risorse, argomenti, variabili e account di servizio sono rimasti
+invariati; gli Scheduler restano abilitati alle 04:00 e 06:00 UTC.
+
+Dopo aver verificato che nessuna esecuzione Eventi fosse in corso, è
+stata avviata **una sola** ripresa manuale del solo TurismoFVG:
+`meteofriul-events-refresh-mrttl`, argomenti `--source TurismoFVG`.
+È iniziata alle 10:50:50 UTC ed è terminata alle 10:57:30 UTC con
+`Completed=False`, `NonZeroExitCode` e senza retry. Il processo di
+fonte ha esaurito i suoi 360 secondi; il publisher ha salvato
+`last_attempt_error_type=timeout` e ha correttamente segnalato la
+verifica della fonte fallita. Cloud Logging contiene l'esito strutturato
+`event_source_verification` e il traceback. Il timeout esterno
+termina il processo figlio prima che possa restituire diagnostica
+di dettaglio: `last_attempt_pending_count=0` e verifica vuota
+**non dimostrano** che i 90 dettagli pendenti del tentativo precedente
+siano stati completati. Il checkpoint verificato e quello dell'ultimo
+tentativo sono identici prima e dopo questa corsa; non risulta
+progresso persistito. Non è stato lanciato un secondo tentativo.
+
+Il catalogo Storage dopo la corsa è alla generazione
+`1796209047069468`, con `attempted_at`
+`2026-12-02T11:51:25.172335+01:00`. TurismoFVG resta `stale` e
+conserva 1.384 schede verificate il
+`2026-12-01T05:00:18.055757+01:00`.
+Il servizio pubblico è HTTP 200 e serve il 100% dalla nuova
+revisione; dopo il fallimento, il campione Udine/20 km mostrava
+374 eventi e `catalog_status=degraded`. Il conteggio varia con
+le date degli eventi. Il lotto TurismoFVG può restare visibile
+fino alle `2026-12-03 05:00:18 CET`; l'ordinario parte alle
+05:00 CET, quindi non va presunto che termini prima della scadenza.
+La fonte non è recuperata e la continuità oltre questa finestra
+non è garantita.
+
+La successiva correzione deve fermare il lavoro di dettaglio
+prima del limite esterno, restituire il checkpoint e verificare
+che i blocchi avanzino con costo misurato. Il solo aumento di
+timeout o i retry ciechi non risolvono la perdita del progresso.
+La prima corsa pianificata con entrambe le immagini nuove resta
+da verificare su esecuzione, Storage e API. Nessuna AAB o
+pubblicazione Web/Android è stata eseguita.
