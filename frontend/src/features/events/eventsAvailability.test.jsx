@@ -75,6 +75,24 @@ describe.each(["it", "fur"])("EV-04 runtime Home and Events availability (%s)", 
     expect(events.querySelector('.mf-events-hero__meta')?.textContent).toBe(copy.degradedBody);
   });
 
+  it("shows the last verified date for a retained source", async () => {
+    const health = { ...degraded, sourceUpdatedAt: { TurismoFVG: "2026-10-13T04:00:00Z" } };
+    const state = await loadEventsData(location, { storage: storageWith(),
+      now: () => now.getTime(), eventsFetcher: async () => payload([event], health) });
+    const { events } = renderSurfaces(state, language);
+    expect(events.querySelector('.mf-events-hero__meta')?.textContent).toContain("TurismoFVG: 13/10/2026");
+  });
+
+  it("keeps the verification date visible with offline saved cards", async () => {
+    const health = { ...degraded, sourceUpdatedAt: { TurismoFVG: "2026-10-13T04:00:00Z" } };
+    const saved = { ...event, source: "TurismoFVG", source_status: "stale",
+      source_updated_at: "2026-10-13T04:00:00Z" };
+    const state = await loadEventsData(location, { storage: storageWith(payload([saved], health)),
+      now: () => now.getTime(), eventsFetcher: offline });
+    const { events } = renderSurfaces(state, language);
+    expect(events.querySelector('.mf-events-hero__meta')?.textContent).toContain("TurismoFVG: 13/10/2026");
+  });
+
   it("does not add that notice for a quarantined partial source", async () => {
     const partial = { status: "degraded", sourceStatus: { Azalea: "partial" },
       sourceFailureTags: { Azalea: "quarantined_cards" } };

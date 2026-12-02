@@ -10,6 +10,7 @@ from .pilot_regional_checkpoint import encode_control
 PILOT_PROJECT = os.environ.get("EVENTS_CLOUD_PROJECT", "meteofriul-pilot-20260906")
 RADII = tuple(range(5, 51, 5))
 MAX_SOURCE_AGE_SECONDS = 48 * 3600
+MAX_RETAINED_SOURCE_AGE_SECONDS = 72 * 3600
 RETAINABLE_REFRESH_ERRORS = frozenset({
     'incomplete_source', 'timeout', 'network', 'network_timeout',
     'network_connection',
@@ -132,7 +133,9 @@ def source_age_failure(batch, *, now):
         return 'source_timestamp_invalid'
     if age < 0:
         return 'source_timestamp_future'
-    if age > MAX_SOURCE_AGE_SECONDS:
+    limit = (MAX_RETAINED_SOURCE_AGE_SECONDS
+             if can_serve_previous_batch(batch) else MAX_SOURCE_AGE_SECONDS)
+    if age > limit:
         return 'source_expired'
     return None
 
@@ -156,8 +159,8 @@ def query_catalog(catalog, lat, lon, radius=20, *, now=None):
         if source_age_failure(batch, now=now):
             continue
         # A failed refresh does not invalidate the preceding verified batch.
-        # Keep its original timestamp and degraded status; the ordinary 48-hour
-        # age gate still prevents an old snapshot from remaining live forever.
+        # Keep its original timestamp and degraded status. A retainable read
+        # failure gets at most 72 hours; other batches retain the 48-hour gate.
         for event in batch.get("events", []):
             try:
                 end_only = (event.get('source') == 'TurismoFVG'

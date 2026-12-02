@@ -68,7 +68,10 @@ class CatalogHealthTests(unittest.TestCase):
         self.assertEqual(len(recent['events']), 1)
         self.assertEqual(recent['events'][0]['source_status'], 'stale')
         self.assertEqual(recent['catalog_status'], 'degraded')
-        expired = self.request({'Azalea': {**batch('stale', age=49),
+        retained = self.request({'Azalea': {**batch('stale', age=72),
+                                            'last_attempt_error_type': 'incomplete_source'}})
+        self.assertEqual(len(retained['events']), 1)
+        expired = self.request({'Azalea': {**batch('stale', age=72.0001),
                                            'last_attempt_error_type': 'incomplete_source'}})
         self.assertEqual(expired['events'], [])
         self.assertEqual(expired['source_failure_tags'], {'Azalea': 'incomplete_source'})

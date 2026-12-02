@@ -128,6 +128,23 @@ class PilotCatalogTests(unittest.TestCase):
     def test_expired_snapshot_is_not_served(self):
         self.assertEqual(query_catalog(self.catalog(), 46, 13, now=datetime.fromisoformat("2026-09-09T18:00:00Z"))["events"], [])
 
+    def test_only_retainable_failure_extends_verified_batch_to_72_hours(self):
+        event = {'source': 'TurismoFVG', 'title': 'Festa futura',
+                 'start_date': '2026-09-12', 'end_date': '2026-09-12',
+                 'lat': 46, 'lon': 13}
+        fresh = merge_collection(PILOT_PROJECT, None, {'TurismoFVG': {
+            'status': 'ok', 'events': [event]}}, NOW)
+        failed = merge_collection(PILOT_PROJECT, fresh, {'TurismoFVG': {
+            'status': 'error', 'error_type': 'timeout'}},
+            '2026-09-08T18:00:00Z')
+        at_72_hours = datetime.fromisoformat('2026-09-09T18:00:00Z')
+        after_72_hours = datetime.fromisoformat('2026-09-09T18:00:01Z')
+        self.assertEqual(query_catalog(fresh, 46, 13, now=at_72_hours)['events'], [])
+        self.assertEqual(len(query_catalog(failed, 46, 13, now=at_72_hours)['events']), 1)
+        self.assertEqual(query_catalog(failed, 46, 13, now=after_72_hours)['events'], [])
+        failed['sources']['TurismoFVG']['last_attempt_error_type'] = 'source_verification_failed'
+        self.assertEqual(query_catalog(failed, 46, 13, now=at_72_hours)['events'], [])
+
     def test_past_and_undated_events_are_hidden(self):
         catalog = self.catalog()
         catalog["sources"]["test"]["events"][0]["start_date"] = "2026-09-05"
