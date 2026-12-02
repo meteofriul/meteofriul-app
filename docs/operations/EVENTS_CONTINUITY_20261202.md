@@ -1,5 +1,11 @@
 # Continuità del catalogo Eventi — 2 dicembre 2026
 
+**Aggiornamento successivo:** TurismoFVG è stata recuperata nel catalogo
+pubblico alle 13:49 CET, dopo PR 82, CI verde e una sola ripresa mirata.
+Il lotto è `partial` con 1.494 schede verificate; restano altre fonti
+`stale` e `catalog_status=degraded`.
+[Evidenza del recupero](EVENTS_TURISMOFVG_BUDGET_20261202.md).
+
 ## Motivo e confine
 
 Un refresh incompleto di TurismoFVG il 2 dicembre ha lasciato nel catalogo

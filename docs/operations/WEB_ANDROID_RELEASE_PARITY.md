@@ -1,5 +1,15 @@
 # Allineamento della Web App con Android
 
+**Eventi, dati pubblici del 2 dicembre 2026.** Dopo PR 82 e CI
+di `main` verdi, i soli job backend Eventi usano il digest
+`sha256:69bc2e86…112986`. Una ripresa mirata ha aggiornato
+TurismoFVG a `partial` con 1.494 schede verificate; l'API comune
+di Web e Android mostra 410 eventi nel campione Udine/20 km.
+Contratto API, frontend, artefatti e deployment Web/Android sono
+invariati. Questa lettura API non è un nuovo collaudo su browser,
+Safari/iPhone o dispositivo.
+[Readback e limiti](EVENTS_TURISMOFVG_BUDGET_20261202.md).
+
 **TurismoFVG, QA backend del 2 dicembre 2026.** La prima revisione
 aveva lasciato 170 dettagli pendenti nella copia QA. La seconda
 modifica della PR 82 estende il budget delle sole riprese TurismoFVG:

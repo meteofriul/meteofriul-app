@@ -1,5 +1,15 @@
 # Meteo Friûl
 
+**TurismoFVG, recupero pubblico del 2 dicembre 2026.** La
+[PR 82](https://github.com/meteofriul/meteofriul-app/pull/82) e la CI
+di `main` sono verdi. I due job Eventi usano il digest QA verificato;
+una sola ripresa pubblica mirata ha portato TurismoFVG da `stale`
+con 1.384 schede a `partial` con 1.494 schede verificate oggi.
+L'API mostra 410 eventi nel campione Udine/20 km, contro 374 prima.
+Il catalogo resta `degraded` per altre fonti stale. Scheduler, risorse,
+retry e artefatti Web/Android sono invariati.
+[Esecuzione, dati e limiti](docs/operations/EVENTS_TURISMOFVG_BUDGET_20261202.md).
+
 **TurismoFVG, secondo collaudo QA del 2 dicembre 2026.** La prima
 prova aveva lasciato 170 dettagli pendenti; la seconda, con un budget
 più lungo solo per la ripresa mirata o condizionale, li ha chiusi
