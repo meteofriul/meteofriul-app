@@ -40,10 +40,24 @@ def conditional_turismo_recovery_skip(batch, *, paused, now):
     if batch.get('status') != 'stale':
         return 'not_stale'
     pending = batch.get('last_attempt_pending_count')
-    if (batch.get('last_attempt_error_type') == 'incomplete_source'
-            and isinstance(pending, int) and not isinstance(pending, bool)
-            and pending > 0):
-        return None
+    if batch.get('last_attempt_error_type') == 'incomplete_source':
+        if isinstance(pending, int) and not isinstance(pending, bool) and pending > 0:
+            return None
+        # A run can exhaust its refresh budget with no missing detail candidates.
+        verification = batch.get('last_attempt_verification')
+        verification = verification if isinstance(verification, dict) else {}
+        health = verification.get('detail_health')
+        health = health if isinstance(health, dict) else {}
+        if (verification.get('source_complete') is False
+                and verification.get('within_budget') is True
+                and type(verification.get('inventory_urls')) is int
+                and verification['inventory_urls'] > 0
+                and health.get('stop_reason') == 'budget_reserve'
+                and type(health.get('failed_reads')) is int
+                and health['failed_reads'] == 0
+                and type(health.get('structured_reads')) is int
+                and health['structured_reads'] > 0):
+            return None
     if (batch.get('last_attempt_error_type') == 'adapter_exception'
             and batch.get('last_attempt_exception_type')
             in TRANSIENT_TURISMO_EXCEPTIONS):

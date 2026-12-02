@@ -553,6 +553,15 @@ class CloudPublicationTests(unittest.TestCase):
                 'last_attempt_pending_count': 572}
         self.assertIsNone(conditional_turismo_recovery_skip(
             base, paused=set(), now=now))
+        budget_limited = {**base, 'last_attempt_pending_count': 0,
+                          'last_attempt_verification': {
+                              'source_complete': False, 'within_budget': True,
+                              'inventory_urls': 1453,
+                              'detail_health': {'stop_reason': 'budget_reserve',
+                                                'structured_reads': 525,
+                                                'failed_reads': 0}}}
+        self.assertIsNone(conditional_turismo_recovery_skip(
+            budget_limited, paused=set(), now=now))
         self.assertIsNone(conditional_turismo_recovery_skip(
             {'status': 'stale', 'last_attempt_error_type': 'adapter_exception',
              'last_attempt_exception_type': 'ReadTimeout'}, paused=set(), now=now))
@@ -566,6 +575,18 @@ class CloudPublicationTests(unittest.TestCase):
             ({**base, 'last_automatic_recovery_date': today.isoformat()},
              set(), 'already_attempted_today'),
             ({**base, 'last_attempt_pending_count': 0},
+             set(), 'not_transient_or_incomplete'),
+            ({**budget_limited, 'last_attempt_verification': 'invalid'},
+             set(), 'not_transient_or_incomplete'),
+            ({**budget_limited, 'last_attempt_verification': {
+                **budget_limited['last_attempt_verification'],
+                'detail_health': {'stop_reason': 'budget_reserve',
+                                  'structured_reads': 525, 'failed_reads': False}}},
+             set(), 'not_transient_or_incomplete'),
+            ({**budget_limited, 'last_attempt_verification': {
+                **budget_limited['last_attempt_verification'],
+                'detail_health': {'stop_reason': 'detail_failures',
+                                  'structured_reads': 525, 'failed_reads': 1}}},
              set(), 'not_transient_or_incomplete'),
             ({**base, 'last_attempt_error_type': 'source_verification_failed'},
              set(), 'not_transient_or_incomplete'),
@@ -591,6 +612,35 @@ class CloudPublicationTests(unittest.TestCase):
         self.assertEqual(result['event'], 'event_source_conditional_recovery')
         collect.assert_not_called()
         blob.upload_from_string.assert_not_called()
+
+    @patch('app.events.pilot_cloud.claim_conditional_turismo_recovery', return_value=True)
+    @patch('app.events.pilot_cloud.collect')
+    def test_conditional_turismo_budget_reserve_without_pending_runs_only_source(
+            self, collect, claim):
+        client, blob = self.client()
+        previous = merge_collection(PILOT_PROJECT, None, {
+            'TurismoFVG': {'status': 'ok', 'events': [{'title': 'Old'}]},
+            'Azalea': {'status': 'ok', 'events': [{'title': 'Other'}]}},
+            '2026-11-24T04:00:00Z')
+        previous = merge_collection(PILOT_PROJECT, previous, {
+            'TurismoFVG': {'status': 'error', 'error_type': 'incomplete_source',
+                           'verification': {
+                               'source_complete': False, 'within_budget': True,
+                               'inventory_urls': 1453,
+                               'detail_health': {'stop_reason': 'budget_reserve',
+                                                 'structured_reads': 525,
+                                                 'failed_reads': 0}}}},
+            '2026-11-27T04:00:00Z')
+        blob.download_as_bytes.return_value = json.dumps(previous).encode('utf-8')
+        collect.return_value = merge_collection(PILOT_PROJECT, previous, {
+            'TurismoFVG': {'status': 'ok', 'events': [{'title': 'New'}]}},
+            '2026-11-27T08:00:00Z')
+        publish(client, project=PILOT_PROJECT, conditional_turismo_recovery=True)
+        self.assertEqual(set(collect.call_args.args[1]), {'TurismoFVG'})
+        claim.assert_called_once()
+        saved = json.loads(blob.upload_from_string.call_args.args[0])
+        self.assertEqual(saved['sources']['TurismoFVG']['status'], 'fresh')
+        self.assertEqual(saved['sources']['Azalea'], previous['sources']['Azalea'])
 
     def test_conditional_turismo_claim_is_atomic_and_duplicate_is_skipped(self):
         client, blob = self.client()
