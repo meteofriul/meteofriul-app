@@ -1,13 +1,18 @@
 # Meteo Friûl
 
-**Eventi, continuità in preparazione del 2 dicembre 2026.** Il ramo
-`codex/events-retention-72h-20261202` prepara l'archivio giornaliero
-del catalogo precedente, una visibilità massima di 72 ore per i soli
-lotti trattenuti dopo errori ammessi e una cache coerente. I test locali,
-il ripristino Storage QA e la CI sul commit di codice sono passati; il
-codice non è distribuito. La PR 85 è in bozza.
-Nel bucket è già attiva la lifecycle limitata agli archivi Eventi
-futuri dopo 30 giorni. [Modifiche, prove e limiti](docs/operations/EVENTS_RETENTION_72H_20261202.md).
+**Eventi, backend distribuito il 2 dicembre 2026.** La [PR 85](https://github.com/meteofriul/meteofriul-app/pull/85)
+è in `main`, con CI di PR e `main` verdi. Il lettore `00028-xad` serve il
+100% del traffico e i due job Eventi usano il digest `sha256:8cbcc402…107c17`.
+I soli lotti `stale` con errori ammessi possono restare visibili fino a
+72 ore; il job ordinario è predisposto per archiviare il catalogo precedente
+una volta al giorno. L'API mostra 410 eventi nel campione Udine/20 km e
+resta `degraded` per altre fonti. La prima archiviazione reale sarà
+verificabile dopo la corsa ordinaria del 3 dicembre. Scheduler, risorse,
+retry e artefatti Web/Android pubblicati sono invariati; la cache frontend
+modificata è solo nel sorgente. [Distribuzione e controlli aperti](docs/operations/EVENTS_RETENTION_72H_20261202.md).
+
+Le note seguenti conservano gli esiti dei controlli precedenti; per lo stato
+Eventi corrente fare riferimento al riepilogo qui sopra.
 
 **Eventi, audit su letture e conservazione del 2 dicembre 2026.** Il
 catalogo conserva i lotti verificati nei fallimenti, ma il lettore
