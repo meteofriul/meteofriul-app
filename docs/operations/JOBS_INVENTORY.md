@@ -1,5 +1,12 @@
 # Inventario dei job di Meteo Friûl — aggiornato il 27 novembre 2026
 
+**Controllo Eventi del 2 dicembre 2026, pomeriggio:** TurismoFVG è
+stata recuperata nel catalogo pubblico con 1.494 schede `partial`;
+il catalogo complessivo resta `degraded` per altre fonti. Un audit
+successivo distingue il costo delle letture, la visibilità di 48 ore
+e il recupero delle generazioni Storage per 7 giorni.
+[Audit raccolta e conservazione](EVENTS_COLLECTION_RETENTION_AUDIT_20261202.md).
+
 **Controllo del 2 dicembre 2026:** il quadro live distingue un errore
 transitorio ICON nazionale, CAMS recuperato e il catalogo Eventi degradato
 per fonti non verificate. La [continuità Eventi](EVENTS_CONTINUITY_20261202.md)

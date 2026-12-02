@@ -1,5 +1,14 @@
 # Meteo Friûl
 
+**Eventi, audit su letture e conservazione del 2 dicembre 2026.** Il
+catalogo conserva i lotti verificati nei fallimenti, ma il lettore
+nasconde una fonte `stale` dopo 48 ore. Storage conserva per 7 giorni
+le generazioni sostituite; non è un archivio duraturo. Il costo
+ricorrente di TurismoFVG è soprattutto la scansione del calendario,
+non la rilettura dei dettagli già validi. Nessun job o dato Cloud è
+stato modificato dall'audit.
+[Misure, rischi e piano](docs/operations/EVENTS_COLLECTION_RETENTION_AUDIT_20261202.md).
+
 **TurismoFVG, recupero pubblico del 2 dicembre 2026.** La
 [PR 82](https://github.com/meteofriul/meteofriul-app/pull/82) e la CI
 di `main` sono verdi. I due job Eventi usano il digest QA verificato;
