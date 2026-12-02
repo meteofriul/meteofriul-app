@@ -1,5 +1,13 @@
 # Inventario dei job di Meteo Friûl — aggiornato il 27 novembre 2026
 
+**Preparazione Eventi del 2 dicembre 2026:** il codice del job ordinario
+nel ramo `codex/events-retention-72h-20261202` prepara una copia
+giornaliera del catalogo precedente. Non è distribuito: il job pubblico
+continua a usare le regole descritte nella tabella. Nel bucket è stata
+applicata una lifecycle a 30 giorni limitata al prefisso degli archivi
+Eventi, ancora vuoto; soft delete resta a 7 giorni.
+[Prove e stato](EVENTS_RETENTION_72H_20261202.md).
+
 **Controllo Eventi del 2 dicembre 2026, pomeriggio:** TurismoFVG è
 stata recuperata nel catalogo pubblico con 1.494 schede `partial`;
 il catalogo complessivo resta `degraded` per altre fonti. Un audit

@@ -1,3 +1,5 @@
+import gzip
+import hashlib
 import json
 import unittest
 from datetime import date, datetime, timezone
@@ -6,8 +8,9 @@ from zoneinfo import ZoneInfo
 from google.api_core.exceptions import PreconditionFailed
 
 from app.events.pilot_catalog import PILOT_PROJECT, merge_collection
-from app.events.pilot_cloud import (annual_watch_due, claim_conditional_turismo_recovery,
-                                    conditional_turismo_recovery_skip, publish,
+from app.events.pilot_cloud import (ARCHIVE_PREFIX, BUCKET, archive_previous_catalog,
+                                     annual_watch_due, claim_conditional_turismo_recovery,
+                                     conditional_turismo_recovery_skip, log_catalog_archive, publish,
                                     visible_snapshot_candidate_count)
 from app.events.pilot_regional_checkpoint import encode_control
 from app.events.pilot_sources import source_adapters
@@ -141,6 +144,62 @@ class SourceRecoveryTests(unittest.TestCase):
         self.assertEqual(message['paused_sources'], ['Galleria Spazzapan'])
 
 
+class CatalogArchiveTests(unittest.TestCase):
+    def setUp(self):
+        self.previous = {'schema': 'pilot-events-v1',
+                         'attempted_at': '2026-12-01T04:00:00Z',
+                         'sources': {'TurismoFVG': {
+                             'status': 'fresh', 'updated_at': '2026-12-01T04:00:00Z',
+                             'events': [{'title': 'Verified'}]}}}
+        self.raw = json.dumps(self.previous).encode('utf-8')
+        self.client = Mock()
+        self.archive = Mock()
+        self.client.bucket.return_value.blob.return_value = self.archive
+        def upload(data, **_):
+            self.archive.download_as_bytes.return_value = data
+        self.archive.upload_from_string.side_effect = upload
+
+    def test_one_daily_copy_preserves_exact_bytes_generation_and_hash(self):
+        self.assertEqual(archive_previous_catalog(self.client, self.previous, self.raw, 17),
+                         'archived')
+        self.client.bucket.assert_called_once_with(BUCKET)
+        self.client.bucket.return_value.blob.assert_called_once_with(
+            f'{ARCHIVE_PREFIX}/2026-12-01.json.gz')
+        args, kwargs = self.archive.upload_from_string.call_args
+        self.assertEqual(gzip.decompress(args[0]), self.raw)
+        self.assertEqual(kwargs['if_generation_match'], 0)
+        self.assertEqual(self.archive.metadata['catalog_generation'], '17')
+        self.assertEqual(self.archive.metadata['catalog_sha256'],
+                         hashlib.sha256(self.raw).hexdigest())
+        self.archive.download_as_bytes.assert_called_once()
+
+    def test_duplicate_day_does_not_overwrite(self):
+        self.archive.upload_from_string.side_effect = PreconditionFailed('exists')
+        self.assertEqual(archive_previous_catalog(self.client, self.previous, self.raw, 17),
+                         'already_archived')
+        self.archive.download_as_bytes.assert_not_called()
+
+    def test_missing_verification_is_not_archived(self):
+        self.previous['sources'] = {'TurismoFVG': {'status': 'unavailable', 'events': []}}
+        self.assertEqual(archive_previous_catalog(self.client, self.previous, self.raw, 17),
+                         'no_verified_batch')
+        self.client.bucket.assert_not_called()
+
+    def test_readback_mismatch_is_detected(self):
+        self.archive.upload_from_string.side_effect = None
+        self.archive.download_as_bytes.return_value = gzip.compress(b'other', mtime=0)
+        with self.assertRaisesRegex(ValueError, 'readback mismatch'):
+            archive_previous_catalog(self.client, self.previous, self.raw, 17)
+
+    def test_archive_failure_is_logged_and_does_not_raise(self):
+        self.archive.upload_from_string.side_effect = RuntimeError('storage unavailable')
+        with patch('builtins.print') as output:
+            log_catalog_archive(self.client, self.previous, self.raw, 17)
+        message = json.loads(output.call_args.args[0])
+        self.assertEqual(message, {'severity': 'ERROR', 'event': 'events_catalog_archive',
+                                   'status': 'failed', 'exception_type': 'RuntimeError'})
+
+
 class CloudPublicationTests(unittest.TestCase):
     def setUp(self):
         controls_patcher = patch('app.events.pilot_cloud.read_controls',
@@ -202,7 +261,12 @@ class CloudPublicationTests(unittest.TestCase):
         attems_audit.return_value = {'source_complete': False, 'event_api_count': 27,
                                      'current_exhibition_count': 1, 'blockers': [
                                          {'reasons': ['venue_not_in_event_text']}]}
-        publish(client, project=PILOT_PROJECT)
+        with patch('app.events.pilot_cloud.log_catalog_archive') as archive:
+            blob.upload_from_string.side_effect = (
+                lambda *_args, **_kwargs: archive.assert_called_once())
+            publish(client, project=PILOT_PROJECT)
+        archive.assert_called_once_with(client, json.loads(blob.download_as_bytes.return_value),
+                                        blob.download_as_bytes.return_value, 7)
 
         selected = collect.call_args.args[1]
         self.assertEqual(set(selected), expected)

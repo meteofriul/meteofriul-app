@@ -1,5 +1,7 @@
 """Pilot-only atomic catalog publication. No beta or weather object access."""
 from datetime import datetime, timezone
+import gzip
+import hashlib
 import json
 import os
 import time
@@ -18,6 +20,7 @@ from .source_controls import KEY as CONTROLS_KEY, paused_names, read_controls
 BUCKET = os.environ.get('EVENTS_DATA_BUCKET', 'meteofriul-pilot-20260906-data')
 KEY = os.environ.get('EVENTS_CATALOG_KEY', 'pilot/events/v1/catalog.json')
 MAX_BYTES = 8 * 1024 * 1024
+ARCHIVE_PREFIX = KEY.rsplit('/', 1)[0] + '/archive/daily'
 TURISMO_RECOVERY_CLAIM_PREFIX = KEY.rsplit('/', 1)[0] + '/recovery-claims/turismofvg'
 TRANSIENT_TURISMO_EXCEPTIONS = frozenset({
     'CalendarPageUnavailable', 'ReadTimeout', 'ConnectTimeout',
@@ -102,6 +105,57 @@ def _save_catalog(blob, generation, catalog):
                             if_generation_match=generation, timeout=30)
 
 
+def archive_previous_catalog(client, previous, previous_bytes, generation):
+    """Keep one immutable, recoverable copy per UTC day before replacement."""
+    if not previous or not previous_bytes or not generation:
+        return 'no_previous_catalog'
+    if previous.get('schema') != 'pilot-events-v1':
+        return 'invalid_schema'
+    try:
+        attempted = datetime.fromisoformat(previous['attempted_at'].replace('Z', '+00:00'))
+        if attempted.tzinfo is None:
+            return 'invalid_timestamp'
+    except (KeyError, AttributeError, ValueError, TypeError):
+        return 'invalid_timestamp'
+    # A failed first collection is not evidence worth calling a verified copy.
+    if not any(isinstance(batch, dict) and isinstance(batch.get('events'), list)
+               and isinstance(batch.get('updated_at'), str)
+               and batch.get('status') in {'fresh', 'partial', 'stale'}
+               for batch in (previous.get('sources') or {}).values()):
+        return 'no_verified_batch'
+    if len(previous_bytes) > MAX_BYTES:
+        return 'catalog_too_large'
+    key = f'{ARCHIVE_PREFIX}/{attempted.date().isoformat()}.json.gz'
+    archive = client.bucket(BUCKET).blob(key)
+    digest = hashlib.sha256(previous_bytes).hexdigest()
+    archive.metadata = {'catalog_generation': str(generation),
+                        'catalog_sha256': digest,
+                        'catalog_attempted_at': attempted.isoformat()}
+    from google.api_core.exceptions import PreconditionFailed
+    try:
+        archive.upload_from_string(gzip.compress(previous_bytes, mtime=0),
+                                   content_type='application/gzip',
+                                   if_generation_match=0, timeout=30)
+    except PreconditionFailed:
+        return 'already_archived'
+    restored = gzip.decompress(archive.download_as_bytes(timeout=30))
+    if hashlib.sha256(restored).hexdigest() != digest:
+        raise ValueError('catalog archive readback mismatch')
+    return 'archived'
+
+
+def log_catalog_archive(client, previous, previous_bytes, generation):
+    try:
+        result = archive_previous_catalog(client, previous, previous_bytes, generation)
+    except Exception as exc:
+        print(json.dumps({'severity': 'ERROR', 'event': 'events_catalog_archive',
+                          'status': 'failed', 'exception_type': type(exc).__name__}),
+              flush=True)
+    else:
+        print(json.dumps({'event': 'events_catalog_archive', 'status': result}),
+              flush=True)
+
+
 def log_unavailable_sources(catalog, selected_sources):
     """Report unavailable ordinary-cycle sources only after persistence."""
     sources = catalog.get('sources') or {}
@@ -152,12 +206,14 @@ def publish(client, *, project, adapters=None, retry_failed=False, source=None,
         raise ValueError('source selection and recovery modes are exclusive')
     blob = client.bucket(BUCKET).blob(KEY)
     from google.api_core.exceptions import NotFound
+    previous_bytes = None
     try:
         blob.reload(timeout=20)
         generation = int(blob.generation)
         if blob.size > MAX_BYTES:
             raise ValueError('catalog too large')
-        previous = json.loads(blob.download_as_bytes(if_generation_match=generation, timeout=20))
+        previous_bytes = blob.download_as_bytes(if_generation_match=generation, timeout=20)
+        previous = json.loads(previous_bytes)
         if previous.get('schema') != 'pilot-events-v1':
             raise ValueError('unexpected catalog schema')
     except NotFound:
@@ -295,6 +351,8 @@ def publish(client, *, project, adapters=None, retry_failed=False, source=None,
     if incomplete and (not ordinary_refresh or invalid_source_states):
         # Targeted retries retain their failure result when verification fails.
         # The ordinary cycle reports source health separately after persistence.
+        if ordinary_refresh:
+            log_catalog_archive(client, previous, previous_bytes, generation)
         _save_catalog(blob, generation, catalog)
         log_source_recovery(previous, catalog, selected_adapters)
         print(json.dumps({'event_source_verification': report}, ensure_ascii=False), flush=True)
@@ -395,6 +453,8 @@ def publish(client, *, project, adapters=None, retry_failed=False, source=None,
         elif previous_annual:
             monitor_status[annual_name] = previous_annual
         catalog['monitors'] = monitor_status
+    if ordinary_refresh:
+        log_catalog_archive(client, previous, previous_bytes, generation)
     _save_catalog(blob, generation, catalog)
     log_source_recovery(previous, catalog, selected_adapters)
     if ordinary_refresh:
