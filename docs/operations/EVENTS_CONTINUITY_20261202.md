@@ -82,7 +82,37 @@ e zero retry. Il campione API di Udine entro 20 km risponde HTTP 200 con
 `total=91`, `catalog_status=degraded`, TurismoFVG `stale` per
 `incomplete_source` e Galleria Spazzapan in pausa.
 
-Codice verificato localmente e ramo pubblicato; PR e CI ancora da completare.
-Nessun dato live o job è stato modificato da questa correzione. Dopo
-l'eventuale distribuzione occorre rileggere digest, traffico, catalogo e
-prima corsa pianificata prima di dichiarare il problema risolto nel cloud.
+La [PR 80](https://github.com/meteofriul/meteofriul-app/pull/80) è stata aperta
+dal ramo `codex/events-continuity-20261202`. I controlli CI backend, frontend
+e hosting della revisione `f39dbe4f` sono riusciti. L'archivio del solo backend
+estratto da quel commit ha SHA-256
+`AD1F3F90BB4D81ADA5460DEDA43F89C774A41771AF45150D6BE311974DAD3DAB`.
+Cloud Build `65cc00a6-0bbf-4308-9a7a-1c574925055f` è riuscita e ha prodotto
+il digest immutabile
+`sha256:ccd392e14dca00f7e0f44ee13d69ab084ee6a9c41599ff92aacbf648ce1d3b20`.
+
+Il lettore QA `meteofriul-events-00026-qog` usa questo digest con **0% del
+traffico ordinario**. La revisione pubblica `00024-vaz` conserva il 100%.
+Le specifiche delle due revisioni sono identiche tranne l'immagine. Sullo
+stesso snapshot `2026-12-02T07:39:08.047834+01:00`, entrambe rispondono
+HTTP 200: entro 20 km da Udine il lettore pubblico mostra 91 eventi e quello
+QA 375. Entrambi mantengono `catalog_status=degraded`, TurismoFVG `stale` per
+`incomplete_source` e Galleria Spazzapan in pausa. Il confronto verifica la
+regola di lettura sul catalogo reale; non prova ancora la prima corsa del job
+con la nuova immagine.
+
+Un primo tentativo di merge è stato respinto dalla revisione automatica perché
+mancava il controllo pertinente su un dispositivo reale richiesto dalle
+istruzioni del workspace. Il telefono è stato poi collegato. Sulla pilota
+locale del **medesimo frontend della PR**, aperta nel browser del telefono
+tramite `adb reverse` e con il solo proxy Eventi puntato alla revisione QA,
+sono stati verificati Home con anteprima Eventi e avviso, scheda Eventi con
+quattro appuntamenti odierni a Pordenone e dettaglio apribile di una scheda
+TurismoFVG. Il proxy locale ha restituito `total=375` dallo stesso snapshot
+QA. Non è stato installato alcun APK; la prova copre il flusso mobile Eventi
+nel browser Android, non una nuova release nativa o iPhone.
+
+Il ramo resta aperto: nessun job, Scheduler, dato live o traffico pubblico è
+stato modificato. Occorrono merge e CI di `main`, distribuzione controllata di
+lettore e worker, quindi rilettura di digest, traffico, catalogo e prima corsa
+pianificata prima di dichiarare il problema risolto nel cloud.
