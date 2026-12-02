@@ -7,7 +7,8 @@ from google.api_core.exceptions import PreconditionFailed
 
 from app.events.pilot_catalog import PILOT_PROJECT, merge_collection
 from app.events.pilot_cloud import (annual_watch_due, claim_conditional_turismo_recovery,
-                                    conditional_turismo_recovery_skip, publish)
+                                    conditional_turismo_recovery_skip, publish,
+                                    visible_snapshot_candidate_count)
 from app.events.pilot_regional_checkpoint import encode_control
 from app.events.pilot_sources import source_adapters
 from app.events.pilot_source_policy import APPROVED_SOURCES
@@ -17,6 +18,14 @@ from app.events.pilot_recovery import log_source_recovery
 class SourceRecoveryTests(unittest.TestCase):
     OLD = '2026-10-26T04:00:00Z'
     NEW = '2026-10-27T04:00:00Z'
+
+    def test_log_count_distinguishes_retained_timeout_from_invalid_snapshot(self):
+        now = datetime.fromisoformat(self.NEW.replace('Z', '+00:00'))
+        batch = {'status': 'stale', 'events': [{'title': 'verified'}],
+                 'updated_at': self.OLD, 'last_attempt_error_type': 'timeout'}
+        self.assertEqual(visible_snapshot_candidate_count(batch, now=now), 1)
+        self.assertEqual(visible_snapshot_candidate_count(
+            {**batch, 'last_attempt_error_type': 'source_verification_failed'}, now=now), 0)
 
     def prior_failure(self):
         valid = merge_collection(PILOT_PROJECT, None, {

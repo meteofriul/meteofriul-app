@@ -7,7 +7,7 @@ from functools import partial
 from zoneinfo import ZoneInfo
 from .pilot_attems_audit import collect_audit as collect_attems_audit, watch_changes as attems_watch_changes
 from .pilot_girofvg_watch import collect_watch as collect_girofvg_watch
-from .pilot_catalog import PILOT_PROJECT, source_age_failure
+from .pilot_catalog import PILOT_PROJECT, can_serve_previous_batch, source_age_failure
 from .pilot_collection import collect
 from .pilot_regional_checkpoint import decode_control
 from .pilot_regional_annual_watch import run_bounded_watch
@@ -106,17 +106,20 @@ def log_unavailable_sources(catalog, selected_sources):
     """Report unavailable ordinary-cycle sources only after persistence."""
     sources = catalog.get('sources') or {}
     failures = []
+    now = datetime.now(timezone.utc)
     for name in sorted(selected_sources):
         batch = sources.get(name) or {}
         if batch.get('status') in {'fresh', 'partial'}:
             continue
+        candidate_count = visible_snapshot_candidate_count(batch, now=now)
         failures.append({
             'source': name, 'status': batch.get('status'),
             'error_type': batch.get('last_attempt_error_type') or 'source_error',
             'exception_type': batch.get('last_attempt_exception_type'),
             'last_verified_at': batch.get('updated_at'),
             'last_attempted_at': batch.get('last_attempted_at'),
-            'published_count': 0,
+            'published_count': candidate_count,
+            'serving_previous_snapshot': bool(candidate_count),
         })
     if failures:
         print(json.dumps({
@@ -125,6 +128,16 @@ def log_unavailable_sources(catalog, selected_sources):
             'sources': failures, 'catalog_attempted_at': catalog.get('attempted_at'),
             'api_verified': False,
         }, ensure_ascii=False), flush=True)
+
+
+def visible_snapshot_candidate_count(batch, *, now):
+    """Count records eligible for API filtering, not necessarily in a radius."""
+    status = batch.get('status')
+    if status in {'fresh', 'partial'}:
+        return len(batch.get('events') or [])
+    if can_serve_previous_batch(batch) and not source_age_failure(batch, now=now):
+        return len(batch.get('events') or [])
+    return 0
 
 
 def publish(client, *, project, adapters=None, retry_failed=False, source=None,
@@ -236,8 +249,10 @@ def publish(client, *, project, adapters=None, retry_failed=False, source=None,
     # Retire old diagnostic entries even when this run only retries sources.
     catalog['monitors'].pop('Anteprima Sagre', None)
     catalog['monitors'].pop('Pro Loco FVG', None)
+    report_now = datetime.now(timezone.utc)
     report = {name: {'status': batch['status'], 'count': len(batch['events']),
-                     'published_count': (len(batch['events']) if batch['status'] in {'fresh', 'partial'} else 0),
+                     'published_count': (0 if name in paused else
+                                         visible_snapshot_candidate_count(batch, now=report_now)),
                      'failure_tag': ('quarantined_cards' if batch['status'] == 'partial' else
                                      (batch.get('last_attempt_error_type') or 'source_error')
                                      if batch['status'] != 'fresh' else None),

@@ -17,6 +17,7 @@ from .pilot_regional_year_control import (create_snapshot, inspect_batch,
 NEAR_HOURS = 48
 FAR_HOURS = 96
 INACTIVE_HOURS = 7 * 24
+NEXT_ORDINARY_REFRESH_HOURS = 24
 
 
 def detail_age_limit_hours(result, *, today):
@@ -58,6 +59,19 @@ def _result_within_age(result, *, today, now):
         return False
     return (checked.tzinfo is not None and timedelta(0) <= age
             <= timedelta(hours=detail_age_limit_hours(result, today=today)))
+
+
+def detail_due_before_next_refresh(result, *, today, now):
+    """Recheck valid details only when their proof expires by the next run."""
+    try:
+        checked = datetime.fromisoformat(result['checked_at'])
+        age = now - checked
+    except (KeyError, TypeError, ValueError):
+        return True
+    if checked.tzinfo is None or age < timedelta(0):
+        return True
+    limit = detail_age_limit_hours(result, today=today)
+    return age >= timedelta(hours=max(0, limit - NEXT_ORDINARY_REFRESH_HOURS))
 
 
 def known_future_evidence(previous_control, previous_batch):
@@ -365,7 +379,7 @@ def collect_regional_window_verified(previous_control=None, previous_batch=None,
                 try:
                     age = now - datetime.fromisoformat(result['checked_at'])
                     limit = detail_age_limit_hours(result, today=today)
-                    if age >= timedelta(hours=limit / 2):
+                    if detail_due_before_next_refresh(result, today=today, now=now):
                         due.append((age.total_seconds() / (limit * 3600), url))
                 except (KeyError, TypeError, ValueError):
                     due.append((1.0, url))
