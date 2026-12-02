@@ -1,5 +1,12 @@
 # Allineamento della Web App con Android
 
+**TurismoFVG, proposta backend del 2 dicembre 2026.** Il ramo
+`codex/events-turismofvg-budget-20261202` cambia solo la lettura
+del job e i suoi log; il contratto API e i sorgenti frontend
+non cambiano. La modifica non è distribuita, quindi non costituisce
+una nuova prova di parità Web/Android. Nessun artefatto applicativo
+è stato generato o pubblicato. [Verifiche e limiti](EVENTS_TURISMOFVG_BUDGET_20261202.md).
+
 **Eventi, lettore pubblico del 2 dicembre 2026.** La PR 80 è in `main`,
 con CI verde. Il lettore Eventi `00026-qog` serve il 100% e i due job
 Eventi usano il medesimo digest backend; l'API risponde HTTP 200 e mostra

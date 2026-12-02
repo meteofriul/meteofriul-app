@@ -1,5 +1,12 @@
 # Meteo Friûl
 
+**TurismoFVG, correzione del budget preparata il 2 dicembre 2026.**
+Nel ramo `codex/events-turismofvg-budget-20261202` i blocchi di dettagli
+si fermano con margine per restituire un checkpoint; i log di fase
+registrano solo conteggi. La suite backend passa, ma il codice non
+è ancora distribuito e la fonte non è dichiarata recuperata.
+[Modifica, prova e limiti](docs/operations/EVENTS_TURISMOFVG_BUDGET_20261202.md).
+
 **Eventi, continuità pubblica del 2 dicembre 2026.** La [PR 80](https://github.com/meteofriul/meteofriul-app/pull/80)
 è in `main` e la CI è verde. Il lettore `meteofriul-events-00026-qog`
 serve il 100% del traffico; i soli job Eventi ordinario e condizionale
