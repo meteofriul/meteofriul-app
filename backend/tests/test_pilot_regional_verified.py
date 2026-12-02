@@ -155,6 +155,19 @@ class VerifiedRegionalJobTests(unittest.TestCase):
             saved['sources']['TurismoFVG']['control_checkpoint'])
         self.assertEqual(len(checkpoint['results']), 1)
 
+    def test_rolling_window_accepts_single_source_recovery_budget(self):
+        def calendar(start, end, *, max_workers):
+            return {'start': start.isoformat(), 'end': end.isoformat(),
+                    'declared_results': 1, 'cards_seen': 1, 'pages': 1,
+                    'cards': [{'url': self.url, 'title': 'Festa di prova',
+                               'place': 'Udine', 'badge_date': '2026-10-10'}]}
+        batch = collect_regional_window_verified(
+            today=self.today, fetch_calendar=calendar,
+            fetch_sitemap=self.sitemap, fetch_html=self.html,
+            max_seconds=755)
+        self.assertEqual(batch['status'], 'ok')
+        self.assertTrue(batch['verification']['within_budget'])
+
     def test_checkpoint_rejects_corruption(self):
         with self.assertRaises(ValueError):
             decode_control({'schema': 'turismofvg-year-control-checkpoint-v1',

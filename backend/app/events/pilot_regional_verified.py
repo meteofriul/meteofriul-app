@@ -259,7 +259,7 @@ def collect_regional_window_verified(previous_control=None, previous_batch=None,
     current detail evidence before the verified cards can be published.
     """
     today = today or datetime.now(ZoneInfo('Europe/Rome')).date()
-    if not isinstance(today, date) or not 30 <= max_seconds <= 335:
+    if not isinstance(today, date) or not 30 <= max_seconds <= 755:
         raise ValueError('invalid TurismoFVG job bounds')
     if clock is None:
         clock = time.monotonic

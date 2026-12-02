@@ -1,10 +1,13 @@
 # Stato release 0.1.15 e lavoro salvato — aggiornamento sorgenti del 24 ottobre 2026
 
-**TurismoFVG, modifica in ramo del 2 dicembre 2026.** È preparato un
-limite ai blocchi di lettura prima del timeout del processo padre,
-con checkpoint e log di fase. I test backend passano; il ramo non
-è ancora distribuito. Stato Eventi pubblico, AAB e artefatti
-Web/Android restano quelli descritti sotto.
+**TurismoFVG, QA e seguito del 2 dicembre 2026.** La prima revisione
+ha salvato diagnostica e checkpoint nella sola copia QA, ma non ha
+recuperato la fonte: 251 pagine di calendario hanno lasciato 86,8
+secondi per 170 dettagli pendenti. La PR 82 prepara ora un budget
+più lungo solo per riprese TurismoFVG; 824 test backend passano.
+Questa seconda modifica non è collaudata nel cloud né distribuita.
+Stato Eventi pubblico, AAB e artefatti Web/Android restano quelli
+descritti sotto.
 [Prova e limiti](EVENTS_TURISMOFVG_BUDGET_20261202.md).
 
 **Eventi, distribuzione del 2 dicembre 2026.** La PR 80 è in `main` con
