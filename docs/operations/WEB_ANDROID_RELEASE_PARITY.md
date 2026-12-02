@@ -1,9 +1,10 @@
 # Allineamento della Web App con Android
 
 **TurismoFVG, QA backend del 2 dicembre 2026.** La prima revisione
-ha salvato solo la copia QA e non ha recuperato la fonte. La
-seconda modifica della PR 82 estende il budget delle sole riprese
-TurismoFVG; non è ancora collaudata nel cloud né distribuita.
+aveva lasciato 170 dettagli pendenti nella copia QA. La seconda
+modifica della PR 82 estende il budget delle sole riprese TurismoFVG:
+il QA Cloud ha chiuso tutti i dettagli e salvato 1.489 schede
+verificate in stato `partial`. Non è ancora distribuita al pubblico.
 Contratto API e sorgenti frontend invariati; nessun artefatto
 Web/Android è stato generato o pubblicato, e il QA del job non
 costituisce una nuova prova di parità.

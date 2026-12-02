@@ -112,9 +112,53 @@ I test verificano che il budget lungo sia ammesso soltanto per
 TurismoFVG come fonte singola e sia assegnato alla ripresa mirata
 o condizionale, lasciando invariato l'ordinario.
 
-La seconda modifica **non ha ancora un'immagine QA né una lettura
-reale**. Un budget più ampio può consentire di completare i 170
-dettagli dopo il calendario, ma non lo garantisce se il sito
-rallenta ancora o la fase storica si prolunga. La PR 82 resta
-aperta; nessuna immagine pubblica, Scheduler, AAB o applicazione
-Web/Android è stata modificata da questo seguito.
+## Secondo collaudo Cloud isolato
+
+La CI della [PR 82](https://github.com/meteofriul/meteofriul-app/pull/82)
+è verde sul commit `d69609c3baa89b0659cc07cc61d294eb85201c23`:
+backend, frontend e `hosting-preview-tool` passano. L'archivio Git
+del solo backend ha SHA-256
+`E81ADF46EBE5711CF6FBDBD5BC9C5440E5C3B5E1EBD732C7EDF6550E6B3D437B`.
+La Cloud Build [`2be9f4c5-86c9-4f79-bfaf-d653361a474d`](https://console.cloud.google.com/cloud-build/builds;region=europe-west1/2be9f4c5-86c9-4f79-bfaf-d653361a474d?project=meteo-friul)
+è riuscita e ha prodotto il digest QA
+`sha256:69bc2e86b59d49c85086ccd23ac2bb487faa37d5fb2af7d506e4b920ba112986`.
+
+È stata riusata **solo** la chiave QA del primo collaudo, alla
+generazione iniziale `1796213167381392`. Il job temporaneo
+`meteofriul-events-turismo-budget-qa2-20261202` aveva il digest QA,
+un task, una sola esecuzione, zero retry, 1 CPU/1 GiB, timeout di
+task di 900 secondi e nessuno Scheduler. I job Eventi pubblici
+non avevano esecuzioni in corso all'avvio.
+
+L'esecuzione
+[`meteofriul-events-turismo-budget-qa2-20261202-fc46w`](https://console.cloud.google.com/run/jobs/executions/details/europe-west1/meteofriul-events-turismo-budget-qa2-20261202-fc46w?project=meteo-friul)
+è iniziata alle 12:25:27 UTC e si è conclusa alle 12:27:58 UTC con
+`Completed=True`, in circa 2 minuti e mezzo. Le 251 pagine di
+calendario hanno richiesto circa 60 secondi; l'inventario era pronto
+dopo circa 67 secondi, contro circa 248 nel primo QA: la velocità
+della fonte varia. L'inventario
+aveva 1.521 URL, di cui 1.351 già verificati e 170 pendenti. Il
+lettore ha chiuso tutti i dettagli con `pending=0`,
+`source_complete=true`, `within_budget=true`, `failed_reads=0` e
+`stop_reason=complete`; il checkpoint QA è stato salvato alla
+generazione `1796214475631193`.
+
+Il lotto TurismoFVG della copia QA è passato da `stale` con 1.384
+schede verificate il 1° dicembre a `partial` con **1.489 schede**
+verificate il 2 dicembre alle 13:26 CET. `partial` è il risultato
+corretto: la verifica segnala ancora 16 casi da rivedere e 22
+elementi in quarantena, che non sono stati promossi a schede valide.
+Fra le 15 fonti, solo il lotto TurismoFVG ha cambiato stato, data
+o numero di schede. Questa prova dimostra un recupero completo
+dell'inventario in QA, non un recupero già avvenuto nel pubblico.
+
+Il job temporaneo è stato eliminato e il readback mostra soltanto
+`meteofriul-events-refresh` e
+`meteofriul-events-conditional-recovery`. Il catalogo pubblico è
+rimasto alla generazione `1796209047069468`, con TurismoFVG ancora
+`stale`; il digest dei job pubblici e lo Scheduler non sono stati
+modificati. La PR 82 resta aperta. Non sono stati generati AAB né
+artefatti Web/Android. Il singolo esito QA non garantisce la durata
+di ogni corsa futura e il budget massimo più lungo può aumentare
+il costo di una ripresa lenta; il costo effettivo non è stato
+ancora ricavato dalla fatturazione.

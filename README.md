@@ -1,13 +1,12 @@
 # Meteo Friûl
 
-**TurismoFVG, collaudo QA del 2 dicembre 2026.** La prima revisione
-del ramo `codex/events-turismofvg-budget-20261202` ha evitato un timeout
-forzato, ma il calendario ha lasciato solo 86,8 secondi ai dettagli:
-il job QA è terminato `incomplete_source` con 170 pendenti. Solo la copia
-QA è cambiata; il catalogo pubblico resta `degraded`. Il ramo prepara
-ora un budget più lungo solo per la ripresa mirata o condizionale;
-824 test backend passano, ma questa seconda modifica non è distribuita
-né collaudata nel cloud.
+**TurismoFVG, secondo collaudo QA del 2 dicembre 2026.** La prima
+prova aveva lasciato 170 dettagli pendenti; la seconda, con un budget
+più lungo solo per la ripresa mirata o condizionale, li ha chiusi
+tutti. La copia QA è `partial`, con 1.489 schede verificate e casi
+da rivedere esclusi; il catalogo pubblico è invariato e resta `degraded`.
+La [PR 82](https://github.com/meteofriul/meteofriul-app/pull/82)
+ha CI verde, ma la correzione non è ancora distribuita.
 [Modifica, prova e limiti](docs/operations/EVENTS_TURISMOFVG_BUDGET_20261202.md).
 
 **Eventi, continuità pubblica del 2 dicembre 2026.** La [PR 80](https://github.com/meteofriul/meteofriul-app/pull/80)
