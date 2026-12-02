@@ -1,5 +1,15 @@
 # Allineamento della Web App con Android
 
+**Eventi, lettore pubblico del 2 dicembre 2026.** La PR 80 è in `main`,
+con CI verde. Il lettore Eventi `00026-qog` serve il 100% e i due job
+Eventi usano il medesimo digest backend; l'API risponde HTTP 200 e mostra
+il lotto TurismoFVG precedente entro 48 ore, pur restando `degraded`.
+La ripresa mirata è fallita per timeout e non ha aggiornato il lotto.
+Il frontend modificato dalla PR è nel sorgente, ma non sono stati
+rigenerati né pubblicati artefatti Web o Android: l'avviso visivo
+aggiunto alla PR non è attestato nelle app distribuite. Nessuna nuova
+verifica Safari/iPhone o AAB. [Evidenza e scadenza](EVENTS_CONTINUITY_20261202.md).
+
 **Dati e job, 2 dicembre 2026.** Il solo job backend di ripresa Eventi è
 stato aggiornato dopo PR 78 e CI verdi; il refresh ordinario, il contratto
 API, il frontend e gli artefatti Web/Android sono invariati. ICON nazionale

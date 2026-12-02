@@ -1,5 +1,12 @@
 # Controllo dei job e dei dati — 2 dicembre 2026
 
+**Aggiornamento successivo:** la [continuità Eventi](EVENTS_CONTINUITY_20261202.md)
+è stata integrata e distribuita dopo questo controllo. L'API serve
+temporaneamente il lotto TurismoFVG precedente; la prima ripresa
+mirata con il nuovo worker è fallita per timeout e non ha avanzato
+il checkpoint. I numeri e i digest riportati sotto descrivono
+le osservazioni precedenti a quel deploy.
+
 **Seguito Eventi:** [continuità del catalogo e limite dei ricontrolli](EVENTS_CONTINUITY_20261202.md).
 
 ## Perimetro

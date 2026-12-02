@@ -1,5 +1,16 @@
 # Meteo Friûl
 
+**Eventi, continuità pubblica del 2 dicembre 2026.** La [PR 80](https://github.com/meteofriul/meteofriul-app/pull/80)
+è in `main` e la CI è verde. Il lettore `meteofriul-events-00026-qog`
+serve il 100% del traffico; i soli job Eventi ordinario e condizionale
+usano il digest verificato `sha256:ccd392e1…1d3b20`, con Scheduler e
+risorse invariati. L'API ha risposto HTTP 200 con 374 eventi nel campione
+Udine/20 km dopo una ripresa mirata fallita: TurismoFVG resta `stale` per
+timeout, ma il lettore serve il lotto verificato il 1° dicembre entro il
+limite di 48 ore. Il checkpoint non è avanzato durante il timeout;
+il recupero della fonte è ancora aperto. Non sono stati pubblicati nuovi
+artefatti Web/Android né una AAB. [Evidenza e scadenza del lotto](docs/operations/EVENTS_CONTINUITY_20261202.md).
+
 **Job, 2 dicembre 2026.** ICON nazionale ha recuperato automaticamente il
 ciclo odierno; CAMS aveva recuperato la corsa precedente. Eventi resta
 `degraded`: TurismoFVG, Barcolana e Magazzino delle Idee non hanno un lotto

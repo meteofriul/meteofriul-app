@@ -1,5 +1,16 @@
 # Stato release 0.1.15 e lavoro salvato — aggiornamento sorgenti del 24 ottobre 2026
 
+**Eventi, distribuzione del 2 dicembre 2026.** La PR 80 è in `main` con
+CI verde. Il lettore `meteofriul-events-00026-qog` serve il 100% del
+traffico e i due job Eventi usano il digest `sha256:ccd392e1…1d3b20`;
+Scheduler, risorse e retry sono invariati. L'API pubblica risponde
+HTTP 200 e serve il lotto TurismoFVG verificato il 1° dicembre finché
+rientra nelle 48 ore, ma resta `degraded`. La singola ripresa mirata
+`meteofriul-events-refresh-mrttl` è fallita per timeout: nessun nuovo
+checkpoint, fonte ancora `stale`. Il problema di acquisizione non è
+risolto. Nessuna nuova versione, AAB, upload Play o pubblicazione
+Web/Android. [Readback e limiti](EVENTS_CONTINUITY_20261202.md).
+
 **Job backend, 2 dicembre 2026.** La PR 78 e le CI di PR/`main` sono verdi.
 Aggiornata soltanto l'immagine del job di ripresa condizionale Eventi:
 digest `sha256:37360dfb…8caa9fb`, generazione 2; job ordinario e Scheduler
