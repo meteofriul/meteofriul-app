@@ -1,11 +1,11 @@
 # Stato release 0.1.15 e lavoro salvato — aggiornamento sorgenti del 24 ottobre 2026
 
 **Eventi, preparazione separata del 2 dicembre 2026.** Il ramo
-`codex/events-retention-72h-20261202` ha test locali verdi per archivio
+`codex/events-retention-72h-20261202` ha test locali e CI verdi per archivio
 giornaliero, visibilità di 72 ore nei soli guasti ammessi e filtro della
 cache. La lifecycle Storage limitata agli archivi futuri è attiva. Codice
 non promosso, nessuna AAB, installazione o pubblicazione Web/Android;
-restano CI e verifica sul dispositivo.
+resta la verifica sul dispositivo. La PR 85 è in bozza.
 [Verbale](EVENTS_RETENTION_72H_20261202.md).
 
 **Eventi, recupero pubblico del 2 dicembre 2026.** PR 82 e CI di

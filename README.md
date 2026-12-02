@@ -3,8 +3,9 @@
 **Eventi, continuità in preparazione del 2 dicembre 2026.** Il ramo
 `codex/events-retention-72h-20261202` prepara l'archivio giornaliero
 del catalogo precedente, una visibilità massima di 72 ore per i soli
-lotti trattenuti dopo errori ammessi e una cache coerente. I test locali
-e il ripristino Storage QA sono passati; il codice non è distribuito.
+lotti trattenuti dopo errori ammessi e una cache coerente. I test locali,
+il ripristino Storage QA e la CI sul commit di codice sono passati; il
+codice non è distribuito. La PR 85 è in bozza.
 Nel bucket è già attiva la lifecycle limitata agli archivi Eventi
 futuri dopo 30 giorni. [Modifiche, prove e limiti](docs/operations/EVENTS_RETENTION_72H_20261202.md).
 
