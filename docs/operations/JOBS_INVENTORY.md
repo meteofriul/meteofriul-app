@@ -1,5 +1,26 @@
 # Inventario dei job di Meteo Friûl — aggiornato il 27 novembre 2026
 
+**Preparazione Eventi del 2 dicembre 2026:** il codice del job ordinario
+nel ramo `codex/events-retention-72h-20261202` prepara una copia
+giornaliera del catalogo precedente. Non è distribuito: il job pubblico
+continua a usare le regole descritte nella tabella. Nel bucket è stata
+applicata una lifecycle a 30 giorni limitata al prefisso degli archivi
+Eventi, ancora vuoto; soft delete resta a 7 giorni.
+[Prove e stato](EVENTS_RETENTION_72H_20261202.md).
+
+**Controllo Eventi del 2 dicembre 2026, pomeriggio:** TurismoFVG è
+stata recuperata nel catalogo pubblico con 1.494 schede `partial`;
+il catalogo complessivo resta `degraded` per altre fonti. Un audit
+successivo distingue il costo delle letture, la visibilità di 48 ore
+e il recupero delle generazioni Storage per 7 giorni.
+[Audit raccolta e conservazione](EVENTS_COLLECTION_RETENTION_AUDIT_20261202.md).
+
+**Controllo del 2 dicembre 2026:** il quadro live distingue un errore
+transitorio ICON nazionale, CAMS recuperato e il catalogo Eventi degradato
+per fonti non verificate. La [continuità Eventi](EVENTS_CONTINUITY_20261202.md)
+è distribuita; la prima ripresa mirata con la nuova immagine è fallita.
+[Esecuzioni e dati della mattina](JOBS_INCIDENT_20261202.md).
+
 Questo è l'indice corrente di **funzioni, dipendenze e pianificazioni**.
 Il [verbale del 25 novembre](JOBS_READONLY_AUDIT_20261125.md) contiene
 esecuzioni e dati effettivamente osservati; la [mappa dell'app](APP_SYSTEM_MAP_20261125.md)
@@ -41,7 +62,7 @@ CEST quando il cron usa UTC; quelli in `Europe/Rome` mantengono l'ora civile.
 | `meteofriul-icon-refresh` → `meteofriul-icon` | `0 6,7,8,10,18,19,20,22 * * *`, `Etc/UTC` | Produce il bundle ICON FVG su Storage e reader HTTP. Le 06/18 sono slot base; +1, +2 e +4 ore sono recuperi automatici se il ciclo sorgente arriva tardi. Sono otto avvii previsti, non otto nuove pubblicazioni garantite. [piano](../../experiments/weather_autonomy/icon-recovery-plan.json), [deploy del cron](ICON_AUTOMATIC_RECOVERY_DEPLOY_20261031.md). |
 | `meteofriul-national-icon-refresh` → `meteofriul-national-icon` | Stessi otto slot UTC | Produce il bundle ICON nazionale separato dal FVG, per letture e funzioni nazionali abilitate. Il suo esito non determina quello FVG. [worker](../../experiments/weather_autonomy/national_cloud_worker.py), [piano](../../experiments/weather_autonomy/icon-recovery-plan.json). |
 | `meteofriul-cams-refresh` → `meteofriul-cams` | `0 9,10,11,15,20 * * *`, `Etc/UTC` | Aria, pollini e UV. Tre slot mattutini permettono attesa/recupero della fonte; UV è previsto solo alle 15/20 UTC. Il container può fallire o riuscire con componenti differenti: occorre leggere esiti, continuità e HTTP. [runtime](../../experiments/weather_autonomy/production-runtime.json). |
-| `meteofriul-events-refresh` → omonimo | `0 4 * * *`, `Etc/UTC` | Legge fonti Eventi approvate, verifica inventari e schede, scrive `pilot/events/v1/catalog.json`. L'API mostra solo lotti `fresh`/`partial`, non quelli `stale`; il job può scrivere diagnostici pur terminando con errore. UTC colloca la corsa alle 05:00 CET/06:00 CEST. [publisher](../../backend/app/events/pilot_cloud.py), [reader](../../backend/app/events/pilot_http.py). |
+| `meteofriul-events-refresh` → omonimo | `0 4 * * *`, `Etc/UTC` | Legge fonti Eventi approvate, verifica inventari e schede, scrive `pilot/events/v1/catalog.json`. Prima della scrittura ordinaria tenta di conservare una copia compressa e immutabile del catalogo precedente, al massimo una per data UTC; la [prima archiviazione live](EVENTS_FIRST_RUN_AUDIT_20261203.md) è stata verificata il 3 dicembre. L'API serve lotti `fresh`/`partial` entro 48 ore e, per alcuni errori di lettura, l'ultimo lotto verificato `stale` entro 72 ore, mantenendo lo stato degradato. Un timeout del processo di fonte non salva i dettagli letti durante quella corsa. UTC colloca la corsa alle 05:00 CET/06:00 CEST. [publisher](../../backend/app/events/pilot_cloud.py), [reader](../../backend/app/events/pilot_http.py). |
 | `meteofriul-events-conditional-recovery` → omonimo | `0 6 * * *`, `Etc/UTC` | Due ore dopo il refresh ordinario controlla il catalogo: se TurismoFVG è sana esce senza leggerla o scrivere; se è incompleta per errore temporaneo o scaduta, riprende **solo** quella fonte con checkpoint e gate invariati. Un claim Storage limita la lettura automatica a una per data italiana; un tentativo ancora incompleto salva diagnostica ed esce con errore. Primo slot atteso il 28 novembre alle 06:00 UTC. [rapporto di attivazione](EVENTS_CONDITIONAL_RECOVERY_ACTIVATION_20261127.md). |
 | `meteofriul-icon2i-freshness` → dispatcher `/dispatch` → job omonimo | `10,40 * * * *`, `UTC` | Controlla ogni mezz'ora età/identità dei prodotti ICON FVG e nazionale fra Storage e HTTP. È un osservatore distinto dai produttori: un suo successo esecutivo può accompagnare uno stato dati critico. [piano](../../experiments/weather_autonomy/freshness_monitor/resources/deployment-plan.json). |
 | `meteofriul-markets-weekly-audit` → omonimo | `0 9 * * 2`, `Europe/Rome` | Audit settimanale Mercati, **presente nel cloud ma assente dal codice di `main`**. La sorgente nel ramo separato `codex/markets-weekly-audit-20261113` confronta fonti e salva un rapporto Firestore quando completo; non scrive l'archivio delle schede né pubblica l'app. La pianificazione del martedì non riattiva il task Windows locale disabilitato. Questo flusso è mappato solo in lettura, perché Mercati è in pausa. |

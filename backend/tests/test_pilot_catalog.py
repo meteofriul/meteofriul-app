@@ -128,6 +128,23 @@ class PilotCatalogTests(unittest.TestCase):
     def test_expired_snapshot_is_not_served(self):
         self.assertEqual(query_catalog(self.catalog(), 46, 13, now=datetime.fromisoformat("2026-09-09T18:00:00Z"))["events"], [])
 
+    def test_only_retainable_failure_extends_verified_batch_to_72_hours(self):
+        event = {'source': 'TurismoFVG', 'title': 'Festa futura',
+                 'start_date': '2026-09-12', 'end_date': '2026-09-12',
+                 'lat': 46, 'lon': 13}
+        fresh = merge_collection(PILOT_PROJECT, None, {'TurismoFVG': {
+            'status': 'ok', 'events': [event]}}, NOW)
+        failed = merge_collection(PILOT_PROJECT, fresh, {'TurismoFVG': {
+            'status': 'error', 'error_type': 'timeout'}},
+            '2026-09-08T18:00:00Z')
+        at_72_hours = datetime.fromisoformat('2026-09-09T18:00:00Z')
+        after_72_hours = datetime.fromisoformat('2026-09-09T18:00:01Z')
+        self.assertEqual(query_catalog(fresh, 46, 13, now=at_72_hours)['events'], [])
+        self.assertEqual(len(query_catalog(failed, 46, 13, now=at_72_hours)['events']), 1)
+        self.assertEqual(query_catalog(failed, 46, 13, now=after_72_hours)['events'], [])
+        failed['sources']['TurismoFVG']['last_attempt_error_type'] = 'source_verification_failed'
+        self.assertEqual(query_catalog(failed, 46, 13, now=at_72_hours)['events'], [])
+
     def test_past_and_undated_events_are_hidden(self):
         catalog = self.catalog()
         catalog["sources"]["test"]["events"][0]["start_date"] = "2026-09-05"
@@ -143,11 +160,14 @@ class PilotCatalogTests(unittest.TestCase):
 
     def test_failure_retains_last_source(self):
         old = self.catalog()
-        new = merge_collection(PILOT_PROJECT, old, {"test": {"status": "error"}}, NOW)
+        new = merge_collection(PILOT_PROJECT, old, {"test": {
+            "status": "error", "error_type": "timeout"}}, NOW)
         self.assertEqual(len(new["sources"]["test"]["events"]), 3)
         self.assertEqual(new["sources"]["test"]["status"], "stale")
         self.assertEqual(old["sources"]["test"]["status"], "fresh")
-        self.assertEqual(query_catalog(new, 46, 13)['events'], [])
+        retained = query_catalog(new, 46, 13)['events']
+        self.assertTrue(retained)
+        self.assertTrue(all(event['source_status'] == 'stale' for event in retained))
 
     def test_failed_community_source_is_tagged_but_not_visible(self):
         old = merge_collection(PILOT_PROJECT, None, {'Paesi in Festa': {
@@ -204,7 +224,7 @@ class PilotCatalogTests(unittest.TestCase):
         failed = merge_collection(PILOT_PROJECT, previous, {
             'Paesi in Festa': {'status': 'error', 'error_type': 'timeout'}}, NOW)
         self.assertEqual({item['source'] for item in query_catalog(failed, 46, 13)['events']},
-                         {'SagreFVG'})
+                         {'Paesi in Festa', 'SagreFVG'})
         recovered = merge_collection(PILOT_PROJECT, failed, {
             'Paesi in Festa': {'status': 'ok', 'events': [primary]}}, NOW)
         self.assertEqual(recovered['sources']['SagreFVG'], failed['sources']['SagreFVG'])
@@ -213,7 +233,7 @@ class PilotCatalogTests(unittest.TestCase):
         self.assertEqual({item['source'] for item in query_catalog(recovered, 46, 13)['events']},
                          {'Paesi in Festa', 'SagreFVG'})
 
-    def test_turismofvg_failed_refresh_keeps_checkpoint_but_hides_old_cards(self):
+    def test_turismofvg_failed_refresh_keeps_checkpoint_and_recent_cards(self):
         event = {'source': 'TurismoFVG',
                  'url': 'https://www.turismofvg.it/eventi/festa',
                  'title': 'Festa', 'event_city': 'Udine',
@@ -225,7 +245,7 @@ class PilotCatalogTests(unittest.TestCase):
             'TurismoFVG': {'status': 'error', 'reason': 'network'}}, NOW)
         self.assertEqual(failed['sources']['TurismoFVG']['status'], 'stale')
         self.assertEqual(len(failed['sources']['TurismoFVG']['events']), 1)
-        self.assertEqual(query_catalog(failed, 46.0635, 13.2358)['events'], [])
+        self.assertEqual(len(query_catalog(failed, 46.0635, 13.2358)['events']), 1)
 
     def test_failed_rolling_refresh_keeps_last_verified_control(self):
         verified = {'schema': 'turismofvg-current-year-control-v1',
@@ -243,7 +263,7 @@ class PilotCatalogTests(unittest.TestCase):
         self.assertEqual(failed['sources']['TurismoFVG']['control_checkpoint'],
                          old['sources']['TurismoFVG']['control_checkpoint'])
 
-    def test_azalea_failed_refresh_hides_old_cards(self):
+    def test_azalea_failed_refresh_keeps_recent_cards(self):
         event = {'source': 'Azalea', 'url': 'https://www.azalea.it/eventi/festa/',
                  'title': 'Festa', 'event_city': 'Udine',
                  'start_date': '2026-09-07', 'end_date': '2026-09-07',
@@ -254,9 +274,9 @@ class PilotCatalogTests(unittest.TestCase):
                                   {'Azalea': {'status': 'error', 'reason': 'network'}}, NOW)
         self.assertEqual(failed['sources']['Azalea']['status'], 'stale')
         self.assertEqual(len(failed['sources']['Azalea']['events']), 1)
-        self.assertEqual(query_catalog(failed, 46.0635, 13.2358)['events'], [])
+        self.assertEqual(len(query_catalog(failed, 46.0635, 13.2358)['events']), 1)
 
-    def test_css_failed_refresh_hides_old_cards(self):
+    def test_css_failed_refresh_keeps_recent_cards(self):
         event = {'source': 'CSS Udine',
                  'url': 'https://www.cssudine.it/stagione-contatto/2026/123/prova',
                  'title': 'Prova', 'event_city': 'Udine',
@@ -267,7 +287,7 @@ class PilotCatalogTests(unittest.TestCase):
         failed = merge_collection(PILOT_PROJECT, old,
                                   {'CSS Udine': {'status': 'error', 'reason': 'network'}}, NOW)
         self.assertEqual(failed['sources']['CSS Udine']['status'], 'stale')
-        self.assertEqual(query_catalog(failed, 46.0635, 13.2358)['events'], [])
+        self.assertEqual(len(query_catalog(failed, 46.0635, 13.2358)['events']), 1)
 
     def test_pnpensa_failed_refresh_hides_old_cards(self):
         event = {'source': 'Pordenone Pensa',
@@ -332,7 +352,7 @@ class PilotCatalogTests(unittest.TestCase):
                          {'https://example.test/b', 'https://example.test/c'})
         self.assertEqual(set(source['detail_cache']),
                          {'https://example.test/a', 'https://example.test/b'})
-        self.assertEqual(query_catalog(new, 46, 13)['events'], [])
+        self.assertTrue(query_catalog(new, 46, 13)['events'])
 
     def test_successful_empty_is_not_failure(self):
         new = merge_collection(PILOT_PROJECT, self.catalog(), {"test": {"status": "ok", "events": []}}, NOW)

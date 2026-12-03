@@ -1,3 +1,5 @@
+import gzip
+import hashlib
 import json
 import unittest
 from datetime import date, datetime, timezone
@@ -6,8 +8,10 @@ from zoneinfo import ZoneInfo
 from google.api_core.exceptions import PreconditionFailed
 
 from app.events.pilot_catalog import PILOT_PROJECT, merge_collection
-from app.events.pilot_cloud import (annual_watch_due, claim_conditional_turismo_recovery,
-                                    conditional_turismo_recovery_skip, publish)
+from app.events.pilot_cloud import (ARCHIVE_PREFIX, BUCKET, archive_previous_catalog,
+                                     annual_watch_due, claim_conditional_turismo_recovery,
+                                     conditional_turismo_recovery_skip, log_catalog_archive, publish,
+                                    visible_snapshot_candidate_count)
 from app.events.pilot_regional_checkpoint import encode_control
 from app.events.pilot_sources import source_adapters
 from app.events.pilot_source_policy import APPROVED_SOURCES
@@ -17,6 +21,14 @@ from app.events.pilot_recovery import log_source_recovery
 class SourceRecoveryTests(unittest.TestCase):
     OLD = '2026-10-26T04:00:00Z'
     NEW = '2026-10-27T04:00:00Z'
+
+    def test_log_count_distinguishes_retained_timeout_from_invalid_snapshot(self):
+        now = datetime.fromisoformat(self.NEW.replace('Z', '+00:00'))
+        batch = {'status': 'stale', 'events': [{'title': 'verified'}],
+                 'updated_at': self.OLD, 'last_attempt_error_type': 'timeout'}
+        self.assertEqual(visible_snapshot_candidate_count(batch, now=now), 1)
+        self.assertEqual(visible_snapshot_candidate_count(
+            {**batch, 'last_attempt_error_type': 'source_verification_failed'}, now=now), 0)
 
     def prior_failure(self):
         valid = merge_collection(PILOT_PROJECT, None, {
@@ -132,6 +144,62 @@ class SourceRecoveryTests(unittest.TestCase):
         self.assertEqual(message['paused_sources'], ['Galleria Spazzapan'])
 
 
+class CatalogArchiveTests(unittest.TestCase):
+    def setUp(self):
+        self.previous = {'schema': 'pilot-events-v1',
+                         'attempted_at': '2026-12-01T04:00:00Z',
+                         'sources': {'TurismoFVG': {
+                             'status': 'fresh', 'updated_at': '2026-12-01T04:00:00Z',
+                             'events': [{'title': 'Verified'}]}}}
+        self.raw = json.dumps(self.previous).encode('utf-8')
+        self.client = Mock()
+        self.archive = Mock()
+        self.client.bucket.return_value.blob.return_value = self.archive
+        def upload(data, **_):
+            self.archive.download_as_bytes.return_value = data
+        self.archive.upload_from_string.side_effect = upload
+
+    def test_one_daily_copy_preserves_exact_bytes_generation_and_hash(self):
+        self.assertEqual(archive_previous_catalog(self.client, self.previous, self.raw, 17),
+                         'archived')
+        self.client.bucket.assert_called_once_with(BUCKET)
+        self.client.bucket.return_value.blob.assert_called_once_with(
+            f'{ARCHIVE_PREFIX}/2026-12-01.json.gz')
+        args, kwargs = self.archive.upload_from_string.call_args
+        self.assertEqual(gzip.decompress(args[0]), self.raw)
+        self.assertEqual(kwargs['if_generation_match'], 0)
+        self.assertEqual(self.archive.metadata['catalog_generation'], '17')
+        self.assertEqual(self.archive.metadata['catalog_sha256'],
+                         hashlib.sha256(self.raw).hexdigest())
+        self.archive.download_as_bytes.assert_called_once()
+
+    def test_duplicate_day_does_not_overwrite(self):
+        self.archive.upload_from_string.side_effect = PreconditionFailed('exists')
+        self.assertEqual(archive_previous_catalog(self.client, self.previous, self.raw, 17),
+                         'already_archived')
+        self.archive.download_as_bytes.assert_not_called()
+
+    def test_missing_verification_is_not_archived(self):
+        self.previous['sources'] = {'TurismoFVG': {'status': 'unavailable', 'events': []}}
+        self.assertEqual(archive_previous_catalog(self.client, self.previous, self.raw, 17),
+                         'no_verified_batch')
+        self.client.bucket.assert_not_called()
+
+    def test_readback_mismatch_is_detected(self):
+        self.archive.upload_from_string.side_effect = None
+        self.archive.download_as_bytes.return_value = gzip.compress(b'other', mtime=0)
+        with self.assertRaisesRegex(ValueError, 'readback mismatch'):
+            archive_previous_catalog(self.client, self.previous, self.raw, 17)
+
+    def test_archive_failure_is_logged_and_does_not_raise(self):
+        self.archive.upload_from_string.side_effect = RuntimeError('storage unavailable')
+        with patch('builtins.print') as output:
+            log_catalog_archive(self.client, self.previous, self.raw, 17)
+        message = json.loads(output.call_args.args[0])
+        self.assertEqual(message, {'severity': 'ERROR', 'event': 'events_catalog_archive',
+                                   'status': 'failed', 'exception_type': 'RuntimeError'})
+
+
 class CloudPublicationTests(unittest.TestCase):
     def setUp(self):
         controls_patcher = patch('app.events.pilot_cloud.read_controls',
@@ -193,7 +261,12 @@ class CloudPublicationTests(unittest.TestCase):
         attems_audit.return_value = {'source_complete': False, 'event_api_count': 27,
                                      'current_exhibition_count': 1, 'blockers': [
                                          {'reasons': ['venue_not_in_event_text']}]}
-        publish(client, project=PILOT_PROJECT)
+        with patch('app.events.pilot_cloud.log_catalog_archive') as archive:
+            blob.upload_from_string.side_effect = (
+                lambda *_args, **_kwargs: archive.assert_called_once())
+            publish(client, project=PILOT_PROJECT)
+        archive.assert_called_once_with(client, json.loads(blob.download_as_bytes.return_value),
+                                        blob.download_as_bytes.return_value, 7)
 
         selected = collect.call_args.args[1]
         self.assertEqual(set(selected), expected)
@@ -221,6 +294,20 @@ class CloudPublicationTests(unittest.TestCase):
         saved = json.loads(blob.upload_from_string.call_args.args[0])
         self.assertEqual({name: item['status'] for name, item in saved['monitors'].items()},
                          {'Palazzo Attems': 'checked', 'GiroFVG': 'checked'})
+
+    @patch('app.events.pilot_cloud.collect')
+    @patch('app.events.pilot_regional_verified.collect_regional_window_verified')
+    def test_targeted_turismofvg_gets_recovery_budget_only(self, regional, collect):
+        client, _ = self.client()
+        collect.return_value = {'schema': 'pilot-events-v1', 'sources': {
+            'TurismoFVG': {'status': 'fresh', 'events': []}}}
+        publish(client, project=PILOT_PROJECT, source='TurismoFVG')
+        selected = collect.call_args.args[1]
+        self.assertEqual(set(selected), {'TurismoFVG'})
+        self.assertIs(selected['TurismoFVG'].func, regional)
+        self.assertEqual(selected['TurismoFVG'].keywords['max_seconds'], 755)
+        self.assertEqual(collect.call_args.kwargs['source_timeouts'],
+                         {'TurismoFVG': 780})
 
     @patch('app.events.pilot_cloud.attems_watch_changes', return_value=[])
     @patch('app.events.pilot_cloud.collect_attems_audit')
@@ -553,6 +640,15 @@ class CloudPublicationTests(unittest.TestCase):
                 'last_attempt_pending_count': 572}
         self.assertIsNone(conditional_turismo_recovery_skip(
             base, paused=set(), now=now))
+        budget_limited = {**base, 'last_attempt_pending_count': 0,
+                          'last_attempt_verification': {
+                              'source_complete': False, 'within_budget': True,
+                              'inventory_urls': 1453,
+                              'detail_health': {'stop_reason': 'budget_reserve',
+                                                'structured_reads': 525,
+                                                'failed_reads': 0}}}
+        self.assertIsNone(conditional_turismo_recovery_skip(
+            budget_limited, paused=set(), now=now))
         self.assertIsNone(conditional_turismo_recovery_skip(
             {'status': 'stale', 'last_attempt_error_type': 'adapter_exception',
              'last_attempt_exception_type': 'ReadTimeout'}, paused=set(), now=now))
@@ -566,6 +662,18 @@ class CloudPublicationTests(unittest.TestCase):
             ({**base, 'last_automatic_recovery_date': today.isoformat()},
              set(), 'already_attempted_today'),
             ({**base, 'last_attempt_pending_count': 0},
+             set(), 'not_transient_or_incomplete'),
+            ({**budget_limited, 'last_attempt_verification': 'invalid'},
+             set(), 'not_transient_or_incomplete'),
+            ({**budget_limited, 'last_attempt_verification': {
+                **budget_limited['last_attempt_verification'],
+                'detail_health': {'stop_reason': 'budget_reserve',
+                                  'structured_reads': 525, 'failed_reads': False}}},
+             set(), 'not_transient_or_incomplete'),
+            ({**budget_limited, 'last_attempt_verification': {
+                **budget_limited['last_attempt_verification'],
+                'detail_health': {'stop_reason': 'detail_failures',
+                                  'structured_reads': 525, 'failed_reads': 1}}},
              set(), 'not_transient_or_incomplete'),
             ({**base, 'last_attempt_error_type': 'source_verification_failed'},
              set(), 'not_transient_or_incomplete'),
@@ -591,6 +699,39 @@ class CloudPublicationTests(unittest.TestCase):
         self.assertEqual(result['event'], 'event_source_conditional_recovery')
         collect.assert_not_called()
         blob.upload_from_string.assert_not_called()
+
+    @patch('app.events.pilot_cloud.claim_conditional_turismo_recovery', return_value=True)
+    @patch('app.events.pilot_cloud.collect')
+    def test_conditional_turismo_budget_reserve_without_pending_runs_only_source(
+            self, collect, claim):
+        client, blob = self.client()
+        previous = merge_collection(PILOT_PROJECT, None, {
+            'TurismoFVG': {'status': 'ok', 'events': [{'title': 'Old'}]},
+            'Azalea': {'status': 'ok', 'events': [{'title': 'Other'}]}},
+            '2026-11-24T04:00:00Z')
+        previous = merge_collection(PILOT_PROJECT, previous, {
+            'TurismoFVG': {'status': 'error', 'error_type': 'incomplete_source',
+                           'verification': {
+                               'source_complete': False, 'within_budget': True,
+                               'inventory_urls': 1453,
+                               'detail_health': {'stop_reason': 'budget_reserve',
+                                                 'structured_reads': 525,
+                                                 'failed_reads': 0}}}},
+            '2026-11-27T04:00:00Z')
+        blob.download_as_bytes.return_value = json.dumps(previous).encode('utf-8')
+        collect.return_value = merge_collection(PILOT_PROJECT, previous, {
+            'TurismoFVG': {'status': 'ok', 'events': [{'title': 'New'}]}},
+            '2026-11-27T08:00:00Z')
+        publish(client, project=PILOT_PROJECT, conditional_turismo_recovery=True)
+        self.assertEqual(set(collect.call_args.args[1]), {'TurismoFVG'})
+        self.assertEqual(
+            collect.call_args.args[1]['TurismoFVG'].keywords['max_seconds'], 755)
+        self.assertEqual(collect.call_args.kwargs['source_timeouts'],
+                         {'TurismoFVG': 780})
+        claim.assert_called_once()
+        saved = json.loads(blob.upload_from_string.call_args.args[0])
+        self.assertEqual(saved['sources']['TurismoFVG']['status'], 'fresh')
+        self.assertEqual(saved['sources']['Azalea'], previous['sources']['Azalea'])
 
     def test_conditional_turismo_claim_is_atomic_and_duplicate_is_skipped(self):
         client, blob = self.client()

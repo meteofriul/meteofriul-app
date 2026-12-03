@@ -193,13 +193,24 @@ export function getEventsViewCopy(language) {
 export function getDegradedEventsMessage(state, { language = "it", hasItems = false } = {}) {
   if (state?.catalogHealth?.status !== "degraded") return "";
   const copy = getEventsViewCopy(language);
-  // Source health remains in the data/cache for diagnostics and eligibility.
-  // Readers see available events, without internal catalogue audit messages.
+  // Keep the available cards, while saying plainly that the list is incomplete.
   if (!hasItems) return `${copy.unavailableTitle}. ${copy.unavailableBody}`;
+  const staleSources = Object.entries(state.catalogHealth.sourceStatus || {})
+    .filter(([, status]) => status === "stale");
+  const oldest = staleSources
+    .map(([source]) => [source, Date.parse(state.catalogHealth.sourceUpdatedAt?.[source] || "")])
+    .filter(([, timestamp]) => Number.isFinite(timestamp))
+    .sort((first, second) => first[1] - second[1])[0];
+  const date = oldest && new Intl.DateTimeFormat("it-IT", {
+    day: "2-digit", month: "2-digit", year: "numeric", timeZone: "Europe/Rome",
+  }).format(new Date(oldest[1]));
+  const verified = date
+    ? ` ${language === "fur" ? "Ultime verifiche di" : "Ultima verifica di"} ${oldest[0]}: ${date}.`
+    : "";
   if (state.fromCache && state.error) {
-    return language === "fur" ? "O mostri i evenis salvâts." : "Mostro gli eventi salvati.";
+    return `${language === "fur" ? "O mostri i evenis salvâts." : "Mostro gli eventi salvati."}${verified}`;
   }
-  return "";
+  return staleSources.length ? `${copy.degradedBody}${verified}` : "";
 }
 
 export function getEventsDateFallbackLabel(language) {

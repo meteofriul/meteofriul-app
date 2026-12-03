@@ -10,7 +10,45 @@ import { DEFAULT_EVENTS_RADIUS_KM, normalizeEventsRadius } from "../app/eventsRa
 
 export const EVENTS_CACHE_PREFIX = "eventsCache:v14";
 export const EVENTS_CACHE_SCHEMA_VERSION = "canonical-events-v3-health";
-export const EVENTS_DEVICE_CACHE_MAX_AGE_MS = 48 * 60 * 60 * 1000;
+export const EVENTS_DEVICE_CACHE_MAX_AGE_MS = 72 * 60 * 60 * 1000;
+const FRESH_SOURCE_MAX_AGE_MS = 48 * 60 * 60 * 1000;
+
+function currentCivilDate(timestamp) {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Rome", year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts(new Date(timestamp));
+  const value = Object.fromEntries(parts.map(({ type, value: part }) => [type, part]));
+  return `${value.year}-${value.month}-${value.day}`;
+}
+
+function visibleCachedEvent(event, entry, timestamp, today) {
+  if (!event || typeof event !== "object") return false;
+  const end = event.end_date || event.start_date;
+  if (typeof end === "string" && /^\d{4}-\d{2}-\d{2}$/.test(end) && end < today) return false;
+  if (Array.isArray(event.occurrences) && event.occurrences.length
+    && !event.occurrences.some((date) => typeof date === "string" && date >= today)) return false;
+  const updatedAt = event.source_updated_at
+    || entry.data?.catalogHealth?.sourceUpdatedAt?.[event.source];
+  const updated = typeof updatedAt === "string" ? Date.parse(updatedAt) : NaN;
+  if (!Number.isFinite(updated)) {
+    return timestamp - entry.savedAt <= FRESH_SOURCE_MAX_AGE_MS;
+  }
+  const age = timestamp - updated;
+  const limit = event.source_status === "stale"
+    ? EVENTS_DEVICE_CACHE_MAX_AGE_MS : FRESH_SOURCE_MAX_AGE_MS;
+  return age >= 0 && age <= limit;
+}
+
+function filterEventsCacheEntry(entry, now) {
+  if (!entry || !isUsableEventsCache(entry.data)) return null;
+  const timestamp = typeof now === "function" ? now() : Date.now();
+  const today = currentCivilDate(timestamp);
+  const events = entry.data.events.filter((event) => visibleCachedEvent(event, entry, timestamp, today));
+  if (entry.data.events.length && !events.length) return null;
+  return events.length === entry.data.events.length ? entry : {
+    ...entry, data: { ...entry.data, events, total: events.length },
+  };
+}
 
 export function getEventsLocationKey(locationOrCity) {
   if (locationOrCity && typeof locationOrCity === "object") {
@@ -61,7 +99,7 @@ function readEventsCacheEntryAtLimit(locationOrCity, limit, { storage, now } = {
     EVENTS_DEVICE_CACHE_MAX_AGE_MS,
     options,
   );
-  if (current && isUsableEventsCache(current.data)) return current;
+  if (current && isUsableEventsCache(current.data)) return filterEventsCacheEntry(current, now);
 
   const legacyKey = getLegacyEventsCacheKey(locationOrCity, limit);
   if (!legacyKey) return null;
@@ -77,7 +115,7 @@ function readEventsCacheEntryAtLimit(locationOrCity, limit, { storage, now } = {
     now: () => legacy.savedAt,
   });
   if (promoted) removeJsonCache(legacyKey, { storage });
-  return legacy;
+  return filterEventsCacheEntry(legacy, now);
 }
 
 export function readEventsCache(locationOrCity, { storage, now } = {}) {

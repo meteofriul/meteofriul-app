@@ -85,6 +85,28 @@ describe("events cache", () => {
     expect(getEventsCachedLimit("Udine", { storage, now: () => 1000 })).toBe(HOME_EVENTS_LIMIT);
   });
 
+  it("keeps only dated, still-valid verified cards within the source age limit", () => {
+    const now = Date.parse("2026-12-02T12:00:00Z");
+    const events = [
+      { id: "retained", source: "TurismoFVG", source_status: "stale",
+        source_updated_at: "2026-11-29T12:00:00Z", end_date: "2026-12-10" },
+      { id: "source-expired", source: "TurismoFVG", source_status: "stale",
+        source_updated_at: "2026-11-29T11:59:59Z", end_date: "2026-12-10" },
+      { id: "event-ended", source: "TurismoFVG", source_status: "stale",
+        source_updated_at: "2026-12-01T12:00:00Z", end_date: "2026-12-01" },
+      { id: "fresh-source-expired", source: "Azalea", source_status: "fresh",
+        source_updated_at: "2026-11-30T11:59:59Z", end_date: "2026-12-10" },
+    ];
+    const storage = createStorage({
+      [getEventsCacheKey("Udine", FULL_EVENTS_LIMIT)]: cacheEntry(
+        createEventsCachePayload(events), now - 1000),
+    });
+    expect(readEventsCacheEntry("Udine", FULL_EVENTS_LIMIT, { storage, now: () => now })
+      .data.events.map((event) => event.id)).toEqual(["retained"]);
+    expect(readEventsCacheEntry("Udine", FULL_EVENTS_LIMIT, { storage, now: () => now + 1000 }))
+      .toBeNull();
+  });
+
   it("promotes a safely identified FVG cache from the pre-national key and preserves savedAt", () => {
     const location = {
       city: "Pordenone",

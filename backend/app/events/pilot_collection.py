@@ -38,7 +38,10 @@ def collect(project, adapters, previous, collected_at, timeout=60, source_timeou
     if not 0 < timeout <= 120 or not 1 <= len(adapters) <= 15:
         raise ValueError("invalid collection bounds")
     source_timeouts = source_timeouts or {}
-    if any(name not in adapters or not 0 < value <= 360 for name, value in source_timeouts.items()):
+    if any(name not in adapters
+           or not 0 < value <= (780 if name == 'TurismoFVG' and len(adapters) == 1
+                                else 360)
+           for name, value in source_timeouts.items()):
         raise ValueError("invalid source timeout")
     if sum(source_timeouts.get(name, timeout) for name in adapters) > 875:
         raise ValueError("total collection budget exceeded")

@@ -1,5 +1,7 @@
 """Pilot-only atomic catalog publication. No beta or weather object access."""
 from datetime import datetime, timezone
+import gzip
+import hashlib
 import json
 import os
 import time
@@ -7,7 +9,7 @@ from functools import partial
 from zoneinfo import ZoneInfo
 from .pilot_attems_audit import collect_audit as collect_attems_audit, watch_changes as attems_watch_changes
 from .pilot_girofvg_watch import collect_watch as collect_girofvg_watch
-from .pilot_catalog import PILOT_PROJECT, source_age_failure
+from .pilot_catalog import PILOT_PROJECT, can_serve_previous_batch, source_age_failure
 from .pilot_collection import collect
 from .pilot_regional_checkpoint import decode_control
 from .pilot_regional_annual_watch import run_bounded_watch
@@ -18,6 +20,7 @@ from .source_controls import KEY as CONTROLS_KEY, paused_names, read_controls
 BUCKET = os.environ.get('EVENTS_DATA_BUCKET', 'meteofriul-pilot-20260906-data')
 KEY = os.environ.get('EVENTS_CATALOG_KEY', 'pilot/events/v1/catalog.json')
 MAX_BYTES = 8 * 1024 * 1024
+ARCHIVE_PREFIX = KEY.rsplit('/', 1)[0] + '/archive/daily'
 TURISMO_RECOVERY_CLAIM_PREFIX = KEY.rsplit('/', 1)[0] + '/recovery-claims/turismofvg'
 TRANSIENT_TURISMO_EXCEPTIONS = frozenset({
     'CalendarPageUnavailable', 'ReadTimeout', 'ConnectTimeout',
@@ -40,10 +43,24 @@ def conditional_turismo_recovery_skip(batch, *, paused, now):
     if batch.get('status') != 'stale':
         return 'not_stale'
     pending = batch.get('last_attempt_pending_count')
-    if (batch.get('last_attempt_error_type') == 'incomplete_source'
-            and isinstance(pending, int) and not isinstance(pending, bool)
-            and pending > 0):
-        return None
+    if batch.get('last_attempt_error_type') == 'incomplete_source':
+        if isinstance(pending, int) and not isinstance(pending, bool) and pending > 0:
+            return None
+        # A run can exhaust its refresh budget with no missing detail candidates.
+        verification = batch.get('last_attempt_verification')
+        verification = verification if isinstance(verification, dict) else {}
+        health = verification.get('detail_health')
+        health = health if isinstance(health, dict) else {}
+        if (verification.get('source_complete') is False
+                and verification.get('within_budget') is True
+                and type(verification.get('inventory_urls')) is int
+                and verification['inventory_urls'] > 0
+                and health.get('stop_reason') == 'budget_reserve'
+                and type(health.get('failed_reads')) is int
+                and health['failed_reads'] == 0
+                and type(health.get('structured_reads')) is int
+                and health['structured_reads'] > 0):
+            return None
     if (batch.get('last_attempt_error_type') == 'adapter_exception'
             and batch.get('last_attempt_exception_type')
             in TRANSIENT_TURISMO_EXCEPTIONS):
@@ -88,21 +105,75 @@ def _save_catalog(blob, generation, catalog):
                             if_generation_match=generation, timeout=30)
 
 
+def archive_previous_catalog(client, previous, previous_bytes, generation):
+    """Keep one immutable, recoverable copy per UTC day before replacement."""
+    if not previous or not previous_bytes or not generation:
+        return 'no_previous_catalog'
+    if previous.get('schema') != 'pilot-events-v1':
+        return 'invalid_schema'
+    try:
+        attempted = datetime.fromisoformat(previous['attempted_at'].replace('Z', '+00:00'))
+        if attempted.tzinfo is None:
+            return 'invalid_timestamp'
+    except (KeyError, AttributeError, ValueError, TypeError):
+        return 'invalid_timestamp'
+    # A failed first collection is not evidence worth calling a verified copy.
+    if not any(isinstance(batch, dict) and isinstance(batch.get('events'), list)
+               and isinstance(batch.get('updated_at'), str)
+               and batch.get('status') in {'fresh', 'partial', 'stale'}
+               for batch in (previous.get('sources') or {}).values()):
+        return 'no_verified_batch'
+    if len(previous_bytes) > MAX_BYTES:
+        return 'catalog_too_large'
+    key = f'{ARCHIVE_PREFIX}/{attempted.date().isoformat()}.json.gz'
+    archive = client.bucket(BUCKET).blob(key)
+    digest = hashlib.sha256(previous_bytes).hexdigest()
+    archive.metadata = {'catalog_generation': str(generation),
+                        'catalog_sha256': digest,
+                        'catalog_attempted_at': attempted.isoformat()}
+    from google.api_core.exceptions import PreconditionFailed
+    try:
+        archive.upload_from_string(gzip.compress(previous_bytes, mtime=0),
+                                   content_type='application/gzip',
+                                   if_generation_match=0, timeout=30)
+    except PreconditionFailed:
+        return 'already_archived'
+    restored = gzip.decompress(archive.download_as_bytes(timeout=30))
+    if hashlib.sha256(restored).hexdigest() != digest:
+        raise ValueError('catalog archive readback mismatch')
+    return 'archived'
+
+
+def log_catalog_archive(client, previous, previous_bytes, generation):
+    try:
+        result = archive_previous_catalog(client, previous, previous_bytes, generation)
+    except Exception as exc:
+        print(json.dumps({'severity': 'ERROR', 'event': 'events_catalog_archive',
+                          'status': 'failed', 'exception_type': type(exc).__name__}),
+              flush=True)
+    else:
+        print(json.dumps({'event': 'events_catalog_archive', 'status': result}),
+              flush=True)
+
+
 def log_unavailable_sources(catalog, selected_sources):
     """Report unavailable ordinary-cycle sources only after persistence."""
     sources = catalog.get('sources') or {}
     failures = []
+    now = datetime.now(timezone.utc)
     for name in sorted(selected_sources):
         batch = sources.get(name) or {}
         if batch.get('status') in {'fresh', 'partial'}:
             continue
+        candidate_count = visible_snapshot_candidate_count(batch, now=now)
         failures.append({
             'source': name, 'status': batch.get('status'),
             'error_type': batch.get('last_attempt_error_type') or 'source_error',
             'exception_type': batch.get('last_attempt_exception_type'),
             'last_verified_at': batch.get('updated_at'),
             'last_attempted_at': batch.get('last_attempted_at'),
-            'published_count': 0,
+            'published_count': candidate_count,
+            'serving_previous_snapshot': bool(candidate_count),
         })
     if failures:
         print(json.dumps({
@@ -111,6 +182,16 @@ def log_unavailable_sources(catalog, selected_sources):
             'sources': failures, 'catalog_attempted_at': catalog.get('attempted_at'),
             'api_verified': False,
         }, ensure_ascii=False), flush=True)
+
+
+def visible_snapshot_candidate_count(batch, *, now):
+    """Count records eligible for API filtering, not necessarily in a radius."""
+    status = batch.get('status')
+    if status in {'fresh', 'partial'}:
+        return len(batch.get('events') or [])
+    if can_serve_previous_batch(batch) and not source_age_failure(batch, now=now):
+        return len(batch.get('events') or [])
+    return 0
 
 
 def publish(client, *, project, adapters=None, retry_failed=False, source=None,
@@ -125,12 +206,14 @@ def publish(client, *, project, adapters=None, retry_failed=False, source=None,
         raise ValueError('source selection and recovery modes are exclusive')
     blob = client.bucket(BUCKET).blob(KEY)
     from google.api_core.exceptions import NotFound
+    previous_bytes = None
     try:
         blob.reload(timeout=20)
         generation = int(blob.generation)
         if blob.size > MAX_BYTES:
             raise ValueError('catalog too large')
-        previous = json.loads(blob.download_as_bytes(if_generation_match=generation, timeout=20))
+        previous_bytes = blob.download_as_bytes(if_generation_match=generation, timeout=20)
+        previous = json.loads(previous_bytes)
         if previous.get('schema') != 'pilot-events-v1':
             raise ValueError('unexpected catalog schema')
     except NotFound:
@@ -176,6 +259,8 @@ def publish(client, *, project, adapters=None, retry_failed=False, source=None,
     else:
         selected_adapters = adapters if adapters is not None else {
             name: adapter for name, adapter in registered_adapters.items() if name not in paused}
+    single_turismo_recovery = (source == 'TurismoFVG'
+                               or conditional_turismo_recovery)
     if adapters is None:
         from .pilot_regional_verified import collect_regional_window_verified
         checkpoint = ((previous or {}).get('sources', {}).get('TurismoFVG', {})
@@ -187,14 +272,16 @@ def publish(client, *, project, adapters=None, retry_failed=False, source=None,
         if 'TurismoFVG' in selected_adapters:
             selected_adapters['TurismoFVG'] = partial(
                 collect_regional_window_verified, previous_control,
-                previous_batch=(previous or {}).get('sources', {}).get('TurismoFVG'))
+                previous_batch=(previous or {}).get('sources', {}).get('TurismoFVG'),
+                **({'max_seconds': 755} if single_turismo_recovery else {}))
         if 'Pordenonelegge' in selected_adapters:
             from .pilot_pordenonelegge import collect_pordenonelegge
             selected_adapters['Pordenonelegge'] = partial(
                 collect_pordenonelegge,
                 previous_batch=(previous or {}).get('sources', {}).get('Pordenonelegge'))
     source_timeouts = {name: budget for name, budget in
-                       (("TurismoFVG", 360), ("Paesi in Festa", 90),
+                       (("TurismoFVG", 780 if single_turismo_recovery else 360),
+                        ("Paesi in Festa", 90),
                         ("SagreFVG", 75), ("Pordenonelegge", 20),
                         ("Pordenone Pensa", 25),
                         ("Le Giornate del Cinema Muto", 30),
@@ -222,8 +309,10 @@ def publish(client, *, project, adapters=None, retry_failed=False, source=None,
     # Retire old diagnostic entries even when this run only retries sources.
     catalog['monitors'].pop('Anteprima Sagre', None)
     catalog['monitors'].pop('Pro Loco FVG', None)
+    report_now = datetime.now(timezone.utc)
     report = {name: {'status': batch['status'], 'count': len(batch['events']),
-                     'published_count': (len(batch['events']) if batch['status'] in {'fresh', 'partial'} else 0),
+                     'published_count': (0 if name in paused else
+                                         visible_snapshot_candidate_count(batch, now=report_now)),
                      'failure_tag': ('quarantined_cards' if batch['status'] == 'partial' else
                                      (batch.get('last_attempt_error_type') or 'source_error')
                                      if batch['status'] != 'fresh' else None),
@@ -262,6 +351,8 @@ def publish(client, *, project, adapters=None, retry_failed=False, source=None,
     if incomplete and (not ordinary_refresh or invalid_source_states):
         # Targeted retries retain their failure result when verification fails.
         # The ordinary cycle reports source health separately after persistence.
+        if ordinary_refresh:
+            log_catalog_archive(client, previous, previous_bytes, generation)
         _save_catalog(blob, generation, catalog)
         log_source_recovery(previous, catalog, selected_adapters)
         print(json.dumps({'event_source_verification': report}, ensure_ascii=False), flush=True)
@@ -362,6 +453,8 @@ def publish(client, *, project, adapters=None, retry_failed=False, source=None,
         elif previous_annual:
             monitor_status[annual_name] = previous_annual
         catalog['monitors'] = monitor_status
+    if ordinary_refresh:
+        log_catalog_archive(client, previous, previous_bytes, generation)
     _save_catalog(blob, generation, catalog)
     log_source_recovery(previous, catalog, selected_adapters)
     if ordinary_refresh:

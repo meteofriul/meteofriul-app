@@ -1,5 +1,90 @@
 # Allineamento della Web App con Android
 
+**Android 300040, prova del 3 dicembre 2026.** Sul telefono Android 14 la
+versione Play 300040 mostra Home, le tre viste Meteo, Eventi e Scopri; il
+raggio di 5 km resta salvato nella prova del proprietario. La Web pubblica
+serve l'albero frontend identico a quello della AAB, come attestato dal deploy
+del 1° dicembre. La produzione Play resta 300038 e la bozza 300040 non è stata
+inviata. Safari/iPhone e la matrice Android completa restano non verificati.
+[Prova sul telefono](ANDROID_0.1.15_300040_PHONE_CHECK_20261203.md).
+
+**Eventi, Magazzino delle Idee: dati pubblici del 3 dicembre 2026.**
+Dopo PR 88, CI di `main` e QA verdi, i due job backend usano il digest
+verificato; una ripresa mirata ha aggiunto una mostra al catalogo
+comune a Web e Android. L'API di Trieste/20 km la mostra una volta,
+con Magazzino `fresh`; il catalogo resta `degraded` per altre fonti.
+Contratto API, frontend e artefatti Web/Android invariati. Questa
+lettura API non è un nuovo collaudo browser, Android nativo o Safari/iPhone.
+[Readback e limiti](EVENTS_MAGAZZINO_DATE_RANGE_20261203.md).
+
+**Eventi, Magazzino delle Idee: QA del 3 dicembre 2026.** Il solo
+lettore backend nella PR 88 ha prodotto una mostra verificata nel
+catalogo QA, conservando identiche le altre fonti. Catalogo e job
+pubblici invariati; il frontend, il contratto delle schede e gli
+artefatti Web/Android non cambiano. Il QA del job non è un nuovo
+collaudo browser, Android nativo o Safari/iPhone.
+[Evidenza](EVENTS_MAGAZZINO_DATE_RANGE_20261203.md).
+
+**Eventi, dati pubblici del 3 dicembre 2026.** I job backend automatici
+sono riusciti: archivio precedente verificato e TurismoFVG recuperata a
+`partial`. La stessa API usata dagli artefatti Web e Android pubblicati
+mostra 421 eventi nel campione Udine/20 km, pur restando `degraded` per
+Magazzino delle Idee e fonti `partial`. Non sono stati pubblicati nuovi
+artefatti Web/Android; la cache frontend a 72 ore resta solo nel sorgente.
+La lettura API non sostituisce le prove Android native o Safari/iPhone.
+[Evidenza](EVENTS_FIRST_RUN_AUDIT_20261203.md).
+
+Le note successive sono la cronologia dei controlli precedenti.
+
+**Eventi, backend pubblico del 2 dicembre 2026.** La PR 85 e le CI
+PR/`main` sono verdi. Il lettore comune alla Web e all'app Android
+pubblicate usa il limite di 72 ore per i soli lotti `stale` con errori
+ammessi; il job ordinario è predisposto per l'archivio giornaliero.
+La cache frontend a 72 ore e l'avviso con data di verifica sono nel
+sorgente `main`, ma nessun nuovo artefatto Web/Android è stato pubblicato.
+Il flusso Eventi è stato provato nel browser del telefono tramite pilot;
+restano da verificare Android nativo e Safari/iPhone prima di dichiarare
+parità di una futura release. [Evidenza e limiti](EVENTS_RETENTION_72H_20261202.md).
+
+**Eventi, dati pubblici del 2 dicembre 2026.** Dopo PR 82 e CI
+di `main` verdi, i soli job backend Eventi usano il digest
+`sha256:69bc2e86…112986`. Una ripresa mirata ha aggiornato
+TurismoFVG a `partial` con 1.494 schede verificate; l'API comune
+di Web e Android mostra 410 eventi nel campione Udine/20 km.
+Contratto API, frontend, artefatti e deployment Web/Android sono
+invariati. Questa lettura API non è un nuovo collaudo su browser,
+Safari/iPhone o dispositivo.
+[Readback e limiti](EVENTS_TURISMOFVG_BUDGET_20261202.md).
+
+**TurismoFVG, QA backend del 2 dicembre 2026.** La prima revisione
+aveva lasciato 170 dettagli pendenti nella copia QA. La seconda
+modifica della PR 82 estende il budget delle sole riprese TurismoFVG:
+il QA Cloud ha chiuso tutti i dettagli e salvato 1.489 schede
+verificate in stato `partial`. Non è ancora distribuita al pubblico.
+Contratto API e sorgenti frontend invariati; nessun artefatto
+Web/Android è stato generato o pubblicato, e il QA del job non
+costituisce una nuova prova di parità.
+[Verifiche e limiti](EVENTS_TURISMOFVG_BUDGET_20261202.md).
+
+**Eventi, lettore pubblico del 2 dicembre 2026.** La PR 80 è in `main`,
+con CI verde. Il lettore Eventi `00026-qog` serve il 100% e i due job
+Eventi usano il medesimo digest backend; l'API risponde HTTP 200 e mostra
+il lotto TurismoFVG precedente entro 48 ore, pur restando `degraded`.
+La ripresa mirata è fallita per timeout e non ha aggiornato il lotto.
+Il frontend modificato dalla PR è nel sorgente, ma non sono stati
+rigenerati né pubblicati artefatti Web o Android: l'avviso visivo
+aggiunto alla PR non è attestato nelle app distribuite. Nessuna nuova
+verifica Safari/iPhone o AAB. [Evidenza e scadenza](EVENTS_CONTINUITY_20261202.md).
+
+**Dati e job, 2 dicembre 2026.** Il solo job backend di ripresa Eventi è
+stato aggiornato dopo PR 78 e CI verdi; il refresh ordinario, il contratto
+API, il frontend e gli artefatti Web/Android sono invariati. ICON nazionale
+serve il run `20261202T000000Z`; CAMS aveva recuperato il run precedente.
+L'API Eventi risponde HTTP 200 ma resta `degraded`: questa lettura non
+costituisce un nuovo collaudo di parità su browser o dispositivo e non
+dimostra che le schede mancanti siano tornate visibili.
+[Diagnosi e limiti](JOBS_INCIDENT_20261202.md).
+
 **Web pubblicata il 1° dicembre 2026.** `meteofriul.app` serve la Web 0.1.15
 dal deploy Pages `d1e82885-5631-4585-b059-95ac1911423b`, sorgente
 `87154575`, albero `frontend/` `0237486f`, identico a quello della AAB

@@ -1,5 +1,106 @@
 # Meteo Friûl
 
+**Android, prova della 300040 sul telefono il 3 dicembre 2026.** ADB ha
+confermato la versione Play 300040 su Galaxy A52/Android 14. Home, le tre
+viste Meteo, Eventi e Scopri sono visibili; anche −0,7 °C e +0,5 °C sono
+formattati senza schermata vuota. Il raggio Eventi a 5 km resta salvato
+secondo la prova del proprietario. La produzione Play è ancora 300038 e la
+bozza 300040 non è stata inviata. Android 15/16 e la matrice completa restano
+aperti. [Esito e limiti](docs/operations/ANDROID_0.1.15_300040_PHONE_CHECK_20261203.md).
+
+**Eventi, Magazzino delle Idee recuperata il 3 dicembre 2026.** La
+[PR 88](https://github.com/meteofriul/meteofriul-app/pull/88) e la CI di
+`main` sono verdi. Dopo il QA isolato, i due job Eventi usano il digest
+verificato; una sola ripresa mirata ha pubblicato la mostra
+*Stefano Graziani. Deriva dei continenti*. Il lotto è `fresh` e l'API
+mostra la scheda una volta entro 20 km da Trieste. Gli altri lotti sono
+rimasti identici; il catalogo resta `degraded` per altre fonti.
+Scheduler e artefatti Web/Android invariati; nessuna AAB.
+[Esecuzione, dati e limiti](docs/operations/EVENTS_MAGAZZINO_DATE_RANGE_20261203.md).
+
+**Eventi, Magazzino delle Idee: QA del 3 dicembre 2026.** La
+[PR 88](https://github.com/meteofriul/meteofriul-app/pull/88) ha CI verde;
+un unico job temporaneo ha recuperato nella copia QA la mostra
+*Stefano Graziani. Deriva dei continenti* senza cambiare le altre fonti.
+Il job QA è stato eliminato e il catalogo pubblico resta invariato:
+Magazzino è ancora `stale` nell'API. Nessuna AAB o pubblicazione Web/Android.
+[Prova isolata e limiti](docs/operations/EVENTS_MAGAZZINO_DATE_RANGE_20261203.md).
+
+**Eventi, prima corsa verificata il 3 dicembre 2026.** Il job ordinario è
+riuscito e ha archiviato la versione precedente del catalogo: copia
+decompressa, SHA-256, generazione e 15 fonti sono stati verificati.
+Anche il recupero condizionale è riuscito: TurismoFVG è tornata `partial`
+con 1.523 schede; l'API mostra 421 eventi nel campione Udine/20 km.
+Magazzino delle Idee resta `stale` e senza schede visibili. L'allarme
+delle 05:08 CET segnalava correttamente due fonti non aggiornate in quella
+corsa, ma la sua spiegazione afferma erroneamente che nessuna scheda
+precedente fosse visibile: TurismoFVG ne serviva ancora 1.494.
+Due schede future TurismoFVG sono ora trattenute in revisione; la copia
+precedente resta nell'archivio verificato.
+[Esecuzioni, archivio e controlli aperti](docs/operations/EVENTS_FIRST_RUN_AUDIT_20261203.md).
+
+Le note seguenti conservano gli esiti dei controlli precedenti.
+
+**Eventi, backend distribuito il 2 dicembre 2026.** La [PR 85](https://github.com/meteofriul/meteofriul-app/pull/85)
+è in `main`, con CI di PR e `main` verdi. Il lettore `00028-xad` serve il
+100% del traffico e i due job Eventi usano il digest `sha256:8cbcc402…107c17`.
+I soli lotti `stale` con errori ammessi possono restare visibili fino a
+72 ore; il job ordinario è predisposto per archiviare il catalogo precedente
+una volta al giorno. L'API mostra 410 eventi nel campione Udine/20 km e
+resta `degraded` per altre fonti. La prima archiviazione reale sarà
+verificabile dopo la corsa ordinaria del 3 dicembre. Scheduler, risorse,
+retry e artefatti Web/Android pubblicati sono invariati; la cache frontend
+modificata è solo nel sorgente. [Distribuzione e controlli aperti](docs/operations/EVENTS_RETENTION_72H_20261202.md).
+
+**Eventi, audit su letture e conservazione del 2 dicembre 2026.** Il
+catalogo conserva i lotti verificati nei fallimenti, ma il lettore
+nasconde una fonte `stale` dopo 48 ore. Storage conserva per 7 giorni
+le generazioni sostituite; non è un archivio duraturo. Il costo
+ricorrente di TurismoFVG è soprattutto la scansione del calendario,
+non la rilettura dei dettagli già validi. Nessun job o dato Cloud è
+stato modificato dall'audit.
+[Misure, rischi e piano](docs/operations/EVENTS_COLLECTION_RETENTION_AUDIT_20261202.md).
+
+**TurismoFVG, recupero pubblico del 2 dicembre 2026.** La
+[PR 82](https://github.com/meteofriul/meteofriul-app/pull/82) e la CI
+di `main` sono verdi. I due job Eventi usano il digest QA verificato;
+una sola ripresa pubblica mirata ha portato TurismoFVG da `stale`
+con 1.384 schede a `partial` con 1.494 schede verificate oggi.
+L'API mostra 410 eventi nel campione Udine/20 km, contro 374 prima.
+Il catalogo resta `degraded` per altre fonti stale. Scheduler, risorse,
+retry e artefatti Web/Android sono invariati.
+[Esecuzione, dati e limiti](docs/operations/EVENTS_TURISMOFVG_BUDGET_20261202.md).
+
+**TurismoFVG, secondo collaudo QA del 2 dicembre 2026.** La prima
+prova aveva lasciato 170 dettagli pendenti; la seconda, con un budget
+più lungo solo per la ripresa mirata o condizionale, li ha chiusi
+tutti. La copia QA è `partial`, con 1.489 schede verificate e casi
+da rivedere esclusi; il catalogo pubblico è invariato e resta `degraded`.
+La [PR 82](https://github.com/meteofriul/meteofriul-app/pull/82)
+ha CI verde, ma la correzione non è ancora distribuita.
+[Modifica, prova e limiti](docs/operations/EVENTS_TURISMOFVG_BUDGET_20261202.md).
+
+**Eventi, continuità pubblica del 2 dicembre 2026.** La [PR 80](https://github.com/meteofriul/meteofriul-app/pull/80)
+è in `main` e la CI è verde. Il lettore `meteofriul-events-00026-qog`
+serve il 100% del traffico; i soli job Eventi ordinario e condizionale
+usano il digest verificato `sha256:ccd392e1…1d3b20`, con Scheduler e
+risorse invariati. L'API ha risposto HTTP 200 con 374 eventi nel campione
+Udine/20 km dopo una ripresa mirata fallita: TurismoFVG resta `stale` per
+timeout, ma il lettore serve il lotto verificato il 1° dicembre entro il
+limite di 48 ore. Il checkpoint non è avanzato durante il timeout;
+il recupero della fonte è ancora aperto. Non sono stati pubblicati nuovi
+artefatti Web/Android né una AAB. [Evidenza e scadenza del lotto](docs/operations/EVENTS_CONTINUITY_20261202.md).
+
+**Job, 2 dicembre 2026.** ICON nazionale ha recuperato automaticamente il
+ciclo odierno; CAMS aveva recuperato la corsa precedente. Eventi resta
+`degraded`: TurismoFVG, Barcolana e Magazzino delle Idee non hanno un lotto
+verificato visibile. La [PR 78](https://github.com/meteofriul/meteofriul-app/pull/78)
+e le CI di PR/`main` sono verdi; è stata aggiornata soltanto l'immagine del
+job di ripresa condizionale TurismoFVG. Il nuovo codice non è ancora stato
+esercitato dallo Scheduler e l'API Eventi non è stata recuperata. Nessuna
+nuova versione o pubblicazione Web/Android.
+[Diagnosi, esecuzioni e limiti](docs/operations/JOBS_INCIDENT_20261202.md).
+
 **Stato Web al 1° dicembre 2026:** `meteofriul.app` serve la Web 0.1.15,
 pubblicata dalla stessa sorgente frontend della AAB Android 300040 nel test
 interno. Home, Meteo, Eventi e Scopri si aprono sul dominio pubblico; durante

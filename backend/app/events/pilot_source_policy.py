@@ -1302,13 +1302,17 @@ def magazzino_batch_verified(batch, *, today, previous_batch=None):
     proof = batch.get('verification') or {}
     keys = ('records_scanned', 'api_pages', 'sitemap_entries', 'sitemap_unique',
             'year_archive_count', 'event_list_pages', 'event_list_urls',
-            'exhibition_urls', 'exhibition_dates_checked',
+            'exhibition_urls', 'exhibition_dates_checked', 'archive_fallback_count',
             'current_past', 'archived', 'active_count',
             'detail_count', 'review_count')
     if (proof.get('collection_mode') != 'complete-magazzino-api-sitemap-and-public-lists'
             or proof.get('source_complete') is not True
             or any(not isinstance(proof.get(key), int) or isinstance(proof[key], bool)
-                   or proof[key] < 0 for key in keys)):
+                   or proof[key] < 0 for key in keys)
+            or not isinstance(proof.get('year_archive_years'), list)
+            or not 1 <= len(proof['year_archive_years']) <= 2
+            or any(type(year) is not int for year in proof['year_archive_years'])
+            or proof['year_archive_years'] != sorted(set(proof['year_archive_years']))):
         return False
     events = batch.get('events')
     previous = (previous_batch or {}).get('events', [])
@@ -1339,6 +1343,7 @@ def magazzino_batch_verified(batch, *, today, previous_batch=None):
             and 1 <= proof['exhibition_urls'] <= proof['records_scanned']
             and proof['exhibition_dates_checked'] <= proof['active_count']
                 + proof['review_count']
+            and proof['archive_fallback_count'] <= proof['exhibition_dates_checked']
             and proof['records_scanned'] == proof['archived']
                 + proof['current_past'] + proof['active_count']
                 + proof['review_count']

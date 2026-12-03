@@ -10,6 +10,24 @@ from .pilot_regional_checkpoint import encode_control
 PILOT_PROJECT = os.environ.get("EVENTS_CLOUD_PROJECT", "meteofriul-pilot-20260906")
 RADII = tuple(range(5, 51, 5))
 MAX_SOURCE_AGE_SECONDS = 48 * 3600
+MAX_RETAINED_SOURCE_AGE_SECONDS = 72 * 3600
+RETAINABLE_REFRESH_ERRORS = frozenset({
+    'incomplete_source', 'timeout', 'network', 'network_timeout',
+    'network_connection',
+})
+RETAINABLE_EXCEPTIONS = frozenset({
+    'TimeoutError', 'ReadTimeout', 'ConnectTimeout', 'ConnectionError',
+})
+
+
+def can_serve_previous_batch(batch):
+    """Only a bounded read failure may borrow a recently verified snapshot."""
+    if batch.get('status') != 'stale':
+        return False
+    error = batch.get('last_attempt_error_type')
+    return (error in RETAINABLE_REFRESH_ERRORS
+            or (error == 'adapter_exception'
+                and batch.get('last_attempt_exception_type') in RETAINABLE_EXCEPTIONS))
 
 
 def failure_diagnostics(result, collected_at):
@@ -60,8 +78,8 @@ def merge_collection(project, previous, results, collected_at):
             if checkpoint:
                 sources[name]['control_checkpoint'] = checkpoint
         elif name in sources:
-            # A failed rolling run must not replace the verified evidence used
-            # to carry active, formerly listed pages into the next window.
+            # A failed rolling run must not replace the last verified batch or
+            # the evidence used to resume active pages in the next window.
             keep_verified_window_checkpoint = (
                 name == 'TurismoFVG'
                 and (result.get('verification') or {}).get('collection_mode')
@@ -115,7 +133,9 @@ def source_age_failure(batch, *, now):
         return 'source_timestamp_invalid'
     if age < 0:
         return 'source_timestamp_future'
-    if age > MAX_SOURCE_AGE_SECONDS:
+    limit = (MAX_RETAINED_SOURCE_AGE_SECONDS
+             if can_serve_previous_batch(batch) else MAX_SOURCE_AGE_SECONDS)
+    if age > limit:
         return 'source_expired'
     return None
 
@@ -132,12 +152,15 @@ def query_catalog(catalog, lat, lon, radius=20, *, now=None):
     selected, unknown = [], 0
     seen = set()
     for source_name, batch in catalog.get("sources", {}).items():
-        if batch.get('status') not in {'fresh', 'partial'}:
-            # Failed batches retain their last verified snapshot for diagnosis
-            # and a later source-only retry, but none of those events are live.
+        if batch.get('status') not in {'fresh', 'partial', 'stale'}:
+            continue
+        if batch.get('status') == 'stale' and not can_serve_previous_batch(batch):
             continue
         if source_age_failure(batch, now=now):
             continue
+        # A failed refresh does not invalidate the preceding verified batch.
+        # Keep its original timestamp and degraded status. A retainable read
+        # failure gets at most 72 hours; other batches retain the 48-hour gate.
         for event in batch.get("events", []):
             try:
                 end_only = (event.get('source') == 'TurismoFVG'

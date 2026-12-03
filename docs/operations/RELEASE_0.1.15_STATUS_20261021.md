@@ -1,4 +1,88 @@
-# Stato release 0.1.15 e lavoro salvato — aggiornamento sorgenti del 24 ottobre 2026
+# Stato release 0.1.15 e lavoro salvato — aggiornato al 3 dicembre 2026
+
+**Android 300040, verifica sul telefono del 3 dicembre 2026.** ADB conferma
+la versione 300040 sul Galaxy A52/Android 14. Home, Previsioni (anche valori
+tra −1 e 1 °C), Bollettino, Tempo reale, Eventi e Scopri sono visibili;
+Previsioni resta visibile dopo il ritorno nell'app. Il proprietario ha
+verificato la persistenza del raggio a 5 km. La 300040 è nel test interno;
+in produzione resta 300038, con bozza 300040 non inviata. Android 15/16,
+matrice completa e integrazione della sorgente in `main` restano aperti.
+[Prove e limiti](ANDROID_0.1.15_300040_PHONE_CHECK_20261203.md).
+
+**Eventi, Magazzino delle Idee recuperata il 3 dicembre 2026.** PR 88
+e CI di `main` verdi; i due job Eventi usano il digest QA collaudato.
+Una sola ripresa mirata ha pubblicato la mostra verificata, ora `fresh`
+e visibile una volta nell'API Trieste/20 km. Gli altri lotti sono
+identici; il catalogo resta `degraded` per altre fonti. Scheduler,
+AAB e artefatti Web/Android invariati.
+[Rapporto](EVENTS_MAGAZZINO_DATE_RANGE_20261203.md).
+
+**Eventi, Magazzino delle Idee: QA del 3 dicembre 2026.** La PR 88 ha
+CI verde e il job QA isolato è riuscito: una mostra verificata, zero
+revisioni, altre fonti identiche. Il catalogo pubblico e i due job
+Eventi restano invariati; Magazzino è ancora `stale` nell'API.
+Nessuna AAB, installazione o pubblicazione Web/Android.
+[Rapporto](EVENTS_MAGAZZINO_DATE_RANGE_20261203.md).
+
+**Eventi, verifica del 3 dicembre 2026.** Il job ordinario e il
+condizionale sono riusciti con il digest backend della PR 85. L'archivio
+giornaliero del catalogo precedente è stato creato e verificato con
+decompressione e SHA-256. TurismoFVG è `partial` con 1.523 schede;
+Magazzino delle Idee resta `stale` con zero schede. L'API Udine/20 km
+mostra 421 eventi ma resta `degraded`. L'allarme mattutino non era un
+fallimento del job; il suo testo sovrastima l'invisibilità delle schede.
+Nessuna AAB, installazione o pubblicazione Web/Android.
+[Rapporto](EVENTS_FIRST_RUN_AUDIT_20261203.md).
+
+Le note successive conservano le verifiche precedenti.
+
+**Eventi, backend pubblico del 2 dicembre 2026.** La PR 85 è in `main`
+con CI PR/`main` verdi. Il lettore `meteofriul-events-00028-xad` serve il
+100% e i due job Eventi usano il digest `sha256:8cbcc402…107c17`.
+Il campione API Udine/20 km resta a 410 eventi e `degraded`; il primo
+archivio giornaliero live è atteso dopo il job ordinario del 3 dicembre.
+Nessuna AAB, installazione o pubblicazione Web/Android: la cache a 72 ore
+è nel sorgente, non negli artefatti distribuiti. La prova nel browser del
+telefono è passata; non costituisce una prova dell'app Android nativa.
+[Readback e limiti](EVENTS_RETENTION_72H_20261202.md).
+
+**Eventi, recupero pubblico del 2 dicembre 2026.** PR 82 e CI di
+`main` verdi; i due job Eventi usano il digest collaudato
+`sha256:69bc2e86…112986`. La ripresa mirata pubblica è riuscita:
+TurismoFVG è `partial`, aggiornato oggi, con 1.494 schede verificate
+e zero dettagli pendenti. Udine/20 km mostra 410 eventi, da 374;
+il catalogo resta `degraded` per altre fonti stale. Scheduler, risorse,
+retry, AAB e artefatti Web/Android invariati.
+[Readback e limiti](EVENTS_TURISMOFVG_BUDGET_20261202.md).
+
+**TurismoFVG, QA e seguito del 2 dicembre 2026.** La prima revisione
+aveva lasciato 170 dettagli pendenti nella copia QA. La seconda,
+con budget più lungo solo per riprese TurismoFVG, li ha chiusi tutti:
+la copia QA è `partial` con 1.489 schede verificate. La PR 82 ha
+CI verde; la correzione non è ancora distribuita al pubblico.
+Stato Eventi pubblico, AAB e artefatti Web/Android restano quelli
+descritti sotto.
+[Prova e limiti](EVENTS_TURISMOFVG_BUDGET_20261202.md).
+
+**Eventi, distribuzione del 2 dicembre 2026.** La PR 80 è in `main` con
+CI verde. Il lettore `meteofriul-events-00026-qog` serve il 100% del
+traffico e i due job Eventi usano il digest `sha256:ccd392e1…1d3b20`;
+Scheduler, risorse e retry sono invariati. L'API pubblica risponde
+HTTP 200 e serve il lotto TurismoFVG verificato il 1° dicembre finché
+rientra nelle 48 ore, ma resta `degraded`. La singola ripresa mirata
+`meteofriul-events-refresh-mrttl` è fallita per timeout: nessun nuovo
+checkpoint, fonte ancora `stale`. Il problema di acquisizione non è
+risolto. Nessuna nuova versione, AAB, upload Play o pubblicazione
+Web/Android. [Readback e limiti](EVENTS_CONTINUITY_20261202.md).
+
+**Job backend, 2 dicembre 2026.** La PR 78 e le CI di PR/`main` sono verdi.
+Aggiornata soltanto l'immagine del job di ripresa condizionale Eventi:
+digest `sha256:37360dfb…8caa9fb`, generazione 2; job ordinario e Scheduler
+invariati. ICON nazionale si è recuperato automaticamente, CAMS aveva
+recuperato la corsa precedente. L'API Eventi resta `degraded`; il nuovo
+job non ha ancora eseguito una corsa pianificata. Nessuna nuova versione,
+AAB, upload Play o pubblicazione Web/Android.
+[Evidenze](JOBS_INCIDENT_20261202.md).
 
 **Web, 1° dicembre 2026 — pubblicata.** `meteofriul.app` serve 0.1.15 dal
 deploy Cloudflare Pages `d1e82885-5631-4585-b059-95ac1911423b`, con albero
