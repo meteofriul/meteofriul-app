@@ -1,5 +1,15 @@
 # Meteo Friûl
 
+**Eventi, Magazzino delle Idee recuperata il 3 dicembre 2026.** La
+[PR 88](https://github.com/meteofriul/meteofriul-app/pull/88) e la CI di
+`main` sono verdi. Dopo il QA isolato, i due job Eventi usano il digest
+verificato; una sola ripresa mirata ha pubblicato la mostra
+*Stefano Graziani. Deriva dei continenti*. Il lotto è `fresh` e l'API
+mostra la scheda una volta entro 20 km da Trieste. Gli altri lotti sono
+rimasti identici; il catalogo resta `degraded` per altre fonti.
+Scheduler e artefatti Web/Android invariati; nessuna AAB.
+[Esecuzione, dati e limiti](docs/operations/EVENTS_MAGAZZINO_DATE_RANGE_20261203.md).
+
 **Eventi, Magazzino delle Idee: QA del 3 dicembre 2026.** La
 [PR 88](https://github.com/meteofriul/meteofriul-app/pull/88) ha CI verde;
 un unico job temporaneo ha recuperato nella copia QA la mostra
