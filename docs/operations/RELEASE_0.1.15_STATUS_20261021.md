@@ -1,5 +1,17 @@
 # Stato release 0.1.15 e lavoro salvato — aggiornamento sorgenti del 24 ottobre 2026
 
+**Preparazione della prossima build interna, 3 dicembre 2026.** Il ramo
+`codex/android-0.1.15-next-test-candidate-20261203` parte dal `main` corrente
+e unisce continuità Eventi già in `main`, raggio e ordinamento per vicinanza,
+correzioni IT/FUR, protezione Meteo e il fix della cronologia del selettore
+del raggio. Test mirati, contratti R8 e pilota locale sono passati; il controllo
+live del pilota e il preflight Android nativo restano bloccati rispettivamente
+dalla guardia del reader meteo e dalla configurazione privata Carto assente nel
+nuovo worktree. Il codice versione non è stato incrementato; nessun AAB/APK,
+upload Play o deploy Web. Test frontend completo (5.129 PASS), lint e build
+sono verdi; CI e matrice Android restano da chiudere.
+[Evidenze e limiti](ANDROID_NEXT_TEST_CANDIDATE_20261203.md).
+
 **Eventi, Magazzino delle Idee recuperata il 3 dicembre 2026.** PR 88
 e CI di `main` verdi; i due job Eventi usano il digest QA collaudato.
 Una sola ripresa mirata ha pubblicato la mostra verificata, ora `fresh`

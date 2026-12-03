@@ -1,5 +1,17 @@
 # Allineamento della Web App con Android
 
+**Revisione di parità della prossima candidata, 3 dicembre 2026.** Il ramo
+`codex/android-0.1.15-next-test-candidate-20261203` integra continuità Eventi
+dal `main`, raggio e ordine per vicinanza, correzioni IT/FUR e fix Meteo.
+Il pilota Web locale ha mostrato Home, Meteo ed Eventi e ha confermato il fix
+del selettore del raggio nelle Impostazioni, con orologio/snapshot offline:
+questa non è una pubblicazione Web né una prova dei dati live. Nessun artefatto
+Android o Web di questa sorgente esiste ancora, quindi non sono disponibili
+hash, endpoint di distribuzione o una parità runtime da attestare. La Web
+pubblica e il test interno Play restano invariati; Safari/iPhone e il telefono
+Android sulla candidata sono NON VERIFICATI.
+[Stato e gate](ANDROID_NEXT_TEST_CANDIDATE_20261203.md).
+
 **Eventi, Magazzino delle Idee: dati pubblici del 3 dicembre 2026.**
 Dopo PR 88, CI di `main` e QA verdi, i due job backend usano il digest
 verificato; una ripresa mirata ha aggiunto una mostra al catalogo

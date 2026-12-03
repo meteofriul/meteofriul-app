@@ -152,6 +152,16 @@ dalla stessa sorgente non pubblicata; il suo runtime su telefono non è
 attestato. ICON nazionale, CAMS aria/pollini e due fonti Eventi hanno dati
 da recuperare. [Stato verificato e limiti](docs/operations/APP_ALIGNMENT_STATUS_20261125.md).
 
+**Prossima candidata Android, 3 dicembre 2026.** In un ramo `codex/` separato
+da Mercati sono stati integrati raggio Eventi 5–50 km, ordine per vicinanza,
+correzioni IT/FUR e la protezione della vista Meteo per temperature inferiori
+a un grado; la continuità Eventi è già in `main`. Un controllo nel pilota ha
+scoperto e corretto la chiusura involontaria delle Impostazioni dopo la scelta
+del raggio. Test frontend completo, lint e build passano. Non sono stati
+prodotti AAB/APK né pubblicate la Web o l'app: compilazione nativa, CI e
+prove Android restano aperte.
+[Candidata, controlli e gate](docs/operations/ANDROID_NEXT_TEST_CANDIDATE_20261203.md).
+
 **CAMS e ICON, 25 novembre 2026, ore 17:31 UTC.** Una ripresa CAMS della
 stessa richiesta ADS è terminata in attesa della fonte, senza nuova POST:
 aria/pollini pubblicati ancora al ciclo del 23 novembre. ICON nazionale
