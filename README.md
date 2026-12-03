@@ -1,5 +1,13 @@
 # Meteo Friûl
 
+**Android, prova della 300040 sul telefono il 3 dicembre 2026.** ADB ha
+confermato la versione Play 300040 su Galaxy A52/Android 14. Home, le tre
+viste Meteo, Eventi e Scopri sono visibili; anche −0,7 °C e +0,5 °C sono
+formattati senza schermata vuota. Il raggio Eventi a 5 km resta salvato
+secondo la prova del proprietario. La produzione Play è ancora 300038 e la
+bozza 300040 non è stata inviata. Android 15/16 e la matrice completa restano
+aperti. [Esito e limiti](docs/operations/ANDROID_0.1.15_300040_PHONE_CHECK_20261203.md).
+
 **Eventi, Magazzino delle Idee recuperata il 3 dicembre 2026.** La
 [PR 88](https://github.com/meteofriul/meteofriul-app/pull/88) e la CI di
 `main` sono verdi. Dopo il QA isolato, i due job Eventi usano il digest
@@ -92,6 +100,72 @@ job di ripresa condizionale TurismoFVG. Il nuovo codice non è ancora stato
 esercitato dallo Scheduler e l'API Eventi non è stata recuperata. Nessuna
 nuova versione o pubblicazione Web/Android.
 [Diagnosi, esecuzioni e limiti](docs/operations/JOBS_INCIDENT_20261202.md).
+
+**Stato Web al 1° dicembre 2026:** `meteofriul.app` serve la Web 0.1.15,
+pubblicata dalla stessa sorgente frontend della AAB Android 300040 nel test
+interno. Home, Meteo, Eventi e Scopri si aprono sul dominio pubblico; durante
+la selezione dei chilometri nel browser il pannello è rimasto aperto. Safari
+su iPhone reale e la riproduzione del gesto sul telefono Android restano da
+verificare. [Deploy, prove e limiti](docs/operations/WEB_0.1.15_300040_DEPLOYMENT_20261201.md).
+
+Le voci datate sotto documentano anche stati precedenti al deploy Web.
+
+**Web 0.1.15 allineata alla sorgente Android 300040: candidata preparata il 1° dicembre 2026.**
+La build `BuildOnly` contiene lo stesso albero frontend dell'AAB 300040;
+506 file e relativi SHA-256 sono archiviati localmente. La verifica statica e
+l'apertura delle quattro schede nel browser interno passano; i servizi live
+ICON, Eventi e Community ammettono l'origine pubblica. **La Web non è stata
+pubblicata**: il profilo Cloudflare `meteofriul` richiede una nuova
+autenticazione e Safari/iPhone reale non è stato verificato. Il 1° dicembre
+il proprietario ha confermato che Meteo, Home, Eventi e Scopri tornano
+visibili sul telefono dopo la 300040.
+[Preparazione Web e limiti](docs/operations/WEB_0.1.15_300040_PREPARATION_20261201.md).
+
+**Correzione Meteo, 0.1.15/300040 nel test interno dal 30 novembre 2026.**
+Il builder Play ha archiviato la AAB dal commit `855404be` (SHA-256
+`5860c84e352ab82e7a4b8acc13a795bee50f6f5357b011a09f110485150421c1`).
+Include la correzione del `RangeError` che svuotava Meteo nella 300039.
+La [CI della candidata](https://github.com/meteofriul/meteofriul-app/actions/runs/46519081050)
+è verde e [Play la mostra disponibile ai tester interni](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4700755128382710882/releases/23/details)
+dalle 22:51. Il 1° dicembre il proprietario ha riferito che Meteo mostra di
+nuovo la UI e che Home, Eventi e Scopri si aprono come prima. È una verifica
+visiva dei percorsi indicati; la versione installata non è stata letta via ADB
+e la matrice runtime completa resta aperta.
+La produzione e la Web pubblica sono invariate.
+[Evidenze e limiti](docs/operations/ANDROID_0.1.15_300040_PREPARATION_20261130.md).
+
+**Candidata Play interna 0.1.15/300039: collaudo Meteo FALLITO il 30 novembre 2026.**
+Il ramo `codex/android-0.1.15-300039-events` parte dal `main` `ca9f4bdf` e
+include il raggio Eventi da 5 a 50 km e l'ordinamento delle liste per distanza.
+Mercati è escluso. La 300038 resta
+[in produzione](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4697360122570839691/releases/4/details)
+dal 27 ottobre; la 300039 è limitata al test interno. La AAB è stata generata
+dal commit `75849c12` e archiviata con SHA-256
+`1a2a3cebfeca2ba172d4be19e262b8744db2be0ebbc84d95ffa5d82befaa7d5f`;
+la riserva e il manifesto restano immutabili come evidenza della build. La CI
+del ramo è verde e [Play la mostra disponibile per i tester interni](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4700755128382710882/releases/22/details)
+dal 30 novembre alle 20:03. Sul telefono la scheda Meteo svuota l'interfaccia:
+una temperatura fra 0 e 1 °C causa un `RangeError` nel formato del riepilogo.
+La [correzione sorgente](https://github.com/meteofriul/meteofriul-app/actions/runs/46514826093)
+ha CI verde nel ramo, ma non è nell'AAB 300039 già caricata; questa
+non va promossa. Servono un nuovo artefatto autorizzato e il collaudo runtime.
+Web e promozione restano separati.
+[Preparazione e limiti](docs/operations/ANDROID_0.1.15_300039_PREPARATION_20261130.md).
+
+**Raggio di ricerca Eventi, candidato isolato del 30 novembre 2026.** Sul ramo
+`codex/events-radius-android-candidate-20261130`, nato dal `main` verificato,
+la scelta persistente da 5 a 50 km è nelle Impostazioni e si applica a Eventi
+e all'anteprima Home. La cache è separata per raggio e il reset elimina anche
+le vecchie chiavi; Mercati resta escluso e il suo ramo non è stato modificato.
+Le liste Eventi Oggi, Weekend e Prossimi mostrano prima le schede con distanza
+minore; le distanze sconosciute seguono quelle note e a parità resta l'ordine
+di rilevanza. La selezione editoriale Home mantiene i propri criteri. Test
+mirati, lint e compilazione Vite di anteprima superati; la suite frontend
+completa è verde: 5.116 test superati e 13 saltati.
+Questo ramo funzionale non contiene il codice versione Android. I suoi due
+commit sono stati ripresi nel ramo release 300039 descritto sopra; qualifica
+sul telefono e pubblicazione Web restano aperte.
+[Stato della candidata](docs/operations/RELEASE_0.1.15_STATUS_20261021.md).
 
 **Eventi, TurismoFVG recuperata il 27 novembre 2026 alle 08:34 UTC.** La
 [PR 69](https://github.com/meteofriul/meteofriul-app/pull/69) e la CI di
@@ -306,17 +380,17 @@ Meteo Friûl è un'app indipendente dedicata al Friuli-Venezia Giulia. Riunisce
 meteo locale, bollettino regionale, allerte ufficiali, radar, webcam, eventi e
 contenuti culturali; l'interfaccia è disponibile in italiano e friulano.
 
-> Ultima lettura Web del 23 ottobre 2026: `meteofriul.app` serve la
+> Lettura Web del 23 ottobre 2026: `meteofriul.app` serviva la
 > pubblicazione del 21 ottobre, versione `0.1.14`, sorgente `1b0287c1`.
 > La candidata **0.1.15** con le successive correzioni di main, inclusi aria e pollini e Tempo reale, è ora
-> archiviata dalla stessa base della AAB 300036; non è pubblicata. Le quattro
+> archiviata dalla stessa base della AAB 300036; allora non era pubblicata. Le quattro
 > correzioni successive sono nel ramo release e richiedono nuovi pacchetti.
 >
 > La Web App deve seguire la release Android: è anche il canale per chi usa
 > iPhone dal browser. Il [percorso di allineamento Web/Android](docs/operations/WEB_ANDROID_RELEASE_PARITY.md)
 > richiede sorgenti e funzionalità coerenti, oltre alla verifica Safari/iPhone.
 
-**Ultima AAB generata:** **0.1.15 / 300036**, sorgente `9d5ff2f4`, include main `2d8b0c32` e il fix Tempo reale. Firmata e verificata, CI verde; candidata Web dalla stessa sorgente. **Disponibile nel test interno dal 23 ottobre alle 13:37**, con la lista di due account confermata dal proprietario. Sponsor disattivati. La 300036 è stata verificata sul Galaxy A52 Android 14 dopo aggiornamento Play: Tempo reale visibile anche dopo avvio a freddo, Posizione conservata, aria/pollini IT/FUR e percorsi di navigazione osservati PASS. La matrice Android 15/16 e i casi non esercitati restano aperti. [Prova sul dispositivo](docs/operations/ANDROID_0.1.15_300036_DEVICE_CHECK_20261023.md). [Caricamento e limiti](docs/operations/ANDROID_0.1.15_300036_UPLOAD_20261023.md).
+**AAB storica del 23 ottobre:** **0.1.15 / 300036**, sorgente `9d5ff2f4`, include main `2d8b0c32` e il fix Tempo reale. Firmata e verificata, CI verde; candidata Web dalla stessa sorgente. **Disponibile nel test interno dal 23 ottobre alle 13:37**, con la lista di due account confermata dal proprietario. Sponsor disattivati. La 300036 è stata verificata sul Galaxy A52 Android 14 dopo aggiornamento Play: Tempo reale visibile anche dopo avvio a freddo, Posizione conservata, aria/pollini IT/FUR e percorsi di navigazione osservati PASS. La matrice Android 15/16 e i casi non esercitati restano aperti. [Prova sul dispositivo](docs/operations/ANDROID_0.1.15_300036_DEVICE_CHECK_20261023.md). [Caricamento e limiti](docs/operations/ANDROID_0.1.15_300036_UPLOAD_20261023.md).
 
 **Rilievo storico della 300035: Tempo reale mostrava una schermata vuota.
 Difetto riprodotto dopo la segnalazione del proprietario; promozione allora
@@ -390,14 +464,14 @@ e non sostituisce la sua verifica. Evidenze e limiti nel [verbale sul telefono](
 [Apri l'app web](https://meteofriul.app) ·
 [Sostieni il progetto](https://ko-fi.com/meteofriul)
 
-## Canali — sorgenti aggiornate il 24 ottobre; ultima lettura Web e Play il 23 ottobre 2026
+## Canali — Web verificata il 1° dicembre; Play letto il 30 novembre 2026
 
 | Canale | Stato |
 | --- | --- |
-| Web | `0.1.14` pubblicata il 21 ottobre; archivio `0.1.15` da `9d5ff2f4` non distribuito. Quattro correzioni successive verificate anche su Brave/Galaxy IT/FUR, tracciate nella PR 19; nuovi pacchetti ancora da confezionare. Safari/iPhone non verificato |
+| Web | `0.1.15` pubblicata il 1° dicembre dal deploy Pages `d1e82885` con la sorgente frontend della AAB 300040. Browser interno verificato; Safari/iPhone reale ancora aperto. [Ricevuta](docs/operations/WEB_0.1.15_300040_DEPLOYMENT_20261201.md) |
 | API | FastAPI su Cloud Run, chiamata direttamente via HTTPS da Web e Android |
-| Android | `0.1.15` (`300036`) disponibile nel test interno con fix Tempo reale; verifica sul Galaxy Android 14 dei percorsi osservati PASS, incluso Tempo reale dopo avvio a freddo. La qualifica completa resta distinta. Limiti GPS/Android 15–16/grandi schermi espliciti nel verbale. [Esito e limiti](docs/operations/RELEASE_0.1.15_STATUS_20261021.md) |
-| Google Play | Produzione `0.1.14` (`300031`) nella lettura del 23 ottobre; `0.1.15` (`300036`) solo nel test interno, una lista con due account confermata dal proprietario. Sponsor disattivati |
+| Android | `0.1.15` (`300040`) nel test interno; il proprietario conferma le quattro schede visibili. Matrice completa e gesto del raggio sul telefono ancora aperti. [Esito e limiti](docs/operations/RELEASE_0.1.15_STATUS_20261021.md) |
+| Google Play | Produzione `0.1.15` (`300038`) nella lettura del 30 novembre; `300040` disponibile solo nel test interno. Nessuna promozione effettuata con il deploy Web |
 | Landing `meteofriul.it` | Gestita e distribuita da un progetto separato |
 | Push | Generazione `play-beta-v1`, App Check in enforce, Android/Web abilitati e lotti Firestore/FCM da 200 elementi |
 | Sintesi mattutina | Una notifica quotidiana alle 07:30 `Europe/Rome`, con apertura diretta del Bollettino |

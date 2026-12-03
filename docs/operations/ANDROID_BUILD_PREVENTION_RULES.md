@@ -80,8 +80,10 @@ Per l'attuale immagine API `5522b4cf…`, usare insieme il commit originale
 Non sostituirli con l'identità riscritta `599aea2f` dell'attestazione precedente:
 la prova TTL storica appartiene alla genealogia originale. Se immagine o tag
 cambiano, rivalidare il legame invece di riutilizzare questi parametri.
-Il set push TTL corrente include gli avvisi del 21 ottobre:
-`release-history/firestore-ttl/runtime-writer-sets/play-services-notices-20261023.json`.
+Il set push TTL corrente include i job mattutino e serale distribuiti a
+novembre, oltre agli avvisi del 21 ottobre:
+`release-history/firestore-ttl/runtime-writer-sets/play-services-20261130.json`.
+Il set precedente resta immutabile come evidenza storica.
 
 ## 4. Versioni: distinguere nome, codice e tentativo
 

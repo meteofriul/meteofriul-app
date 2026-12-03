@@ -113,6 +113,7 @@ import {
   loadAndCommitEventsRouteData,
   readEventsRouteInitialState,
 } from "./appRouteRuntime";
+import { normalizeEventsRadius } from "./eventsRadiusPreference";
 
 const AlmanacPageView = lazy(() => (
   import("../features/almanac/AlmanacView").then((module) => ({ default: module.AlmanacView }))
@@ -275,6 +276,7 @@ function withoutUnavailableWeather(initialState, location, eventsLocation, avail
 function HomeRouteView({
   runtimeRefreshForce = true,
   activeLocation,
+  eventsRadius = DEFAULT_EVENTS_RADIUS_KM,
   editorialContext,
   copy,
   deviceNow,
@@ -290,7 +292,10 @@ function HomeRouteView({
 }) {
   const location = activeLocation || DEFAULT_APP_LOCATION;
   const editorialLocation = editorialContext?.focusLocation || DEFAULT_APP_LOCATION;
-  const eventsLocation = location;
+  const eventsLocation = useMemo(() => ({
+    ...location,
+    eventsRadius: normalizeEventsRadius(eventsRadius) ?? DEFAULT_EVENTS_RADIUS_KM,
+  }), [location, eventsRadius]);
   const weatherMatchesEditorialLocation = getLocationCacheKey(location)
     === getLocationCacheKey(editorialLocation);
   const forecastAvailability = productScope?.sources?.forecast?.status || "enabled";
@@ -979,18 +984,17 @@ function BulletinRouteView({
 
 function EventsRouteView({
   activeLocation,
+  eventsRadius = DEFAULT_EVENTS_RADIUS_KM,
   language,
   onEventsNavigationState,
   onRuntimeRefreshSettled,
   runtimeRefreshToken = 0,
 }) {
   const activeEventsLocation = activeLocation || DEFAULT_APP_LOCATION;
-  const location = useMemo(() => isDefinitiveAppExperience()
-    ? {
-      ...activeEventsLocation,
-      eventsRadius: DEFAULT_EVENTS_RADIUS_KM,
-    }
-    : activeEventsLocation, [activeEventsLocation]);
+  const location = useMemo(() => ({
+    ...activeEventsLocation,
+    eventsRadius: normalizeEventsRadius(eventsRadius) ?? DEFAULT_EVENTS_RADIUS_KM,
+  }), [activeEventsLocation, eventsRadius]);
   const [dataState, setDataState] = useState(() => (
     readEventsRouteInitialState(location)
   ));
@@ -1065,7 +1069,7 @@ function EventsRouteView({
     <EventsView
       language={language}
       model={model}
-      radius={DEFAULT_EVENTS_RADIUS_KM}
+      radius={location.eventsRadius}
       onRadiusChange={undefined}
       onChangeLocation={undefined}
       showCardSource={!isDefinitiveAppExperience()}
@@ -1644,6 +1648,8 @@ export function AppRoutes({
   runtimeRefreshForce = true,
   activeTab,
   activeLocation = DEFAULT_APP_LOCATION,
+  eventsRadius = DEFAULT_EVENTS_RADIUS_KM,
+  onEventsRadiusChange,
   appVersion,
   autoLocationEnabled = false,
   backgroundLocationRuntime,
@@ -1801,9 +1807,11 @@ export function AppRoutes({
     : activeLocation;
   const routeView = (
     <View
-      key={activeTab === "live" && isLocalCommunityPilot() ? `${routeKey}:${getLocationCacheKey(activeLocation)}` : routeKey}
+      key={activeTab === "events" || activeTab === "home" ? `${routeKey}:radius-${eventsRadius}` : activeTab === "live" && isLocalCommunityPilot() ? `${routeKey}:${getLocationCacheKey(activeLocation)}` : routeKey}
       copy={copy}
       activeLocation={viewLocation}
+      eventsRadius={eventsRadius}
+      onEventsRadiusChange={onEventsRadiusChange}
       municipalityLocation={activeLocation || null}
       appVersion={appVersion}
       autoLocationEnabled={autoLocationEnabled}

@@ -183,9 +183,10 @@ function zonedHour(value) {
 function formatMetric(value, unit, maximumFractionDigits = 0) {
   const numeric = readWeatherNumber(value);
   if (numeric === null) return null;
+  const minimumFractionDigits = Math.abs(numeric) > 0 && Math.abs(numeric) < 1 ? 1 : 0;
   return `${new Intl.NumberFormat("it-IT", {
-    maximumFractionDigits,
-    minimumFractionDigits: numeric > 0 && numeric < 1 ? 1 : 0,
+    maximumFractionDigits: Math.max(maximumFractionDigits, minimumFractionDigits),
+    minimumFractionDigits,
   }).format(numeric)}${unit}`;
 }
 

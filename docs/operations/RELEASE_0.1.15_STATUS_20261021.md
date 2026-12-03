@@ -1,4 +1,13 @@
-# Stato release 0.1.15 e lavoro salvato — aggiornamento sorgenti del 24 ottobre 2026
+# Stato release 0.1.15 e lavoro salvato — aggiornato al 3 dicembre 2026
+
+**Android 300040, verifica sul telefono del 3 dicembre 2026.** ADB conferma
+la versione 300040 sul Galaxy A52/Android 14. Home, Previsioni (anche valori
+tra −1 e 1 °C), Bollettino, Tempo reale, Eventi e Scopri sono visibili;
+Previsioni resta visibile dopo il ritorno nell'app. Il proprietario ha
+verificato la persistenza del raggio a 5 km. La 300040 è nel test interno;
+in produzione resta 300038, con bozza 300040 non inviata. Android 15/16,
+matrice completa e integrazione della sorgente in `main` restano aperti.
+[Prove e limiti](ANDROID_0.1.15_300040_PHONE_CHECK_20261203.md).
 
 **Eventi, Magazzino delle Idee recuperata il 3 dicembre 2026.** PR 88
 e CI di `main` verdi; i due job Eventi usano il digest QA collaudato.
@@ -74,6 +83,93 @@ recuperato la corsa precedente. L'API Eventi resta `degraded`; il nuovo
 job non ha ancora eseguito una corsa pianificata. Nessuna nuova versione,
 AAB, upload Play o pubblicazione Web/Android.
 [Evidenze](JOBS_INCIDENT_20261202.md).
+
+**Web, 1° dicembre 2026 — pubblicata.** `meteofriul.app` serve 0.1.15 dal
+deploy Cloudflare Pages `d1e82885-5631-4585-b059-95ac1911423b`, con albero
+frontend identico alla AAB Android 300040 del test interno. Le quattro schede
+e le viste Meteo sono state aperte sul dominio pubblico; il raggio Eventi è
+rimasto aperto durante la selezione nel browser. Il test tattile Android e
+Safari/iPhone reale restano aperti. Radar temporaneamente non disponibile
+durante la prova. Nessuna promozione Play. [Identità, verifiche e limiti](WEB_0.1.15_300040_DEPLOYMENT_20261201.md).
+
+Le voci storiche sotto conservano la data della rispettiva osservazione;
+quelle che descrivono la Web non ancora pubblicata precedono il deploy.
+
+**Verifica sul telefono del 1° dicembre 2026.** Dopo la disponibilità della
+300040 nel test interno, il proprietario conferma che Meteo mostra di nuovo
+l'interfaccia e che Home, Eventi e Scopri si aprono come prima. Il difetto
+visibile della 300039 non si ripresenta nei percorsi riferiti. Non abbiamo
+letto il codice versione installato via ADB né completato la matrice Android;
+la conferma non equivale a promozione in produzione. La candidata Web è pronta
+ma ancora non pubblicata. [Verbale Android](ANDROID_0.1.15_300040_PREPARATION_20261130.md)
+e [stato Web](WEB_0.1.15_300040_PREPARATION_20261201.md).
+
+**Aggiornamento Web del 1° dicembre 2026.** Preparato e archiviato in locale
+un candidato Web `BuildOnly` da `bb80a93d`, con albero `frontend/` identico
+alla sorgente AAB 300040 (`855404be`). Binding API, Carto, service worker e
+manifest dei 506 file passano. La Web pubblica mantiene l'asset precedente
+`main-D-Nry2Xb.js`; non è stato eseguito alcun deploy. Prima della
+pubblicazione servono la riautenticazione del profilo Wrangler `meteofriul`,
+la verifica dell'account Cloudflare e l'autorizzazione specifica al deploy.
+Safari/iPhone reale resta
+non verificato. [Rapporto Web](WEB_0.1.15_300040_PREPARATION_20261201.md).
+
+**Aggiornamento del 30 novembre 2026, correzione 300040.** Il codice Android
+è avanzato a 300040 sul medesimo ramo release; `versionName` resta 0.1.15.
+Preflight Android, provenienza API, TTL e controlli di versione sono passati.
+Il builder protetto ha archiviato AAB firmata, mapping, riserva e manifesto
+`built-not-uploaded` dal commit `855404be`, SHA-256 AAB
+`5860c84e352ab82e7a4b8acc13a795bee50f6f5357b011a09f110485150421c1`.
+La [CI della nuova candidata](https://github.com/meteofriul/meteofriul-app/actions/runs/46519081050)
+è verde. La [Console Play](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4700755128382710882/releases/23/details)
+mostra la 300040 **disponibile per i tester interni** dal 30 novembre alle
+22:51, con mapping ReTrace; la 300039 è disattivata nel canale. L'accettazione
+è nel ledger append-only. La verifica visiva sul telefono è riportata
+nell'aggiornamento del 1° dicembre qui sopra. Nessuna promozione o Web deploy.
+[Verbale 300040](ANDROID_0.1.15_300040_PREPARATION_20261130.md).
+
+**Aggiornamento del 30 novembre 2026, candidata 300039 nel test interno.**
+La [Console Play](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/releases/overview)
+mostrava 300038 come codice massimo prima di questo caricamento: è nel test
+interno dal 26 ottobre e in **produzione dal 27 ottobre**. Le precedenti fotografie che la
+indicavano solo nel test interno erano incomplete. Il nuovo ramo
+`codex/android-0.1.15-300039-events`, da `main` `ca9f4bdf`, contiene il raggio
+Eventi e l'ordinamento per distanza, senza Mercati. I record Play 300037/300038
+sono stati riportati senza modifica nel ledger append-only; il controllo di
+300039 passa. `versionName` resta 0.1.15 e il `versionCode` nel ramo è 300039.
+Build preliminare, API tagged, firma, Firebase, lint e 5.116 test passano;
+la [CI della PR](https://github.com/meteofriul/meteofriul-app/actions/runs/46474950997)
+è verde. Dal commit `75849c12` il builder protetto ha creato riserva, AAB e
+manifesto `built-not-uploaded`; SHA-256 AAB
+`1a2a3cebfeca2ba172d4be19e262b8744db2be0ebbc84d95ffa5d82befaa7d5f`.
+La [Console Play](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4700755128382710882/releases/22/details)
+la mostra **disponibile per i tester interni** dal 30 novembre alle 20:03;
+l'accettazione è nel ledger append-only. **Il collaudo sul telefono è FALLITO:**
+Meteo svuota la UI con una temperatura fra 0 e 1 °C. La correzione del formato
+numerico è nel ramo con [CI verde](https://github.com/meteofriul/meteofriul-app/actions/runs/46514826093),
+ma non nell'AAB 300039 immutabile. Occorrono un nuovo
+artefatto autorizzato e il collaudo prima di qualsiasi promozione. La
+pubblicazione Web resta aperta; la produzione non è stata toccata.
+[Build e accettazione](ANDROID_0.1.15_300039_PREPARATION_20261130.md).
+
+**Raggio Eventi, proposta separata del 30 novembre 2026.** Il ramo
+`codex/events-radius-android-candidate-20261130` parte da `origin/main`
+`ca9f4bdf`, senza importare le schede o le rotte Mercati. La scelta di 5–50 km
+in passi di 5, con default 20 km e conferma esplicita, è nelle Impostazioni e
+alimenta le richieste Eventi e l'anteprima Home. Cache e contatori di
+navigazione distinguono i raggi; il reset comprende le chiavi precedenti e
+conserva la preferenza. Le liste Eventi Oggi, Weekend e Prossimi sono ordinate
+per distanza numerica crescente dopo la deduplica; i valori sconosciuti sono
+in fondo e le parità conservano la rilevanza. I gruppi con più date usano la
+prima occorrenza visibile senza perdere le altre. Home conserva la propria
+selezione editoriale. Dopo l'aggiunta dell'ordinamento la suite frontend
+completa è verde: 5.116 test superati, 13 saltati; lint e build Vite di
+anteprima superati. I controlli
+locali hanno usato Node 24/npm 11, invece di 22.17.1/10.9.2 prescritti.
+Il ramo funzionale non è integrato in `main`: i suoi due commit sono stati
+ripresi nel ramo release 300039, ora nel test interno Play. La 300038 in
+produzione resta immutata. Prova sul telefono e pubblicazione Web restano
+passaggi separati.
 
 **Eventi, recupero pubblico del 27 novembre 2026.** La PR 69 è in `main`,
 CI PR/`main` verdi, job Eventi generazione 50 con la sola immagine aggiornata.

@@ -1,5 +1,13 @@
 # Allineamento della Web App con Android
 
+**Android 300040, prova del 3 dicembre 2026.** Sul telefono Android 14 la
+versione Play 300040 mostra Home, le tre viste Meteo, Eventi e Scopri; il
+raggio di 5 km resta salvato nella prova del proprietario. La Web pubblica
+serve l'albero frontend identico a quello della AAB, come attestato dal deploy
+del 1° dicembre. La produzione Play resta 300038 e la bozza 300040 non è stata
+inviata. Safari/iPhone e la matrice Android completa restano non verificati.
+[Prova sul telefono](ANDROID_0.1.15_300040_PHONE_CHECK_20261203.md).
+
 **Eventi, Magazzino delle Idee: dati pubblici del 3 dicembre 2026.**
 Dopo PR 88, CI di `main` e QA verdi, i due job backend usano il digest
 verificato; una ripresa mirata ha aggiunto una mostra al catalogo
@@ -76,6 +84,86 @@ L'API Eventi risponde HTTP 200 ma resta `degraded`: questa lettura non
 costituisce un nuovo collaudo di parità su browser o dispositivo e non
 dimostra che le schede mancanti siano tornate visibili.
 [Diagnosi e limiti](JOBS_INCIDENT_20261202.md).
+
+**Web pubblicata il 1° dicembre 2026.** `meteofriul.app` serve la Web 0.1.15
+dal deploy Pages `d1e82885-5631-4585-b059-95ac1911423b`, sorgente
+`87154575`, albero `frontend/` `0237486f`, identico a quello della AAB
+Android 300040 nel test interno. HTML e JavaScript sul dominio pubblico
+corrispondono all'archivio di 506 file. Nel browser interno sono passate le
+aperture di Home, Meteo, Bollettino, Tempo reale, Eventi, Scopri e Impostazioni;
+la selezione del raggio non ha chiuso il pannello prima della
+conferma. Radar temporaneamente non disponibile durante la prova. Safari su
+iPhone reale, Aggiungi a Home e il gesto del raggio sul telefono Android sono
+ancora aperti. Nessuna promozione Play. [Ricevuta e limiti](WEB_0.1.15_300040_DEPLOYMENT_20261201.md).
+
+Le sezioni datate sotto riportano lo stato osservato **prima** di questa
+pubblicazione.
+
+**Riscontro Android del 1° dicembre 2026.** Il proprietario conferma che sul
+telefono Meteo, Home, Eventi e Scopri sono nuovamente visibili dopo la
+disponibilità della 300040 interna. Il codice installato non è stato letto via
+ADB e la matrice Android completa resta aperta. La Web candidata con lo stesso
+albero frontend rimane soltanto preparata; nessun deploy Web o test Safari è
+stato eseguito. [Verbale Android](ANDROID_0.1.15_300040_PREPARATION_20261130.md).
+
+**Candidata Web 0.1.15/300040, 1° dicembre 2026.** Il `BuildOnly` dal commit
+`bb80a93d` ha albero `frontend/` identico a quello della AAB 300040
+(`855404be`, tree `0237486f`). I 506 file sono archiviati localmente con
+manifest SHA-256 `38dd53397059b38aef268642419ca6149820aca0c18c10d6556995866fb2af1a`.
+Le quattro schede si aprono nel browser interno dall'anteprima statica; Meteo
+mantiene la UI anche quando il dato è indisponibile. Da origine locale le
+chiamate dati sono limitate da CORS. Dall'origine Web ufficiale gli endpoint
+ICON, Eventi e Community rispondono 200; sponsor disattivati.
+La Web pubblica serve ancora `main-D-Nry2Xb.js`. Nessun deploy: il profilo
+Cloudflare `meteofriul` è scaduto e il test Safari/iPhone è aperto; il riscontro
+Android sul telefono è descritto sopra. Il rapporto distingue queste prove
+dalla parità effettivamente pubblicata.
+[Preparazione Web 300040](WEB_0.1.15_300040_PREPARATION_20261201.md).
+
+**Piano 300040, 30 novembre 2026.** La nuova AAB Android deriva dal commit
+`855404be`, che include il fix Meteo. La Web pubblica e il vecchio candidato
+`BuildOnly` 300039 non includono il fix. La build Web Android preliminare dalla
+stessa sorgente 300040 ha superato i controlli binding API e Carto; non è un
+artefatto Web da pubblicare. Preparare una nuova candidata Web dalla stessa
+sorgente approvata solo in una fase Web autorizzata, poi registrare hash,
+endpoint, controlli browser e Safari su iPhone reale prima di dichiarare parità.
+La produzione Web e il test Safari non sono stati modificati da questa AAB.
+La [CI della candidata](https://github.com/meteofriul/meteofriul-app/actions/runs/46519081050)
+è verde e la 300040 è [disponibile nel test interno Play](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4700755128382710882/releases/23/details)
+dal 30 novembre alle 22:51. Questo non pubblica la Web né dimostra il runtime
+Android sul telefono.
+[Evidenze 300040](ANDROID_0.1.15_300040_PREPARATION_20261130.md).
+
+**Piano della candidata interna 300039, 30 novembre 2026.** Il ramo release
+`codex/android-0.1.15-300039-events` contiene il frontend Eventi approvato e
+il codice Android 300039. La AAB è stata costruita dal commit `75849c12` con
+SHA-256 `1a2a3cebfeca2ba172d4be19e262b8744db2be0ebbc84d95ffa5d82befaa7d5f`.
+Il candidato Web `BuildOnly` deriva dal commit `5e91ea78`: il commit successivo
+aggiunge soltanto un record TTL, quindi l'albero `frontend/` è identico a
+quello della AAB. I 506 file Web sono archiviati localmente; SHA-256 del
+`manifest.json` `37000bfa206afa51e145eefc8911cdc192a3a91f41fdcb308b1238616474931f`.
+Binding API/Community e guardia Carto passano. Browser e Safari su iPhone reale
+restano da verificare; nessun deploy Web è stato eseguito. La pubblicazione Web
+è rinviata come richiesto dal proprietario e richiede autorizzazione distinta.
+La AAB 300039 è [disponibile nel test interno Play](https://play.google.com/console/u/0/developers/7317561924451916933/app/4972150571875270846/tracks/4700755128382710882/releases/22/details)
+dal 30 novembre alle 20:03; la produzione e la Web pubblica sono invariate.
+Il collaudo Android sul telefono ha poi trovato la scheda Meteo vuota nella
+300039: un `RangeError` di formattazione della temperatura è stato riprodotto
+con il payload ICON pubblico. La correzione sorgente successiva non cambia né
+l'AAB caricata né il candidato Web `BuildOnly` già archiviato. Entrambi gli
+artefatti richiedono una nuova preparazione e verifica prima di dichiarare
+parità o pubblicazione.
+La [CI del fix sorgente](https://github.com/meteofriul/meteofriul-app/actions/runs/46514826093)
+è verde; non sostituisce la prova dei nuovi artefatti.
+[Build, accettazione e limiti](ANDROID_0.1.15_300039_PREPARATION_20261130.md).
+
+**Raggio Eventi, proposta del 30 novembre 2026.** Il frontend condiviso nel
+ramo `codex/events-radius-android-candidate-20261130` aggiunge il controllo
+nelle Impostazioni per Eventi e anteprima Home e l'ordinamento per distanza
+nelle liste Eventi. La selezione editoriale Home non cambia. I due commit
+funzionali sono stati ripresi nel ramo release 300039 descritto sopra; la Web
+pubblica e la 300038 in produzione restano invariate. Il candidato Web locale
+è archiviato, mentre deploy e prove Safari/iPhone restano separati.
 
 **Eventi, dati pubblici del 27 novembre 2026.** La sola immagine del job
 backend è stata aggiornata dopo PR 69, CI e collaudo QA; la ripresa mirata
