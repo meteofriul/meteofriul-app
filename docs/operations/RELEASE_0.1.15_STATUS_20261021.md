@@ -1,5 +1,12 @@
 # Stato release 0.1.15 e lavoro salvato — aggiornamento sorgenti del 24 ottobre 2026
 
+**Eventi, Magazzino delle Idee: QA del 3 dicembre 2026.** La PR 88 ha
+CI verde e il job QA isolato è riuscito: una mostra verificata, zero
+revisioni, altre fonti identiche. Il catalogo pubblico e i due job
+Eventi restano invariati; Magazzino è ancora `stale` nell'API.
+Nessuna AAB, installazione o pubblicazione Web/Android.
+[Rapporto](EVENTS_MAGAZZINO_DATE_RANGE_20261203.md).
+
 **Eventi, verifica del 3 dicembre 2026.** Il job ordinario e il
 condizionale sono riusciti con il digest backend della PR 85. L'archivio
 giornaliero del catalogo precedente è stato creato e verificato con

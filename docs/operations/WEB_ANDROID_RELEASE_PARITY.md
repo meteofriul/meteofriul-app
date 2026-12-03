@@ -1,5 +1,13 @@
 # Allineamento della Web App con Android
 
+**Eventi, Magazzino delle Idee: QA del 3 dicembre 2026.** Il solo
+lettore backend nella PR 88 ha prodotto una mostra verificata nel
+catalogo QA, conservando identiche le altre fonti. Catalogo e job
+pubblici invariati; il frontend, il contratto delle schede e gli
+artefatti Web/Android non cambiano. Il QA del job non è un nuovo
+collaudo browser, Android nativo o Safari/iPhone.
+[Evidenza](EVENTS_MAGAZZINO_DATE_RANGE_20261203.md).
+
 **Eventi, dati pubblici del 3 dicembre 2026.** I job backend automatici
 sono riusciti: archivio precedente verificato e TurismoFVG recuperata a
 `partial`. La stessa API usata dagli artefatti Web e Android pubblicati
