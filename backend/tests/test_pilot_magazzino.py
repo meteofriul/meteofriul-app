@@ -9,6 +9,7 @@ from app.events.pilot_source_policy import gate_batch
 
 BASE = 'https://magazzinodelleidee.it'
 URL = BASE + '/evento/ila-beka-fotoni/'
+NEW_URL = BASE + '/evento/stefano-graziani-deriva-dei-continenti/'
 
 
 class Response:
@@ -65,6 +66,44 @@ def fake_get(record, *, archive=None, sitemap_text=None, mostre=None,
     return get
 
 
+def unlisted_exhibition_get(*, archive_title='Stefano Graziani. Deriva dei continenti',
+                            archive_period='12.12.2026 – 31.03.2027',
+                            intro_period='Dal 12 dicembre 2026 al 31 marzo 2027',
+                            kind='Mostra'):
+    old = row()
+    new = row(content=(
+        '<h2>12.12.2026 – 31.03.2027</h2>'
+        f'<p>{intro_period} il Magazzino delle Idee di Trieste presenta la '
+        'mostra fotografica di Stefano Graziani.</p>'))
+    new.update(id=16214, link=NEW_URL,
+               title={'rendered': 'Stefano Graziani. Deriva dei continenti'},
+               modified='2026-12-03T08:35:45',
+               _embedded={'wp:term': [[{'taxonomy': 'anno', 'name': '2026'},
+                                       {'taxonomy': 'tipologia', 'name': kind}]]})
+    archive = (
+        f'<article class="post"><h2 class="entry-title"><a href="{NEW_URL}">'
+        f'{archive_title}</a></h2><p>a cura di Francesco Zanot {archive_period} '
+        'Il fotografo triestino presenta una mostra al Magazzino.</p></article>'
+        f'<article class="post"><h2 class="entry-title"><a href="{URL}">'
+        'Ila Bêka</a></h2><p>Fotoni 27.06-11.10.2026</p></article>')
+    pages = {
+        BASE + '/anno/2026/': archive,
+        BASE + '/evento-sitemap.xml': sitemap(URL, NEW_URL),
+        BASE + '/mostre/': (f'<h1>ILA BÊKA FOTONI</h1><p>Dal 27.06 -11.10.2026</p>'
+                            f'<a href="{URL}">Scopri di più</a>'),
+        BASE + '/eventi/': f'<main><a href="{URL}">Fotoni</a></main>',
+        NEW_URL: '<h1>Stefano Graziani. Deriva dei continenti</h1>'
+                 + new['content']['rendered'],
+    }
+
+    def get(url, **_):
+        if '/wp-json/' in url:
+            return Response(json.dumps([old, new]),
+                            {'X-WP-Total': '2', 'X-WP-TotalPages': '1'})
+        return Response(pages[url])
+    return get
+
+
 class MagazzinoPilotTests(unittest.TestCase):
     today = date(2026, 10, 7)
 
@@ -100,6 +139,51 @@ class MagazzinoPilotTests(unittest.TestCase):
         self.assertEqual((event['start_date'], event['end_date']),
                          ('2026-12-12', '2027-03-31'))
         self.assertEqual(batch['verification']['exhibition_dates_checked'], 1)
+
+    def test_unlisted_exhibition_requires_matching_official_archive_and_intro(self):
+        batch = collect_magazzino(get=unlisted_exhibition_get(),
+                                  today=date(2026, 12, 3))
+        accepted = gate_batch('Magazzino delle Idee', batch,
+                              today=date(2026, 12, 3))
+        self.assertEqual(accepted['status'], 'ok')
+        self.assertEqual(len(accepted['events']), 1)
+        self.assertEqual(accepted['events'][0]['title'],
+                         'Stefano Graziani. Deriva dei continenti')
+        self.assertEqual(accepted['verification']['archive_fallback_count'], 1)
+        self.assertEqual(accepted['verification']['exhibition_dates_checked'], 1)
+        accepted['verification']['archive_fallback_count'] = 2
+        self.assertEqual(gate_batch('Magazzino delle Idee', accepted,
+                                    today=date(2026, 12, 3))['status'], 'error')
+
+    def test_cross_year_exhibition_uses_start_year_archive_in_january(self):
+        batch = collect_magazzino(get=unlisted_exhibition_get(),
+                                  today=date(2027, 1, 3))
+        accepted = gate_batch('Magazzino delle Idee', batch,
+                              today=date(2027, 1, 3))
+        self.assertEqual(accepted['status'], 'ok')
+        self.assertEqual(len(accepted['events']), 1)
+        self.assertEqual(accepted['events'][0]['end_date'], '2027-03-31')
+        self.assertEqual(accepted['verification']['archive_fallback_count'], 1)
+
+    def test_unlisted_exhibition_rejects_archive_or_intro_disagreement(self):
+        for change in ({'archive_title': 'Unrelated exhibition'},
+                       {'archive_period': '12.12.2026 – 30.03.2027'},
+                       {'intro_period': 'Dal 13 dicembre 2026 al 31 marzo 2027'}):
+            with self.subTest(change=change):
+                batch = collect_magazzino(get=unlisted_exhibition_get(**change),
+                                          today=date(2026, 12, 3))
+                self.assertEqual(batch['status'], 'error')
+                self.assertEqual(batch['events'], [])
+                self.assertEqual(batch['review_required'][0]['reason'],
+                                 'exhibition archive or introduction mismatch')
+
+    def test_unlisted_non_exhibition_still_requires_public_list(self):
+        batch = collect_magazzino(get=unlisted_exhibition_get(kind='Evento'),
+                                  today=date(2026, 12, 3))
+        self.assertEqual(batch['status'], 'error')
+        self.assertEqual(batch['events'], [])
+        self.assertEqual(batch['review_required'][0]['reason'],
+                         'active Magazzino event missing from public lists')
 
     def test_sitemap_or_year_archive_omission_stops_source(self):
         with self.assertRaisesRegex(ValueError, 'sitemap/API mismatch'):
