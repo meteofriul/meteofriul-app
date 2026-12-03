@@ -1,5 +1,13 @@
 # Prossima candidata Android 0.1.15 — preparazione del 3 dicembre 2026
 
+**Aggiornamento successivo del 3 dicembre.** Il proprietario ha autorizzato
+un APK locale per emulatori, con richiesta esplicita di chiedere prima di
+installare sul telefono. L'APK TEST minificato è stato creato e ha mostrato
+Home e le tre viste Meteo su Android 16. Android 15 e i flussi Eventi/raggio
+restano incompleti; nessun telefono reale è stato modificato. La lettura
+Play live conferma 300038 in produzione e 300040 nel solo test interno.
+[Artefatto, prove e segnalazione Oppo](ANDROID_NEXT_LOCAL_APK_EMULATOR_20261203.md).
+
 ## Stato e contenuto
 
 Ramo `codex/android-0.1.15-next-test-candidate-20261203`, creato da `main`
@@ -18,10 +26,10 @@ la [CI della revisione `ade6f70c`](https://github.com/meteofriul/meteofriul-app/
 correzioni native descritte sotto. La sincronizzazione Android della CI non è
 una prova runtime.
 
-Questa è **preparazione del sorgente**. Il `versionCode` nel ramo è ancora
-`300036`, ereditato da `main`: nessun nuovo numero è stato riservato. Non è
-stata generata né caricata una AAB; nessun APK è stato installato, nessuna
-Web è stata pubblicata e nessun servizio/job è stato modificato. Il proprietario
+Questa sezione fotografa la **preparazione del sorgente prima dell'APK locale**.
+Il `versionCode` nel ramo è ancora `300036`, ereditato da `main`: nessun
+nuovo numero è stato riservato. Non è stata generata né caricata una AAB;
+nessuna Web è stata pubblicata e nessun servizio/job è stato modificato. Il proprietario
 ha riferito che l'attuale build interna 300040 mostra di nuovo Home, Meteo,
 Eventi e Scopri; questa dichiarazione non qualifica la nuova candidata.
 

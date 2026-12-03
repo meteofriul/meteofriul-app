@@ -5,11 +5,15 @@ contiene continuità Eventi, raggio e ordine per vicinanza, testi IT/FUR e
 correzioni Meteo/Impostazioni. Test frontend, contratti, sincronizzazione,
 compilazione Java e lint Android sono passati; tre errori lint nativi sono
 stati corretti e la [CI della revisione `ade6f70c`](https://github.com/meteofriul/meteofriul-app/actions/runs/47127169864)
-è verde. La prova visiva live e la matrice
-Android su dispositivo restano aperte. La revisione automatica ha respinto
-un APK debug perché il proprietario aveva escluso un APK di test. Non è stato
-riservato un numero versione né creato/caricato un AAB o pubblicata la Web.
-[Evidenze e limiti](docs/operations/ANDROID_NEXT_TEST_CANDIDATE_20261203.md).
+è verde. Dopo una nuova autorizzazione è stato creato un APK locale TEST
+minificato: su emulatore Android 16 Home, Previsioni, Bollettino e Tempo reale
+sono visibili. Android 15 e i flussi Eventi/raggio restano da qualificare;
+nessun telefono reale è stato modificato. La Console Play mostra ancora
+300038 in produzione e 300040 nel solo test interno: la 300038 contiene la
+regola che può svuotare Meteo vicino a 0 °C. Nessun nuovo codice Play, AAB,
+upload o deploy Web.
+[Preparazione](docs/operations/ANDROID_NEXT_TEST_CANDIDATE_20261203.md) ·
+[APK, emulatori e segnalazione](docs/operations/ANDROID_NEXT_LOCAL_APK_EMULATOR_20261203.md).
 
 **Eventi, Magazzino delle Idee recuperata il 3 dicembre 2026.** La
 [PR 88](https://github.com/meteofriul/meteofriul-app/pull/88) e la CI di
