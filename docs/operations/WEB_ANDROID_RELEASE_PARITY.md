@@ -1,5 +1,16 @@
 # Allineamento della Web App con Android
 
+**Eventi, dati pubblici del 3 dicembre 2026.** I job backend automatici
+sono riusciti: archivio precedente verificato e TurismoFVG recuperata a
+`partial`. La stessa API usata dagli artefatti Web e Android pubblicati
+mostra 421 eventi nel campione Udine/20 km, pur restando `degraded` per
+Magazzino delle Idee e fonti `partial`. Non sono stati pubblicati nuovi
+artefatti Web/Android; la cache frontend a 72 ore resta solo nel sorgente.
+La lettura API non sostituisce le prove Android native o Safari/iPhone.
+[Evidenza](EVENTS_FIRST_RUN_AUDIT_20261203.md).
+
+Le note successive sono la cronologia dei controlli precedenti.
+
 **Eventi, backend pubblico del 2 dicembre 2026.** La PR 85 e le CI
 PR/`main` sono verdi. Il lettore comune alla Web e all'app Android
 pubblicate usa il limite di 72 ore per i soli lotti `stale` con errori
@@ -9,9 +20,6 @@ sorgente `main`, ma nessun nuovo artefatto Web/Android è stato pubblicato.
 Il flusso Eventi è stato provato nel browser del telefono tramite pilot;
 restano da verificare Android nativo e Safari/iPhone prima di dichiarare
 parità di una futura release. [Evidenza e limiti](EVENTS_RETENTION_72H_20261202.md).
-
-Le note successive sono la cronologia delle verifiche precedenti, non lo
-stato del backend Eventi attualmente distribuito.
 
 **Eventi, dati pubblici del 2 dicembre 2026.** Dopo PR 82 e CI
 di `main` verdi, i soli job backend Eventi usano il digest
