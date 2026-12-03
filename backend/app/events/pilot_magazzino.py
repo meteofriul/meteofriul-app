@@ -58,7 +58,7 @@ def _years(row):
 
 def _date_heading(headings):
     for heading in headings[:8]:
-        text = _search_text(heading)
+        text = _search_text(heading.replace('–', '-').replace('—', '-'))
         match = _NUMERIC_RANGE.search(text)
         if match:
             start = date(int(match['y1'] or match['y2']), int(match['m1']), int(match['d1']))
@@ -113,7 +113,8 @@ def parse_event(row, *, today):
     if not blocks.headings or not blocks.paragraphs:
         raise ValueError('Magazzino detail text missing')
     subtitle = blocks.headings[0]
-    name = title if _search_text(subtitle) == _search_text(title) else title + ' - ' + subtitle
+    name = (title if subtitle == evidence or _search_text(subtitle) == _search_text(title)
+            else title + ' - ' + subtitle)
     description = next((paragraph for paragraph in blocks.paragraphs
                         if len(paragraph) >= 40), '')
     if not description:

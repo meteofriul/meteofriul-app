@@ -81,6 +81,26 @@ class MagazzinoPilotTests(unittest.TestCase):
         self.assertTrue(event['description_excerpt'])
         self.assertEqual(accepted['verification']['exhibition_dates_checked'], 1)
 
+    def test_cross_year_en_dash_date_heading_keeps_the_official_title(self):
+        record = row(content=(
+            '<h2>12.12.2026 – 31.03.2027</h2>'
+            '<p>Dal 12 dicembre 2026 al 31 marzo 2027 il Magazzino delle Idee '
+            'di Trieste presenta la mostra fotografica di Stefano Graziani.</p>'))
+        record['title'] = {'rendered': 'Stefano Graziani. Deriva dei continenti'}
+        title = record['title']['rendered']
+        mostre = (f'<main><h1>{title}</h1><p>Dal 12.12.2026 – 31.03.2027</p>'
+                  f'<a href="{URL}">Scopri di più</a></main>')
+        detail = f'<h1>{title}</h1>' + record['content']['rendered']
+        batch = collect_magazzino(get=fake_get(record, mostre=mostre, detail=detail),
+                                  today=date(2026, 12, 3))
+        self.assertEqual(batch['status'], 'ok')
+        self.assertEqual(len(batch['events']), 1)
+        event = batch['events'][0]
+        self.assertEqual(event['title'], title)
+        self.assertEqual((event['start_date'], event['end_date']),
+                         ('2026-12-12', '2027-03-31'))
+        self.assertEqual(batch['verification']['exhibition_dates_checked'], 1)
+
     def test_sitemap_or_year_archive_omission_stops_source(self):
         with self.assertRaisesRegex(ValueError, 'sitemap/API mismatch'):
             collect_magazzino(get=fake_get(row(), sitemap_text=sitemap()),
