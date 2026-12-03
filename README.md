@@ -1,5 +1,20 @@
 # Meteo Friûl
 
+**Eventi, prima corsa verificata il 3 dicembre 2026.** Il job ordinario è
+riuscito e ha archiviato la versione precedente del catalogo: copia
+decompressa, SHA-256, generazione e 15 fonti sono stati verificati.
+Anche il recupero condizionale è riuscito: TurismoFVG è tornata `partial`
+con 1.523 schede; l'API mostra 421 eventi nel campione Udine/20 km.
+Magazzino delle Idee resta `stale` e senza schede visibili. L'allarme
+delle 05:08 CET segnalava correttamente due fonti non aggiornate in quella
+corsa, ma la sua spiegazione afferma erroneamente che nessuna scheda
+precedente fosse visibile: TurismoFVG ne serviva ancora 1.494.
+Due schede future TurismoFVG sono ora trattenute in revisione; la copia
+precedente resta nell'archivio verificato.
+[Esecuzioni, archivio e controlli aperti](docs/operations/EVENTS_FIRST_RUN_AUDIT_20261203.md).
+
+Le note seguenti conservano gli esiti dei controlli precedenti.
+
 **Eventi, backend distribuito il 2 dicembre 2026.** La [PR 85](https://github.com/meteofriul/meteofriul-app/pull/85)
 è in `main`, con CI di PR e `main` verdi. Il lettore `00028-xad` serve il
 100% del traffico e i due job Eventi usano il digest `sha256:8cbcc402…107c17`.
@@ -10,9 +25,6 @@ resta `degraded` per altre fonti. La prima archiviazione reale sarà
 verificabile dopo la corsa ordinaria del 3 dicembre. Scheduler, risorse,
 retry e artefatti Web/Android pubblicati sono invariati; la cache frontend
 modificata è solo nel sorgente. [Distribuzione e controlli aperti](docs/operations/EVENTS_RETENTION_72H_20261202.md).
-
-Le note seguenti conservano gli esiti dei controlli precedenti; per lo stato
-Eventi corrente fare riferimento al riepilogo qui sopra.
 
 **Eventi, audit su letture e conservazione del 2 dicembre 2026.** Il
 catalogo conserva i lotti verificati nei fallimenti, ma il lettore

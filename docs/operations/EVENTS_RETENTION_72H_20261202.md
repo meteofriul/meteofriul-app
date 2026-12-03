@@ -44,3 +44,8 @@ non sono state eseguite allo stesso istante con un campione fissato.
 ## Stato e controlli aperti
 
 Il backend è pubblico; il primo refresh ordinario con questa immagine è previsto il 3 dicembre alle 05:00 CET. Solo dopo quella corsa si potranno verificare nel cloud il log `events_catalog_archive`, l'oggetto giornaliero, generazione, hash e readback, e la risposta API successiva. Un eventuale errore d'archivio non blocca la pubblicazione del catalogo ma produce un log `ERROR` da indagare. La regola lifecycle limitata agli archivi è attiva. La nuova cache frontend resta nel sorgente: nessuna AAB, installazione, nuova Web publication o job pubblico manuale è stata eseguita per questo workstream. La prova nel browser del telefono non sostituisce la verifica dell'app Android nativa o di Safari/iPhone prima di una futura release UI.
+
+**Seguito del 3 dicembre:** il primo refresh e il recupero condizionale sono
+riusciti; l'archivio è stato creato e verificato, mentre Magazzino delle Idee
+resta `stale`. Il piano precedente è conservato sopra come stato al 2 dicembre.
+[Rapporto della prima corsa](EVENTS_FIRST_RUN_AUDIT_20261203.md).
