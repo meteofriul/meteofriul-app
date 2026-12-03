@@ -1,11 +1,19 @@
 # Allineamento della Web App con Android
 
+**Android 300040, produzione del 3 dicembre 2026.** Google Play mostra la
+release 0.1.15/300040 al 100% in produzione. L'invio 15 ha pubblicato anche
+la modifica separata alla descrizione completa italiana dello Store. La Web
+pubblica serve l'albero frontend della AAB dal deploy del 1° dicembre; non è
+stato eseguito un nuovo deploy Web. La parità del sorgente è documentata,
+mentre Safari/iPhone reale e la matrice Android completa restano aperti.
+[Readback Play](ANDROID_0.1.15_300040_PRODUCTION_20261203.md).
+
 **Android 300040, revisione Play del 3 dicembre 2026.** La [PR 77](https://github.com/meteofriul/meteofriul-app/pull/77)
-è in `main` con CI verde. La release 300040 è in revisione Play alle 18:34 CET;
-la produzione resta 300038 e la pubblicazione gestita è attiva. La Web
+è in `main` con CI verde. La release 300040 era in revisione Play alle 18:34 CET;
+la produzione era 300038 e la pubblicazione gestita era attiva. La Web
 pubblica del 1° dicembre continua a servire l'albero frontend della AAB
 300040; non è stato eseguito un nuovo deploy Web. Una modifica separata alla
-descrizione dello Store è pronta e non pubblicata. Safari/iPhone reale e la
+descrizione dello Store era pronta e non pubblicata. Safari/iPhone reale e la
 matrice Android completa restano non verificati.
 [Stato Play](ANDROID_0.1.15_300040_PLAY_REVIEW_20261203.md).
 
@@ -13,9 +21,9 @@ matrice Android completa restano non verificati.
 versione Play 300040 mostra Home, le tre viste Meteo, Eventi e Scopri; il
 raggio di 5 km resta salvato nella prova del proprietario. La Web pubblica
 serve l'albero frontend identico a quello della AAB, come attestato dal deploy
-del 1° dicembre. La produzione Play resta 300038 e la 300040 è stata poi
-inviata alla revisione. Safari/iPhone e la matrice Android completa restano
-non verificati.
+del 1° dicembre. Al momento della prova la produzione Play era 300038; la
+300040 è stata poi pubblicata. Safari/iPhone e la matrice Android completa
+restano non verificati.
 [Prova sul telefono](ANDROID_0.1.15_300040_PHONE_CHECK_20261203.md).
 
 **Eventi, Magazzino delle Idee: dati pubblici del 3 dicembre 2026.**
