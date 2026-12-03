@@ -4,7 +4,8 @@
 contiene continuità Eventi, raggio e ordine per vicinanza, testi IT/FUR e
 correzioni Meteo/Impostazioni. Test frontend, contratti, sincronizzazione,
 compilazione Java e lint Android sono passati; tre errori lint nativi sono
-stati corretti, con nuova CI da eseguire. La prova visiva live e la matrice
+stati corretti e la [CI della revisione `ade6f70c`](https://github.com/meteofriul/meteofriul-app/actions/runs/47127169864)
+è verde. La prova visiva live e la matrice
 Android su dispositivo restano aperte. La revisione automatica ha respinto
 un APK debug perché il proprietario aveva escluso un APK di test. Non è stato
 riservato un numero versione né creato/caricato un AAB o pubblicata la Web.

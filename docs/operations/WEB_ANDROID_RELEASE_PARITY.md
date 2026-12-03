@@ -13,9 +13,9 @@ poi è stato rimosso. Non esiste un artefatto distribuibile Android o Web di
 questa sorgente, quindi non c'è parità runtime da attestare. La Web
 pubblica e il test interno Play restano invariati; Safari/iPhone e il telefono
 Android sulla candidata sono NON VERIFICATI.
-[CI della PR #90](https://github.com/meteofriul/meteofriul-app/actions/runs/47117563072)
-verde sui tre job per la prima revisione; le correzioni native successive
-richiedono nuova CI. Sincronizzazione, compilazione Java e lint Android
+[CI della revisione `ade6f70c` della PR #90](https://github.com/meteofriul/meteofriul-app/actions/runs/47127169864)
+verde sui tre job, incluse le correzioni native. Sincronizzazione,
+compilazione Java e lint Android
 passati localmente non provano il pacchetto nativo sul dispositivo.
 [Stato e gate](ANDROID_NEXT_TEST_CANDIDATE_20261203.md).
 

@@ -13,10 +13,10 @@ pannelli annidati: confermare il raggio chiude il selettore e mantiene aperte
 le Impostazioni.
 
 [PR #90 in bozza](https://github.com/meteofriul/meteofriul-app/pull/90):
-la [CI della revisione `e9727c6e`](https://github.com/meteofriul/meteofriul-app/actions/runs/47117563072)
-è verde nei tre job backend, frontend e `hosting-preview-tool`. Le correzioni
-native descritte sotto sono successive a quella revisione e richiedono una
-nuova CI. La sincronizzazione Android della CI non è una prova runtime.
+la [CI della revisione `ade6f70c`](https://github.com/meteofriul/meteofriul-app/actions/runs/47127169864)
+è verde nei tre job backend, frontend e `hosting-preview-tool`, incluse le
+correzioni native descritte sotto. La sincronizzazione Android della CI non è
+una prova runtime.
 
 Questa è **preparazione del sorgente**. Il `versionCode` nel ramo è ancora
 `300036`, ereditato da `main`: nessun nuovo numero è stato riservato. Non è

@@ -9,8 +9,8 @@ pilota locale sono passati. Il preflight API Play tagged, la sincronizzazione,
 la compilazione Java e il lint Android sono passati usando la configurazione
 privata solo nel processo, senza copiarla nel ramo. Tre errori lint sui
 permessi sono stati corretti; restano 26 avvisi. La
-[CI della prima revisione della PR #90](https://github.com/meteofriul/meteofriul-app/actions/runs/47117563072)
-è verde; le correzioni native successive richiedono una nuova CI. Il lettore
+[CI della revisione `ade6f70c` della PR #90](https://github.com/meteofriul/meteofriul-app/actions/runs/47127169864)
+è verde nei tre job, incluse le correzioni native. Il lettore
 meteo pubblico supera il controllo automatico, ma il browser interno non ha
 consentito la prova visiva live. La revisione automatica ha respinto l'APK
 debug perché il proprietario aveva escluso un APK di test: la matrice Android
