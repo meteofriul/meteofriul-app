@@ -25,6 +25,12 @@ const promotionCampaign = {
 };
 
 describe("filtered event heading count", () => {
+  it("uses the Friulian filter label for assistive technology", () => {
+    const model = buildEventsViewModel({ items: [] }, { language: "fur" });
+    const html = renderToStaticMarkup(<EventsView language="fur" model={model} />);
+    expect(html).toContain('aria-label="Filtris dai evenis"');
+  });
+
   it("shows the number of appointments on one programme card", () => {
     const model = buildEventsViewModel({ items: [{
       title: "Pordenonelegge 2026", source: "Pordenonelegge",

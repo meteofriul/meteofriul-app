@@ -1,5 +1,35 @@
 # Stato release 0.1.15 e lavoro salvato — aggiornamento sorgenti del 24 ottobre 2026
 
+**APK locale ed emulatori, 3 dicembre 2026.** Dopo autorizzazione del
+proprietario è stato generato un APK TEST minificato, SHA-256
+`95a8af83ed14f67d5830063658c078e67fb201bb240bea1170abf6f8a93b55e9`.
+Android 16 mostra Home e le tre viste Meteo; Android 15 ha reso la Home
+dopo un avvio freddo lento, poi l'AVD è uscito prima della prova Meteo.
+Il raggio Eventi e Android 13/14 restano aperti. Nessuna installazione sul
+telefono, AAB o pubblicazione. Play Console mostra 300038 in produzione e
+300040 nel test interno; la 300038 contiene il difetto delle temperature
+fra 0 e 1 °C corretto nella 300040. Una segnalazione da Oppo A96/Android 13
+è coerente con questo difetto, senza che il codice installato sia noto.
+[Verbale e limiti](ANDROID_NEXT_LOCAL_APK_EMULATOR_20261203.md).
+
+**Preparazione della prossima build interna, 3 dicembre 2026.** Il ramo
+`codex/android-0.1.15-next-test-candidate-20261203` parte dal `main` corrente
+e unisce continuità Eventi già in `main`, raggio e ordinamento per vicinanza,
+correzioni IT/FUR, protezione Meteo e il fix della cronologia del selettore
+del raggio. Test frontend completo (5.129 PASS), lint e build, contratti R8 e
+pilota locale sono passati. Il preflight API Play tagged, la sincronizzazione,
+la compilazione Java e il lint Android sono passati usando la configurazione
+privata solo nel processo, senza copiarla nel ramo. Tre errori lint sui
+permessi sono stati corretti; restano 26 avvisi. La
+[CI della revisione `ade6f70c` della PR #90](https://github.com/meteofriul/meteofriul-app/actions/runs/47127169864)
+è verde nei tre job, incluse le correzioni native. Il lettore
+meteo pubblico supera il controllo automatico, ma il browser interno non ha
+consentito la prova visiva live. La revisione automatica ha respinto l'APK
+debug perché il proprietario aveva escluso un APK di test in quel momento.
+L'autorizzazione successiva e il suo esito sono riportati sopra. Il codice
+versione Play non è stato incrementato; nessun AAB, upload Play o deploy Web.
+[Evidenze e limiti](ANDROID_NEXT_TEST_CANDIDATE_20261203.md).
+
 **Eventi, Magazzino delle Idee recuperata il 3 dicembre 2026.** PR 88
 e CI di `main` verdi; i due job Eventi usano il digest QA collaudato.
 Una sola ripresa mirata ha pubblicato la mostra verificata, ora `fresh`

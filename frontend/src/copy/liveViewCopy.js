@@ -365,7 +365,7 @@ export function getLiveViewCopy(language) {
     webcamClose: "Chiudi webcam",
     webcamUpdated: "Fonte esterna",
     webcamPendingTitle: "Apri la fonte esterna",
-    webcamPendingBody: "La webcam si apre sulla fonte esterna; validita e funzionamento dipendono dal proprietario.",
+    webcamPendingBody: "La webcam si apre sulla fonte esterna; validità e funzionamento dipendono dal proprietario.",
     webcamOpenExternal: "Guarda la webcam",
     webcamOpenExternalCompact: "Guarda",
     webcamOpenExternalNewTab: "Guarda la webcam di {camera}; si apre in una nuova scheda",

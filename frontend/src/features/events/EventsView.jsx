@@ -621,7 +621,7 @@ export function EventsView({
             ) : null}
           </section>
 
-          <section className="mf-events-filters" aria-label="Filtri eventi">
+          <section className="mf-events-filters" aria-label={copy.filtersLabel}>
             <div className="mf-events-time-tabs mf-weather-section-nav mf-weather-section-nav--compact">
               {model.tabs.map((tab) => {
                 const count = counts[tab.id] || 0;

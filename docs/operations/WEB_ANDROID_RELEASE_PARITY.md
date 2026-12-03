@@ -1,5 +1,34 @@
 # Allineamento della Web App con Android
 
+**Prova APK successiva, 3 dicembre 2026.** Un APK TEST locale minificato
+della candidata mostra le tre viste Meteo su Android 16; Android 15, raggio
+Eventi e telefono reale restano aperti. L'APK non è l'AAB ufficiale e non
+stabilisce parità con la Web pubblica. Play Console mostra ancora Android
+300038 in produzione e 300040 nel test interno; la Web pubblicata il
+1° dicembre ha la sorgente corretta della 300040. La segnalazione Meteo
+su Oppo/Android 13 va risolta prima di qualificare una promozione.
+[Artefatto e limiti](ANDROID_NEXT_LOCAL_APK_EMULATOR_20261203.md).
+
+**Revisione di parità della prossima candidata, 3 dicembre 2026.** Il ramo
+`codex/android-0.1.15-next-test-candidate-20261203` integra continuità Eventi
+dal `main`, raggio e ordine per vicinanza, correzioni IT/FUR e fix Meteo.
+Il pilota Web locale ha mostrato Home, Meteo ed Eventi e ha confermato il fix
+del selettore del raggio nelle Impostazioni, con orologio/snapshot offline:
+questa non è una pubblicazione Web né una prova dei dati live. Una build Web
+temporanea in modalità Android ha superato la guardia del binding Play tagged;
+il suo file d'ingresso aveva SHA-256
+`97219b92ae3cfd0510e723612457d2e83af265b662f1a5f2e6a4f9a6bfedf94d`,
+poi è stato rimosso. La prova APK locale successiva è riportata sopra;
+non esiste un AAB o un artefatto Web di questa sorgente, quindi non c'è
+parità runtime da attestare. La Web
+pubblica e il test interno Play restano invariati; Safari/iPhone e il telefono
+Android sulla candidata sono NON VERIFICATI.
+[CI della revisione `ade6f70c` della PR #90](https://github.com/meteofriul/meteofriul-app/actions/runs/47127169864)
+verde sui tre job, incluse le correzioni native. Sincronizzazione,
+compilazione Java e lint Android
+passati localmente non provano il pacchetto nativo sul dispositivo.
+[Stato e gate](ANDROID_NEXT_TEST_CANDIDATE_20261203.md).
+
 **Eventi, Magazzino delle Idee: dati pubblici del 3 dicembre 2026.**
 Dopo PR 88, CI di `main` e QA verdi, i due job backend usano il digest
 verificato; una ripresa mirata ha aggiunto una mostra al catalogo

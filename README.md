@@ -1,5 +1,20 @@
 # Meteo Friûl
 
+**Prossima candidata Android, 3 dicembre 2026.** La [PR 90 in bozza](https://github.com/meteofriul/meteofriul-app/pull/90)
+contiene continuità Eventi, raggio e ordine per vicinanza, testi IT/FUR e
+correzioni Meteo/Impostazioni. Test frontend, contratti, sincronizzazione,
+compilazione Java e lint Android sono passati; tre errori lint nativi sono
+stati corretti e la [CI della revisione `ade6f70c`](https://github.com/meteofriul/meteofriul-app/actions/runs/47127169864)
+è verde. Dopo una nuova autorizzazione è stato creato un APK locale TEST
+minificato: su emulatore Android 16 Home, Previsioni, Bollettino e Tempo reale
+sono visibili. Android 15 e i flussi Eventi/raggio restano da qualificare;
+nessun telefono reale è stato modificato. La Console Play mostra ancora
+300038 in produzione e 300040 nel solo test interno: la 300038 contiene la
+regola che può svuotare Meteo vicino a 0 °C. Nessun nuovo codice Play, AAB,
+upload o deploy Web.
+[Preparazione](docs/operations/ANDROID_NEXT_TEST_CANDIDATE_20261203.md) ·
+[APK, emulatori e segnalazione](docs/operations/ANDROID_NEXT_LOCAL_APK_EMULATOR_20261203.md).
+
 **Eventi, Magazzino delle Idee recuperata il 3 dicembre 2026.** La
 [PR 88](https://github.com/meteofriul/meteofriul-app/pull/88) e la CI di
 `main` sono verdi. Dopo il QA isolato, i due job Eventi usano il digest
@@ -151,6 +166,17 @@ La Web pubblica serve ancora i byte della 0.1.14 del 21 ottobre. La AAB
 dalla stessa sorgente non pubblicata; il suo runtime su telefono non è
 attestato. ICON nazionale, CAMS aria/pollini e due fonti Eventi hanno dati
 da recuperare. [Stato verificato e limiti](docs/operations/APP_ALIGNMENT_STATUS_20261125.md).
+
+**Prossima candidata Android, 3 dicembre 2026.** In un ramo `codex/` separato
+da Mercati sono stati integrati raggio Eventi 5–50 km, ordine per vicinanza,
+correzioni IT/FUR e la protezione della vista Meteo per temperature inferiori
+a un grado; la continuità Eventi è già in `main`. Un controllo nel pilota ha
+scoperto e corretto la chiusura involontaria delle Impostazioni dopo la scelta
+del raggio. Test frontend completo, lint e build passano. Non sono stati
+prodotti AAB/APK né pubblicate la Web o l'app.
+[CI della PR #90](https://github.com/meteofriul/meteofriul-app/actions/runs/47117563072)
+verde nei tre job; compilazione Play e prove Android restano aperte.
+[Candidata, controlli e gate](docs/operations/ANDROID_NEXT_TEST_CANDIDATE_20261203.md).
 
 **CAMS e ICON, 25 novembre 2026, ore 17:31 UTC.** Una ripresa CAMS della
 stessa richiesta ADS è terminata in attesa della fonte, senza nuova POST:

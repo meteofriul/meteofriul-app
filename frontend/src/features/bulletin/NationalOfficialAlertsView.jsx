@@ -20,7 +20,7 @@ const STATUS_COPY = {
     stale: "Dâts salvâts sul dispositîf; inzornament in spiete.",
     unavailableBody: "Il dât uficiâl verificât nol è disponibil. Torne prove fra pôc.",
     unavailableTitle: "Alertis pal moment no disponibilis",
-    missingMunicipalityBody: "Sielç di gnûf il Comun de ricercje: il codiç ISTAT de localitat salvade nol è verificât.",
+    missingMunicipalityBody: "Sielç di gnûf il Comun de ricercje: il codiç ISTAT de localitât salvade nol è verificât.",
     missingMunicipalityTitle: "Comun pes alertis no verificât",
   },
 };

@@ -61,6 +61,7 @@ describe("bulletin radar view model", () => {
       sourceLabel: "Radar-DPC",
       title: "Radar precipitazioni",
     });
+    expect(model.copy.mapAttributionPrefix).toBe("Sfondo:");
     expect(model.product).toMatchObject({
       id: "rain",
       label: "Pioggia",
@@ -127,6 +128,7 @@ describe("bulletin radar view model", () => {
   it("localizes the automatic playback waiting state in Friulian", () => {
     const model = buildBulletinRadarViewModel(buildState(), { language: "fur" });
     expect(model.copy.waiting).toBe("Radar in spiete de prossime imagjin");
+    expect(model.copy.mapAttributionPrefix).toBe("Font:");
   });
 
   it("uses national radar copy without promising an OSMER bulletin for Roma", () => {

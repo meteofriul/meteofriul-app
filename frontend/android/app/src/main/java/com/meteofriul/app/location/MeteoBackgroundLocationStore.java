@@ -3,6 +3,7 @@ package com.meteofriul.app.location;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import java.util.Locale;
 import java.util.regex.Pattern;
 
 public final class MeteoBackgroundLocationStore {
@@ -19,7 +20,7 @@ public final class MeteoBackgroundLocationStore {
     }
 
     public static boolean isValidInstallationId(String value) {
-        return value != null && INSTALLATION_ID.matcher(value.trim().toLowerCase()).matches();
+        return value != null && INSTALLATION_ID.matcher(value.trim().toLowerCase(Locale.ROOT)).matches();
     }
 
     public static void configure(
@@ -33,7 +34,7 @@ public final class MeteoBackgroundLocationStore {
             .putBoolean(DISCLOSURE_ACCEPTED, disclosureAccepted)
             .putBoolean(ENABLED, collectionEnabled);
         if (collectionEnabled && isValidInstallationId(installationId)) {
-            editor.putString(INSTALLATION_ID_KEY, installationId.trim().toLowerCase());
+            editor.putString(INSTALLATION_ID_KEY, installationId.trim().toLowerCase(Locale.ROOT));
         } else if (!collectionEnabled) {
             editor.remove(INSTALLATION_ID_KEY);
         }

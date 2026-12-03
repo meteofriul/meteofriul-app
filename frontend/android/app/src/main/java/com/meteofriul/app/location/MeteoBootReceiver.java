@@ -7,6 +7,10 @@ import android.content.Intent;
 public final class MeteoBootReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
+        String action = intent == null ? null : intent.getAction();
+        if (!Intent.ACTION_BOOT_COMPLETED.equals(action)
+            && !Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)) return;
+
         MeteoBackgroundLocationStore.disableIfDisclosureConsentMissing(context);
         if (!MeteoBackgroundLocationStore.isCollectionAllowed(context)) {
             MeteoBackgroundLocationScheduler.disable(context);

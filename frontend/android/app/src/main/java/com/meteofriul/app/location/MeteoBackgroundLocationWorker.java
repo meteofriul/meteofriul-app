@@ -147,6 +147,9 @@ public final class MeteoBackgroundLocationWorker extends Worker {
                 TimeUnit.SECONDS
             );
             if (isReliable(last, LOCATION_MAX_AGE_MS)) return last;
+        } catch (SecurityException error) {
+            // Let doWork record a revoked permission instead of retrying GPS.
+            throw error;
         } catch (Exception ignored) {
             // A cached fix is only an optimization; continue with a fresh request.
         }
@@ -186,6 +189,9 @@ public final class MeteoBackgroundLocationWorker extends Worker {
                 timeoutSeconds,
                 TimeUnit.SECONDS
             );
+        } catch (SecurityException error) {
+            // Permission may be revoked after doWork's initial check.
+            throw error;
         } finally {
             cancellation.cancel();
         }

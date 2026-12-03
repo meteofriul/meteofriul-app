@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { StrictMode, act } from "react";
+import { StrictMode, act, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useBrowserDialogBack } from "./useBrowserDialogBack";
@@ -15,6 +15,14 @@ let host;
 function Dialog({ onClose }) {
   useBrowserDialogBack(onClose);
   return <button onClick={onClose}>Close</button>;
+}
+function NestedDialogs({ onParentClose }) {
+  const [childOpen, setChildOpen] = useState(false);
+  useBrowserDialogBack(onParentClose);
+  return <>
+    <button onClick={() => setChildOpen(true)}>Open child</button>
+    {childOpen && <Dialog onClose={() => setChildOpen(false)} />}
+  </>;
 }
 async function show(onClose) {
   await act(async () => root.render(<StrictMode><Dialog onClose={onClose} /></StrictMode>));
@@ -99,6 +107,21 @@ describe("browser dialog history", () => {
     expect(close).not.toHaveBeenCalled();
     await back();
     expect(close).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps a parent screen open when its child dialog is confirmed", async () => {
+    const onParentClose = vi.fn();
+    const push = vi.spyOn(window.history, "pushState");
+    await act(async () => root.render(<StrictMode><NestedDialogs onParentClose={onParentClose} /></StrictMode>));
+    const parentEntry = window.history.state[ENTRY];
+    await act(async () => host.querySelector("button").click());
+    await act(async () => vi.waitFor(() => expect(window.history.state[ENTRY]).not.toBe(parentEntry)));
+    expect(push).toHaveBeenCalledTimes(2);
+    await act(async () => [...host.querySelectorAll("button")].find(button => button.textContent === "Close").click());
+    await act(async () => vi.waitFor(() => expect(window.history.state[ENTRY]).toBe(parentEntry)));
+    expect(onParentClose).not.toHaveBeenCalled();
+    await back();
+    expect(onParentClose).toHaveBeenCalledTimes(1);
   });
 
   it("does not reopen on Forward and reuses a stale entry left by reload", async () => {
