@@ -10,6 +10,9 @@ Android o Web di questa sorgente esiste ancora, quindi non sono disponibili
 hash, endpoint di distribuzione o una parità runtime da attestare. La Web
 pubblica e il test interno Play restano invariati; Safari/iPhone e il telefono
 Android sulla candidata sono NON VERIFICATI.
+[CI della PR #90](https://github.com/meteofriul/meteofriul-app/actions/runs/47117563072)
+verde sui tre job; la sincronizzazione Android del contratto CI non prova
+il pacchetto nativo sul dispositivo.
 [Stato e gate](ANDROID_NEXT_TEST_CANDIDATE_20261203.md).
 
 **Eventi, Magazzino delle Idee: dati pubblici del 3 dicembre 2026.**

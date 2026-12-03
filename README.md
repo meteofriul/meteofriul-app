@@ -158,8 +158,9 @@ correzioni IT/FUR e la protezione della vista Meteo per temperature inferiori
 a un grado; la continuità Eventi è già in `main`. Un controllo nel pilota ha
 scoperto e corretto la chiusura involontaria delle Impostazioni dopo la scelta
 del raggio. Test frontend completo, lint e build passano. Non sono stati
-prodotti AAB/APK né pubblicate la Web o l'app: compilazione nativa, CI e
-prove Android restano aperte.
+prodotti AAB/APK né pubblicate la Web o l'app.
+[CI della PR #90](https://github.com/meteofriul/meteofriul-app/actions/runs/47117563072)
+verde nei tre job; compilazione Play e prove Android restano aperte.
 [Candidata, controlli e gate](docs/operations/ANDROID_NEXT_TEST_CANDIDATE_20261203.md).
 
 **CAMS e ICON, 25 novembre 2026, ore 17:31 UTC.** Una ripresa CAMS della

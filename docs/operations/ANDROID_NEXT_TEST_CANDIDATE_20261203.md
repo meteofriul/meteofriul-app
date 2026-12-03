@@ -12,6 +12,12 @@ inferiori a un grado. Include inoltre la correzione della cronologia Web dei
 pannelli annidati: confermare il raggio chiude il selettore e mantiene aperte
 le Impostazioni.
 
+[PR #90 in bozza](https://github.com/meteofriul/meteofriul-app/pull/90):
+la [CI della revisione `e9727c6e`](https://github.com/meteofriul/meteofriul-app/actions/runs/47117563072)
+è verde nei tre job backend, frontend e `hosting-preview-tool`. Il job di
+hosting ha completato la sincronizzazione Android per i propri contratti con
+l'ambiente CI; non costituisce una build Play né una prova runtime.
+
 Questa è **preparazione del sorgente**. Il `versionCode` nel ramo è ancora
 `300036`, ereditato da `main`: nessun nuovo numero è stato riservato. Non è
 stata generata né caricata una AAB; nessun APK è stato installato, nessuna
@@ -29,7 +35,7 @@ Eventi e Scopri; questa dichiarazione non qualifica la nuova candidata.
 - Dopo la correzione dei pannelli: 5.129 test frontend PASS, 13 SKIP su 559
   file; `npm run lint` e `npm run build` PASS. Inoltre 44 test mirati a
   cronologia, Impostazioni e raggio e 19 test mirati a barre di sistema e safe
-  area sono PASS. La CI della PR è ancora da registrare.
+  area sono PASS. La CI della PR è PASS sulla revisione indicata sopra.
 - Contratto R8: PASS per configurazione, mapping, simboli, keep rule e metadati.
   Contratto nativo Play: 43 asserzioni PASS, senza build o riserva versione.
   Guardie di release frontend: 9 test PASS.
@@ -54,16 +60,15 @@ Eventi e Scopri; questa dichiarazione non qualifica la nuova candidata.
 
 ## Gate aperti prima di una AAB di test
 
-1. Verificare la CI della PR sul commit esatto con Node/npm prescritti.
-2. Preparare nel worktree la configurazione privata prevista dal runbook;
+1. Preparare nel worktree la configurazione privata prevista dal runbook;
    verificare endpoint API tagged, chiave Carto, servizi e numero Play più alto
    senza stampare segreti né consumare un `versionCode` prima del preflight.
-3. Eseguire compilazione nativa e matrice Android del
+2. Eseguire compilazione nativa e matrice Android del
    [Play runbook](PLAY_AAB_RUNBOOK.md#controlli-android-obbligatori-per-ogni-release):
    edge-to-edge/inset su Android 15/16 e versione precedente, API deprecate,
    orientamento e schermi grandi, R8 su pacchetto minificato. Registrare prove
    su telefono reale; la prova browser non le sostituisce.
-4. Verificare su dispositivo i percorsi Home, Previsioni, Bollettino, Tempo
+3. Verificare su dispositivo i percorsi Home, Previsioni, Bollettino, Tempo
    reale, Eventi (raggio e dati degradati), Scopri e Impostazioni. Solo dopo
    valutare una AAB interna e il piano di parità Web dalla stessa sorgente.
 

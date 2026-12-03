@@ -9,7 +9,8 @@ live del pilota e il preflight Android nativo restano bloccati rispettivamente
 dalla guardia del reader meteo e dalla configurazione privata Carto assente nel
 nuovo worktree. Il codice versione non è stato incrementato; nessun AAB/APK,
 upload Play o deploy Web. Test frontend completo (5.129 PASS), lint e build
-sono verdi; CI e matrice Android restano da chiudere.
+e la [CI della PR #90](https://github.com/meteofriul/meteofriul-app/actions/runs/47117563072)
+sono verdi; compilazione e matrice Android restano da chiudere.
 [Evidenze e limiti](ANDROID_NEXT_TEST_CANDIDATE_20261203.md).
 
 **Eventi, Magazzino delle Idee recuperata il 3 dicembre 2026.** PR 88
