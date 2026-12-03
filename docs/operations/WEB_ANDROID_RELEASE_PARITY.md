@@ -1,5 +1,14 @@
 # Allineamento della Web App con Android
 
+**Eventi, Magazzino delle Idee: dati pubblici del 3 dicembre 2026.**
+Dopo PR 88, CI di `main` e QA verdi, i due job backend usano il digest
+verificato; una ripresa mirata ha aggiunto una mostra al catalogo
+comune a Web e Android. L'API di Trieste/20 km la mostra una volta,
+con Magazzino `fresh`; il catalogo resta `degraded` per altre fonti.
+Contratto API, frontend e artefatti Web/Android invariati. Questa
+lettura API non è un nuovo collaudo browser, Android nativo o Safari/iPhone.
+[Readback e limiti](EVENTS_MAGAZZINO_DATE_RANGE_20261203.md).
+
 **Eventi, Magazzino delle Idee: QA del 3 dicembre 2026.** Il solo
 lettore backend nella PR 88 ha prodotto una mostra verificata nel
 catalogo QA, conservando identiche le altre fonti. Catalogo e job

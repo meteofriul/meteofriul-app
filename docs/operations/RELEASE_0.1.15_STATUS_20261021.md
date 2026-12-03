@@ -1,5 +1,13 @@
 # Stato release 0.1.15 e lavoro salvato — aggiornamento sorgenti del 24 ottobre 2026
 
+**Eventi, Magazzino delle Idee recuperata il 3 dicembre 2026.** PR 88
+e CI di `main` verdi; i due job Eventi usano il digest QA collaudato.
+Una sola ripresa mirata ha pubblicato la mostra verificata, ora `fresh`
+e visibile una volta nell'API Trieste/20 km. Gli altri lotti sono
+identici; il catalogo resta `degraded` per altre fonti. Scheduler,
+AAB e artefatti Web/Android invariati.
+[Rapporto](EVENTS_MAGAZZINO_DATE_RANGE_20261203.md).
+
 **Eventi, Magazzino delle Idee: QA del 3 dicembre 2026.** La PR 88 ha
 CI verde e il job QA isolato è riuscito: una mostra verificata, zero
 revisioni, altre fonti identiche. Il catalogo pubblico e i due job
