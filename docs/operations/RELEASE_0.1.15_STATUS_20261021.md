@@ -1,12 +1,20 @@
 # Stato release 0.1.15 e lavoro salvato — aggiornato al 3 dicembre 2026
 
+**Android 300040, revisione Play del 3 dicembre 2026.** La [PR 77](https://github.com/meteofriul/meteofriul-app/pull/77)
+è stata integrata in `main` (`b1605cff`) con CI della PR e di `main` verdi.
+La release 300040 al 100% è stata inviata alla revisione Play; alle 18:34 CET
+è ancora in esame. La produzione resta 300038 e la pubblicazione gestita è
+attiva: l'approvazione Google non avvia da sola la distribuzione. La modifica
+separata alla descrizione italiana dello Store è pronta e non è stata
+pubblicata. [Stato e passaggi aperti](ANDROID_0.1.15_300040_PLAY_REVIEW_20261203.md).
+
 **Android 300040, verifica sul telefono del 3 dicembre 2026.** ADB conferma
 la versione 300040 sul Galaxy A52/Android 14. Home, Previsioni (anche valori
 tra −1 e 1 °C), Bollettino, Tempo reale, Eventi e Scopri sono visibili;
 Previsioni resta visibile dopo il ritorno nell'app. Il proprietario ha
 verificato la persistenza del raggio a 5 km. La 300040 è nel test interno;
-in produzione resta 300038, con bozza 300040 non inviata. Android 15/16,
-matrice completa e integrazione della sorgente in `main` restano aperti.
+in produzione resta 300038; la 300040 è stata poi inviata alla revisione.
+Android 15/16 e matrice completa restano aperti.
 [Prove e limiti](ANDROID_0.1.15_300040_PHONE_CHECK_20261203.md).
 
 **Eventi, Magazzino delle Idee recuperata il 3 dicembre 2026.** PR 88

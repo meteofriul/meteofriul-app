@@ -1,12 +1,20 @@
 # Meteo Friûl
 
+**Android 300040, stato Play del 3 dicembre 2026.** La [PR 77](https://github.com/meteofriul/meteofriul-app/pull/77)
+è in `main` (`b1605cff`), con CI della PR e di `main` verdi. La release 300040
+è stata inviata alla revisione Play; alle 18:34 CET è ancora in esame.
+La produzione resta 300038 e la pubblicazione gestita è attiva. Una modifica
+separata alla descrizione italiana dello Store è pronta, ma non è stata
+pubblicata. [Stato e passaggi aperti](docs/operations/ANDROID_0.1.15_300040_PLAY_REVIEW_20261203.md).
+
 **Android, prova della 300040 sul telefono il 3 dicembre 2026.** ADB ha
 confermato la versione Play 300040 su Galaxy A52/Android 14. Home, le tre
 viste Meteo, Eventi e Scopri sono visibili; anche −0,7 °C e +0,5 °C sono
 formattati senza schermata vuota. Il raggio Eventi a 5 km resta salvato
 secondo la prova del proprietario. La produzione Play è ancora 300038 e la
-bozza 300040 non è stata inviata. Android 15/16 e la matrice completa restano
-aperti. [Esito e limiti](docs/operations/ANDROID_0.1.15_300040_PHONE_CHECK_20261203.md).
+release 300040 è stata inviata alla revisione. Android 15/16 e la matrice
+completa restano aperti.
+[Esito e limiti](docs/operations/ANDROID_0.1.15_300040_PHONE_CHECK_20261203.md).
 
 **Eventi, Magazzino delle Idee recuperata il 3 dicembre 2026.** La
 [PR 88](https://github.com/meteofriul/meteofriul-app/pull/88) e la CI di
@@ -464,14 +472,14 @@ e non sostituisce la sua verifica. Evidenze e limiti nel [verbale sul telefono](
 [Apri l'app web](https://meteofriul.app) ·
 [Sostieni il progetto](https://ko-fi.com/meteofriul)
 
-## Canali — Web verificata il 1° dicembre; Play letto il 30 novembre 2026
+## Canali — Web verificata il 1° dicembre; Play letto il 3 dicembre 2026
 
 | Canale | Stato |
 | --- | --- |
 | Web | `0.1.15` pubblicata il 1° dicembre dal deploy Pages `d1e82885` con la sorgente frontend della AAB 300040. Browser interno verificato; Safari/iPhone reale ancora aperto. [Ricevuta](docs/operations/WEB_0.1.15_300040_DEPLOYMENT_20261201.md) |
 | API | FastAPI su Cloud Run, chiamata direttamente via HTTPS da Web e Android |
-| Android | `0.1.15` (`300040`) nel test interno; il proprietario conferma le quattro schede visibili. Matrice completa e gesto del raggio sul telefono ancora aperti. [Esito e limiti](docs/operations/RELEASE_0.1.15_STATUS_20261021.md) |
-| Google Play | Produzione `0.1.15` (`300038`) nella lettura del 30 novembre; `300040` disponibile solo nel test interno. Nessuna promozione effettuata con il deploy Web |
+| Android | `0.1.15` (`300040`) nel test interno e inviata alla revisione per la produzione; le quattro schede e il raggio persistente a 5 km sono stati verificati sul telefono. Matrice Android completa ancora aperta. [Esito e limiti](docs/operations/RELEASE_0.1.15_STATUS_20261021.md) |
+| Google Play | Produzione `0.1.15` (`300038`); `300040` in revisione alle 18:34 CET del 3 dicembre. Pubblicazione gestita attiva; descrizione Store separata pronta e non pubblicata. [Stato](docs/operations/ANDROID_0.1.15_300040_PLAY_REVIEW_20261203.md) |
 | Landing `meteofriul.it` | Gestita e distribuita da un progetto separato |
 | Push | Generazione `play-beta-v1`, App Check in enforce, Android/Web abilitati e lotti Firestore/FCM da 200 elementi |
 | Sintesi mattutina | Una notifica quotidiana alle 07:30 `Europe/Rome`, con apertura diretta del Bollettino |
