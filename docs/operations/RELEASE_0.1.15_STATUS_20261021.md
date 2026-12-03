@@ -1,19 +1,27 @@
 # Stato release 0.1.15 e lavoro salvato — aggiornato al 3 dicembre 2026
 
+**Android 300040, produzione del 3 dicembre 2026.** Google Play indica
+0.1.15/300040 come ultima release di produzione, implementata al 100%.
+L'invio 15 ha pubblicato sia la release sia la modifica alla descrizione
+completa italiana dello Store; Play le indica in rete dalle 19:01 CET.
+Non è stata prodotta un'altra AAB. Le metriche crash/ANR erano ancora prive
+di dati e la distribuzione ai singoli dispositivi può richiedere più tempo.
+[Readback e limiti](ANDROID_0.1.15_300040_PRODUCTION_20261203.md).
+
 **Android 300040, revisione Play del 3 dicembre 2026.** La [PR 77](https://github.com/meteofriul/meteofriul-app/pull/77)
 è stata integrata in `main` (`b1605cff`) con CI della PR e di `main` verdi.
 La release 300040 al 100% è stata inviata alla revisione Play; alle 18:34 CET
-è ancora in esame. La produzione resta 300038 e la pubblicazione gestita è
-attiva: l'approvazione Google non avvia da sola la distribuzione. La modifica
-separata alla descrizione italiana dello Store è pronta e non è stata
-pubblicata. [Stato e passaggi aperti](ANDROID_0.1.15_300040_PLAY_REVIEW_20261203.md).
+era ancora in esame. A quella lettura la produzione era 300038 e la
+descrizione italiana dello Store era pronta ma non pubblicata. La
+pubblicazione gestita era attiva.
+[Stato della revisione](ANDROID_0.1.15_300040_PLAY_REVIEW_20261203.md).
 
 **Android 300040, verifica sul telefono del 3 dicembre 2026.** ADB conferma
 la versione 300040 sul Galaxy A52/Android 14. Home, Previsioni (anche valori
 tra −1 e 1 °C), Bollettino, Tempo reale, Eventi e Scopri sono visibili;
 Previsioni resta visibile dopo il ritorno nell'app. Il proprietario ha
-verificato la persistenza del raggio a 5 km. La 300040 è nel test interno;
-in produzione resta 300038; la 300040 è stata poi inviata alla revisione.
+verificato la persistenza del raggio a 5 km. Al momento della prova la 300040
+era nel test interno e la produzione era 300038; è stata poi pubblicata.
 Android 15/16 e matrice completa restano aperti.
 [Prove e limiti](ANDROID_0.1.15_300040_PHONE_CHECK_20261203.md).
 

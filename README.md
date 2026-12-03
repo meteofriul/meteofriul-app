@@ -1,18 +1,26 @@
 # Meteo Friûl
 
+**Android 300040, pubblicata il 3 dicembre 2026.** La console Play mostra la
+release 0.1.15/300040 come ultima produzione al 100%. L'invio 15 comprende
+anche la descrizione completa italiana dello Store, approvata e pubblicata
+separatamente dal pacchetto Android. Play indica le modifiche in rete dalle
+19:01 CET; la disponibilità sui singoli dispositivi può richiedere più tempo.
+Le metriche iniziali non dimostrano ancora la stabilità sul pubblico.
+[Readback e limiti](docs/operations/ANDROID_0.1.15_300040_PRODUCTION_20261203.md).
+
 **Android 300040, stato Play del 3 dicembre 2026.** La [PR 77](https://github.com/meteofriul/meteofriul-app/pull/77)
 è in `main` (`b1605cff`), con CI della PR e di `main` verdi. La release 300040
-è stata inviata alla revisione Play; alle 18:34 CET è ancora in esame.
-La produzione resta 300038 e la pubblicazione gestita è attiva. Una modifica
-separata alla descrizione italiana dello Store è pronta, ma non è stata
-pubblicata. [Stato e passaggi aperti](docs/operations/ANDROID_0.1.15_300040_PLAY_REVIEW_20261203.md).
+è stata inviata alla revisione Play; alle 18:34 CET era ancora in esame.
+A quella lettura la produzione era 300038 e la descrizione italiana dello
+Store era pronta ma non pubblicata. La pubblicazione gestita era attiva.
+[Stato della revisione](docs/operations/ANDROID_0.1.15_300040_PLAY_REVIEW_20261203.md).
 
 **Android, prova della 300040 sul telefono il 3 dicembre 2026.** ADB ha
 confermato la versione Play 300040 su Galaxy A52/Android 14. Home, le tre
 viste Meteo, Eventi e Scopri sono visibili; anche −0,7 °C e +0,5 °C sono
 formattati senza schermata vuota. Il raggio Eventi a 5 km resta salvato
-secondo la prova del proprietario. La produzione Play è ancora 300038 e la
-release 300040 è stata inviata alla revisione. Android 15/16 e la matrice
+secondo la prova del proprietario. Al momento della prova la produzione Play
+era ancora 300038; la 300040 è stata poi pubblicata. Android 15/16 e la matrice
 completa restano aperti.
 [Esito e limiti](docs/operations/ANDROID_0.1.15_300040_PHONE_CHECK_20261203.md).
 
@@ -478,8 +486,8 @@ e non sostituisce la sua verifica. Evidenze e limiti nel [verbale sul telefono](
 | --- | --- |
 | Web | `0.1.15` pubblicata il 1° dicembre dal deploy Pages `d1e82885` con la sorgente frontend della AAB 300040. Browser interno verificato; Safari/iPhone reale ancora aperto. [Ricevuta](docs/operations/WEB_0.1.15_300040_DEPLOYMENT_20261201.md) |
 | API | FastAPI su Cloud Run, chiamata direttamente via HTTPS da Web e Android |
-| Android | `0.1.15` (`300040`) nel test interno e inviata alla revisione per la produzione; le quattro schede e il raggio persistente a 5 km sono stati verificati sul telefono. Matrice Android completa ancora aperta. [Esito e limiti](docs/operations/RELEASE_0.1.15_STATUS_20261021.md) |
-| Google Play | Produzione `0.1.15` (`300038`); `300040` in revisione alle 18:34 CET del 3 dicembre. Pubblicazione gestita attiva; descrizione Store separata pronta e non pubblicata. [Stato](docs/operations/ANDROID_0.1.15_300040_PLAY_REVIEW_20261203.md) |
+| Android | `0.1.15` (`300040`) in produzione al 100%; quattro schede e raggio persistente a 5 km verificati sul Galaxy A52 prima della pubblicazione. Matrice Android completa ancora aperta. [Esito e limiti](docs/operations/RELEASE_0.1.15_STATUS_20261021.md) |
+| Google Play | Invio 15 pubblicato il 3 dicembre: produzione `300040` e descrizione completa italiana dello Store. Modifiche in rete dalle 19:01 CET; distribuzione sui dispositivi e metriche iniziali ancora da osservare. [Readback](docs/operations/ANDROID_0.1.15_300040_PRODUCTION_20261203.md) |
 | Landing `meteofriul.it` | Gestita e distribuita da un progetto separato |
 | Push | Generazione `play-beta-v1`, App Check in enforce, Android/Web abilitati e lotti Firestore/FCM da 200 elementi |
 | Sintesi mattutina | Una notifica quotidiana alle 07:30 `Europe/Rome`, con apertura diretta del Bollettino |
