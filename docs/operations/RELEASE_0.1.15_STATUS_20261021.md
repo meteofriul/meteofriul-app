@@ -4,13 +4,18 @@
 `codex/android-0.1.15-next-test-candidate-20261203` parte dal `main` corrente
 e unisce continuità Eventi già in `main`, raggio e ordinamento per vicinanza,
 correzioni IT/FUR, protezione Meteo e il fix della cronologia del selettore
-del raggio. Test mirati, contratti R8 e pilota locale sono passati; il controllo
-live del pilota e il preflight Android nativo restano bloccati rispettivamente
-dalla guardia del reader meteo e dalla configurazione privata Carto assente nel
-nuovo worktree. Il codice versione non è stato incrementato; nessun AAB/APK,
-upload Play o deploy Web. Test frontend completo (5.129 PASS), lint e build
-e la [CI della PR #90](https://github.com/meteofriul/meteofriul-app/actions/runs/47117563072)
-sono verdi; compilazione e matrice Android restano da chiudere.
+del raggio. Test frontend completo (5.129 PASS), lint e build, contratti R8 e
+pilota locale sono passati. Il preflight API Play tagged, la sincronizzazione,
+la compilazione Java e il lint Android sono passati usando la configurazione
+privata solo nel processo, senza copiarla nel ramo. Tre errori lint sui
+permessi sono stati corretti; restano 26 avvisi. La
+[CI della prima revisione della PR #90](https://github.com/meteofriul/meteofriul-app/actions/runs/47117563072)
+è verde; le correzioni native successive richiedono una nuova CI. Il lettore
+meteo pubblico supera il controllo automatico, ma il browser interno non ha
+consentito la prova visiva live. La revisione automatica ha respinto l'APK
+debug perché il proprietario aveva escluso un APK di test: la matrice Android
+e il telefono reale restano aperti. Il codice versione non è stato incrementato;
+nessun AAB/APK, upload Play o deploy Web.
 [Evidenze e limiti](ANDROID_NEXT_TEST_CANDIDATE_20261203.md).
 
 **Eventi, Magazzino delle Idee recuperata il 3 dicembre 2026.** PR 88

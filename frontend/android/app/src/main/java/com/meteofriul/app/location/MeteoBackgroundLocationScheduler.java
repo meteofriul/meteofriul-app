@@ -113,6 +113,9 @@ public final class MeteoBackgroundLocationScheduler {
                 TimeUnit.SECONDS
             );
             return true;
+        } catch (SecurityException ignored) {
+            // Permission may be revoked after hasBackground() was checked.
+            return false;
         } catch (Exception ignored) {
             return false;
         }

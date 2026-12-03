@@ -5,14 +5,18 @@
 dal `main`, raggio e ordine per vicinanza, correzioni IT/FUR e fix Meteo.
 Il pilota Web locale ha mostrato Home, Meteo ed Eventi e ha confermato il fix
 del selettore del raggio nelle Impostazioni, con orologio/snapshot offline:
-questa non è una pubblicazione Web né una prova dei dati live. Nessun artefatto
-Android o Web di questa sorgente esiste ancora, quindi non sono disponibili
-hash, endpoint di distribuzione o una parità runtime da attestare. La Web
+questa non è una pubblicazione Web né una prova dei dati live. Una build Web
+temporanea in modalità Android ha superato la guardia del binding Play tagged;
+il suo file d'ingresso aveva SHA-256
+`97219b92ae3cfd0510e723612457d2e83af265b662f1a5f2e6a4f9a6bfedf94d`,
+poi è stato rimosso. Non esiste un artefatto distribuibile Android o Web di
+questa sorgente, quindi non c'è parità runtime da attestare. La Web
 pubblica e il test interno Play restano invariati; Safari/iPhone e il telefono
 Android sulla candidata sono NON VERIFICATI.
 [CI della PR #90](https://github.com/meteofriul/meteofriul-app/actions/runs/47117563072)
-verde sui tre job; la sincronizzazione Android del contratto CI non prova
-il pacchetto nativo sul dispositivo.
+verde sui tre job per la prima revisione; le correzioni native successive
+richiedono nuova CI. Sincronizzazione, compilazione Java e lint Android
+passati localmente non provano il pacchetto nativo sul dispositivo.
 [Stato e gate](ANDROID_NEXT_TEST_CANDIDATE_20261203.md).
 
 **Eventi, Magazzino delle Idee: dati pubblici del 3 dicembre 2026.**

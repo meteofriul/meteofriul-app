@@ -1,5 +1,15 @@
 # Meteo Friûl
 
+**Prossima candidata Android, 3 dicembre 2026.** La [PR 90 in bozza](https://github.com/meteofriul/meteofriul-app/pull/90)
+contiene continuità Eventi, raggio e ordine per vicinanza, testi IT/FUR e
+correzioni Meteo/Impostazioni. Test frontend, contratti, sincronizzazione,
+compilazione Java e lint Android sono passati; tre errori lint nativi sono
+stati corretti, con nuova CI da eseguire. La prova visiva live e la matrice
+Android su dispositivo restano aperte. La revisione automatica ha respinto
+un APK debug perché il proprietario aveva escluso un APK di test. Non è stato
+riservato un numero versione né creato/caricato un AAB o pubblicata la Web.
+[Evidenze e limiti](docs/operations/ANDROID_NEXT_TEST_CANDIDATE_20261203.md).
+
 **Eventi, Magazzino delle Idee recuperata il 3 dicembre 2026.** La
 [PR 88](https://github.com/meteofriul/meteofriul-app/pull/88) e la CI di
 `main` sono verdi. Dopo il QA isolato, i due job Eventi usano il digest

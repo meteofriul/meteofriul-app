@@ -14,9 +14,9 @@ le Impostazioni.
 
 [PR #90 in bozza](https://github.com/meteofriul/meteofriul-app/pull/90):
 la [CI della revisione `e9727c6e`](https://github.com/meteofriul/meteofriul-app/actions/runs/47117563072)
-è verde nei tre job backend, frontend e `hosting-preview-tool`. Il job di
-hosting ha completato la sincronizzazione Android per i propri contratti con
-l'ambiente CI; non costituisce una build Play né una prova runtime.
+è verde nei tre job backend, frontend e `hosting-preview-tool`. Le correzioni
+native descritte sotto sono successive a quella revisione e richiedono una
+nuova CI. La sincronizzazione Android della CI non è una prova runtime.
 
 Questa è **preparazione del sorgente**. Il `versionCode` nel ramo è ancora
 `300036`, ereditato da `main`: nessun nuovo numero è stato riservato. Non è
@@ -39,6 +39,26 @@ Eventi e Scopri; questa dichiarazione non qualifica la nuova candidata.
 - Contratto R8: PASS per configurazione, mapping, simboli, keep rule e metadati.
   Contratto nativo Play: 43 asserzioni PASS, senza build o riserva versione.
   Guardie di release frontend: 9 test PASS.
+- Configurazione Android privata letta dal profilo locale della precedente
+  release per il solo processo di build: nessun file segreto è stato copiato
+  nel ramo né stampato nel rapporto. `npm run android:sync` PASS fuori sandbox;
+  guardia Carto e binding dell'API Play tagged PASS. Compilazione Java debug
+  PASS con JBR 21. Il lint Android ha individuato tre errori relativi ai
+  permessi di localizzazione: corretti con gestione esplicita della revoca,
+  insieme a un controllo dell'azione del receiver e due avvisi di forma.
+  Dopo le correzioni, lint PASS: 0 errori e 26 avvisi. Sono passati anche
+  `testDebugUnitTest` e la compilazione dei test strumentali; il solo test
+  unitario eseguito è quello dimostrativo, quindi non prova il comportamento.
+- Build Web in modalità Android eseguita in una directory temporanea esterna
+  al frontend, con endpoint Play tagged verificato e file d'ingresso SHA-256
+  `97219b92ae3cfd0510e723612457d2e83af265b662f1a5f2e6a4f9a6bfedf94d`.
+  La directory temporanea è stata rimossa; nessun artefatto è stato pubblicato.
+- Preflight API release in sola lettura PASS: account, tag Play, revisione e
+  salute del servizio corrispondono alla prova originale. Il lettore meteo
+  pubblico supera `start-local-weather-pilot.ps1 -CheckOnly -WeatherCloud`;
+  il puntatore ICON pubblico è aggiornato al 3 dicembre, 06:00:58 UTC.
+  L'API Eventi pubblica risponde HTTP 200 per Udine/20 km con 421 eventi,
+  ma segnala ancora `degraded` per alcune fonti parziali.
 - Pilota locale avviato soltanto con `scripts/start-local-weather-pilot.ps1` su
   porta 5174 e orologio di prova `2026-09-04T06:00:00Z`, poi arrestato con lo
   stesso script. Nel browser interno Home, Meteo ed Eventi hanno reso la UI;
@@ -46,28 +66,39 @@ Eventi e Scopri; questa dichiarazione non qualifica la nuova candidata.
   faceva uscire dalle Impostazioni. Dopo la correzione, 20 → 15 → 20 km ha
   mantenuto aperte le Impostazioni e il valore è persistito. Il passaggio
   Italiano → Furlan → Italiano ha mantenuto la stessa schermata.
-- Il controllo live del pilota ha rifiutato il reader meteo corrente per la
-  sua guardia di freschezza/conformità; lo snapshot offline di settembre non
-  copre la data odierna. Il pilota con orologio di prova non ha fornito eventi
-  né previsioni correnti. Perciò le schede Eventi, i dati Meteo live e la
-  conservazione di un catalogo degradato non sono stati collaudati end to end
-  in questo passaggio.
-- `npm run android:sync`, eseguito fuori sandbox come prescritto, si è fermato
-  alla guardia iniziale `carto_basemap_api_key_missing`: il nuovo worktree non
-  ha la configurazione locale privata. Non è arrivato alla compilazione nativa
-  e non ha prodotto un pacchetto Android. Non si introduce una chiave fittizia
-  per superare il controllo.
+- Il pilota con orologio di prova non ha fornito eventi né previsioni correnti.
+  Il pilota live si avvia con il lettore cloud, ma il servizio del browser
+  interno non ha risposto durante il controllo visivo; la UI live e la
+  conservazione di un catalogo degradato non sono quindi collaudate end to end.
+- La revisione automatica ha respinto la generazione di un APK debug per la
+  prova emulatore: nella sessione il proprietario aveva escluso un APK di test.
+  Non è stato generato alcun APK e non è stata aggirata la decisione. Sono
+  disponibili immagini emulatore Android 15/16, ma nessun AVD è configurato;
+  non c'è un telefono ADB collegato. I test runtime nativi restano aperti.
+
+## Qualità Android: valutazione dei quattro ambiti
+
+- Edge-to-edge e inset: contratti frontend e compilazione dei test strumentali
+  PASS; resa nativa su Android 15/16 ancora da vedere.
+- API delle barre di sistema deprecate: nessuna nuova chiamata diretta nel
+  codice nativo della candidata; resta la verifica del pacchetto su dispositivo
+  e delle dipendenze.
+- Orientamento e schermi grandi: configurazione adattiva esaminata; rotazione,
+  multi-window e larghezze >= 600 dp non provati su emulatore o telefono.
+- R8 e risorse: contratto statico PASS; pacchetto minificato, memoria e runtime
+  non verificati. I 26 avvisi lint residui includono AGP e risorse/icone legacy:
+  non sono dichiarati risolti.
 
 ## Gate aperti prima di una AAB di test
 
-1. Preparare nel worktree la configurazione privata prevista dal runbook;
-   verificare endpoint API tagged, chiave Carto, servizi e numero Play più alto
-   senza stampare segreti né consumare un `versionCode` prima del preflight.
-2. Eseguire compilazione nativa e matrice Android del
+1. Verificare il numero Play più alto prima di riservare un `versionCode`;
+   non consumare un numero prima del preflight completo.
+2. Eseguire la matrice Android del
    [Play runbook](PLAY_AAB_RUNBOOK.md#controlli-android-obbligatori-per-ogni-release):
    edge-to-edge/inset su Android 15/16 e versione precedente, API deprecate,
    orientamento e schermi grandi, R8 su pacchetto minificato. Registrare prove
-   su telefono reale; la prova browser non le sostituisce.
+   su telefono reale; la prova browser non le sostituisce. Occorre risolvere
+   prima il divieto attuale di produrre un APK di test, senza aggirarlo.
 3. Verificare su dispositivo i percorsi Home, Previsioni, Bollettino, Tempo
    reale, Eventi (raggio e dati degradati), Scopri e Impostazioni. Solo dopo
    valutare una AAB interna e il piano di parità Web dalla stessa sorgente.
