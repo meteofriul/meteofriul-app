@@ -14,7 +14,8 @@ from . import engine
 from .pilot_excerpt import attributed_excerpt
 from .pilot_source_policy import validate_candidate
 from .pilot_villa_manin import _links
-from .sources.villa_manin import _ElementorTextExtractor, _SINGLE_DATE_RE, _MONTHS, _search_text
+from .sources.villa_manin import (_ElementorTextExtractor, _SINGLE_DATE_RE,
+                                  _TEXT_RANGE_RE, _MONTHS, _search_text)
 
 
 BASE = 'https://magazzinodelleidee.it'
@@ -56,9 +57,24 @@ def _years(row):
             and re.fullmatch(r'20\d{2}', str(term.get('name') or ''))}
 
 
+def _ongoing_previous_year(row, *, today):
+    if today.year - 1 not in _years(row):
+        return False
+    html = (row.get('content') or {}).get('rendered')
+    if not isinstance(html, str):
+        return False
+    blocks = _ElementorTextExtractor()
+    blocks.feed(html)
+    try:
+        _, end, _ = _date_heading(blocks.headings)
+    except ValueError:
+        return False
+    return end >= today
+
+
 def _date_heading(headings):
     for heading in headings[:8]:
-        text = _search_text(heading)
+        text = _search_text(heading.replace('–', '-').replace('—', '-'))
         match = _NUMERIC_RANGE.search(text)
         if match:
             start = date(int(match['y1'] or match['y2']), int(match['m1']), int(match['d1']))
@@ -94,6 +110,44 @@ def _listed_exhibition_matches(html, candidate):
     return False
 
 
+def _archive_exhibition_matches(html, row, candidate):
+    articles = [article for article in re.findall(r'<article\b[^>]*>.*?</article>',
+                                                    html, re.I | re.S)
+                if candidate['url'] in {event_url(link) for link in _links(article)}]
+    if len(articles) != 1:
+        return False
+    blocks = _ElementorTextExtractor()
+    blocks.feed(articles[0])
+    if (not blocks.headings or not blocks.paragraphs
+            or _search_text(blocks.headings[0])
+                != _search_text(unescape(row['title']['rendered']))):
+        return False
+    try:
+        start, end, _ = _date_heading(blocks.paragraphs[:1])
+    except ValueError:
+        return False
+    return (start.isoformat() == candidate['start_date']
+            and end.isoformat() == candidate['end_date'])
+
+
+def _intro_period_matches(row, candidate):
+    blocks = _ElementorTextExtractor()
+    blocks.feed(row['content']['rendered'])
+    description = next((paragraph for paragraph in blocks.paragraphs
+                        if len(paragraph) >= 40), '')
+    matches = list(_TEXT_RANGE_RE.finditer(_search_text(description)))
+    if len(matches) != 1:
+        return False
+    match = matches[0]
+    try:
+        start = date(int(match['y1'] or match['y2']), _MONTHS[match['m1']], int(match['d1']))
+        end = date(int(match['y2']), _MONTHS[match['m2']], int(match['d2']))
+    except ValueError:
+        return False
+    return (start.isoformat() == candidate['start_date']
+            and end.isoformat() == candidate['end_date'])
+
+
 def parse_event(row, *, today):
     if (not isinstance(row, dict) or row.get('status') != 'publish'
             or row.get('type') != 'evento' or not isinstance(row.get('id'), int)
@@ -113,7 +167,8 @@ def parse_event(row, *, today):
     if not blocks.headings or not blocks.paragraphs:
         raise ValueError('Magazzino detail text missing')
     subtitle = blocks.headings[0]
-    name = title if _search_text(subtitle) == _search_text(title) else title + ' - ' + subtitle
+    name = (title if subtitle == evidence or _search_text(subtitle) == _search_text(title)
+            else title + ' - ' + subtitle)
     description = next((paragraph for paragraph in blocks.paragraphs
                         if len(paragraph) >= 40), '')
     if not description:
@@ -164,7 +219,9 @@ def collect_magazzino(*, get=requests.get, today=None):
     today = today or datetime.now(ZoneInfo('Europe/Rome')).date()
 
     def fetch(url, *, max_bytes=8 * 1024 * 1024):
-        allowed = (url in {MOSTRE, EVENTI, SITEMAP, BASE + f'/anno/{today.year}/'}
+        allowed = (url in {MOSTRE, EVENTI, SITEMAP,
+                           BASE + f'/anno/{today.year}/',
+                           BASE + f'/anno/{today.year - 1}/'}
                    or re.fullmatch(re.escape(API) + r'\?_embed=1&per_page=100&page=\d+', url)
                    or re.fullmatch(re.escape(EVENTI) + r'\d+/', url)
                    or event_url(url) == url)
@@ -212,12 +269,22 @@ def collect_magazzino(*, get=requests.get, today=None):
         raise ValueError('duplicate or missing Magazzino API record')
     by_url = dict(zip(api_urls, rows))
 
+    archive_years = []
+    if any(_ongoing_previous_year(row, today=today) for row in rows):
+        archive_years.append(today.year - 1)
+    if any(today.year in _years(row) for row in rows):
+        archive_years.append(today.year)
+    if not archive_years:
+        raise ValueError('no relevant Magazzino year archive')
+    archive_urls = [BASE + f'/anno/{year}/' for year in archive_years]
     with ThreadPoolExecutor(max_workers=4) as pool:
-        mostre, annual, sitemap, first_list = list(pool.map(
-            lambda url: fetch(url)[0],
-            (MOSTRE, BASE + f'/anno/{today.year}/', SITEMAP, EVENTI)))
-    annual_urls = {event_url(link) for link in _links(annual) if event_url(link)}
-    annual_api = {event_url(row['link']) for row in rows if today.year in _years(row)}
+        mostre, sitemap, first_list, *annual_pages = list(pool.map(
+            lambda url: fetch(url)[0], (MOSTRE, SITEMAP, EVENTI, *archive_urls)))
+    annual_by_year = dict(zip(archive_years, annual_pages))
+    annual_urls = {event_url(link) for html in annual_pages for link in _links(html)
+                   if event_url(link)}
+    annual_api = {event_url(row['link']) for row in rows
+                  if _years(row) & set(archive_years)}
     if not annual_api or annual_urls != annual_api:
         raise ValueError('Magazzino year archive/API mismatch')
     xml = ElementTree.fromstring(sitemap)
@@ -246,24 +313,32 @@ def collect_magazzino(*, get=requests.get, today=None):
 
     candidates, current_past, archived, review = [], 0, 0, []
     exhibition_dates_checked = 0
+    archive_fallback_count = 0
     for row in rows:
         url = event_url(row['link'])
-        if any(year >= today.year for year in _years(row)):
+        if today.year in _years(row) or _ongoing_previous_year(row, today=today):
             try:
                 candidate = parse_event(row, today=today)
                 if candidate:
-                    if url not in list_urls | mostre_urls:
-                        raise ValueError('active Magazzino event missing from public lists')
                     terms = (row.get('_embedded') or {}).get('wp:term') or []
                     is_exhibition = any(
                         term.get('taxonomy') == 'tipologia'
                         and _search_text(term.get('name')) == 'mostra'
                         for group in terms for term in group)
                     if is_exhibition:
-                        if (url not in mostre_urls
-                                or not _listed_exhibition_matches(mostre, candidate)):
-                            raise ValueError('exhibition listing date or title mismatch')
+                        if url in mostre_urls:
+                            if not _listed_exhibition_matches(mostre, candidate):
+                                raise ValueError('exhibition listing date or title mismatch')
+                        elif (_archive_exhibition_matches(
+                                annual_by_year.get(int(candidate['start_date'][:4]), ''),
+                                row, candidate)
+                              and _intro_period_matches(row, candidate)):
+                            archive_fallback_count += 1
+                        else:
+                            raise ValueError('exhibition archive or introduction mismatch')
                         exhibition_dates_checked += 1
+                    elif url not in list_urls | mostre_urls:
+                        raise ValueError('active Magazzino event missing from public lists')
                     candidates.append(candidate)
                 else:
                     current_past += 1
@@ -291,9 +366,11 @@ def collect_magazzino(*, get=requests.get, today=None):
              'api_pages': page_count, 'sitemap_entries': len(sitemap_entries),
              'sitemap_unique': len(set(sitemap_urls)),
              'year_archive_count': len(annual_urls),
+             'year_archive_years': archive_years,
              'event_list_pages': len(list_html), 'event_list_urls': len(list_urls),
              'exhibition_urls': len(mostre_urls),
              'exhibition_dates_checked': exhibition_dates_checked,
+             'archive_fallback_count': archive_fallback_count,
              'current_past': current_past,
              'archived': archived, 'active_count': len(candidates),
              'detail_count': len(candidates),

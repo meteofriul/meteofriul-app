@@ -1,5 +1,13 @@
 # Meteo Friûl
 
+**Eventi, Magazzino delle Idee: QA del 3 dicembre 2026.** La
+[PR 88](https://github.com/meteofriul/meteofriul-app/pull/88) ha CI verde;
+un unico job temporaneo ha recuperato nella copia QA la mostra
+*Stefano Graziani. Deriva dei continenti* senza cambiare le altre fonti.
+Il job QA è stato eliminato e il catalogo pubblico resta invariato:
+Magazzino è ancora `stale` nell'API. Nessuna AAB o pubblicazione Web/Android.
+[Prova isolata e limiti](docs/operations/EVENTS_MAGAZZINO_DATE_RANGE_20261203.md).
+
 **Eventi, prima corsa verificata il 3 dicembre 2026.** Il job ordinario è
 riuscito e ha archiviato la versione precedente del catalogo: copia
 decompressa, SHA-256, generazione e 15 fonti sono stati verificati.
