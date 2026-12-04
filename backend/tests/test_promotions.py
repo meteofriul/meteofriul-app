@@ -14,6 +14,7 @@ from app.services.promotions import (
     PromotionService,
     PromotionAvailabilityConflict,
     PromotionStateConflict,
+    PromotionPublicationLocked,
     PromotionValidationError,
     build_availability,
     build_public_catalog,
@@ -101,8 +102,28 @@ def state_with(*campaigns):
 
 class PromotionServiceTests(unittest.TestCase):
     def setUp(self):
+        publication_gate = patch.dict(os.environ, {"PROMOTIONS_PUBLICATION_ENABLED": "true"})
+        publication_gate.start()
+        self.addCleanup(publication_gate.stop)
         self.repository = PromotionRepository(lambda: None)
         self.service = PromotionService(self.repository)
+
+    def test_publication_lock_hides_existing_campaigns_and_rejects_enable(self):
+        self.service.replace_state(
+            enabled_state(), expected_revision=0,
+            actor_uid="admin", actor_email="admin@example.test",
+        )
+        with patch.dict(os.environ, {"PROMOTIONS_PUBLICATION_ENABLED": ""}):
+            catalog = self.service.public_catalog()
+            self.assertFalse(catalog["enabled"])
+            self.assertEqual(catalog["campaigns"], [])
+            self.assertEqual(catalog["revision"], 1)
+            with self.assertRaises(PromotionPublicationLocked):
+                self.service.replace_state(
+                    enabled_state(), expected_revision=1,
+                    actor_uid="admin", actor_email="admin@example.test",
+                )
+        self.assertEqual(self.service.admin_state()["revision"], 1)
 
     def test_default_catalog_is_explicitly_off(self):
         catalog = self.service.public_catalog()
@@ -633,6 +654,27 @@ class PromotionApiTests(unittest.TestCase):
         self.assertEqual(reread["updatedAt"], response.json()["updatedAt"])
         self.assertEqual(reread["updatedByEmail"], response.json()["updatedByEmail"])
         self.assertFalse(response.json()["catalog"]["enabled"])
+
+    def test_admin_cannot_enable_ads_while_publication_is_locked(self):
+        with patch.dict(os.environ, {
+            "ADS_ADMIN_AUTH_MODE": "local",
+            "ADS_ADMIN_LOCAL_TOKEN": "test-secret-token",
+            "PROMOTIONS_PUBLICATION_ENABLED": "",
+            "K_SERVICE": "",
+        }):
+            response = self.client.put(
+                "/api/admin/promotions/state",
+                headers={"Authorization": "Bearer test-secret-token"},
+                json={"expectedRevision": 0, "state": enabled_state()},
+            )
+            reread = self.client.get(
+                "/api/admin/promotions/state",
+                headers={"Authorization": "Bearer test-secret-token"},
+            )
+        self.assertEqual(response.status_code, 423)
+        self.assertEqual(response.json()["detail"]["code"], "promotion_publication_locked")
+        self.assertEqual(reread.json()["revision"], 0)
+        self.assertFalse(reread.json()["publicationEnabled"])
 
     def test_admin_availability_requires_auth_and_filters_pages(self):
         missing = self.client.get(
