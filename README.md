@@ -1,11 +1,19 @@
 # Meteo Friûl
 
+**Centro di gestione, ritiro del 4 dicembre 2026.** Rimossi sei tag API
+Sponsor/Webcam storici senza cambiare i cinque tag del pannello né il 100% del
+traffico app sulla revisione Play. Sponsor resta OFF; le 35 Webcam restano
+leggibili. Nessuna nuova app, build o job. La sezione «Da controllare» ha avuto
+una risposta lenta dopo l'avvio di istanza; resta un controllo separato.
+[Ritiro, verifiche e limiti](docs/operations/PANEL_LEGACY_TAGS_RETIREMENT_20261204.md).
+
 **Centro di gestione, controllo del 4 dicembre 2026.** La pagina «Da
 controllare» ha completato una seconda prova autenticata dopo un primo
 caricamento prolungato; nessun fix è stato distribuito. Sei tag Sponsor/Webcam
 storici non hanno riferimenti nei componenti esaminati né richieste trovate nei
-log degli ultimi 30 giorni; restano raggiungibili e la loro rimozione è una
-fase distinta. [Audit e limiti](docs/operations/PANEL_OPS_LEGACY_TAGS_AUDIT_20261204.md).
+log degli ultimi 30 giorni; erano ancora raggiungibili al momento dell'audit
+e sono stati poi rimossi come documentato sopra.
+[Audit e limiti](docs/operations/PANEL_OPS_LEGACY_TAGS_AUDIT_20261204.md).
 
 **Centro di gestione, 4 dicembre 2026.** Le protezioni API Sponsor e Webcam
 sono in `main` ([PR 93](https://github.com/meteofriul/meteofriul-app/pull/93),

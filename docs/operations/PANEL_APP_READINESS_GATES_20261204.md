@@ -199,6 +199,7 @@ Il tag `panel-gates-qa-20261204` resta sulla stessa revisione protetta, allo
 `meteofriul-api-card-c3c2a80` e Webcam →
 `meteofriul-api-webcams-bbbfdbb`; ripristinarli riaprirebbe le scritture e
 non è un rollback automatico sicuro. Altri tag storici a vecchie revisioni
-restano raggiungibili tramite URL propri: i sei tag Sponsor/Webcam storici
-sono inventariati nell'audit successivo, senza rimozione. Nessuna sezione è
-stata accesa.
+restavano raggiungibili tramite URL propri: i sei tag Sponsor/Webcam storici
+sono stati inventariati nell'audit successivo e poi rimossi con
+[verifica dedicata](PANEL_LEGACY_TAGS_RETIREMENT_20261204.md). Nessuna sezione
+è stata accesa.

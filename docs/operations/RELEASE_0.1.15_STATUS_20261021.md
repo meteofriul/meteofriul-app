@@ -1,11 +1,18 @@
 # Stato release 0.1.15 e lavoro salvato — aggiornato al 4 dicembre 2026
 
+**Centro di gestione, ritiro tag del 4 dicembre.** Sei tag Sponsor/Webcam
+storici sono stati rimossi; i cinque tag attivi del pannello e il 100% del
+traffico ordinario app restano sulle revisioni precedenti. Sponsor è OFF e le
+35 Webcam sono leggibili. Nessun job, AAB, deploy Web app o Android è stato
+eseguito. [Readback e limiti](PANEL_LEGACY_TAGS_RETIREMENT_20261204.md).
+
 **Centro di gestione, verifica successiva del 4 dicembre.** «Da controllare»
 si è caricata nella seconda prova autenticata; il primo caricamento lento non
-ha una causa unica confermata. Sei tag API Sponsor/Webcam storici restano
-raggiungibili, senza riferimenti nei componenti controllati o richieste
-trovate nei log degli ultimi 30 giorni. Nessun tag è stato rimosso e nessun
-artefatto app è cambiato. [Audit](PANEL_OPS_LEGACY_TAGS_AUDIT_20261204.md).
+ha una causa unica confermata. In quella lettura sei tag API Sponsor/Webcam
+storici erano ancora raggiungibili, senza riferimenti nei componenti
+controllati o richieste trovate nei log degli ultimi 30 giorni. Il loro
+ritiro successivo è registrato sopra; l'audit non aveva cambiato alcun
+artefatto app. [Audit](PANEL_OPS_LEGACY_TAGS_AUDIT_20261204.md).
 
 **Centro di gestione, 4 dicembre 2026.** I blocchi API Sponsor e Webcam
 sono in `main` con CI verde. I tag operativi del pannello puntano alla
