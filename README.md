@@ -1,5 +1,12 @@
 # Meteo Friûl
 
+**Centro di gestione, controllo del 4 dicembre 2026.** La pagina «Da
+controllare» ha completato una seconda prova autenticata dopo un primo
+caricamento prolungato; nessun fix è stato distribuito. Sei tag Sponsor/Webcam
+storici non hanno riferimenti nei componenti esaminati né richieste trovate nei
+log degli ultimi 30 giorni; restano raggiungibili e la loro rimozione è una
+fase distinta. [Audit e limiti](docs/operations/PANEL_OPS_LEGACY_TAGS_AUDIT_20261204.md).
+
 **Centro di gestione, 4 dicembre 2026.** Le protezioni API Sponsor e Webcam
 sono in `main` ([PR 93](https://github.com/meteofriul/meteofriul-app/pull/93),
 [PR 94](https://github.com/meteofriul/meteofriul-app/pull/94), CI verde). I
