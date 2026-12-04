@@ -164,3 +164,69 @@ def test_api_requires_login_and_separates_all_three_requests():
     published = client.post(base + "/publish", json={"expectedRevision": 2, "operationId": "operation_789"})
     assert published.status_code == 200
     assert client.get("/api/editorial/home-advice").json()["item"]["title"] == "Una novità"
+
+
+def test_closed_channel_http_cycle_keeps_revision_and_survives_restart():
+    class MemoryRepository:
+        def __init__(self):
+            self.value = initial_state()
+
+        def read(self):
+            return self.value
+
+        def mutate(self, **kwargs):
+            if kwargs["expected_revision"] != self.value["revision"]:
+                raise EditorialError("editorial_revision_conflict", 409)
+            self.value = apply_operation(self.value, action=kwargs["action"],
+                                         draft_id=kwargs["draft_id"], content=kwargs["content"], now=kwargs["now"])
+            return self.value
+
+    repository = MemoryRepository()
+    app = create_app()
+    app.dependency_overrides[require_editorial_admin] = lambda: EditorialAdminContext("qa-owner")
+    app.dependency_overrides[get_editorial_service] = lambda: EditorialService(
+        repository, publication_enabled=False)
+    client = TestClient(app)
+    base = "/api/admin/editorial/home-advice/drafts/draft_123"
+    now = datetime.now(timezone.utc)
+    rome = ZoneInfo("Europe/Rome")
+    content = {**CONTENT,
+        "start": (now - timedelta(hours=1)).astimezone(rome).strftime("%Y-%m-%dT%H:%M"),
+        "end": (now + timedelta(days=1)).astimezone(rome).strftime("%Y-%m-%dT%H:%M")}
+
+    saved = client.put(base, json={"expectedRevision": 0, "operationId": "qa_save_123", "content": content})
+    assert saved.status_code == 200
+    assert saved.json()["revision"] == 1
+    assert client.get("/api/editorial/home-advice").json()["item"] is None
+
+    # A new service instance must read the same draft after a simulated restart.
+    app.dependency_overrides[get_editorial_service] = lambda: EditorialService(
+        repository, publication_enabled=False)
+    confirmed = client.post(base + "/confirm", json={"expectedRevision": 1,
+                                                     "operationId": "qa_confirm_123"})
+    assert confirmed.status_code == 200
+    assert confirmed.json()["drafts"][0]["confirmedHash"]
+    denied = client.post(base + "/publish", json={"expectedRevision": 2,
+                                                 "operationId": "qa_publish_123"})
+    assert denied.status_code == 409
+    assert denied.json()["detail"]["code"] == "editorial_publication_disabled"
+    state = client.get("/api/admin/editorial/home-advice/state").json()
+    assert state["revision"] == 2
+    assert state["publications"] == []
+    assert client.get("/api/editorial/home-advice").json()["item"] is None
+
+    # The open-channel part is in memory only: prove that withdrawal remains
+    # possible after the channel has been closed again.
+    app.dependency_overrides[get_editorial_service] = lambda: EditorialService(
+        repository, publication_enabled=True)
+    published = client.post(base + "/publish", json={"expectedRevision": 2,
+                                                    "operationId": "qa_publish_456"})
+    assert published.status_code == 200
+    assert client.get("/api/editorial/home-advice").json()["item"]["title"] == "Una novità"
+    app.dependency_overrides[get_editorial_service] = lambda: EditorialService(
+        repository, publication_enabled=False)
+    assert client.get("/api/editorial/home-advice").json()["item"] is None
+    withdrawn = client.post(base + "/unpublish", json={"expectedRevision": 3,
+                                                      "operationId": "qa_withdraw_123"})
+    assert withdrawn.status_code == 200
+    assert withdrawn.json()["publications"] == []
