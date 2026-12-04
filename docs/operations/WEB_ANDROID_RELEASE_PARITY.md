@@ -1,5 +1,13 @@
 # Allineamento della Web App con Android
 
+**Centro di gestione esterno, 4 dicembre 2026.** I tag API Sponsor e Webcam
+usati dal pannello sono stati associati alla revisione protetta e il solo
+Hosting `meteofriul-inserzioni` è stato distribuito. Sponsor resta OFF; le
+Webcam già disponibili nell'app restano leggibili, senza nuove modifiche dal
+pannello. La Web app per utenti e Android 300040 continuano a usare gli
+artefatti pubblicati in precedenza; questo intervento non costituisce una
+nuova prova Safari/iPhone o Android. [Stato e verifiche](PANEL_APP_READINESS_GATES_20261204.md).
+
 **Android 300040, produzione del 3 dicembre 2026.** Google Play mostra la
 release 0.1.15/300040 al 100% in produzione. L'invio 15 ha pubblicato anche
 la modifica separata alla descrizione completa italiana dello Store. La Web

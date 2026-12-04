@@ -1,4 +1,13 @@
-# Stato release 0.1.15 e lavoro salvato — aggiornato al 3 dicembre 2026
+# Stato release 0.1.15 e lavoro salvato — aggiornato al 4 dicembre 2026
+
+**Centro di gestione, 4 dicembre 2026.** I blocchi API Sponsor e Webcam
+sono in `main` con CI verde. I tag operativi del pannello puntano alla
+revisione protetta, con Sponsor OFF e Webcam in sola lettura; il traffico
+ordinario dell'app resta 100% sulla revisione Play. Il solo Hosting esterno
+`meteofriul-inserzioni` serve la UI verificata. La versione Android 300040,
+l'AAB e la Web app pubblica non sono cambiati. La rotta «Da controllare»
+del pannello richiede un controllo separato sul caricamento.
+[Evidenza e limiti](PANEL_APP_READINESS_GATES_20261204.md).
 
 **Android 300040, produzione del 3 dicembre 2026.** Google Play indica
 0.1.15/300040 come ultima release di produzione, implementata al 100%.

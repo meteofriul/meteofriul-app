@@ -1,5 +1,13 @@
 # Meteo Friûl
 
+**Centro di gestione, 4 dicembre 2026.** Le protezioni API Sponsor e Webcam
+sono in `main` ([PR 93](https://github.com/meteofriul/meteofriul-app/pull/93),
+[PR 94](https://github.com/meteofriul/meteofriul-app/pull/94), CI verde). I
+due tag usati dal pannello puntano alla revisione protetta, mentre il traffico
+dell'app resta sulla revisione Play. Il solo Hosting esterno del pannello
+serve la UI protetta: Sponsor OFF e Webcam leggibili senza modifiche. Nessuna
+nuova AAB o pubblicazione Web dell'app. [Stato, prove e limiti](docs/operations/PANEL_APP_READINESS_GATES_20261204.md).
+
 **Android 300040, pubblicata il 3 dicembre 2026.** La console Play mostra la
 release 0.1.15/300040 come ultima produzione al 100%. L'invio 15 comprende
 anche la descrizione completa italiana dello Store, approvata e pubblicata
