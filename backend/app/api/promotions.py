@@ -16,6 +16,7 @@ from app.services.promotions import (
     PromotionStateConflict,
     PromotionStorageUnavailable,
     PromotionValidationError,
+    PromotionPublicationLocked,
 )
 from app.services.site_import import SiteImportError, SiteImportService
 
@@ -56,6 +57,11 @@ def get_site_import_service() -> SiteImportService:
 
 
 def _service_error(error: Exception) -> HTTPException:
+    if isinstance(error, PromotionPublicationLocked):
+        return HTTPException(
+            status_code=status.HTTP_423_LOCKED,
+            detail={"code": str(error)},
+        )
     if isinstance(error, PromotionAvailabilityConflict):
         return HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -164,5 +170,6 @@ def replace_admin_state(
         PromotionStateConflict,
         PromotionStorageUnavailable,
         PromotionValidationError,
+        PromotionPublicationLocked,
     ) as error:
         raise _service_error(error) from error

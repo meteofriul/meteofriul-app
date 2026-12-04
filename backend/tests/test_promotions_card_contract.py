@@ -36,6 +36,7 @@ class PromotionCardContractTests(unittest.TestCase):
                 app.dependency_overrides[get_promotion_service] = lambda: service
                 with TestClient(app) as client, patch.dict(os.environ, {
                     "ADS_ADMIN_AUTH_MODE": "local", "ADS_ADMIN_LOCAL_TOKEN": "synthetic-test-token",
+                    "PROMOTIONS_PUBLICATION_ENABLED": "true",
                     "K_SERVICE": "",
                 }), patch("app.services.promotions.datetime") as clock:
                     clock.now.return_value = NOW

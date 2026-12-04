@@ -80,6 +80,14 @@ class PromotionValidationError(ValueError):
     pass
 
 
+class PromotionPublicationLocked(RuntimeError):
+    pass
+
+
+def promotion_publication_enabled() -> bool:
+    return os.getenv("PROMOTIONS_PUBLICATION_ENABLED", "").strip().lower() == "true"
+
+
 def _now_iso(now: datetime | None = None) -> str:
     selected = now or datetime.now(timezone.utc)
     return selected.astimezone(timezone.utc).isoformat()
@@ -816,9 +824,10 @@ def build_public_catalog(
     *,
     revision: int,
     now: datetime | None = None,
+    publication_enabled: bool = True,
 ) -> dict[str, Any]:
     selected_now = now or datetime.now(timezone.utc)
-    enabled = state.get("adsEnabled") is True
+    enabled = state.get("adsEnabled") is True and publication_enabled
     placement_rotation_intervals = _placement_rotation_intervals(
         state.get("placementRotationIntervals")
     )
@@ -1095,14 +1104,21 @@ class PromotionService:
 
     def public_catalog(self) -> dict[str, Any]:
         state, revision, _storage, _updated_at, _updated_by_email = self.repository.read_state()
-        return build_public_catalog(state, revision=revision)
+        return build_public_catalog(
+            state, revision=revision,
+            publication_enabled=promotion_publication_enabled(),
+        )
 
     def admin_state(self) -> dict[str, Any]:
         state, revision, storage, updated_at, updated_by_email = self.repository.read_state()
         return {
             "revision": revision,
             "state": state,
-            "catalog": build_public_catalog(state, revision=revision),
+            "catalog": build_public_catalog(
+                state, revision=revision,
+                publication_enabled=promotion_publication_enabled(),
+            ),
+            "publicationEnabled": promotion_publication_enabled(),
             "metrics": self.repository.read_metrics(),
             "storage": storage,
             "updatedAt": updated_at,
@@ -1137,6 +1153,8 @@ class PromotionService:
         actor_uid: str,
         actor_email: str,
     ) -> dict[str, Any]:
+        if state.get("adsEnabled") is True and not promotion_publication_enabled():
+            raise PromotionPublicationLocked("promotion_publication_locked")
         stored, revision, storage, updated_at, updated_by_email = self.repository.write_state(
             state,
             expected_revision=expected_revision,
@@ -1146,7 +1164,11 @@ class PromotionService:
         return {
             "revision": revision,
             "state": stored,
-            "catalog": build_public_catalog(stored, revision=revision),
+            "catalog": build_public_catalog(
+                stored, revision=revision,
+                publication_enabled=promotion_publication_enabled(),
+            ),
+            "publicationEnabled": promotion_publication_enabled(),
             "metrics": self.repository.read_metrics(),
             "storage": storage,
             "updatedAt": updated_at,
