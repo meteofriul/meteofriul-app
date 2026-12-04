@@ -182,10 +182,35 @@ rifiutano una lettura anonima con HTTP 401. Nelle due ore esaminate non sono
 comparsi log di gravità `ERROR` per la revisione QA. Entrambi i flag sono
 assenti nella configurazione della revisione, quindi valgono i default spenti.
 
-I rifiuti HTTP 423 e la revisione invariata sono stati provati nei test locali
-e nella CI, non tramite una scrittura amministrativa sul servizio QA: la prova
-live non aveva una sessione amministrativa autenticata. L'API attualmente
-chiamata dal pannello non espone ancora i due blocchi nuovi; la Fase 0 non è
-conclusa online. Prima del binding finale vanno provati con un account
-amministrativo i due stati in sola lettura e il rifiuto delle scritture, senza
-abilitare Sponsor o modificare le webcam.
+Una prova locale del pannello, con login Firebase autorizzato e proxy verso il
+tag QA, ha letto gli stati amministrativi: Sponsor «Pubblicazione spenta» con
+interruttore disabilitato; Webcam «Sola lettura», 30 anteprime ON e 5 «solo
+fonte», con comandi di modifica disabilitati. Il token non è stato copiato né
+registrato. Nessuna richiesta PUT è stata inviata. I rifiuti HTTP 423 e la
+revisione invariata sono stati provati nei test locali e nella CI, non con una
+scrittura amministrativa live.
+
+## Collegamento preparato, non applicato
+
+Il pannello online continua a chiamare `sponsor-card-c3c2a80` sulla revisione
+`meteofriul-api-card-c3c2a80` e `webcams-bbbfdbb` sulla revisione
+`meteofriul-api-webcams-bbbfdbb`. Entrambi i tag servono lo 0% del traffico
+ordinario e continuano ad accettare le scritture previste dal vecchio codice.
+Il tag QA punta a `meteofriul-api-panelqa-f87d01e4`, anch'esso allo 0%.
+
+Per il cutover, prima portare le PR 93 e 94 in `main` secondo i gate del
+repository e confrontare il backend approvato con l'archivio della build QA.
+Se coincidono, riassociare **insieme** i due tag esistenti alla revisione
+protetta, senza cambiare la quota del 100% sulla revisione Play. In questo
+modo il pannello mantiene gli URL già configurati e non richiede una nuova
+eccezione CSP. Rileggere subito entrambi gli stati amministrativi, il
+catalogo Sponsor e tutte le webcam. Solo dopo distribuire la UI protetta
+della PR pannello 6 e ripetere la prova in browser. Se il backend approvato
+non coincide, costruire un'immagine dal commit approvato e ripetere la QA
+prima di muovere i tag. I vecchi mapping sono registrati sopra per il piano
+di ripristino; ripristinarli riaprirebbe le scritture e quindi non è un
+rollback automatico sicuro.
+
+L'API attualmente chiamata dal pannello non espone ancora i due blocchi
+nuovi: la Fase 0 non è conclusa online. Nessun tag operativo, Hosting, Web o
+Android è stato modificato da questa preparazione.
