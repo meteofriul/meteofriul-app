@@ -10,15 +10,16 @@ indipendente, senza includere Mercati, che resta in pausa. Nessun contenuto
 del pannello deve comparire nell'app per effetto di una bozza, di un'anteprima,
 di un salvataggio o del solo collegamento tecnico.
 
-Questo documento descrive lo stato osservato nel codice e nel catalogo
-pubblico, e definisce i blocchi necessari. Non equivale a un deploy né certifica
-che i blocchi futuri siano già installati nel servizio in produzione.
+Questo documento descrive lo stato osservato nel codice, nei cataloghi
+pubblici e nella revisione QA con tag, e definisce i blocchi necessari. La
+revisione QA non equivale al collegamento del pannello né a un rilascio
+dell'app.
 
 Due blocchi lato API sono stati preparati il 4 dicembre in rami separati
 `codex/panel-sponsor-lock-20261204` e
-`codex/panel-webcam-write-lock-20261204`. I relativi test mirati sono verdi,
-ma i blocchi **non sono distribuiti**. Fino alla distribuzione l'API online
-mantiene le possibilità di scrittura osservate sotto.
+`codex/panel-webcam-write-lock-20261204`. I relativi test mirati sono verdi.
+Una loro immagine combinata è distribuita solo sul tag QA a traffico ordinario
+zero. Le vecchie API chiamate dal pannello restano quelle osservate sotto.
 
 La UI protetta è stata preparata nel repository esterno del pannello, ramo
 `codex/panel-safe-readonly-20261204` dal commit online `6775705`. Tratta i
@@ -26,8 +27,9 @@ flag amministrativi mancanti come un blocco, mostra Sponsor spento e Webcam
 in sola lettura e lascia visibili le informazioni già presenti. I suoi
 217 test, lint e build sono verdi; la pagina Sponsor locale è stata osservata
 nel browser. Non è distribuita. Il pannello online usa ancora due revisioni
-API con tag (`sponsor-card-c3c2a80` e `webcams-bbbfdbb`): il blocco sul
-servizio deve arrivare proprio alle revisioni che il pannello chiamerà.
+API con tag (`sponsor-card-c3c2a80` e `webcams-bbbfdbb`): prima di usarlo,
+il binding deve passare alla nuova API verificata e l'interfaccia protetta
+deve essere distribuita, con controllo separato.
 
 PR bozza aperte: [Sponsor 93](https://github.com/meteofriul/meteofriul-app/pull/93),
 [Webcam 94](https://github.com/meteofriul/meteofriul-app/pull/94) e
@@ -41,8 +43,8 @@ non ha un workflow CI nel suo repository; la sua verifica resta locale.
 
 | Sezione | Stato attuale | Punto da chiudere prima di usarla |
 | --- | --- | --- |
-| Sponsor | Il catalogo pubblico letto il 4 dicembre riporta `enabled:false`, revisione 118 e zero campagne pubbliche. L'app mostra card solo quando il catalogo è abilitato e valido. | Il pannello permette già di accendere l'interruttore generale con una conferma modale; `PUT /api/admin/promotions/state` può salvare `adsEnabled:true`. Serve una chiusura lato servizio prima di considerare Sponsor in pausa sicura. Nessuna accensione ora. |
-| Webcam | Il pannello raggiunge l'API di gestione; i controlli modificano le anteprime pubbliche. Le webcam correnti rimangono disponibili. | Bloccare le nuove scritture amministrative sul servizio, mantenendo la lettura pubblica e lo stato già salvato. Una conferma nell'interfaccia da sola non è sufficiente. |
+| Sponsor | Il catalogo pubblico letto il 4 dicembre riporta `enabled:false`, revisione 118 e zero campagne pubbliche. L'app mostra card solo quando il catalogo è abilitato e valido. | Il pannello permette ancora di accendere l'interruttore generale tramite la vecchia API. Collegare la UI protetta a una revisione con il blocco server, dopo la prova amministrativa. Nessuna accensione ora. |
+| Webcam | Il pannello raggiunge ancora la vecchia API di gestione; i controlli possono modificare le anteprime pubbliche. Le webcam correnti rimangono disponibili. | Collegare la UI protetta a una revisione che blocchi le nuove scritture, mantenendo la lettura pubblica e lo stato già salvato. Una conferma nell'interfaccia da sola non è sufficiente. |
 | Eventi manuali | Il pannello conserva bozze locali e anteprime. Il catalogo dell'app è letto dai servizi Eventi esistenti. | Manca un percorso di pubblicazione manuale approvato. Definire validazione, revisione e inserimento senza sostituire i lotti raccolti dalle fonti. |
 | Consiglio del giorno | Nel pannello esistono bozza, conferma e pubblicazione separati. La pubblicazione è bloccata dal servizio editoriale; il lettore Home si trova in un ramo app non integrato in `main`. | Completare il contratto di lettura e l'anteprima fedele alla Home, con interruttore remoto spento per impostazione iniziale. Il flag di build dell'esperimento precedente non dà un'accensione remota. |
 | Scopri | Le future schede editoriali non hanno un canale pubblico pronto. La vista attuale del pannello include Mercati. | Progettare solo i futuri contenuti Scopri in una fase propria; non toccare Mercati né farlo entrare per trascinamento nel rilascio. |
@@ -58,10 +60,9 @@ Lettura pubblica sulle due revisioni attualmente chiamate dal pannello il
 `ok:true`, 35 schede, 30 con anteprima. Il servizio Cloud Run
 `meteofriul-api` manda il 100% del traffico ordinario alla revisione
 `meteofriul-api-play-b6fbe4d-001`; le revisioni Sponsor e Webcam sono
-raggiunte tramite tag separati e non ricevono quella percentuale. Questo
-permette una prova QA su nuovi tag senza spostare il traffico dell'app, ma
-va verificato il costo della revisione e il binding del pannello prima del
-deploy.
+raggiunte tramite tag separati e non ricevono quella percentuale. La prova QA
+con un nuovo tag non ha spostato il traffico dell'app. Il pannello online non
+è stato collegato al tag QA.
 
 ## Procedura comune per una futura attivazione
 
@@ -95,8 +96,8 @@ abilita Eventi, Sponsor o Scopri.
 sono preparati nei rami sopra: il primo restituisce un catalogo Sponsor vuoto
 quando `PROMOTIONS_PUBLICATION_ENABLED` non è `true` e rifiuta l'accensione;
 il secondo rifiuta le scritture Webcam quando `WEBCAM_ADMIN_WRITES_ENABLED`
-non è `true`, senza alterare la lettura pubblica. Prima di distribuirli,
-correggere gli stati mostrati nel pannello e verificare che le richieste
+non è `true`, senza alterare la lettura pubblica. Prima di collegarli al
+pannello, correggere gli stati mostrati nell'interfaccia e verificare che le richieste
 bloccate non cambino revisione né endpoint pubblico. I flag sono spenti per
 impostazione iniziale; l'attivazione futura richiede una decisione distinta.
 
@@ -142,7 +143,8 @@ che una bozza sia già nell'app.
 
 Audit di codice e lettura dei cataloghi Sponsor e Webcam pubblici; nessun
 controllo amministrativo mutativo, nessuna pubblicazione, nessun job Cloud
-Run e nessuna build cloud o Android. La build locale del pannello è passata.
+Run e nessuna build Android. Una sola build Cloud Build e una sola revisione
+Cloud Run QA con tag sono state eseguite. La build locale del pannello è passata.
 Il pannello online deriva da un ramo esterno che include lavoro
 Mercati: non è stato modificato né portato automaticamente nel `main` di
 questo repository.
@@ -159,7 +161,31 @@ L'archivio QA del backend deriva dal commit
 `f87d01e45a15e960d753eb7e3dec1e647716bf47`: 194 file tracciati e 194
 file estratti, SHA-256
 `048F9F680105F1697D5B466B6131267DECD29D88902604F2DE9EC600AC74E543`.
-È solo una sorgente di build. Nessuna immagine è stata costruita o distribuita;
-il traffico Cloud Run ordinario resta al 100% sulla revisione
-`meteofriul-api-play-b6fbe4d-001`. L'API attualmente chiamata dal pannello
-non espone ancora i due blocchi nuovi: la Fase 0 non è conclusa online.
+La build Cloud Build `6c59ec8e-43ab-414f-bea8-e91cac9954e8` è riuscita in
+39 secondi. Ha prodotto l'immagine con digest
+`sha256:370ddebd07b92df4057c19fc52d15cbf8c002e34fa6a426dd5acf84fc6db8d61`.
+La revisione `meteofriul-api-panelqa-f87d01e4` è pronta sul tag
+`panel-gates-qa-20261204`, serve lo **0%** del traffico ordinario e non ha
+istanze minime configurate. Il traffico Cloud Run ordinario resta al 100%
+sulla revisione `meteofriul-api-play-b6fbe4d-001`.
+
+La revisione QA è ora anche la più recente del servizio: una futura operazione
+`--to-latest` non deve essere usata come scorciatoia di promozione. Qualsiasi
+rollout successivo deve nominare esplicitamente immagine, revisione e quota di
+traffico e rileggere il routing subito dopo.
+
+Sul tag QA, Sponsor è `enabled:false`, revisione 118 e zero campagne, come
+sull'API precedente. Le 35 webcam hanno gli stessi campi pubblici e gli stessi
+identificativi dell'API precedente; 30 conservano l'immagine. Entrambe le API
+amministrative rispondono alla richiesta CORS dal dominio del pannello e
+rifiutano una lettura anonima con HTTP 401. Nelle due ore esaminate non sono
+comparsi log di gravità `ERROR` per la revisione QA. Entrambi i flag sono
+assenti nella configurazione della revisione, quindi valgono i default spenti.
+
+I rifiuti HTTP 423 e la revisione invariata sono stati provati nei test locali
+e nella CI, non tramite una scrittura amministrativa sul servizio QA: la prova
+live non aveva una sessione amministrativa autenticata. L'API attualmente
+chiamata dal pannello non espone ancora i due blocchi nuovi; la Fase 0 non è
+conclusa online. Prima del binding finale vanno provati con un account
+amministrativo i due stati in sola lettura e il rifiuto delle scritture, senza
+abilitare Sponsor o modificare le webcam.
