@@ -13,6 +13,9 @@ L'anteprima nel pannello riproduce titolo, testo, tipo e scheda Sintesi, ma non
 è ancora identica alla Home attuale: la Home include anche l'icona meteo a lato
 e usa i colori e le misure correnti. Il pannello offre per ora testo editoriale
 solo in italiano. Questa fase non introduce copie friulane non revisionate.
+La correzione dell'anteprima è ora nella
+[PR pannello #8](https://github.com/meteofriul/meteofriul-inserzioni/pull/8),
+in bozza e basata sul ramo del pannello già in uso; non è distribuita.
 
 ## Modifiche preparate nel ramo
 
@@ -53,12 +56,19 @@ aggiunto.
   sicurezza XML. I due fallimenti sono dovuti a `lxml 5.4.0` globale: il
   progetto prescrive `lxml 6.1.0` in `backend/requirements-dev.txt`. La prima
   raccolta aveva richiesto `PYTHONPATH=.;tests` per gli import tra moduli test.
+- La [CI della PR app #98](https://github.com/meteofriul/meteofriul-app/actions/runs/47345487140)
+  è verde sul commit funzionale `ed9f5a070775f3aa8574f176774210024a216187`:
+  frontend, backend e controllo Hosting preview sono tutti riusciti.
+- Pannello: 234 test, lint e build superati. Anteprima vuota e con messaggio
+  multilinea osservate nel browser interno a 390×844; nessun login o comando
+  di pubblicazione è stato usato.
 
 ## Verifiche ancora necessarie
 
-Il ramo non è distribuito. Occorrono CI della PR, prova visiva della Home e
-dell'anteprima del pannello su Web e Android, verifica delle lingue IT/FUR e del
-ritiro, quindi i gate di release e le autorizzazioni distinte per API, Web,
-Android e Play. Il pannello deve mostrare chiaramente che l'anteprima italiana
-non è una pubblicazione e che il canale è spento. Nessuna AAB, installazione sul
-telefono, modifica a Mercati, job o dato live è stata eseguita.
+I rami non sono distribuiti. Occorrono prova visiva della Home candidata su Web
+e Android, confronto finale con l'anteprima, verifica del ciclo autenticato
+bozza/conferma/rifiuto del publish/ritiro/riavvio, quindi i gate di release e le
+autorizzazioni distinte per API, Web, Android e Play. In FUR è stato verificato
+il fallback nel test, non un contenuto editoriale tradotto. Nessuna AAB,
+installazione sul telefono, modifica a Mercati, job o dato live è stata
+eseguita. Il servizio pubblico corrente non serve ancora il nuovo lettore.
