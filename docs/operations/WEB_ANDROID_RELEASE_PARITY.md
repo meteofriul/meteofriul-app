@@ -1,5 +1,10 @@
 # Allineamento della Web App con Android
 
+**Audit del pannello del 4 dicembre 2026.** La verifica successiva della coda
+operativa e dei sei tag Sponsor/Webcam storici è stata solo in lettura. Non ha
+modificato frontend, API, job, Hosting, Web app o Android; la parità degli
+artefatti app resta quella documentata sotto. [Audit](PANEL_OPS_LEGACY_TAGS_AUDIT_20261204.md).
+
 **Centro di gestione esterno, 4 dicembre 2026.** I tag API Sponsor e Webcam
 usati dal pannello sono stati associati alla revisione protetta e il solo
 Hosting `meteofriul-inserzioni` è stato distribuito. Sponsor resta OFF; le

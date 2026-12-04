@@ -190,13 +190,15 @@ Panoramica. La rotta «Da controllare» si apre, ma nella prova online è rimast
 su «Controllo in corso…» oltre 15 secondi; i log del tag operativo mostrano
 risposte HTTP 200, senza chiudere la diagnosi sul browser. Eventi e Scopri
 mostravano ancora lo stato iniziale di caricamento nella lettura immediata.
-Questo è un controllo separato aperto, non una conferma di funzionamento
-completo di quelle sezioni.
+Una seconda prova autenticata ha poi caricato la pagina e il contatore; il
+primo ritardo non ha una causa unica confermata. Eventi e Scopri non sono
+stati ricollaudati in modo completo. [Audit successivo](PANEL_OPS_LEGACY_TAGS_AUDIT_20261204.md).
 
 Il tag `panel-gates-qa-20261204` resta sulla stessa revisione protetta, allo
 0% del traffico ordinario. I vecchi mapping erano Sponsor →
 `meteofriul-api-card-c3c2a80` e Webcam →
 `meteofriul-api-webcams-bbbfdbb`; ripristinarli riaprirebbe le scritture e
 non è un rollback automatico sicuro. Altri tag storici a vecchie revisioni
-restano raggiungibili tramite URL propri: inventariarli prima di dichiarare
-chiusi tutti i percorsi legacy. Nessuna sezione è stata accesa.
+restano raggiungibili tramite URL propri: i sei tag Sponsor/Webcam storici
+sono inventariati nell'audit successivo, senza rimozione. Nessuna sezione è
+stata accesa.

@@ -1,12 +1,19 @@
 # Stato release 0.1.15 e lavoro salvato — aggiornato al 4 dicembre 2026
 
+**Centro di gestione, verifica successiva del 4 dicembre.** «Da controllare»
+si è caricata nella seconda prova autenticata; il primo caricamento lento non
+ha una causa unica confermata. Sei tag API Sponsor/Webcam storici restano
+raggiungibili, senza riferimenti nei componenti controllati o richieste
+trovate nei log degli ultimi 30 giorni. Nessun tag è stato rimosso e nessun
+artefatto app è cambiato. [Audit](PANEL_OPS_LEGACY_TAGS_AUDIT_20261204.md).
+
 **Centro di gestione, 4 dicembre 2026.** I blocchi API Sponsor e Webcam
 sono in `main` con CI verde. I tag operativi del pannello puntano alla
 revisione protetta, con Sponsor OFF e Webcam in sola lettura; il traffico
 ordinario dell'app resta 100% sulla revisione Play. Il solo Hosting esterno
 `meteofriul-inserzioni` serve la UI verificata. La versione Android 300040,
-l'AAB e la Web app pubblica non sono cambiati. La rotta «Da controllare»
-del pannello richiede un controllo separato sul caricamento.
+l'AAB e la Web app pubblica non sono cambiati. Il primo caricamento lento
+della rotta «Da controllare» è stato controllato separatamente sopra.
 [Evidenza e limiti](PANEL_APP_READINESS_GATES_20261204.md).
 
 **Android 300040, produzione del 3 dicembre 2026.** Google Play indica
