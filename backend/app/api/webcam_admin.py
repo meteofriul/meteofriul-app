@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
@@ -21,6 +22,10 @@ from app.services.webcams import WebcamManifestService
 
 
 router = APIRouter(prefix="/api/admin/webcams", tags=["webcams-admin"])
+
+
+def webcam_admin_writes_enabled() -> bool:
+    return os.getenv("WEBCAM_ADMIN_WRITES_ENABLED", "").strip().lower() == "true"
 
 
 class WebcamPreviewChange(BaseModel):
@@ -67,6 +72,7 @@ def get_admin_state(
     except WebcamControlStorageUnavailable as error:
         raise _service_error(error) from error
     response.headers["Cache-Control"] = "no-store"
+    payload["writesEnabled"] = webcam_admin_writes_enabled()
     return payload
 
 
@@ -78,6 +84,11 @@ def update_admin_state(
     control_service: Annotated[WebcamControlService, Depends(get_webcam_control_service)],
     response: Response,
 ) -> dict[str, Any]:
+    if not webcam_admin_writes_enabled():
+        raise HTTPException(
+            status_code=status.HTTP_423_LOCKED,
+            detail={"code": "webcam_admin_writes_locked"},
+        )
     try:
         payload = control_service.update_previews(
             [change.model_dump() for change in request.changes],
@@ -93,4 +104,5 @@ def update_admin_state(
     ) as error:
         raise _service_error(error) from error
     response.headers["Cache-Control"] = "no-store"
+    payload["writesEnabled"] = webcam_admin_writes_enabled()
     return payload
