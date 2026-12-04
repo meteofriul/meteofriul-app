@@ -39,8 +39,48 @@ class WebcamAdminApiTests(unittest.TestCase):
         self.environment = {
             "WEBCAM_ADMIN_AUTH_MODE": "local",
             "WEBCAM_ADMIN_LOCAL_TOKEN": "webcam-test-token",
+            "WEBCAM_ADMIN_WRITES_ENABLED": "true",
             "K_SERVICE": "",
         }
+
+    def test_write_lock_preserves_existing_public_webcams(self):
+        with patch.dict(os.environ, self.environment):
+            seeded = self.client.put(
+                "/api/admin/webcams/state",
+                headers=self.auth,
+                json={
+                    "expectedRevision": 0,
+                    "changes": [{
+                        "webcamId": "udine-panorama-castello",
+                        "previewEnabled": False,
+                        "reason": "Controllo esistente",
+                    }],
+                },
+            )
+        self.assertEqual(seeded.status_code, 200)
+        with patch.dict(os.environ, {
+            **self.environment,
+            "WEBCAM_ADMIN_WRITES_ENABLED": "",
+        }):
+            before = self.client.get("/api/live/webcams").json()
+            locked = self.client.put(
+                "/api/admin/webcams/state",
+                headers=self.auth,
+                json={
+                    "expectedRevision": 1,
+                    "changes": [{
+                        "webcamId": "udine-panorama-castello",
+                        "previewEnabled": True,
+                    }],
+                },
+            )
+            state = self.client.get("/api/admin/webcams/state", headers=self.auth)
+            after = self.client.get("/api/live/webcams").json()
+        self.assertEqual(locked.status_code, 423)
+        self.assertEqual(locked.json()["detail"]["code"], "webcam_admin_writes_locked")
+        self.assertEqual(state.json()["revision"], 1)
+        self.assertFalse(state.json()["writesEnabled"])
+        self.assertEqual(after, before)
 
     def test_admin_state_requires_dedicated_webcam_token(self):
         missing = self.client.get("/api/admin/webcams/state")
@@ -115,6 +155,7 @@ class WebcamAdminApiTests(unittest.TestCase):
 
         self.assertEqual(updated.status_code, 200)
         self.assertEqual(updated.headers["cache-control"], "no-store")
+        self.assertTrue(updated.json()["writesEnabled"])
         self.assertEqual(updated.json()["revision"], 1)
         self.assertFalse(updated.json()["webcams"][0]["previewEnabled"])
         self.assertEqual(public.status_code, 200)
