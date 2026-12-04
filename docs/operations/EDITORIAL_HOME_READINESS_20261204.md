@@ -1,0 +1,63 @@
+# Consiglio del giorno: preparazione del lettore Home — 4 dicembre 2026
+
+## Audit
+
+Il pannello operativo conserva tre passaggi distinti: salvataggio della bozza,
+conferma del contenuto e pubblicazione. Quest'ultima è bloccata dal servizio
+editoriale quando `EDITORIAL_PUBLICATION_ENABLED` non è `true`; il flag è spento
+per impostazione iniziale. Il lettore Home del precedente ramo editoriale era
+invece vincolato a `VITE_EDITORIAL_ADVICE_ENABLED`, un flag di build. Il `main`
+dell'app non conteneva ancora né il lettore né le rotte editoriali.
+
+L'anteprima nel pannello riproduce titolo, testo, tipo e scheda Sintesi, ma non
+è ancora identica alla Home attuale: la Home include anche l'icona meteo a lato
+e usa i colori e le misure correnti. Il pannello offre per ora testo editoriale
+solo in italiano. Questa fase non introduce copie friulane non revisionate.
+
+## Modifiche preparate nel ramo
+
+Il ramo `codex/editorial-home-readiness-20261204` parte dal `main`
+`d601a08f8be7f93781f8ae2c943c23ad9ebc1939`. Riporta il servizio editoriale
+già preparato, con autenticazione e ruolo dedicato, revisioni, controllo degli
+intervalli, conferma vincolata al contenuto e ritiro. Il canale resta spento per
+default: in tale stato la rotta pubblica restituisce `item: null` senza leggere
+Firestore e la rotta di pubblicazione rifiuta l'operazione.
+
+La Home legge una risposta che dichiari esplicitamente
+`publicationEnabled: true` e un contenuto pubblicato valido. In mancanza di
+questi requisiti, per errore o per timeout, rimane il consiglio meteo automatico.
+Una notifica ufficiale continua ad avere precedenza. In friulano resta il
+consiglio automatico finché il pannello non consentirà un testo FUR revisionato.
+Il testo editoriale occupa soltanto il riquadro del consiglio, lasciando intatta
+la sintesi OSMER. Il lettore non richiede una nuova build per accendere il
+canale dopo una futura release approvata: il servizio decide da remoto.
+
+Per limitare il traffico, il lettore interroga l'API all'apertura della Home e
+ogni 15 minuti mentre la pagina è visibile, oltre che al ritorno in primo piano.
+La risposta pubblica può restare nella cache del browser per 5 minuti; la
+richiesta scade dopo 4 secondi. Questi limiti comportano un ritardo massimo
+operativo da misurare per attivazioni e ritiri. A canale spento le richieste
+restano possibili, ma non producono letture Firestore. Nessun job è stato
+aggiunto.
+
+## Verifiche locali
+
+- Backend editoriale: 9 test superati, compreso il canale spento senza lettura
+  Firestore. `compileall` superato.
+- Frontend mirato: 7 test superati per contratto, Home e precedenza allerta.
+- Frontend completo: 5.131 test superati, 13 saltati; lint e build Web superati.
+  L'ambiente locale ha Node 24.22.1 e npm 11.19.1, mentre il progetto prescrive
+  Node 22.17.1 e npm 10.9.2: la CI deve confermare la toolchain prescritta.
+- Backend completo: 2.173 test superati, 2 saltati, 2 falliti nel test di
+  sicurezza XML. I due fallimenti sono dovuti a `lxml 5.4.0` globale: il
+  progetto prescrive `lxml 6.1.0` in `backend/requirements-dev.txt`. La prima
+  raccolta aveva richiesto `PYTHONPATH=.;tests` per gli import tra moduli test.
+
+## Verifiche ancora necessarie
+
+Il ramo non è distribuito. Occorrono CI della PR, prova visiva della Home e
+dell'anteprima del pannello su Web e Android, verifica delle lingue IT/FUR e del
+ritiro, quindi i gate di release e le autorizzazioni distinte per API, Web,
+Android e Play. Il pannello deve mostrare chiaramente che l'anteprima italiana
+non è una pubblicazione e che il canale è spento. Nessuna AAB, installazione sul
+telefono, modifica a Mercati, job o dato live è stata eseguita.

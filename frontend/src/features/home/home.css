@@ -1437,6 +1437,18 @@ html[data-theme="dark"] .mf-home-bulletin {
   --mf-home-advice-accent: #059669;
 }
 
+.mf-home-bulletin-card__advice[data-advice-group="advice"] {
+  --mf-home-advice-accent: #0284c7;
+}
+
+.mf-home-bulletin-card__advice[data-advice-group="news"] {
+  --mf-home-advice-accent: #7c3aed;
+}
+
+.mf-home-bulletin-card__advice[data-advice-group="message"] {
+  --mf-home-advice-accent: #0f8b7d;
+}
+
 .mf-home-bulletin-card__advice-icon {
   align-items: center;
   background: color-mix(in srgb, var(--mf-home-advice-accent) 13%, transparent);
@@ -1454,6 +1466,28 @@ html[data-theme="dark"] .mf-home-bulletin {
   display: block;
   font-weight: 600;
   min-width: 0;
+}
+
+.mf-home-bulletin-card__advice-category,
+.mf-home-bulletin-card__advice-title,
+.mf-home-bulletin-card__advice-message {
+  display: block;
+}
+
+.mf-home-bulletin-card__advice-category {
+  color: var(--mf-home-advice-accent);
+  font-size: var(--mf-text-xs);
+  font-weight: 700;
+}
+
+.mf-home-bulletin-card__advice-title {
+  margin-top: 2px;
+}
+
+.mf-home-bulletin-card__advice-message {
+  font-weight: 500;
+  margin-top: 2px;
+  overflow-wrap: anywhere;
 }
 
 .mf-home-bulletin-card__advice--pending {
