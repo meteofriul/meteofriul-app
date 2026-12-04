@@ -44,7 +44,8 @@ aggiunto.
 
 - Backend editoriale: 9 test superati, compreso il canale spento senza lettura
   Firestore. `compileall` superato.
-- Frontend mirato: 7 test superati per contratto, Home e precedenza allerta.
+- Frontend mirato: 8 test superati per contratto, Home, precedenza allerta e
+  riattivazione del lettore.
 - Frontend completo: 5.131 test superati, 13 saltati; lint e build Web superati.
   L'ambiente locale ha Node 24.22.1 e npm 11.19.1, mentre il progetto prescrive
   Node 22.17.1 e npm 10.9.2: la CI deve confermare la toolchain prescritta.

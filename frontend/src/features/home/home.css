@@ -1488,6 +1488,7 @@ html[data-theme="dark"] .mf-home-bulletin {
   font-weight: 500;
   margin-top: 2px;
   overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 .mf-home-bulletin-card__advice--pending {
