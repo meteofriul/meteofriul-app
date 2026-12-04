@@ -12,11 +12,12 @@ per impostazione iniziale. Il lettore Home del precedente ramo editoriale era
 invece vincolato a `VITE_EDITORIAL_ADVICE_ENABLED`, un flag di build. Il `main`
 dell'app non conteneva ancora né il lettore né le rotte editoriali.
 
-L'anteprima nel pannello riproduce titolo, testo, tipo e scheda Sintesi, ma non
-è ancora identica alla Home attuale: la Home include anche l'icona meteo a lato
-e usa i colori e le misure correnti. Il pannello offre per ora testo editoriale
+L'anteprima nel pannello riproduce struttura, icona meteo, tipo, titolo, testo e
+colori della scheda Sintesi candidata. Data e meteo sono illustrativi e manca il
+corpo del bollettino OSMER che la Home mostra sotto il consiglio: l'anteprima
+non è una copia completa della Home. Il pannello offre per ora testo editoriale
 solo in italiano. Questa fase non introduce copie friulane non revisionate.
-La correzione dell'anteprima è ora nella
+La correzione dell'anteprima è nella
 [PR pannello #8](https://github.com/meteofriul/meteofriul-inserzioni/pull/8),
 in bozza e basata sul ramo del pannello già in uso; non è distribuita.
 
@@ -72,13 +73,26 @@ aggiunto.
   passaggio e ritrovata in `Pronti 1` dopo il ricaricamento. `Pubblicate 0` e il
   comando di pubblicazione disabilitato. I servizi locali sono stati fermati e
   le pagine temporanee di prova rimosse; nessun dato live è stato coinvolto.
+- Confronto visivo locale del 4 dicembre su viewport 390×844: il componente
+  Home del ramo, alimentato da meteo statico e risposta API simulata, mostra il
+  consiglio automatico a canale spento e, nella simulazione ON, il messaggio
+  italiano nella Sintesi con titolo e testo multilinea leggibili. L'allerta prevale
+  senza richiedere il consiglio; la Home FUR mostra quello automatico, senza
+  richiesta editoriale. La card del pannello usa gli stessi elementi visivi del
+  consiglio. Nessuna delle due pagine ha scorrimento orizzontale a 390 px;
+  l'anteprima omette intenzionalmente il corpo OSMER e usa meteo illustrativo.
+  I server locali sono stati fermati e le pagine QA temporanee rimosse.
 
 ## Verifiche ancora necessarie
 
-I rami non sono distribuiti. Occorrono prova visiva della Home candidata su Web
-e Android, confronto finale con l'anteprima, verifica con autenticazione reale
-del ciclo bozza/conferma/rifiuto del publish/ritiro/riavvio, quindi i gate di
-release e le
+I rami non sono distribuiti. Restano la verifica Android sul candidato e quella
+del Web distribuito, oltre alla prova con autenticazione reale del ciclo
+bozza/conferma/rifiuto del publish/ritiro/riavvio. Firebase Admin si inizializza
+localmente con le credenziali applicative disponibili, ma nel browser di prova
+non è presente una sessione Firebase già autenticata; non è stato avviato un
+nuovo login. Il servizio editoriale già online scriverebbe nel progetto live:
+la prova completa va eseguita con accesso reale e archivio QA separato. Seguono
+i gate di release e le
 autorizzazioni distinte per API, Web, Android e Play. In FUR è stato verificato
 il fallback nel test, non un contenuto editoriale tradotto. Nessuna AAB,
 installazione sul telefono, modifica a Mercati, job o dato live è stata
