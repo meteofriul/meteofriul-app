@@ -1,5 +1,11 @@
 # Allineamento della Web App con Android
 
+**Tag API storici del pannello, 4 dicembre 2026.** Sei tag Sponsor/Webcam
+obsoleti sono stati rimossi dal servizio Cloud Run. I tag correnti del
+pannello e il traffico app restano invariati; non è cambiato alcun artefatto
+Web o Android né è stato eseguito un nuovo collaudo su dispositivo.
+[Ritiro e verifiche](PANEL_LEGACY_TAGS_RETIREMENT_20261204.md).
+
 **Audit del pannello del 4 dicembre 2026.** La verifica successiva della coda
 operativa e dei sei tag Sponsor/Webcam storici è stata solo in lettura. Non ha
 modificato frontend, API, job, Hosting, Web app o Android; la parità degli

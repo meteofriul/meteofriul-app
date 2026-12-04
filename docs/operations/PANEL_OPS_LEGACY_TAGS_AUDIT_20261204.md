@@ -1,5 +1,9 @@
 # Centro di gestione: caricamento operativo e tag storici — 4 dicembre 2026
 
+**Stato successivo:** i sei tag Sponsor/Webcam elencati sotto sono stati
+rimossi nello stesso giorno. [Ritiro e verifiche](PANEL_LEGACY_TAGS_RETIREMENT_20261204.md).
+La tabella e la raccomandazione finale descrivono lo stato prima del ritiro.
+
 ## «Da controllare»
 
 La prima prova online dopo il deploy del pannello aveva mostrato «Controllo in
