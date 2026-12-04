@@ -61,9 +61,9 @@ aggiunto.
   sicurezza XML. I due fallimenti sono dovuti a `lxml 5.4.0` globale: il
   progetto prescrive `lxml 6.1.0` in `backend/requirements-dev.txt`. La prima
   raccolta aveva richiesto `PYTHONPATH=.;tests` per gli import tra moduli test.
-- La [CI della PR app #98](https://github.com/meteofriul/meteofriul-app/actions/runs/47346854729)
-  è verde sul ramo prima del test HTTP aggiuntivo: frontend, backend e controllo
-  Hosting preview sono tutti riusciti. Il nuovo commit richiede la propria CI.
+- La [CI della PR app #98](https://github.com/meteofriul/meteofriul-app/actions/runs/47385544060)
+  è verde sul commit `87df03eb5227cacd4b12ffcda8d8581d33d9fcfc`:
+  frontend, backend e controllo Hosting preview sono tutti riusciti.
 - Pannello: 234 test, lint e build superati. Anteprima vuota e con messaggio
   multilinea osservate nel browser interno a 390×844 nella prova visiva;
   nessun account reale o comando di pubblicazione è stato usato.
