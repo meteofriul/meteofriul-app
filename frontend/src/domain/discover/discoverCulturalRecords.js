@@ -2,9 +2,10 @@ import institutionalArchive from "../../data/discover/institutionalArchive.json"
 import institutionalRituals from "../../data/discover/institutionalRituals.json";
 import ostermannCulturalRecords from "../../data/ostermannCulturalDiscover.json";
 import { applyDiscoverWeatherEditorialPolicy } from "./discoverWeatherEditorialPolicy";
+import { applyOstermannCalendarCorrections } from "./ostermannCalendarCorrections";
 
 export const discoverCulturalRecords = [
-  ...applyDiscoverWeatherEditorialPolicy(ostermannCulturalRecords),
+  ...applyOstermannCalendarCorrections(applyDiscoverWeatherEditorialPolicy(ostermannCulturalRecords)),
   ...institutionalRituals,
   ...institutionalArchive,
 ];

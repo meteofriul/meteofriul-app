@@ -3,15 +3,17 @@ import proverbs from "../../data/almanac/proverbs.json";
 import saintProfiles from "../../data/almanac/saintProfiles.json";
 import saints from "../../data/almanac/saints.json";
 import schedule from "../../data/almanac/schedule.json";
-import culturalItems from "../../data/ostermannCulturalDiscover.json";
+import originalCulturalItems from "../../data/ostermannCulturalDiscover.json";
 import {
   getDiscoverTemporalRank,
   normalizeDiscoverSeason,
 } from "../discover/discoverTemporalSelection";
+import { applyOstermannCalendarCorrections } from "../discover/ostermannCalendarCorrections";
 import { getMoonPhase } from "./moonPhase";
 import { getSunCycle } from "./sunCycle";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+const culturalItems = applyOstermannCalendarCorrections(originalCulturalItems);
 const DEFAULT_LOCATION = {
   latitude: 46.0711,
   longitude: 13.2346,

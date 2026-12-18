@@ -11,7 +11,7 @@ Ho eseguito il selettore reale `pickDailyTradition` per tutti i giorni del 2026 
 | `ost-0049-annata-pioggia-gennaio` | 33 | p. 164, PDF 189 | La sintesi non racconta il diario del 1764 e i detti discordanti sul granaio. |
 | `ost-0030-canicola-stagione` | 30 | p. 4, PDF 29 | La frase è vaga; Ostermann affianca due proverbi che si contraddicono. |
 | `ost-0035-freddo-santi-temperatura` | 25 | pp. 29–30, PDF 54–55 | L'elenco dei santi nasconde una testimonianza che smentisce il proverbio. |
-| `ost-0055-orione-sirio-pleiadi` | 25 | p. 6, PDF 31 | Unisce una scena invernale e un presagio del 21 luglio; `seasons` include anche `all`, rendendolo eleggibile fuori stagione. |
+| `ost-0055-orione-sirio-pleiadi` | 25 | p. 6, PDF 31 | Unisce una scena invernale e un presagio del 21 luglio. Le stagioni esplicite `inverno` e `estate` lo rendono eleggibile in entrambe; il selettore ignora `all` quando sono presenti stagioni esplicite. |
 | `ost-0010-luna-settembre` | 25 | p. 18, PDF 43 | Il testo non mostra l'episodio del diario del 1770 che lega settembre e aprile. |
 
 I passi sono stati confrontati con l'OCR e con le immagini delle pagine 3, 4, 6, 18, 29, 30, 164 e 165 della [scansione del volume su Internet Archive](https://archive.org/details/lavitainfriuliu00ostegoog), corrispondenti alle pagine PDF 28, 29, 31, 43, 54, 55, 189 e 190. Sono stati consultati anche gli estratti già conservati in `frontend/src/data/ostermann/extracts.json`. Le grafie, gli anni e i nessi fattuali usati sotto sono leggibili sulle immagini. Queste restano **parafrasi italiane per la revisione**, non citazioni dell'originale; la verifica riguarda queste pagine e non tutto il catalogo.
@@ -52,7 +52,7 @@ Il proverbio di San Mattia voleva che il santo, il 24 febbraio, facesse arrivare
 
 In Carnia la Cintura d'Orione era chiamata «Lis Macis». Un proverbio di gennaio misurava con quelle stelle il lavoro della filatrice: avrebbe filato finché fossero tramontate. I contadini cercavano «I Sièz», le Pleiadi, per riconoscere l'ora della notte. Dalla filatura ai campi, quelle stelle segnavano ore da riconoscere.
 
-**Scelta prima dell'uso:** separare Sirio e il presagio del 21 luglio in una scheda estiva; rimuovere `all` dalla finestra stagionale, con un test che impedisca il ritorno della scheda invernale a giugno.
+**Scelta prima dell'uso:** separare Sirio e il presagio del 21 luglio in una scheda estiva; limitare la scena della filatrice a gennaio, togliendo `estate`, `all` e l'ancora del 21 luglio. Un test deve impedire il ritorno della scheda invernale a giugno.
 
 ### La luna di settembre vista da aprile
 
@@ -63,3 +63,5 @@ Nel diario di Francesco Del Negro, il 22 aprile 1770 il tempo burrascoso non arr
 ## Stato e passaggio nel catalogo
 
 Nessuna di queste proposte sostituisce ora `appShort` o `text`. Tutti e sette i record Ostermann sono segnati `ready_draft` per l'italiano, mentre il contratto Scopri richiede approvazione IT e FUR. Il confronto con le immagini è completato per i fatti sopra riportati. Prima del passaggio nel catalogo servono: revisione narrativa italiana, traduzione e revisione friulana, regola temporale corretta, test del selettore e anteprima IT/FUR. La pagina di anteprima locale è una simulazione visiva della tranche, non una build dell'app.
+
+La successiva [revisione IT/FUR e delle finestre](SCOPRI_NARRATIVE_IT_FUR_CALENDAR_REVIEW_20261218.md) registra otto bozze bilingui, le date proposte e i test. Mantiene separati i testi da approvare e la sola correzione di gennaio già applicata nel ramo.
