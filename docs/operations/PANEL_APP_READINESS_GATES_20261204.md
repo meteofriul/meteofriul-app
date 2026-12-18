@@ -93,6 +93,9 @@ automatico e precedenza delle allerte ufficiali. Confrontare l'anteprima del
 pannello con la Home reale in italiano e friulano, Web e Android. Provare
 bozza, conferma, pubblicazione negata a canale spento, ritiro e riavvio.
 Accensione solo dopo revisione separata del pannello e del servizio.
+La preparazione locale del lettore e del servizio è descritta nel
+[rapporto della fase 1](EDITORIAL_HOME_READINESS_20261204.md); il confronto
+visivo e la prova sui dispositivi restano aperti.
 
 **Fase 2 — Eventi manuali.** Portare le bozze su un servizio con revisioni,
 deduplicazione e conflitti espliciti. La pubblicazione si aggiunge al

@@ -5,6 +5,7 @@ import { HomeOfficialAlertCard } from "./HomeOfficialAlertCard";
 import { HomeQuickGrid } from "./HomeQuickGrid";
 import { HomeWeatherHero } from "./HomeWeatherHero";
 import { useHomeWeatherVisual } from "./useHomeWeatherVisual";
+import { useEditorialAdvice } from "./useEditorialAdvice";
 import { isDefinitiveAppExperience } from "../../services/localWeatherPilot";
 
 export function HomeView({
@@ -19,6 +20,16 @@ export function HomeView({
   const weatherVisual = useHomeWeatherVisual(homeModel.weather, { now: weatherNow });
   const officialAlert = homeModel.officialAlert || homeModel.weather?.alertSummary || null;
   const hasActiveAlert = Boolean(officialAlert?.label);
+  // The editor never replaces an official alert. Until the panel supports
+  // reviewed Friulian copy, that locale keeps its automatic weather advice.
+  const editorialSnapshot = useEditorialAdvice({ enabled: language === "it" && !hasActiveAlert });
+  const editorialAdvice = language === "it" && !hasActiveAlert ? editorialSnapshot : null;
+  const bulletin = editorialAdvice && homeModel.bulletin
+    ? { ...homeModel.bulletin, advice: {
+      source: "editorial", group: editorialAdvice.type, type: editorialAdvice.type,
+      title: editorialAdvice.title, label: editorialAdvice.message,
+    } }
+    : homeModel.bulletin;
   const hasAlertDestination = officialAlert?.action?.type === "tab-anchor"
     && Boolean(officialAlert.action.tab);
   const handleAlertAction = (action) => {
@@ -50,7 +61,7 @@ export function HomeView({
           />
         ) : (
           <HomeBulletinSummary
-            bulletin={homeModel.bulletin}
+            bulletin={bulletin}
             onOpen={onNavigate ? () => onNavigate("bulletin") : undefined}
           />
         )}
