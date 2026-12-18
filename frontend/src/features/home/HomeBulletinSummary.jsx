@@ -30,7 +30,11 @@ const ADVICE_ICONS = {
   message: Megaphone,
 };
 
-const EDITORIAL_TYPE_LABELS = { advice: "Consiglio", news: "Novità", message: "Comunicazione" };
+const EDITORIAL_CARD_LABELS = {
+  advice: "Un consiglio da Meteo Friûl",
+  news: "Una novità da Meteo Friûl",
+  message: "Un messaggio da Meteo Friûl",
+};
 
 export function HomeBulletinSummary({ bulletin, onOpen }) {
   if (!bulletin) return null;
@@ -68,7 +72,7 @@ export function HomeBulletinSummary({ bulletin, onOpen }) {
                 {bulletin.advice.source === "editorial" ? (
                   <>
                     <span className="mf-home-bulletin-card__advice-category">
-                      {EDITORIAL_TYPE_LABELS[bulletin.advice.type]} · Meteo Friûl
+                      {EDITORIAL_CARD_LABELS[bulletin.advice.type]}
                     </span>
                     <strong className="mf-home-bulletin-card__advice-title">{bulletin.advice.title}</strong>
                     <span className="mf-home-bulletin-card__advice-message">{bulletin.advice.label}</span>
