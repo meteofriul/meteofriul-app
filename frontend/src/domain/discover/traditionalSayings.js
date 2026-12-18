@@ -160,7 +160,10 @@ function buildTraditionalSayingCard(record, source, language, selectionKind) {
     ? summary.indexOf(":") : -1;
   const quotation = quoteDivider > 0
     ? localizedValue(record.original, contentLanguage).trim() : "";
-  const commentary = quotation ? summary.slice(quoteDivider + 1).trim() : "";
+  const rawCommentary = quotation ? summary.slice(quoteDivider + 1).trim() : "";
+  const commentary = rawCommentary
+    ? rawCommentary[0].toUpperCase() + rawCommentary.slice(1)
+    : "";
 
   return {
     id: record.id,
