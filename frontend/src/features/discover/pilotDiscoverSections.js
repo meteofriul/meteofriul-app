@@ -3,6 +3,7 @@ import {
   getDiscoverSeasonForRecord,
   getDiscoverTemporalRank,
 } from "../../domain/discover/discoverTemporalSelection";
+import { getApprovedDiscoverStory } from "../../domain/discover/discoverStoryApproval";
 
 const SELECTION_KINDS = ["exact_date", "movable_date", "date_range", "seasonal", "rotation"];
 
@@ -38,18 +39,6 @@ function identityAliases(card) {
 
 function sourceLabel(value) {
   return text(typeof value === "string" ? value : value?.label);
-}
-
-function approvedDiscoverStory(record, language) {
-  if (record?.discoverStoryReview?.it !== "approved"
-    || record?.discoverStoryReview?.fur !== "approved") return null;
-
-  const stories = ["it", "fur"].map((key) => ({
-    title: text(record.discoverStory?.[key]?.title),
-    body: text(record.discoverStory?.[key]?.text),
-  }));
-  if (stories.some((story) => !story.title || !story.body)) return null;
-  return stories[language === "fur" ? 1 : 0];
 }
 
 function cardIndex(excludedCards) {
@@ -89,7 +78,7 @@ function almanacProverb(calendar) {
 function almanacTradition(calendar, language) {
   if (!text(calendar.tradition?.body)) return null;
   const raw = calendar.raw?.tradition || {};
-  const story = approvedDiscoverStory(raw, language);
+  const story = getApprovedDiscoverStory(raw, language);
   const key = text(raw.candidateId) || text(raw.id) || "almanac-tradition";
   const date = calendar.raw?.date;
   const rank = date ? getDiscoverTemporalRank(raw, date) : null;
@@ -127,7 +116,7 @@ export function buildPilotDiscoverCulture({
   }
   if (!saying) saying = index.take(almanacProverb(calendar));
   const selectedAlmanac = almanacTradition(calendar, languageKey);
-  const preferredStory = approvedDiscoverStory(calendar.raw?.tradition, languageKey)
+  const preferredStory = getApprovedDiscoverStory(calendar.raw?.tradition, languageKey)
     ? selectedAlmanac : null;
   const archiveCards = cardsFor("archive").map((card) => (
     preferredStory && identityAliases(card).some((key) => identityAliases(preferredStory).includes(key))

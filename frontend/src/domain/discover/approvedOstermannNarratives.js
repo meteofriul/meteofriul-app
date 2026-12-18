@@ -8,10 +8,10 @@ const approvedStories = narrativeReviews.filter((story) =>
   && story.text?.it && story.text?.fur);
 const storiesById = new Map(approvedStories.map((story) => [story.id, story]));
 
-// The historical source catalog remains a fixed audit snapshot. The Almanacco
-// daily selector supplies Scopri with the reviewed story and calendar window;
-// the separate Discover archive rotation keeps its established distribution.
-export function applyApprovedOstermannNarratives(records) {
+// The historical source catalog remains a fixed audit snapshot. Almanacco and
+// the Discover archive receive the same reviewed windows and stories. Sirio is
+// added only to the daily tradition: the archive has its own rotation.
+export function applyApprovedOstermannNarratives(records, { includeSirio = true } = {}) {
   const corrected = applyOstermannCalendarCorrections(records);
   const mapped = corrected.map((record) => {
     const story = storiesById.get(record.id);
@@ -32,7 +32,7 @@ export function applyApprovedOstermannNarratives(records) {
 
   const sirio = storiesById.get("ost-0055-sirio-canicola");
   const stars = mapped.find((record) => record.id === "ost-0055-orione-sirio-pleiadi");
-  if (!sirio || !stars || mapped.some((record) => record.id === sirio.id)) return mapped;
+  if (!includeSirio || !sirio || !stars || mapped.some((record) => record.id === sirio.id)) return mapped;
 
   return [...mapped, {
     ...stars,

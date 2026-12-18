@@ -19,6 +19,7 @@ import {
 } from "../../domain/discover/discoverTemporalSelection";
 import { isCuratedDiscoverUiReady } from "../../domain/discover/discoverCulturalReadiness";
 import { isDiscoverWeatherArchiveStory } from "../../domain/discover/discoverWeatherEditorialPolicy";
+import { getApprovedDiscoverStory } from "../../domain/discover/discoverStoryApproval";
 
 function getLanguageKey(language) {
   return language === "fur" ? "fur" : "it";
@@ -53,6 +54,7 @@ function buildCard(record, language, date) {
   const languageKey = getLanguageKey(language);
   const canUseRequestedLanguage = languageKey !== "fur" || isFurReady(record);
   const contentLanguage = canUseRequestedLanguage ? languageKey : "it";
+  const story = getApprovedDiscoverStory(record, contentLanguage);
 
   const temporalRank = getDiscoverTemporalRank(record, date);
   const selectionKinds = ["exact_date", "movable_date", "date_range", "seasonal", "rotation"];
@@ -60,8 +62,8 @@ function buildCard(record, language, date) {
   return {
     id: record.id,
     contentKey: record.candidateId || record.id,
-    title: localizedValue(record.title, contentLanguage),
-    text: localizedValue(record.text, contentLanguage),
+    title: story?.title || localizedValue(record.title, contentLanguage),
+    text: story?.body || localizedValue(record.text, contentLanguage),
     type: record.type,
     typeLabel: getDiscoverTypeLabel(record.type, languageKey),
     seasonLabel: getDiscoverSeasonLabel(

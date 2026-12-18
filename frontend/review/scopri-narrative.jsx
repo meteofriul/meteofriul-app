@@ -5,6 +5,7 @@ import "../src/ui/index.css";
 import originals from "../src/data/ostermannCulturalDiscover.json";
 import drafts from "../src/data/ostermannNarrativeReview.json";
 import { getDiscoverSeasonLabel, getDiscoverTypeLabel } from "../src/copy/discoverCopy";
+import { buildDiscoverViewModel } from "../src/features/discover/discoverViewModel";
 import { PilotDiscoverCard } from "../src/features/discover/PilotDiscoverCard";
 
 const originalsById = new Map(originals.map((record) => [record.id, record]));
@@ -36,9 +37,14 @@ function makeCard(record, language, isDraft) {
 export function Review() {
   const [language, setLanguage] = useState("it");
   const [selectedId, setSelectedId] = useState(drafts[0].id);
+  const [archiveDate, setArchiveDate] = useState("2027-01-01");
   const selected = drafts.find((record) => record.id === selectedId) || drafts[0];
   const current = originalsById.get(selected.id);
   const isFur = language === "fur";
+  const archive = buildDiscoverViewModel({
+    today: archiveDate, language,
+    location: { city: "Pordenone", province: "Pordenone", region: "Friuli Venezia Giulia" },
+  }).sections.find((section) => section.id === "archive")?.cards[0];
 
   return <main className="review-shell mf-tab-page--discover">
     <header className="review-header">
@@ -63,6 +69,18 @@ export function Review() {
       <h2>Nuova scheda nel ramo</h2>
       <PilotDiscoverCard card={makeCard(selected, language, true)} sectionId="traditions" sourceLabel="Ostermann 1894" language={language} />
       <p>Fonte nel volume: pagina {selected.sourceTextPage}{selected.sourceAdditionalTextPage ? `–${selected.sourceAdditionalTextPage}` : ""}.</p>
+    </section>
+    <section className="review-section mf-discover-view mf-discover-view--editorial">
+      <h2>Archivio Scopri: selezione reale</h2>
+      <div className="review-controls"><label htmlFor="review-archive-date">Giorno simulato
+        <select id="review-archive-date" value={archiveDate} onChange={(event) => setArchiveDate(event.target.value)}>
+          <option value="2027-01-01">1 gennaio 2027</option>
+          <option value="2027-12-31">31 dicembre 2027</option>
+          <option value="2030-12-31">31 dicembre 2030</option>
+        </select>
+      </label></div>
+      {archive ? <PilotDiscoverCard card={archive} sectionId="archive" sourceLabel={archive.sourceLabel} language={language} /> : null}
+      <p>Questa scheda proviene dal selettore dell’Archivio con data e lingua indicate sopra.</p>
     </section>
   </main>;
 }

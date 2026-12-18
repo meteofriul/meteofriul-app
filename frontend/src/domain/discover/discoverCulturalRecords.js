@@ -2,13 +2,14 @@ import institutionalArchive from "../../data/discover/institutionalArchive.json"
 import institutionalRituals from "../../data/discover/institutionalRituals.json";
 import ostermannCulturalRecords from "../../data/ostermannCulturalDiscover.json";
 import { applyDiscoverWeatherEditorialPolicy } from "./discoverWeatherEditorialPolicy";
-import { applyOstermannCalendarCorrections } from "./ostermannCalendarCorrections";
+import { applyApprovedOstermannNarratives } from "./approvedOstermannNarratives";
+import { applyArchiveCalendarCorrections } from "./archiveCalendarCorrections";
 
-export const discoverCulturalRecords = [
-  ...applyOstermannCalendarCorrections(applyDiscoverWeatherEditorialPolicy(ostermannCulturalRecords)),
+export const discoverCulturalRecords = applyArchiveCalendarCorrections([
+  ...applyApprovedOstermannNarratives(applyDiscoverWeatherEditorialPolicy(ostermannCulturalRecords), { includeSirio: false }),
   ...institutionalRituals,
   ...institutionalArchive,
-];
+]);
 
 export function getDiscoverCulturalRecords() {
   return discoverCulturalRecords;
