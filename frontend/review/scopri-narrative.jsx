@@ -44,7 +44,7 @@ export function Review() {
     <header className="review-header">
       <small>Meteo Friûl · Scopri</small>
       <h1>Le schede che raccontano</h1>
-      <p>Confronto fra la scheda attuale e la proposta narrativa. Anteprima locale, non pubblicata nell’app.</p>
+      <p>Confronto fra la scheda precedente e il racconto collegato nel ramo. Anteprima locale, non pubblicata.</p>
     </header>
     <div className="review-controls">
       <label htmlFor="review-card">Scheda
@@ -54,13 +54,13 @@ export function Review() {
       </label>
       <button type="button" onClick={() => setLanguage(isFur ? "it" : "fur")}>{isFur ? "Italiano" : "Furlan"}</button>
     </div>
-    <p className="review-note">Bozza di revisione: il testo FUR attende controllo linguistico. Data proposta: {dates[selected.id][language]}.</p>
+    <p className="review-note">Revisione IT/FUR assistita, senza controllo linguistico indipendente. Finestra di calendario: {dates[selected.id][language]}.</p>
     {current ? <section className="review-section mf-discover-view mf-discover-view--editorial">
-      <h2>Ora nell’app</h2>
+      <h2>Versione precedente</h2>
       <PilotDiscoverCard card={makeCard(selected, language, false)} sectionId="traditions" sourceLabel="Ostermann 1894" language={language} />
     </section> : null}
     <section className="review-section mf-discover-view mf-discover-view--editorial">
-      <h2>Proposta in revisione</h2>
+      <h2>Nuova scheda nel ramo</h2>
       <PilotDiscoverCard card={makeCard(selected, language, true)} sectionId="traditions" sourceLabel="Ostermann 1894" language={language} />
       <p>Fonte nel volume: pagina {selected.sourceTextPage}{selected.sourceAdditionalTextPage ? `–${selected.sourceAdditionalTextPage}` : ""}.</p>
     </section>

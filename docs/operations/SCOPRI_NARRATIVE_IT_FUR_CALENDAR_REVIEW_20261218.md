@@ -1,5 +1,7 @@
 # Scopri: revisione IT/FUR e finestre narrative — 18 dicembre 2026
 
+> Stato storico della bozza prima del collegamento. Per la verifica assistita e lo stato attuale del ramo si veda [il rapporto di promozione](SCOPRI_NARRATIVE_PROMOTION_20261218.md).
+
 ## Stato e perimetro
 
 Questa tranche riguarda sette schede dell'Almanacco Ostermann scelte per frequenza nel selettore e una nuova proposta dedicata a Sirio. Le copie bilingui e le date candidate sono in [`ostermannNarrativeReview.json`](../../frontend/src/data/ostermannNarrativeReview.json), che **non è importato dall'app**. L'italiano è una bozza da approvare; il friulano è una proposta da sottoporre a revisione linguistica. Gli stati `review_draft` e `pending_human_review` non equivalgono a `approved`.

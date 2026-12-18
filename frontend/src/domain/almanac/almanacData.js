@@ -8,12 +8,12 @@ import {
   getDiscoverTemporalRank,
   normalizeDiscoverSeason,
 } from "../discover/discoverTemporalSelection";
-import { applyOstermannCalendarCorrections } from "../discover/ostermannCalendarCorrections";
+import { applyApprovedOstermannNarratives } from "../discover/approvedOstermannNarratives";
 import { getMoonPhase } from "./moonPhase";
 import { getSunCycle } from "./sunCycle";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const culturalItems = applyOstermannCalendarCorrections(originalCulturalItems);
+const culturalItems = applyApprovedOstermannNarratives(originalCulturalItems);
 const DEFAULT_LOCATION = {
   latitude: 46.0711,
   longitude: 13.2346,

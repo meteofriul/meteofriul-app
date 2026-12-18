@@ -183,6 +183,23 @@ describe("buildPilotDiscoverCulture", () => {
     expect(data.tradition.body).toBe("Riassunto breve del rito.");
   });
 
+  it("prefers the approved daily story when archive rotation selects the same record", () => {
+    const data = calendar();
+    data.raw.tradition.discoverStory = {
+      it: { title: "La storia lunga", text: "Un racconto documentato e più completo per la scheda Scopri." },
+      fur: { title: "La storie lungje", text: "Un cont documentât e plui complet pe schede Scuvierç." },
+    };
+    data.raw.tradition.discoverStoryReview = { it: "approved", fur: "approved" };
+    const archive = { ...ritual, title: "Riassunto archivio", text: "Scheda corta già scelta dall'archivio." };
+    const selected = buildPilotDiscoverCulture({ calendar: data, sections: [{ id: "archive", cards: [archive] }] });
+    expect(selected.traditions.cards).toHaveLength(1);
+    expect(selected.traditions.cards[0]).toMatchObject({
+      id: data.raw.tradition.id,
+      title: data.raw.tradition.discoverStory.it.title,
+      text: data.raw.tradition.discoverStory.it.text,
+    });
+  });
+
   it("does not show a half-filled story even if both review flags say approved", () => {
     const data = calendar();
     data.raw.tradition.discoverStory = {

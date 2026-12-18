@@ -2,7 +2,7 @@
   {
     "id": "ost-0027-marzo-aprile-annata",
     "sourceTextPage": 165,
-    "languageStatus": { "it": "review_draft", "fur": "pending_human_review" },
+    "languageStatus": { "it": "approved", "fur": "approved" },
     "recurrence": "date_range",
     "dateAnchors": [],
     "dateRanges": ["03-01..04-30"],
@@ -16,21 +16,21 @@
   {
     "id": "ost-0054-almanacchi-lunari",
     "sourceTextPage": 3,
-    "languageStatus": { "it": "review_draft", "fur": "pending_human_review" },
+    "languageStatus": { "it": "approved", "fur": "approved" },
     "recurrence": "fixed_date",
     "dateAnchors": ["02-14"],
     "dateRanges": [],
     "seasons": ["inverno"],
     "title": { "it": "Il lunario e il diario di Sutrio", "fur": "Il lunari e il diari di Sutrio" },
     "text": {
-      "it": "Il 14 febbraio 1772 il sacerdote Francesco Del Negro di Sutrio annotò che il cielo era nuvoloso e pioveva un poco. Ricordava la previsione dello Schiesone, un lunario stampato a Treviso, e si chiedeva se si sarebbe avverata. Nel diario restano fianco a fianco ciò che prometteva la carta e ciò che vedeva fuori.",
-      "fur": "Ai 14 di Fevrâr dal 1772 il predi Francesco Del Negro di Sutrio al notà che il cîl al jere nulât e che al ploveve un pôc. Al visave la prevision dal Schiesone, un lunari stampât a Treviso, e si domandave se e sarès stade vere. Tal diari a restin dongje ce che e prometeve la cjarte e ce che al viodeve fûr."
+      "it": "Il 14 febbraio 1772 il sacerdote Francesco Del Negro di Sutrio annotò che il cielo era nuvoloso e pioveva. Metteva in dubbio una previsione dello Schiesone, un lunario stampato a Treviso. Nel diario restano fianco a fianco ciò che prometteva la carta e ciò che vedeva fuori.",
+      "fur": "Ai 14 di Fevrâr dal 1772 il predi Francesco Del Negro di Sutrio al notà che il cîl al jere nulât e che al ploveve. Al meteve in dubi une prevision dal Schiesone, un lunari stampât a Treviso. Tal diari a restin dongje ce che e prometeve la cjarte e ce che al viodeve fûr."
     }
   },
   {
     "id": "ost-0049-annata-pioggia-gennaio",
     "sourceTextPage": 164,
-    "languageStatus": { "it": "review_draft", "fur": "pending_human_review" },
+    "languageStatus": { "it": "approved", "fur": "approved" },
     "recurrence": "date_range",
     "dateAnchors": [],
     "dateRanges": ["01-01..01-31"],
@@ -44,7 +44,7 @@
   {
     "id": "ost-0030-canicola-stagione",
     "sourceTextPage": 4,
-    "languageStatus": { "it": "review_draft", "fur": "pending_human_review" },
+    "languageStatus": { "it": "approved", "fur": "approved" },
     "recurrence": "date_range",
     "dateAnchors": [],
     "dateRanges": ["07-21..08-31"],
@@ -59,35 +59,35 @@
     "id": "ost-0035-freddo-santi-temperatura",
     "sourceTextPage": 29,
     "sourceAdditionalTextPage": 30,
-    "languageStatus": { "it": "review_draft", "fur": "pending_human_review" },
+    "languageStatus": { "it": "approved", "fur": "approved" },
     "recurrence": "fixed_date",
     "dateAnchors": ["02-24"],
     "dateRanges": [],
     "seasons": ["inverno"],
-    "title": { "it": "Quando San Mattia smentì il proverbio", "fur": "Cuant che San Matie al smentì il proverbi" },
+    "title": { "it": "Quando San Mattia smentì il proverbio", "fur": "Cuant che San Matie nol confermà il proverbi" },
     "text": {
       "it": "Il proverbio di San Mattia voleva che il santo, il 24 febbraio, facesse arrivare il gelo se non lo trovava e lo sciogliesse se c'era già. Il 2 marzo 1785 Francesco Del Negro scrisse che quell'anno non era andata così: ghiaccio e neve restavano saldi. Nel diario conservò anche la smentita, non soltanto il detto.",
-      "fur": "Il proverbi di San Matie al diseve che il sant, ai 24 di Fevrâr, al varès puartât il zîl se nol lu cjatave e lu varès disfat se al jere za rivât. Ai 2 di Març dal 1785 Francesco Del Negro al scrivè che chel an no jere lade cussì: glace e nêf a restavin saldis. Tal diari al tignì ancje la smentie, no dome il proverbi."
+      "fur": "Il proverbi di San Matie al diseve che il sant, ai 24 di Fevrâr, al varès puartât il zîl se nol lu cjatave e lu varès disfat se al jere za rivât. Ai 2 di Març dal 1785 Francesco Del Negro al scrivè che il proverbi no si jere verificât: glace e nêf a restavin saldis. Tal diari al tignì dongje il det e ce che al veve viodût."
     }
   },
   {
     "id": "ost-0055-orione-sirio-pleiadi",
     "sourceTextPage": 6,
-    "languageStatus": { "it": "review_draft", "fur": "pending_human_review" },
+    "languageStatus": { "it": "approved", "fur": "approved" },
     "recurrence": "date_range",
     "dateAnchors": [],
     "dateRanges": ["01-01..01-31"],
     "seasons": ["inverno"],
-    "title": { "it": "Le stelle della filatrice", "fur": "Lis stelis de filere" },
+    "title": { "it": "Le stelle della filatrice", "fur": "Lis stelis de filandere" },
     "text": {
-      "it": "In Carnia la Cintura d'Orione era chiamata «Lis Macis». Un proverbio di gennaio misurava con quelle stelle il lavoro della filatrice: avrebbe filato finché fossero tramontate. I contadini cercavano «I Sièz», le Pleiadi, per riconoscere l'ora della notte. Dalla filatura ai campi, quelle stelle segnavano ore da riconoscere.",
-      "fur": "In Cjargne la Cinture di Orion e jere clamade «Lis Macis». Un proverbi di Zenâr al misurave cun chês stelis il lavôr de filere: e varès filât fintremai che a sparivin dal cîl. I contadins a cirivin «I Sièz», lis Pleiadis, par ricognossi l'ore de gnot. De filadure ai cjamps, chês stelis a segnavin lis oris."
+      "it": "In Carnia la Cintura d'Orione era chiamata «Lis Macis». Un proverbio di gennaio misurava con quelle stelle il lavoro della filatrice: avrebbe filato finché fossero tramontate. I contadini cercavano «I Sièz», le Pleiadi, per riconoscere l'ora della notte. In casa e nei campi, il cielo aiutava a capire quanto della notte fosse passato.",
+      "fur": "In Cjargne la Cinture di Orion e jere clamade «Lis Macis». Un proverbi di Zenâr al misurave cun chês stelis il lavôr de filandere: e varès filât fintremai che a jerin ladis a mont. I contadins a cirivin «I Sièz», lis Pleiadis, par ricognossi l'ore de gnot. In cjase e tai cjamps, il cîl al judave a capî trop de gnot che e jere passade."
     }
   },
   {
     "id": "ost-0010-luna-settembre",
     "sourceTextPage": 18,
-    "languageStatus": { "it": "review_draft", "fur": "pending_human_review" },
+    "languageStatus": { "it": "approved", "fur": "approved" },
     "recurrence": "date_range",
     "dateAnchors": [],
     "dateRanges": ["09-01..09-30"],
@@ -95,21 +95,21 @@
     "title": { "it": "La luna di settembre vista da aprile", "fur": "La lune di Setembar viodude di Avrîl" },
     "text": {
       "it": "Nel diario di Francesco Del Negro, il 22 aprile 1770 il tempo burrascoso non arrivava inatteso: il sacerdote ricordava che anche la luna di settembre era stata burrascosa. Un proverbio diceva che sette lunazioni successive le somigliassero. Sul foglio, il cielo d'aprile tornava a quello di settembre: due stagioni lontane si rispondevano.",
-      "fur": "Tal diari di Francesco Del Negro, ai 22 di Avrîl dal 1770 il timp di burlaç nol rivave di colp: il predi al visave che ancje la lune di Setembar e jere stade burlaçose. Un proverbi al diseve che lis siet lunazions dopo a i someavin. Tal sfuei, il cîl di Avrîl al tornave a chel di Setembar: dôs stagjons lontanis si rispuindevin."
+      "fur": "Tal diari di Francesco Del Negro, ai 22 di Avrîl dal 1770 il timp di burlaç nol rivave di colp: il predi si visave che ancje la lune di Setembar e jere stade burlaçose. Un proverbi al diseve che lis siet lunazions dopo a i someavin. Tal sfuei, il cîl di Avrîl al tornave a chel di Setembar: dôs stagjons lontanis si rispuindevin."
     }
   },
   {
     "id": "ost-0055-sirio-canicola",
     "sourceTextPage": 6,
-    "languageStatus": { "it": "review_draft", "fur": "pending_human_review" },
+    "languageStatus": { "it": "approved", "fur": "approved" },
     "recurrence": "fixed_date",
     "dateAnchors": ["07-21"],
     "dateRanges": [],
     "seasons": ["estate"],
     "title": { "it": "Sirio all'alba della Canicola", "fur": "Siri tal timp de Canicule" },
     "text": {
-      "it": "Ostermann racconta che il 21 luglio si guardava Sirio all'alba, nel tempo della Canicola. La stella, chiamata anche «Stele di Betlem», entrava nei presagi sull'annata. Era un modo popolare di leggere il cielo, non una previsione del tempo da seguire oggi.",
-      "fur": "Ostermann al conte che ai 21 di Lui si cjalave Siri sul cricâ dal dì, tal timp de Canicule. La stele, clamade ancje «Stele di Betlem», e jentrave tai presazis su la anade. Al jere un mût popolâr di lei il cîl, no une prevision dal timp di seguî vuê."
+      "it": "Ostermann racconta che il 21 luglio si guardava Sirio all'alba, nel tempo della Canicola. La stella, chiamata anche «Stele di Betlem», entrava nei presagi sull'annata: se fosse sorta tra la nebbia, si temeva un anno piovoso. Era una credenza popolare, non una previsione del tempo da seguire oggi.",
+      "fur": "Ostermann al conte che ai 21 di Lui si cjalave Siri sul cricâ dal dì, tal timp de Canicule. La stele, clamade ancje «Stele di Betlem», e jentrave tai pronostics su la anade: se e comparive tra la fumate, si veve pôre di une anade ploiôse. E jere une crodince popolâr, no une prevision dal timp di seguî vuê."
     }
   }
 ]
