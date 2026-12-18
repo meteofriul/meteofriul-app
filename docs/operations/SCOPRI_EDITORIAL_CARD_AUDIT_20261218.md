@@ -44,6 +44,8 @@ Le bozze mostrano il criterio richiesto: una scena o un oggetto concreto, un'azi
 2. **Prima tranche narrativa:** verificare la pagina originale e riscrivere, una alla volta, le schede del cielo e dei lavori stagionali che l'utente incontra più spesso; completare IT/FUR prima della pubblicazione.
 3. **Dopo:** estendere il metodo alle altre schede Ostermann e ai 24 consigli mensili, registrando fonte, ambito geografico, condizione meteo e data di revisione. Mantenere le 46 schede istituzionali già articolate, intervenendo solo dove emerge un difetto concreto.
 
+La [prima tranche narrativa](SCOPRI_NARRATIVE_FIRST_TRANCHE_20261218.md) misura la frequenza del selettore e propone sette testi italiani basati su episodi del volume. Sono bozze da rivedere, non nuove copie approvate.
+
 Nessun catalogo, release o dato pubblico è stato cambiato da questo audit.
 
 ## Verifiche del ramo
