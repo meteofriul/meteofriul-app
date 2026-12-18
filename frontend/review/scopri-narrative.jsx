@@ -1,0 +1,70 @@
+import { useState } from "react";
+import { createRoot } from "react-dom/client";
+
+import "../src/ui/index.css";
+import originals from "../src/data/ostermannCulturalDiscover.json";
+import drafts from "../src/data/ostermannNarrativeReview.json";
+import { getDiscoverSeasonLabel, getDiscoverTypeLabel } from "../src/copy/discoverCopy";
+import { PilotDiscoverCard } from "../src/features/discover/PilotDiscoverCard";
+
+const originalsById = new Map(originals.map((record) => [record.id, record]));
+const dates = {
+  "ost-0027-marzo-aprile-annata": { it: "1 marzo – 30 aprile", fur: "1 di Març – 30 di Avrîl" },
+  "ost-0054-almanacchi-lunari": { it: "14 febbraio", fur: "14 di Fevrâr" },
+  "ost-0049-annata-pioggia-gennaio": { it: "1 – 31 gennaio", fur: "1 – 31 di Zenâr" },
+  "ost-0030-canicola-stagione": { it: "21 luglio – 31 agosto", fur: "21 di Lui – 31 di Avost" },
+  "ost-0035-freddo-santi-temperatura": { it: "24 febbraio", fur: "24 di Fevrâr" },
+  "ost-0055-orione-sirio-pleiadi": { it: "1 – 31 gennaio", fur: "1 – 31 di Zenâr" },
+  "ost-0010-luna-settembre": { it: "1 – 30 settembre", fur: "1 – 30 di Setembar" },
+  "ost-0055-sirio-canicola": { it: "21 luglio", fur: "21 di Lui" },
+};
+
+function makeCard(record, language, isDraft) {
+  const original = originalsById.get(record.id);
+  const source = isDraft ? record : original;
+  const type = original?.type || "astronomia";
+  return {
+    id: `${isDraft ? "draft" : "current"}-${record.id}`,
+    title: source.title[language],
+    text: isDraft ? source.text[language] : source.appShort?.[language] || source.text[language],
+    type,
+    typeLabel: getDiscoverTypeLabel(type, language),
+    seasonLabel: getDiscoverSeasonLabel(record.seasons[0], language),
+  };
+}
+
+export function Review() {
+  const [language, setLanguage] = useState("it");
+  const [selectedId, setSelectedId] = useState(drafts[0].id);
+  const selected = drafts.find((record) => record.id === selectedId) || drafts[0];
+  const current = originalsById.get(selected.id);
+  const isFur = language === "fur";
+
+  return <main className="review-shell mf-tab-page--discover">
+    <header className="review-header">
+      <small>Meteo Friûl · Scopri</small>
+      <h1>Le schede che raccontano</h1>
+      <p>Confronto fra la scheda attuale e la proposta narrativa. Anteprima locale, non pubblicata nell’app.</p>
+    </header>
+    <div className="review-controls">
+      <label htmlFor="review-card">Scheda
+        <select id="review-card" value={selected.id} onChange={(event) => setSelectedId(event.target.value)}>
+          {drafts.map((record) => <option key={record.id} value={record.id}>{record.title[language]}</option>)}
+        </select>
+      </label>
+      <button type="button" onClick={() => setLanguage(isFur ? "it" : "fur")}>{isFur ? "Italiano" : "Furlan"}</button>
+    </div>
+    <p className="review-note">Bozza di revisione: il testo FUR attende controllo linguistico. Data proposta: {dates[selected.id][language]}.</p>
+    {current ? <section className="review-section mf-discover-view mf-discover-view--editorial">
+      <h2>Ora nell’app</h2>
+      <PilotDiscoverCard card={makeCard(selected, language, false)} sectionId="traditions" sourceLabel="Ostermann 1894" language={language} />
+    </section> : null}
+    <section className="review-section mf-discover-view mf-discover-view--editorial">
+      <h2>Proposta in revisione</h2>
+      <PilotDiscoverCard card={makeCard(selected, language, true)} sectionId="traditions" sourceLabel="Ostermann 1894" language={language} />
+      <p>Fonte nel volume: pagina {selected.sourceTextPage}{selected.sourceAdditionalTextPage ? `–${selected.sourceAdditionalTextPage}` : ""}.</p>
+    </section>
+  </main>;
+}
+
+createRoot(document.getElementById("root")).render(<Review />);

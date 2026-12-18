@@ -40,6 +40,18 @@ function sourceLabel(value) {
   return text(typeof value === "string" ? value : value?.label);
 }
 
+function approvedDiscoverStory(record, language) {
+  if (record?.discoverStoryReview?.it !== "approved"
+    || record?.discoverStoryReview?.fur !== "approved") return null;
+
+  const stories = ["it", "fur"].map((key) => ({
+    title: text(record.discoverStory?.[key]?.title),
+    body: text(record.discoverStory?.[key]?.text),
+  }));
+  if (stories.some((story) => !story.title || !story.body)) return null;
+  return stories[language === "fur" ? 1 : 0];
+}
+
 function cardIndex(excludedCards) {
   const identities = new Set();
   const bodies = new Set();
@@ -77,14 +89,15 @@ function almanacProverb(calendar) {
 function almanacTradition(calendar, language) {
   if (!text(calendar.tradition?.body)) return null;
   const raw = calendar.raw?.tradition || {};
+  const story = approvedDiscoverStory(raw, language);
   const key = text(raw.candidateId) || text(raw.id) || "almanac-tradition";
   const date = calendar.raw?.date;
   const rank = date ? getDiscoverTemporalRank(raw, date) : null;
   return {
     id: text(raw.id) || "almanac-tradition",
     contentKey: key,
-    title: calendar.tradition.label,
-    text: calendar.tradition.body,
+    title: story?.title || calendar.tradition.label,
+    text: story?.body || calendar.tradition.body,
     type: raw.type,
     typeLabel: raw.type ? getDiscoverTypeLabel(raw.type, language) : "",
     seasonLabel: date ? getDiscoverSeasonLabel(getDiscoverSeasonForRecord(raw, date), language) : "",

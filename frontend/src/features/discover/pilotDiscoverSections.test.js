@@ -153,6 +153,48 @@ describe("buildPilotDiscoverCulture", () => {
     })]);
   });
 
+  it("keeps draft stories out of Scopri until both new copies are approved", () => {
+    const data = calendar();
+    data.raw.tradition.discoverStory = {
+      it: { title: "La storia lunga", text: "Un racconto documentato e più completo per la scheda Scopri." },
+      fur: { title: "La storie lungje", text: "Un cont documentât e plui complet pe schede Scuvierç." },
+    };
+    data.raw.tradition.discoverStoryReview = { it: "approved", fur: "pending_human_review" };
+
+    for (const language of ["it", "fur"]) {
+      const selected = buildPilotDiscoverCulture({ calendar: data, language }).traditions.cards[0];
+      expect(selected.title).toBe(data.tradition.label);
+      expect(selected.text).toBe(data.tradition.body);
+    }
+  });
+
+  it("uses an approved bilingual story in Scopri while preserving the Almanacco summary", () => {
+    const data = calendar();
+    data.raw.tradition.discoverStory = {
+      it: { title: "La storia lunga", text: "Un racconto documentato e più completo per la scheda Scopri." },
+      fur: { title: "La storie lungje", text: "Un cont documentât e plui complet pe schede Scuvierç." },
+    };
+    data.raw.tradition.discoverStoryReview = { it: "approved", fur: "approved" };
+
+    expect(buildPilotDiscoverCulture({ calendar: data, language: "it" }).traditions.cards[0])
+      .toEqual(expect.objectContaining({ title: data.raw.tradition.discoverStory.it.title, text: data.raw.tradition.discoverStory.it.text }));
+    expect(buildPilotDiscoverCulture({ calendar: data, language: "fur" }).traditions.cards[0])
+      .toEqual(expect.objectContaining({ title: data.raw.tradition.discoverStory.fur.title, text: data.raw.tradition.discoverStory.fur.text }));
+    expect(data.tradition.body).toBe("Riassunto breve del rito.");
+  });
+
+  it("does not show a half-filled story even if both review flags say approved", () => {
+    const data = calendar();
+    data.raw.tradition.discoverStory = {
+      it: { title: "La storia lunga", text: "Un racconto documentato e più completo per la scheda Scopri." },
+      fur: { title: "La storie lungje", text: "" },
+    };
+    data.raw.tradition.discoverStoryReview = { it: "approved", fur: "approved" };
+
+    expect(buildPilotDiscoverCulture({ calendar: data, language: "it" }).traditions.cards[0].text)
+      .toBe(data.tradition.body);
+  });
+
   it.each([
     ["it", "Tradizioni del Friûl", "Si diceva che..."],
     ["fur", "Tradizions dal Friûl", "Si diseve che..."],
