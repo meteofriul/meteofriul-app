@@ -37,4 +37,12 @@ Esito del 18 dicembre: suite frontend completa **5.147 test superati, 13 saltati
 
 ## Limite della verifica
 
-I dizionari confermano singole parole e grafie, non tutta la sintassi della prosa. Questa revisione assistita rende il ramo verificabile e abilita la prova in app, ma una lettura indipendente del friulano resta utile prima della promozione pubblica. Il prossimo passaggio tecnico è verificare CI e resa su dispositivo per il futuro rilascio, senza generare un'AAB in questa sessione.
+I dizionari confermano singole parole e grafie, non tutta la sintassi della prosa. Questa revisione assistita rende il ramo verificabile e abilita la prova in app, ma una lettura indipendente del friulano resta utile prima della promozione pubblica. Non è stata generata un'AAB in questa sessione.
+
+## Ordine di revisione prima della PR
+
+La revisione dell'Archivio non esaurisce Scopri. Il conteggio dei cataloghi attivi comprende 63 schede Ostermann (sette di questa tranche già riviste, più la nuova Sirio nella tradizione quotidiana), 17 riti e 29 archivi istituzionali; la rotazione usa inoltre 80 detti (di cui 69 riutilizzano la fonte approvata dell'Almanacco), 25 consigli della terra, 366 schede «I perché del Friûl» e 567 memorie locali pronte per l'interfaccia. I 215 profili dei comuni restano per ora una linea separata, coerentemente con l'indicazione di non partire da quelle schede. Questi numeri descrivono cataloghi e riusi, non schede diverse visibili tutte nello stesso giorno.
+
+La sequenza consigliata è: (1) completare Ostermann e le schede istituzionali che compongono «Tradizioni del Friûl», in gruppi di circa 10–15; (2) rivedere «Si diceva che…» e i consigli della terra; (3) controllare per fonte, fatto, IT/FUR e data le schede «I perché del Friûl»; (4) rivedere le memorie locali in lotti tracciati. Il catalogo dei «Perché?» dichiara `converted_source_not_independently_fact_checked` e `provided_source_not_human_certified`: richiede un controllo prioritario prima di considerarlo validato, senza alterare in blocco tutte le 366 schede.
+
+Ogni tranche deve avere inventario con ID, stato e fonte, revisione IT/FUR per scheda, verifica della finestra di calendario e dei doppioni, anteprima nel browser e test di copertura prima del commit. La PR con CI e la prova su dispositivo seguono la revisione delle tranche concordate; non sono il passo immediato.
