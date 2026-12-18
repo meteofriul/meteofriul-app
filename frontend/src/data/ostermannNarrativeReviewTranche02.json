@@ -1,0 +1,144 @@
+[
+  {
+    "id": "ost-0002-luna-lunari",
+    "sourceTextPage": 15,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "recurrence": "always",
+    "dateAnchors": [],
+    "dateRanges": [],
+    "seasons": ["all"],
+    "title": { "it": "Quando la colpa era della luna", "fur": "Cuant che la colpe e jere de lune" },
+    "text": {
+      "it": "La luna accompagnava i lavori nei campi, ma era anche una comoda spiegazione per i raccolti andati male. Ostermann osservava con ironia che a lei si attribuivano danni causati da lavori trascurati. Perfino il lunario stampato veniva accusato di segnare il novilunio un giorno tardi: il cielo osservato e quello sulla carta potevano non coincidere.",
+      "fur": "La lune e compagnave i lavôrs tai cjamps, ma e jere ancje une spiegazion comude pai racolts lâts mâl. Ostermann al notave cun ironie che si dave ae lune la colpe ancje dai dams causâts di lavôrs trascurâts. Si diseve fintremai che il lunari stampât al segnave la lune gnove un dì masse tart: il cîl cjalât e chel su la cjarte a podevin no lâ d'acuardi."
+    }
+  },
+  {
+    "id": "ost-0011-luna-semine",
+    "sourceTextPage": 19,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "recurrence": "seasonal",
+    "dateAnchors": [],
+    "dateRanges": [],
+    "seasons": ["primavera", "estate"],
+    "title": { "it": "Una luna per ogni semina", "fur": "Une lune par ogni semine" },
+    "text": {
+      "it": "Nella raccolta di Ostermann non bastava dire «seminare con la luna». Le erbe da foraggio andavano seminate con la luna nuova; ortaggi e fiori erano associati all'ultimo quarto. Per le patate, invece, si preferiva la luna calante. Un calendario minuzioso distribuiva lavori diversi fra le fasi del cielo: racconta una credenza, non un'istruzione agricola.",
+      "fur": "Te racuelte di Ostermann no bastave dî «semenâ cu la lune». Lis jerbis di foraz si semenavin cu la lune gnove; lis verduris e i flôrs a jerin leâts al ultin cuart. Pes patatis, invezit, si sielzeve il vieri di lune. Un calendari une vore detaiât al divideve lavôrs diferents tra lis fasis dal cîl: al conte une credince, no une istruzion pai cjamps."
+    }
+  },
+  {
+    "id": "ost-0012-luna-maiale",
+    "sourceTextPage": 19,
+    "sourceAdditionalTextPage": 20,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "recurrence": "seasonal",
+    "dateAnchors": [],
+    "dateRanges": [],
+    "seasons": ["autunno", "inverno", "primavera"],
+    "title": { "it": "I salami e la luna innocente", "fur": "I salams e la lune inocente" },
+    "text": {
+      "it": "Per conservare la carne del maiale si consigliava la luna calante. Ostermann racconta però di un uomo che dimenticò il sale nell'impasto dei salami: quando il sapore fu pessimo, in casa si diede la colpa alla luna. L'errore era in cucina, non in cielo. L'aneddoto mostra con quanta forza una credenza potesse spiegare anche uno sbaglio evidente.",
+      "fur": "Par conservâ la cjar dal purcit si conseave il vieri di lune. Ostermann al conte però di un om che si dismenteà il sâl te paste dai salams: cuant che il savôr al fo trist, in cjase si dè la colpe ae lune. L'erôr al jere in cusine, no tal cîl. L'anedot al mostre cetant che une credince e podeve spiegâ ancje un sbali evident."
+    }
+  },
+  {
+    "id": "ost-0019-luna-vendemmia-vino",
+    "sourceTextPage": 19,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "recurrence": "seasonal",
+    "dateAnchors": [],
+    "dateRanges": [],
+    "seasons": ["estate", "autunno"],
+    "title": { "it": "Il vino dopo la luna piena", "fur": "Il vin dopo de lune plene" },
+    "text": {
+      "it": "Secondo le credenze raccolte da Ostermann, vendemmia, pigiatura e svinatura andavano fatte dopo la luna piena, il «colm de lune», perché il vino si conservasse nella botte durante l'estate. Il travaso nel primo quarto era invece temuto. Ogni passaggio dalla vigna alla cantina aveva il suo momento nel calendario lunare: era un modo di ordinare il lavoro, non una garanzia per il vino.",
+      "fur": "Daûr des credincis racueltis di Ostermann, la vendemie, la pigiadure e la svinature si fasevin dopo de lune plene, il «colm de lune», par che il vin si conservàs te bote dilunc de istât. Il travâs tal prin cuart, invezit, al faseve pôre. Ogni passaç de vigne ae cjantine al veve il so moment tal calendari lunâr: al jere un mût di ordenâ il lavôr, no une sigurece pal vin."
+    }
+  },
+  {
+    "id": "ost-0028-santi-vigna-vendemmia",
+    "sourceTextPage": 167,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "recurrence": "seasonal",
+    "dateAnchors": [],
+    "dateRanges": [],
+    "seasons": ["estate", "autunno"],
+    "title": { "it": "Le vespe fra alveare e vendemmia", "fur": "Lis jespis tra il bôç e la vendemie" },
+    "text": {
+      "it": "Nel settembre 1778 Francesco Del Negro annotò una stagione piena di vespe: avevano danneggiato un alveare e mangiato il miele. Subito dopo registrò ciò che si diceva: tante vespe promettevano vino forte e una buona vendemmia. Ostermann colloca la nota fra i proverbi sulla vigna. Lo stesso animale era un danno per chi custodiva le api e un augurio per chi aspettava il vino.",
+      "fur": "Tal Setembar dal 1778 Francesco Del Negro al notà une stagjon plene di jespis: a vevin danegjât un bôç e mangjât la mîl. Subit dopo al regjistrà ce che si diseve: tantis jespis a prometevin vin fuart e une buine vendemie. Ostermann al met la note jenfri i proverbis su la vigne. Il stes inset al jere un dam par cui che al tignive lis âfs e un bon segn par cui che al spietave il vin."
+    }
+  },
+  {
+    "id": "ost-0044-arcobaleno-san-marco",
+    "sourceTextPage": 115,
+    "sourceAdditionalTextPage": 116,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "recurrence": "seasonal",
+    "dateAnchors": [],
+    "dateRanges": [],
+    "seasons": ["primavera", "estate"],
+    "title": { "it": "Due secchi per l'arcobaleno", "fur": "Dôs selis pal arc-en-cîl" },
+    "text": {
+      "it": "Ostermann riferisce di una donna della campagna di Gemona che correva con due secchi vuoti: voleva raccogliere i colori dove l'arcobaleno toccava terra. Il primo arco di primavera era anche un presagio del raccolto: il verde prometteva foraggio, il rosso vino, il giallo granoturco. Nel racconto, il cielo custodiva colori da prendere e indizi da interpretare.",
+      "fur": "Ostermann al conte di une femine de campagne di Glemone che e coreve cun dôs selis vuedis: e voleve cjapâ i colôrs dulà che l'arc-en-cîl al rivave a tiere. Il prin arc de primevere al jere ancje un presegnâl dal racolt: il vert al prometeve foraz, il ros vin, il zâl blave. Tal cont, il cîl al tignive colôrs di cjapâ e segns di interpretâ."
+    }
+  },
+  {
+    "id": "ost-0032-santi-estivi-vendemmie",
+    "sourceTextPage": 35,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "recurrence": "date_range",
+    "dateAnchors": [],
+    "dateRanges": ["08-10..09-09"],
+    "seasons": ["estate", "autunno"],
+    "title": { "it": "San Bartolomeo e l'autunno atteso", "fur": "San Bartolomiu e la sierade spietade" },
+    "text": {
+      "it": "Un detto raccolto da Ostermann legava il tempo di San Bartolomeo all'autunno delle vendemmie. In quelle stesse pagine, il sacerdote Francesco Del Negro annotava che altri proverbi sui quaranta giorni di pioggia non si erano avverati. I giorni dei santi servivano per osservare e ricordare il tempo; il diario conservava anche le volte in cui il pronostico falliva.",
+      "fur": "Un det racuelt di Ostermann al leave il timp di San Bartolomiu ae sierade des vendemiis. In chês stessis pagjinis, il predi Francesco Del Negro al notave che altris proverbis sui cuarante dîs di ploie no si jerin verificâts. I dîs dai sants a servivin par cjalâ e ricuardâ il timp; tal diari a restavin ancje lis voltis che il pronostic al falive."
+    }
+  },
+  {
+    "id": "ost-0062-nebbia-linguaggio-tempo",
+    "sourceTextPage": 74,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "recurrence": "seasonal",
+    "dateAnchors": [],
+    "dateRanges": [],
+    "seasons": ["primavera", "autunno", "inverno"],
+    "title": { "it": "Tre nebbie fanno una pioggia?", "fur": "Trê fumatis a fasin une ploie?" },
+    "text": {
+      "it": "«Tre fumatis fasin une ploe», diceva un proverbio raccolto da Ostermann. Ma la nebbia, nella stessa pagina, poteva annunciare sia pioggia sia sereno. Nel marzo 1782 Francesco Del Negro annotò tre giorni di nebbia e un altro presagio, che li legava ai temporali di giugno; scrisse che avrebbe atteso per vedere se fosse vero. Il diario lascia aperta la verifica.",
+      "fur": "«Tre fumatis fasin une ploe», al diseve un proverbi racuelt di Ostermann. Ma la fumate, te stesse pagjine, e podeve nunziâ sedi ploie sedi seren. Tal Març dal 1782 Francesco Del Negro al notà trê dîs di fumate e un altri presegnâl, che ju leave ai temporâi di Jugn; al scrivè che al varès spietât par viodi se al jere vêr. Il diari al lasse vierte la verifiche."
+    }
+  },
+  {
+    "id": "ost-0024-monti-col-cappello",
+    "sourceTextPage": 79,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "recurrence": "weather",
+    "dateAnchors": [],
+    "dateRanges": [],
+    "seasons": ["primavera", "estate", "autunno"],
+    "title": { "it": "La falce sotto i monti col cappello", "fur": "Il falcet sot dai monts cul cjapel" },
+    "text": {
+      "it": "Quando le nubi coprivano le cime, i monti «mettevano il cappello». Un proverbio raccolto da Ostermann consigliava allora di posare la falce e prendere il rastrello: chi aveva tagliato l'erba doveva pensare a raccoglierla prima della pioggia. La stessa immagine compariva con nomi di monti diversi, unendo il lavoro nei prati al paesaggio visto da casa.",
+      "fur": "Cuant che i nûi a cuvierzevin lis cimis, i monts a «metevin il cjapel». Un proverbi racuelt di Ostermann al conseave alore di poiâ il falcet e cjoli il ristiel: cui che al veve taiât la jerbe al veve di pensâ a tirâle dongje prime de ploie. La stesse imagjin e comparive cun nons di monts diferents, leant il lavôr tai prâts al paisaç viodût di cjase."
+    }
+  },
+  {
+    "id": "ost-0033-mesais-calende",
+    "sourceTextPage": 36,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "recurrence": "date_range",
+    "dateAnchors": [],
+    "dateRanges": ["12-26..01-06"],
+    "seasons": ["inverno"],
+    "title": { "it": "Dodici giorni per immaginare l'anno", "fur": "Dodis dîs par imagjinâ l'an" },
+    "text": {
+      "it": "Le «mesais» erano gli ultimi sei giorni dell'anno e i primi sei del nuovo: il tempo di ciascuno avrebbe annunciato quello di un mese futuro. Ostermann registra anche altri conteggi: per alcune comunità slave si partiva da Santa Lucia, mentre il Contadinèl ne contava sette prima e cinque dopo Capodanno. La tradizione non aveva un solo calendario; ogni versione cercava l'anno intero in pochi giorni d'inverno.",
+      "fur": "Lis «mesais» a jerin i ultins sîs dîs dal an e i prins sîs di chel gnûf: il timp di ognidun al varès nunziât chel di un mês dal an dopo. Ostermann al regjistre ancje altris contis: par cualchi comunitât slave si scomençave di Sante Lusie, intant che il Contadinèl al contave siet dîs prime e cinc dopo il prin dal an. La tradizion no veve un calendari sôl; ogni version e cirive l'an intîr in pôcs dîs di invier."
+    }
+  }
+]

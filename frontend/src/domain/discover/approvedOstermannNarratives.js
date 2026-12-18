@@ -1,12 +1,14 @@
 import narrativeReviews from "../../data/ostermannNarrativeReview.json";
+import tranche02Reviews from "../../data/ostermannNarrativeReviewTranche02.json";
 import { applyOstermannCalendarCorrections } from "./ostermannCalendarCorrections";
 
-const approvedStories = narrativeReviews.filter((story) =>
+const approvedStories = [...narrativeReviews, ...tranche02Reviews].filter((story) =>
   story.languageStatus?.it === "approved"
   && story.languageStatus?.fur === "approved"
   && story.title?.it && story.title?.fur
   && story.text?.it && story.text?.fur);
 const storiesById = new Map(approvedStories.map((story) => [story.id, story]));
+const calendarReviewedIds = new Set(narrativeReviews.map((story) => story.id));
 
 // The historical source catalog remains a fixed audit snapshot. Almanacco and
 // the Discover archive receive the same reviewed windows and stories. Sirio is
@@ -15,13 +17,15 @@ export function applyApprovedOstermannNarratives(records, { includeSirio = true 
   const corrected = applyOstermannCalendarCorrections(records);
   const mapped = corrected.map((record) => {
     const story = storiesById.get(record.id);
-    if (!story || record.section !== "almanacco") return record;
+    if (!story) return record;
     return {
       ...record,
-      recurrence: story.recurrence,
-      dateAnchors: story.dateAnchors,
-      dateRanges: story.dateRanges,
-      seasons: story.seasons,
+      ...(calendarReviewedIds.has(record.id) ? {
+        recurrence: story.recurrence,
+        dateAnchors: story.dateAnchors,
+        dateRanges: story.dateRanges,
+        seasons: story.seasons,
+      } : {}),
       discoverStory: { it: { title: story.title.it, text: story.text.it },
         fur: { title: story.title.fur, text: story.text.fur } },
       discoverStoryReview: { it: "approved", fur: "approved",

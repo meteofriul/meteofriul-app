@@ -4,12 +4,24 @@ import { createRoot } from "react-dom/client";
 import "../src/ui/index.css";
 import originals from "../src/data/ostermannCulturalDiscover.json";
 import drafts from "../src/data/ostermannNarrativeReview.json";
+import tranche02 from "../src/data/ostermannNarrativeReviewTranche02.json";
 import { getDiscoverSeasonLabel, getDiscoverTypeLabel } from "../src/copy/discoverCopy";
 import { buildDiscoverViewModel } from "../src/features/discover/discoverViewModel";
 import { PilotDiscoverCard } from "../src/features/discover/PilotDiscoverCard";
 
 const originalsById = new Map(originals.map((record) => [record.id, record]));
+const allReviews = [...tranche02, ...drafts];
 const dates = {
+  "ost-0002-luna-lunari": { it: "Tutto l'anno", fur: "Dut l'an" },
+  "ost-0011-luna-semine": { it: "Primavera e estate", fur: "Primevere e istât" },
+  "ost-0012-luna-maiale": { it: "Autunno, inverno e primavera", fur: "Sierade, invier e primevere" },
+  "ost-0019-luna-vendemmia-vino": { it: "Estate e autunno", fur: "Istât e sierade" },
+  "ost-0028-santi-vigna-vendemmia": { it: "Estate e autunno", fur: "Istât e sierade" },
+  "ost-0044-arcobaleno-san-marco": { it: "Primavera e estate", fur: "Primevere e istât" },
+  "ost-0032-santi-estivi-vendemmie": { it: "10 agosto – 9 settembre", fur: "10 di Avost – 9 di Setembar" },
+  "ost-0062-nebbia-linguaggio-tempo": { it: "Primavera, autunno e inverno", fur: "Primevere, sierade e invier" },
+  "ost-0024-monti-col-cappello": { it: "Primavera, estate e autunno", fur: "Primevere, istât e sierade" },
+  "ost-0033-mesais-calende": { it: "26 dicembre – 6 gennaio", fur: "26 di Dicembar – 6 di Zenâr" },
   "ost-0027-marzo-aprile-annata": { it: "1 marzo – 30 aprile", fur: "1 di Març – 30 di Avrîl" },
   "ost-0054-almanacchi-lunari": { it: "14 febbraio", fur: "14 di Fevrâr" },
   "ost-0049-annata-pioggia-gennaio": { it: "1 – 31 gennaio", fur: "1 – 31 di Zenâr" },
@@ -27,7 +39,9 @@ function makeCard(record, language, isDraft) {
   return {
     id: `${isDraft ? "draft" : "current"}-${record.id}`,
     title: source.title[language],
-    text: isDraft ? source.text[language] : source.appShort?.[language] || source.text[language],
+    text: isDraft ? source.text[language]
+      : original.section === "almanacco" ? source.appShort?.[language] || source.text[language]
+        : source.text[language],
     type,
     typeLabel: getDiscoverTypeLabel(type, language),
     seasonLabel: getDiscoverSeasonLabel(record.seasons[0], language),
@@ -36,9 +50,9 @@ function makeCard(record, language, isDraft) {
 
 export function Review() {
   const [language, setLanguage] = useState("it");
-  const [selectedId, setSelectedId] = useState(drafts[0].id);
+  const [selectedId, setSelectedId] = useState(tranche02[0].id);
   const [archiveDate, setArchiveDate] = useState("2027-01-01");
-  const selected = drafts.find((record) => record.id === selectedId) || drafts[0];
+  const selected = allReviews.find((record) => record.id === selectedId) || tranche02[0];
   const current = originalsById.get(selected.id);
   const isFur = language === "fur";
   const archive = buildDiscoverViewModel({
@@ -55,7 +69,7 @@ export function Review() {
     <div className="review-controls">
       <label htmlFor="review-card">Scheda
         <select id="review-card" value={selected.id} onChange={(event) => setSelectedId(event.target.value)}>
-          {drafts.map((record) => <option key={record.id} value={record.id}>{record.title[language]}</option>)}
+          {allReviews.map((record) => <option key={record.id} value={record.id}>{record.title[language]}</option>)}
         </select>
       </label>
       <button type="button" onClick={() => setLanguage(isFur ? "it" : "fur")}>{isFur ? "Italiano" : "Furlan"}</button>

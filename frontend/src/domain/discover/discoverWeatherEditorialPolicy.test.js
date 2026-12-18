@@ -62,7 +62,15 @@ describe("Scopri weather editorial policy", () => {
     expect(getOstermannCulturalRecords()).toEqual(originalRecords);
     const runtime = new Map(getDiscoverCulturalRecords().map((record) => [record.id, record]));
     Object.entries(OVERRIDES).forEach(([id, recurrence]) => {
-      expect(runtime.get(id)).toEqual(byId.get(id));
+      if (id === "ost-0024-monti-col-cappello") {
+        const { discoverStory, discoverStoryReview, ...unchangedPolicyFields } = runtime.get(id);
+        expect(unchangedPolicyFields).toEqual(byId.get(id));
+        expect(discoverStoryReview).toMatchObject({ it: "approved", fur: "approved" });
+        expect(discoverStory.it.text).toBeTruthy();
+        expect(discoverStory.fur.text).toBeTruthy();
+      } else {
+        expect(runtime.get(id)).toEqual(byId.get(id));
+      }
       expect(runtime.get(id).recurrence).toBe(recurrence);
       expect(originalRecords.find((record) => record.id === id).recurrence).toBe("weather");
     });
