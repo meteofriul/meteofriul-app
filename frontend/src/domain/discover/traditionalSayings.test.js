@@ -255,8 +255,18 @@ describe("traditional sayings discover rubric", () => {
     expect(card).toMatchObject({
       id: "saying-ostermann-neve-pane-pioggia",
       title: "Neve, pane e pioggia",
+      quotation: "Sotto la neve pane, sotto la pioggia fame.",
+      commentary: "la neve era letta come promessa di raccolti.",
       seasonLabel: "inverno",
       sourceLabel: "Ostermann 1894",
+    });
+    const sourceRecord = getTraditionalSayingRecords().find((record) => record.id === card.id);
+    const furCard = getTraditionalSayingForDate({
+      date: "2026-12-18", language: "fur", source: { records: [sourceRecord] },
+    });
+    expect(furCard).toMatchObject({
+      quotation: "Sot nêv pàn, sot ploe fan.",
+      commentary: "la nêf e jere lete come promesse di racolts.",
     });
   });
 

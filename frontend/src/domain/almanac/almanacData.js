@@ -512,7 +512,13 @@ export function pickEarthTips(date, weather = null, count = 1) {
     index,
     score: Array.isArray(item.tags) ? item.tags.filter((tag) => weatherTags.has(tag)).length : 0,
   }));
-  const ordered = [...scored].sort((first, second) => second.score - first.score || first.index - second.index);
+  // When weather does not distinguish the tips, advance through the already
+  // reviewed monthly copy instead of showing the first tip every day.
+  const rotationOffset = scored.length ? (effectiveDate.getDate() - 1) % scored.length : 0;
+  const rotationOrder = (index) => (index - rotationOffset + scored.length) % scored.length;
+  const ordered = [...scored].sort((first, second) => (
+    second.score - first.score || rotationOrder(first.index) - rotationOrder(second.index)
+  ));
 
   return ordered.slice(0, count).map((entry) => entry.item);
 }

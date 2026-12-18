@@ -1,4 +1,5 @@
 import { getDiscoverCardAnchor } from "./discoverCardAnchor";
+import { getDiscoverSeasonLabel } from "../../copy/discoverCopy";
 
 const MEMORY_SECTIONS = ["today-memory", "territory-stories", "local-memory-secondary"];
 const TRADITION_SECTIONS = ["traditions", "rituals", "archive"];
@@ -17,9 +18,12 @@ export function PilotDiscoverCard({ card, sectionId = "", sourceLabel, language 
   // The original category is preserved by the model; do not infer it from prose.
   const category = card.type === "musica"
     ? (language === "fur" ? "Musiche" : "Musica") : card.typeLabel;
+  const seasonLabel = sectionId === "traditions"
+    && card.seasonLabel === getDiscoverSeasonLabel("all", language)
+    ? "" : card.seasonLabel;
   const metadata = [
     { kind: "category", value: category },
-    { kind: "date", value: card.seasonLabel },
+    { kind: "date", value: seasonLabel },
   ];
   if (memory) metadata.reverse();
   const visibleMetadata = metadata.filter(item => item.value);
@@ -28,6 +32,7 @@ export function PilotDiscoverCard({ card, sectionId = "", sourceLabel, language 
   // thematic title and commentary: never present those as a literal quotation.
   const bodyIsQuote = saying && ["Proverbio", "Proverbi"].includes(card.title) && card.text;
   const showQuote = saying && (bodyIsQuote || !card.text || !card.title || card.text === card.title);
+  const showDocumentedQuote = saying && card.quotation && card.commentary;
   const quote = bodyIsQuote ? card.text : card.title || card.text;
   const visibleSourceLabel = /ostermann\s*1894/iu.test(sourceLabel || "")
     ? "Ostermann 1894"
@@ -40,7 +45,11 @@ export function PilotDiscoverCard({ card, sectionId = "", sourceLabel, language 
       id={getDiscoverCardAnchor(card.id)}
       tabIndex={-1}
     >
-      {showQuote ? <>
+      {showDocumentedQuote ? <>
+        <span className="mf-discover-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>{card.quotation}</p></blockquote>
+        <p className="mf-discover-editorial-text">{card.commentary}</p>
+      </> : showQuote ? <>
         <span className="mf-discover-quote-mark" aria-hidden="true">“</span>
         <blockquote><p>{quote}</p></blockquote>
       </> : <>

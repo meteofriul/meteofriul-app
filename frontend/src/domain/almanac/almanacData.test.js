@@ -430,6 +430,16 @@ describe("almanac selection", () => {
     expect(tips[0].tags).toEqual(expect.arrayContaining(["irrigazione"]));
   });
 
+  it("rotates existing monthly tips on consecutive days when weather offers no preference", () => {
+    const first = pickEarthTips(new Date(2026, 11, 18, 12));
+    const second = pickEarthTips(new Date(2026, 11, 19, 12));
+    expect(first).toHaveLength(1);
+    expect(second).toHaveLength(1);
+    expect(first[0].it).not.toBe(second[0].it);
+    expect(pickEarthTips(new Date(2026, 11, 18, 12))[0]).toBe(first[0]);
+    expect(pickEarthTips(new Date(2026, 11, 19, 12), { condition: "Neve" })[0].tags).toContain("neve");
+  });
+
   it("builds the domain contract without relying on UI fixtures", () => {
     const model = buildAlmanacData({
       date: new Date("2026-06-24T12:00:00+02:00"),
