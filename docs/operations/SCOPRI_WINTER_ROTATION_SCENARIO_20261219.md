@@ -58,3 +58,5 @@ Il prossimo intervento tecnico utile è progettare una rotazione che alterni rac
 Verifiche del 19 dicembre: simulazione temporanea superata con copertura dei 730 giorni e precedenza delle date precise in tutti gli scenari; file diagnostico rimosso dopo aver registrato i risultati. JSON delle quattro bozze valido, IT e FUR presenti in tutte. Anteprima mobile verificata nel browser interno per le quattro schede, senza troncamenti osservati; `npm run lint`, `npm run build` e `git diff --check` superati. L'anteprima non è inclusa in `frontend/dist`.
 
 Riferimento precedente: [frequenza della scheda generale della luna](SCOPRI_LUNA_FREQUENCY_AUDIT_20261219.md). Nessuna AAB, pubblicazione Web o modifica di dati live è stata eseguita.
+
+La successiva [correzione della rotazione nel ramo Scopri](SCOPRI_ALMANAC_ROTATION_CHANGE_20261219.md) è documentata separatamente; le misure e la decisione qui sopra descrivono lo stato di questa diagnosi, prima della correzione.
