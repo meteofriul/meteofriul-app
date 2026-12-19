@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 
 import originalRecords from "../../data/ostermannCulturalDiscover.json";
+import tranche02 from "../../data/ostermannNarrativeReviewTranche02.json";
+import tranche03 from "../../data/ostermannNarrativeReviewTranche03.json";
 import weatherContextReview from "../../data/discover/weatherContextReview.json";
 import { getDiscoverCulturalRecords, getOstermannCulturalRecords } from "./discoverCulturalRecords";
 import { applyDiscoverWeatherEditorialPolicy } from "./discoverWeatherEditorialPolicy";
@@ -19,6 +21,7 @@ const OVERRIDES = {
 };
 const transformed = applyDiscoverWeatherEditorialPolicy(originalRecords);
 const byId = new Map(transformed.map((record) => [record.id, record]));
+const narrativeIds = new Set([...tranche02, ...tranche03].map((record) => record.id));
 
 function deepFreeze(value) {
   if (value && typeof value === "object") {
@@ -62,7 +65,7 @@ describe("Scopri weather editorial policy", () => {
     expect(getOstermannCulturalRecords()).toEqual(originalRecords);
     const runtime = new Map(getDiscoverCulturalRecords().map((record) => [record.id, record]));
     Object.entries(OVERRIDES).forEach(([id, recurrence]) => {
-      if (id === "ost-0024-monti-col-cappello") {
+      if (narrativeIds.has(id)) {
         const { discoverStory, discoverStoryReview, ...unchangedPolicyFields } = runtime.get(id);
         expect(unchangedPolicyFields).toEqual(byId.get(id));
         expect(discoverStoryReview).toMatchObject({ it: "approved", fur: "approved" });

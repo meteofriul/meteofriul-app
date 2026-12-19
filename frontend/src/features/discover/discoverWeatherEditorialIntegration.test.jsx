@@ -5,12 +5,14 @@ import { describe, expect, it } from "vitest";
 import review from "../../data/discover/weatherContextReview.json";
 import originalRecords from "../../data/ostermannCulturalDiscover.json";
 import narrativeReviews from "../../data/ostermannNarrativeReviewTranche02.json";
+import tranche03 from "../../data/ostermannNarrativeReviewTranche03.json";
 import { DiscoverCard } from "./DiscoverView";
 import { buildDiscoverEditorialCalendarAudit } from "./discoverEditorialCalendarAudit";
 import { buildDiscoverViewModel } from "./discoverViewModel";
 
 const LOCATION = { city: "Pordenone", province: "PN", region: "Friuli Venezia Giulia" };
-const narrativesById = new Map(narrativeReviews.map((record) => [record.id, record]));
+const narrativesById = new Map([...narrativeReviews, ...tranche03]
+  .map((record) => [record.id, record]));
 
 describe("Scopri historical weather stories", () => {
   it.each(["it", "fur"])("keeps recovered stories out of the generic focus for unknown municipalities in %s", (language) => {

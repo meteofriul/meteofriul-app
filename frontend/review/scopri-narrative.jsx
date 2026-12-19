@@ -5,13 +5,26 @@ import "../src/ui/index.css";
 import originals from "../src/data/ostermannCulturalDiscover.json";
 import drafts from "../src/data/ostermannNarrativeReview.json";
 import tranche02 from "../src/data/ostermannNarrativeReviewTranche02.json";
+import tranche03 from "../src/data/ostermannNarrativeReviewTranche03.json";
+import weatherContextReview from "../src/data/discover/weatherContextReview.json";
 import { getDiscoverSeasonLabel, getDiscoverTypeLabel } from "../src/copy/discoverCopy";
 import { buildDiscoverViewModel } from "../src/features/discover/discoverViewModel";
 import { PilotDiscoverCard } from "../src/features/discover/PilotDiscoverCard";
 
 const originalsById = new Map(originals.map((record) => [record.id, record]));
-const allReviews = [...tranche02, ...drafts];
+const allReviews = [...tranche03, ...tranche02, ...drafts];
+const archiveOnlyIds = new Set(weatherContextReview.editorialDecision.recordIds);
 const dates = {
+  "ost-0042-vespe-neve-inverno": { it: "Estate e inverno · Archivio", fur: "Istât e invier · Archivi" },
+  "ost-0061-giornate-dei-santi": { it: "Estate e inverno · Archivio", fur: "Istât e invier · Archivi" },
+  "ost-0022-bissaboga-trombe-vento": { it: "Estate", fur: "Istât" },
+  "ost-0063-erbe-nomi-buona-stagione": { it: "Primavera e estate · Archivio", fur: "Primevere e istât · Archivi" },
+  "ost-0026-pioggia-grandine-streghe": { it: "Primavera e estate · Archivio", fur: "Primevere e istât · Archivi" },
+  "ost-0048-palle-neve-slitte": { it: "Inverno · Archivio", fur: "Invier · Archivi" },
+  "ost-0004-san-giovanni": { it: "23–29 giugno · Riti", fur: "23–29 di Jugn · Rîts" },
+  "ost-0013-luna-uccelli-bucato": { it: "Autunno · Archivio", fur: "Sierade · Archivi" },
+  "ost-0034-san-giovanni-sant-egidio": { it: "24 giugno e 1 settembre", fur: "24 di Jugn e 1 di Setembar" },
+  "ost-0029-natale-pasqua-fieno": { it: "Natale e Pasqua", fur: "Nadâl e Pasche" },
   "ost-0002-luna-lunari": { it: "Tutto l'anno", fur: "Dut l'an" },
   "ost-0011-luna-semine": { it: "Primavera e estate", fur: "Primevere e istât" },
   "ost-0012-luna-maiale": { it: "Autunno, inverno e primavera", fur: "Sierade, invier e primevere" },
@@ -40,7 +53,8 @@ function makeCard(record, language, isDraft) {
     id: `${isDraft ? "draft" : "current"}-${record.id}`,
     title: source.title[language],
     text: isDraft ? source.text[language]
-      : original.section === "almanacco" ? source.appShort?.[language] || source.text[language]
+      : original.section === "almanacco" && !archiveOnlyIds.has(original.id)
+        ? source.appShort?.[language] || source.text[language]
         : source.text[language],
     type,
     typeLabel: getDiscoverTypeLabel(type, language),
@@ -50,9 +64,9 @@ function makeCard(record, language, isDraft) {
 
 export function Review() {
   const [language, setLanguage] = useState("it");
-  const [selectedId, setSelectedId] = useState(tranche02[0].id);
+  const [selectedId, setSelectedId] = useState(tranche03[0].id);
   const [archiveDate, setArchiveDate] = useState("2027-01-01");
-  const selected = allReviews.find((record) => record.id === selectedId) || tranche02[0];
+  const selected = allReviews.find((record) => record.id === selectedId) || tranche03[0];
   const current = originalsById.get(selected.id);
   const isFur = language === "fur";
   const archive = buildDiscoverViewModel({

@@ -1,8 +1,9 @@
 import narrativeReviews from "../../data/ostermannNarrativeReview.json";
 import tranche02Reviews from "../../data/ostermannNarrativeReviewTranche02.json";
+import tranche03Reviews from "../../data/ostermannNarrativeReviewTranche03.json";
 import { applyOstermannCalendarCorrections } from "./ostermannCalendarCorrections";
 
-const approvedStories = [...narrativeReviews, ...tranche02Reviews].filter((story) =>
+const approvedStories = [...narrativeReviews, ...tranche02Reviews, ...tranche03Reviews].filter((story) =>
   story.languageStatus?.it === "approved"
   && story.languageStatus?.fur === "approved"
   && story.title?.it && story.title?.fur
