@@ -48,3 +48,5 @@ I tre filoni marzo, luglio e settembre e la correzione San Giorgio/San Marco han
 La proposta di luglio ha una finestra documentata, **16 luglio–15 agosto**, e una collocazione coerente in **Riti**: aggiunge un racconto pertinente, ma non cambia la ripetizione dell'Archivio. Per luglio resta quindi da cercare materiale distinto per l'Archivio. Per marzo e settembre le fonti parlano di un mese o di una soglia, non fissano quanti giorni consecutivi mostrare la scheda. San Giorgio/San Marco è una **sostituzione di tema e fonte** della bozza `ost-0050`, non un'approvazione del record esistente.
 
 L'anteprima non collega le proposte al catalogo, non cambia le finestre di selezione e non costituisce una simulazione di miglioramento della rotazione. Dopo la revisione IT/FUR andranno confrontate le settimane ripetitive con e senza le nuove schede, prima di proporre modifiche al selettore.
+
+**Verifica successiva:** la [simulazione delle finestre di marzo e settembre](SCOPRI_SEASONAL_WINDOW_SIMULATION_20261219.md) confronta tre scenari sul selettore effettivo, sempre senza cambiare il catalogo runtime. Le finestre proposte sono visibili anche nell'anteprima locale.

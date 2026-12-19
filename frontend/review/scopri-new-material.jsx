@@ -5,7 +5,16 @@ import "../src/ui/index.css";
 import drafts from "./scopriNewMaterialDrafts.json";
 import oldCandidates from "./ostermannFrequentNarrativeDraftsTranche08.json";
 import { getDiscoverTypeLabel } from "../src/copy/discoverCopy";
+import { buildDiscoverViewModel } from "../src/features/discover/discoverViewModel";
 import { PilotDiscoverCard } from "../src/features/discover/PilotDiscoverCard";
+import { baseDiscoverRecords, proposedDiscoverRecords } from "./scopriSeasonalScenario";
+
+const location = { city: "Pordenone", province: "Pordenone", region: "Friuli Venezia Giulia" };
+
+function archiveOn(date, language, sourceRecords) {
+  return buildDiscoverViewModel({ today: date, location, language, sourceRecords })
+    .sections.find((section) => section.id === "archive")?.cards[0];
+}
 
 function toCard(record, language) {
   const type = record.id === "review-july-rain-ritual" ? "rito"
@@ -23,9 +32,18 @@ function toCard(record, language) {
 export function Review() {
   const [language, setLanguage] = useState("it");
   const [selectedId, setSelectedId] = useState(drafts[0].id);
+  const [previewDate, setPreviewDate] = useState("2026-03-21");
   const selected = drafts.find((record) => record.id === selectedId) || drafts[0];
   const previous = oldCandidates.find((record) => record.id === selected.replacesCandidateId);
   const isFur = language === "fur";
+  const baselineArchive = selected.calendarProposal ? archiveOn(previewDate, language, baseDiscoverRecords) : null;
+  const proposedArchive = selected.calendarProposal ? archiveOn(previewDate, language, proposedDiscoverRecords) : null;
+
+  function chooseRecord(id) {
+    setSelectedId(id);
+    if (id === "review-march-work") setPreviewDate("2026-03-21");
+    if (id === "review-september-stores") setPreviewDate("2026-09-05");
+  }
 
   return <main className="review-shell mf-tab-page--discover">
     <header className="review-header">
@@ -36,7 +54,7 @@ export function Review() {
     </header>
     <div className="review-controls">
       <label htmlFor="review-card">Proposta
-        <select id="review-card" value={selected.id} onChange={(event) => setSelectedId(event.target.value)}>
+        <select id="review-card" value={selected.id} onChange={(event) => chooseRecord(event.target.value)}>
           {drafts.map((record) => <option key={record.id} value={record.id}>{record.title[language]}</option>)}
         </select>
       </label>
@@ -55,6 +73,17 @@ export function Review() {
       <p><strong>{isFur ? "Font" : "Fonte"}:</strong> <a href={selected.source.url} target="_blank" rel="noreferrer">{selected.source.label}</a></p>
       <p>{isFur ? "Il test e la colocazion te rotazion a son ancjemò di aprovâ." : "Testo e collocazione nella rotazione sono ancora da approvare."}</p>
     </div>
+    {selected.calendarProposal ? <section className="review-section mf-discover-view mf-discover-view--editorial">
+      <h2>Confronto della rotazione Scopri</h2>
+      <p>Selezione dell’Archivio nella data scelta. La proposta è aggiunta solo in memoria per questo confronto; nell’app resta la versione attuale.</p>
+      <div className="review-controls"><label htmlFor="review-date">Giorno simulato
+        <input id="review-date" type="date" min="2026-01-01" max="2027-12-31" value={previewDate} onChange={(event) => setPreviewDate(event.target.value)} />
+      </label></div>
+      <h2>Oggi nel catalogo</h2>
+      {baselineArchive ? <PilotDiscoverCard card={baselineArchive} sectionId="archive" sourceLabel={baselineArchive.sourceLabel} language={language} /> : null}
+      <h2>Con la proposta</h2>
+      {proposedArchive ? <PilotDiscoverCard card={{ ...proposedArchive, id: `comparison-${proposedArchive.id}` }} sectionId="archive" sourceLabel={proposedArchive.sourceLabel} language={language} /> : null}
+    </section> : null}
   </main>;
 }
 

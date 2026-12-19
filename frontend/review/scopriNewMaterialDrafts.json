@@ -2,22 +2,25 @@
   {
     "id": "review-march-work",
     "reviewStage": "candidate",
+    "languageStatus": { "it": "draft", "fur": "draft" },
     "title": { "it": "Marzo allungava la giornata", "fur": "Març al slungjave la zornade" },
     "text": {
       "it": "Il 19 marzo, festa di San Giuseppe, apriva una nuova annata di lavoro nel calendario rurale friulano. Nei cortili si preparavano carri e attrezzi; negli orti si trapiantavano le piantine tenute al riparo dal freddo, mentre in vigna si finivano concimazioni e nuovi impianti. Con le giornate più lunghe si restava nei campi fino a sera e in casa non si accendevano più i lumi delle veglie. La primavera si vedeva nei gesti e negli orari di ogni giorno.",
       "fur": "Ai 19 di Març, la fieste di Sant Josef e vierzeve une gnove anade di lavôr tal calendari rurâl furlan. Tai curtii si preparavin cjars e imprescj; tai orts si straplantavin lis plantutis tignudis al ripâr dal frêt, intant che tes vignis si finivin lis concimazions e i gnûfs implants. Cul slungjâsi des zornadis, si restave tai cjamps fin sot sere e a cjase no si impiavin plui i ferâi des veglis. La Vierte si faseve viodi tai gjescj e tai oraris di ogni dì."
     },
-    "period": { "it": "Marzo · finestra da verificare", "fur": "Març · periodi di verificâ" },
+    "period": { "it": "19–31 marzo · finestra proposta", "fur": "19–31 di Març · periodi proponût" },
+    "calendarProposal": { "dateRanges": ["03-19..03-31"], "sectionId": "archive" },
     "section": { "it": "Archivio e tradizioni", "fur": "Archivi e tradizions" },
     "source": {
       "label": "La Patrie dal Friûl · marzo 2024, p. 7 (PDF p. 3)",
       "url": "https://arlef.it/app/uploads/stampa-friulana/patrie_marccca7_2024_cerce.pdf#page=3"
     },
-    "reviewNote": { "it": "La fonte documenta il 19 marzo e i lavori del mese; la durata della finestra nell'app è ancora da stabilire.", "fur": "La font e documente i 19 di Març e lis voris dal mês; la durade dal periodi te app e je ancjemò di stabilî." }
+    "reviewNote": { "it": "Il 19 marzo è attestato; il 31 chiude il mese descritto dalla fonte. L'intervallo è una scelta editoriale da approvare.", "fur": "I 19 di Març al è documentât; ai 31 si siere il mês descrit de font. Il periodi al è une sielte editoriâl di aprovâ." }
   },
   {
     "id": "review-july-rain-ritual",
     "reviewStage": "candidate",
+    "languageStatus": { "it": "draft", "fur": "draft" },
     "title": { "it": "Quando si chiamava la pioggia", "fur": "Cuant che si clamave la ploie" },
     "text": {
       "it": "Tra la Madonna del Carmine, il 16 luglio, e l'Assunta, il 15 agosto, la siccità era temuta per le coltivazioni. Mario Martinis racconta di messe, novene e processioni per chiedere la pioggia. C'erano anche cortei spontanei, senza sacerdote: attraversavano i campi arsi portando croci, immagini sacre o reliquie, fino ai corsi d'acqua in secca e alle cappelle vicine all'acqua. Il rito dava una forma collettiva all'attesa della pioggia e alla paura di perdere il raccolto.",
@@ -34,22 +37,25 @@
   {
     "id": "review-september-stores",
     "reviewStage": "candidate",
+    "languageStatus": { "it": "draft", "fur": "draft" },
     "title": { "it": "Dal campo alle scorte", "fur": "Dai cjamps aes scortis" },
     "text": {
       "it": "A settembre la campagna friulana cambiava ritmo. Uva, frutta, patate e mais passavano dalle colline e dai campi ai cortili, dove si trasformavano i prodotti e si preparavano le scorte. Il raccolto non finiva con la vendemmia: ciò che la terra aveva dato doveva trovare posto nelle cantine e nei granai per affrontare l'inverno. Così il lavoro si spostava dai campi verso la casa, mentre le giornate diventavano più corte.",
       "fur": "A Setembar la campagne furlane e mudave ritmi. Ue, pomis, patatis e blave a rivavin des culinis e dai cjamps tai curtii, dulà che si trasformavin i prodots e si preparavin lis scortis. La racuelte no finive cu la vendemie: ce che la tiere e veve dât al jere di meti in cjanive e tai granârs par passâ l'invier. Cussì il lavôr si spostave dai cjamps viers la cjase, intant che lis zornadis si fasevin plui curtis."
     },
-    "period": { "it": "Settembre · finestra da verificare", "fur": "Setembar · periodi di verificâ" },
+    "period": { "it": "1–30 settembre · finestra proposta", "fur": "1–30 di Setembar · periodi proponût" },
+    "calendarProposal": { "dateRanges": ["09-01..09-30"], "sectionId": "archive" },
     "section": { "it": "Archivio e tradizioni", "fur": "Archivi e tradizions" },
     "source": {
       "label": "La Vita Cattolica · 18 settembre 2024, p. 31",
       "url": "https://arlef.it/app/uploads/stampa-friulana/vc_18-09-2024.pdf#page=1"
     },
-    "reviewNote": { "it": "La fonte parla del mese, ma non stabilisce un'uscita quotidiana della scheda.", "fur": "La font e fevele dal mês, ma no stabilìs une jessude ogni dì de schede." }
+    "reviewNote": { "it": "La fonte tratta settembre come mese del raccolto; l'intero mese è la finestra candidata, non un'uscita quotidiana garantita.", "fur": "La font e fevele di Setembar come mês de racuelte; dut il mês al è il periodi proponût, no une jessude garantide ogni dì." }
   },
   {
     "id": "review-george-mark",
     "reviewStage": "candidate",
+    "languageStatus": { "it": "draft", "fur": "draft" },
     "replacesCandidateId": "ost-0050-san-giorgio-primavera",
     "title": { "it": "San Giorgio e San Marco: due soglie di primavera", "fur": "Sant Zorç e Sant Marc: dôs sueis de Vierte" },
     "text": {
