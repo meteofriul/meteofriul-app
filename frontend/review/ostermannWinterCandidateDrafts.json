@@ -14,13 +14,16 @@
   {
     "id": "ost-0005-lessico-venti",
     "reviewStage": "candidate",
+    "selectionFrequency730": 8,
     "sourceTextPage": 69,
+    "sourcePdfPage": 94,
+    "sourceNote": "La pagina elenca nomi generici del vento e poi nomi legati alle direzioni, prima della rosa dei venti.",
     "seasons": ["all"],
     "languageStatus": { "it": "draft", "fur": "draft" },
     "title": { "it": "Dal refolo alla bufera", "fur": "Dal refui ae buere" },
     "text": {
-      "it": "Per nominare l'aria in movimento, Ostermann raccoglie «ajarin», «ventisèl», «reful», «buere», «trombe» e molti altri termini. Poi distingue i venti secondo la direzione da cui arrivano: Levantin, garbin, tramontan. Prima ancora di guardare una rosa dei venti, vale la pena ascoltare questa lista di parole. Racconta come si parlava del vento, senza dire quale soffia oggi.",
-      "fur": "Par dâ un non al aiar in moviment, Ostermann al racuei «ajarin», «ventisèl», «reful», «buere», «trombe» e tancj altris tiermins. Po al disting i vints daûr de direzion: Levantin, garbin, tramontan. Prime di cjalâ une rose dai vints, si pues scoltâ cheste liste di peraulis. E conte cemût che si fevelave dal vint, cence dî cuâl che al sofle vuê."
+      "it": "«Ajarin», «ventisèl», «reful», «buere», «trombe»: nella pagina di Ostermann il vento cambia nome molte volte. Prima si distinguono i suoi movimenti, poi la direzione da cui arriva: Levantin, garbin, tramontan. Dopo la lista compare una rosa dei venti. Quelle parole restituiscono la varietà con cui si parlava dell'aria in movimento, dalla brezza alla raffica, senza raccontare quale vento soffia oggi.",
+      "fur": "«Ajarin», «ventisèl», «reful», «buere», «trombe»: te pagjine di Ostermann il vint al cambie non tantis voltis. Prime si distinghin i siei moviments, po la direzion di dulà che al rive: Levantin, garbin, tramontan. Dopo de liste e comparìs une rose dai vints. Chês peraulis a tornin a dâ la varietât cun cui che si fevelave dal aiar in moviment, de brise ae rafiche, cence contâ cuâl vint che al sofle vuê."
     }
   },
   {

@@ -8,6 +8,7 @@ import tranche02 from "../src/data/ostermannNarrativeReviewTranche02.json";
 import tranche03 from "../src/data/ostermannNarrativeReviewTranche03.json";
 import frequentCandidates from "./ostermannFrequentNarrativeDrafts.json";
 import secondFrequentCandidates from "./ostermannFrequentNarrativeDraftsTranche05.json";
+import thirdFrequentCandidates from "./ostermannFrequentNarrativeDraftsTranche06.json";
 import winterCandidates from "./ostermannWinterCandidateDrafts.json";
 import weatherContextReview from "../src/data/discover/weatherContextReview.json";
 import { getDiscoverSeasonLabel, getDiscoverTypeLabel } from "../src/copy/discoverCopy";
@@ -15,7 +16,10 @@ import { buildDiscoverViewModel } from "../src/features/discover/discoverViewMod
 import { PilotDiscoverCard } from "../src/features/discover/PilotDiscoverCard";
 
 const originalsById = new Map(originals.map((record) => [record.id, record]));
-const allReviews = [...frequentCandidates, ...secondFrequentCandidates, ...winterCandidates, ...tranche03, ...tranche02, ...drafts];
+const windCandidate = winterCandidates.find((record) => record.id === "ost-0005-lessico-venti");
+const eightFrequencyCandidates = [...thirdFrequentCandidates, windCandidate];
+const allReviews = [...frequentCandidates, ...secondFrequentCandidates, ...eightFrequencyCandidates,
+  ...winterCandidates.filter((record) => record.id !== windCandidate.id), ...tranche03, ...tranche02, ...drafts];
 const archiveOnlyIds = new Set(weatherContextReview.editorialDecision.recordIds);
 const dates = {
   "ost-0025-rane-vacche-pioggia": { it: "Primavera, estate e autunno · Almanacco", fur: "Primevere, istât e sierade · Almanac" },
@@ -24,8 +28,14 @@ const dates = {
   "ost-0046-erba-da-pioggia": { it: "Tutto l'anno · Almanacco", fur: "Dut l'an · Almanac" },
   "ost-0006-colore-luna-pronostici": { it: "Tutto l'anno · Almanacco", fur: "Dut l'an · Almanac" },
   "ost-0039-segni-grandine": { it: "Primavera e estate · Almanacco", fur: "Primevere e istât · Almanac" },
+  "ost-0001-nubi-pioggia": { it: "Tutto l'anno · Almanacco", fur: "Dut l'an · Almanac" },
+  "ost-0009-luna-lavori-agricoli": { it: "Tutto l'anno · Almanacco", fur: "Dut l'an · Almanac" },
+  "ost-0014-proverbi-lunari-pioggia": { it: "Tutto l'anno · Almanacco", fur: "Dut l'an · Almanac" },
+  "ost-0023-gallo-sole-rosso-nebbia": { it: "Tutto l'anno · Almanacco", fur: "Dut l'an · Almanac" },
+  "ost-0053-uccelli-marini-pioggia": { it: "Tutto l'anno · Almanacco", fur: "Dut l'an · Almanac" },
+  "ost-0057-alcione-igroscopio": { it: "Tutto l'anno · Almanacco", fur: "Dut l'an · Almanac" },
   "ost-0060-ore-del-giorno": { it: "Ipotesi: tutto l'anno · Almanacco", fur: "Ipotesi: dut l'an · Almanac" },
-  "ost-0005-lessico-venti": { it: "Ipotesi: tutto l'anno · Almanacco", fur: "Ipotesi: dut l'an · Almanac" },
+  "ost-0005-lessico-venti": { it: "Tutto l'anno · Almanacco", fur: "Dut l'an · Almanac" },
   "ost-0021-segni-animali-vento": { it: "Ipotesi: tutto l'anno · Almanacco", fur: "Ipotesi: dut l'an · Almanac" },
   "ost-0056-candelora-inverno": { it: "2 febbraio · Almanacco", fur: "2 di Fevrâr · Almanac" },
   "ost-0042-vespe-neve-inverno": { it: "Estate e inverno · Archivio", fur: "Istât e invier · Archivi" },
@@ -80,7 +90,7 @@ export function Review() {
   const [selectedId, setSelectedId] = useState(frequentCandidates[0].id);
   const [archiveDate, setArchiveDate] = useState("2027-01-01");
   const selected = allReviews.find((record) => record.id === selectedId) || frequentCandidates[0];
-  const isFrequentCandidate = [...frequentCandidates, ...secondFrequentCandidates]
+  const isFrequentCandidate = [...frequentCandidates, ...secondFrequentCandidates, ...eightFrequencyCandidates]
     .some((record) => record.id === selected.id);
   const sourcePages = [selected.sourceTextPage, selected.sourceAdditionalTextPage]
     .filter(Boolean).sort((first, second) => first - second).join("–");
@@ -95,7 +105,7 @@ export function Review() {
     <header className="review-header">
       <small>Meteo Friûl · Scopri</small>
       <h1>Le schede che raccontano</h1>
-      <p>Confronto fra le schede attuali, le proposte e i racconti collegati nel ramo. Le prime sei proposte riguardano le schede brevi più frequenti nella rotazione. Anteprima locale, non pubblicata.</p>
+      <p>Confronto fra le schede attuali, le proposte e i racconti collegati nel ramo. Le prime tredici proposte riguardano le schede brevi più frequenti nella rotazione. Anteprima locale, non pubblicata.</p>
     </header>
     <div className="review-controls">
       <label htmlFor="review-card">Scheda
