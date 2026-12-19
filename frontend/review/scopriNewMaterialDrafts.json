@@ -1,0 +1,67 @@
+[
+  {
+    "id": "review-march-work",
+    "reviewStage": "candidate",
+    "title": { "it": "Marzo allungava la giornata", "fur": "Març al slungjave la zornade" },
+    "text": {
+      "it": "Il 19 marzo, festa di San Giuseppe, apriva una nuova annata di lavoro nel calendario rurale friulano. Nei cortili si preparavano carri e attrezzi; negli orti si trapiantavano le piantine tenute al riparo dal freddo, mentre in vigna si finivano concimazioni e nuovi impianti. Con le giornate più lunghe si restava nei campi fino a sera e in casa non si accendevano più i lumi delle veglie. La primavera si vedeva nei gesti e negli orari di ogni giorno.",
+      "fur": "Ai 19 di Març, la fieste di Sant Josef e vierzeve une gnove anade di lavôr tal calendari rurâl furlan. Tai curtii si preparavin cjars e imprescj; tai orts si straplantavin lis plantutis tignudis al ripâr dal frêt, intant che tes vignis si finivin lis concimazions e i gnûfs implants. Cul slungjâsi des zornadis, si restave tai cjamps fin sot sere e a cjase no si impiavin plui i ferâi des veglis. La Vierte si faseve viodi tai gjescj e tai oraris di ogni dì."
+    },
+    "period": { "it": "Marzo · finestra da verificare", "fur": "Març · periodi di verificâ" },
+    "section": { "it": "Archivio e tradizioni", "fur": "Archivi e tradizions" },
+    "source": {
+      "label": "La Patrie dal Friûl · marzo 2024, p. 7 (PDF p. 3)",
+      "url": "https://arlef.it/app/uploads/stampa-friulana/patrie_marccca7_2024_cerce.pdf#page=3"
+    },
+    "reviewNote": { "it": "La fonte documenta il 19 marzo e i lavori del mese; la durata della finestra nell'app è ancora da stabilire.", "fur": "La font e documente i 19 di Març e lis voris dal mês; la durade dal periodi te app e je ancjemò di stabilî." }
+  },
+  {
+    "id": "review-july-rain-ritual",
+    "reviewStage": "candidate",
+    "title": { "it": "Quando si chiamava la pioggia", "fur": "Cuant che si clamave la ploie" },
+    "text": {
+      "it": "Tra la Madonna del Carmine, il 16 luglio, e l'Assunta, il 15 agosto, la siccità era temuta per le coltivazioni. Mario Martinis racconta di messe, novene e processioni per chiedere la pioggia. C'erano anche cortei spontanei, senza sacerdote: attraversavano i campi arsi portando croci, immagini sacre o reliquie, fino ai corsi d'acqua in secca e alle cappelle vicine all'acqua. Il rito dava una forma collettiva all'attesa della pioggia e alla paura di perdere il raccolto.",
+      "fur": "Jenfri la Madone dal Carmin, ai 16 di Lui, e la Assunzion, ai 15 di Avost, il sut al jere un pericul pes coltivazions. Mario Martinis al conte di messis, novenis e processions par domandâ la ploie. A jerin ancje corteus spontanis, cence predi: a passavin pai cjamps brusâts dal sut cun crôs, imagjinis sacris o relicuiis, fin ai riui in secje e aes gleseutis dongje de aghe. Il rît al dave une forme comunitarie ae spiete de ploie e ae pôre di pierdi la racuelte."
+    },
+    "period": { "it": "16 luglio – 15 agosto · fonte verificata", "fur": "16 di Lui – 15 di Avost · font verificade" },
+    "section": { "it": "Riti e credenze · proposta", "fur": "Rîts e crodincis · propueste" },
+    "source": {
+      "label": "La Vita Cattolica · 27 luglio 2022, p. 29",
+      "url": "https://arlef.it/app/uploads/stampa-friulana/vc_27-07_pagjine-furlane-pag-29.pdf#page=1"
+    },
+    "reviewNote": { "it": "È una pratica storica, non una tecnica meteorologica. In Riti non riduce da sola i ritorni della Canicola nell'Archivio.", "fur": "E je une pratiche storiche, no une tecniche meteorologjiche. Tai Rîts no ridûs bessole lis ripetizions de Canicule tal Archivi." }
+  },
+  {
+    "id": "review-september-stores",
+    "reviewStage": "candidate",
+    "title": { "it": "Dal campo alle scorte", "fur": "Dai cjamps aes scortis" },
+    "text": {
+      "it": "A settembre la campagna friulana cambiava ritmo. Uva, frutta, patate e mais passavano dalle colline e dai campi ai cortili, dove si trasformavano i prodotti e si preparavano le scorte. Il raccolto non finiva con la vendemmia: ciò che la terra aveva dato doveva trovare posto nelle cantine e nei granai per affrontare l'inverno. Così il lavoro si spostava dai campi verso la casa, mentre le giornate diventavano più corte.",
+      "fur": "A Setembar la campagne furlane e mudave ritmi. Ue, pomis, patatis e blave a rivavin des culinis e dai cjamps tai curtii, dulà che si trasformavin i prodots e si preparavin lis scortis. La racuelte no finive cu la vendemie: ce che la tiere e veve dât al jere di meti in cjanive e tai granârs par passâ l'invier. Cussì il lavôr si spostave dai cjamps viers la cjase, intant che lis zornadis si fasevin plui curtis."
+    },
+    "period": { "it": "Settembre · finestra da verificare", "fur": "Setembar · periodi di verificâ" },
+    "section": { "it": "Archivio e tradizioni", "fur": "Archivi e tradizions" },
+    "source": {
+      "label": "La Vita Cattolica · 18 settembre 2024, p. 31",
+      "url": "https://arlef.it/app/uploads/stampa-friulana/vc_18-09-2024.pdf#page=1"
+    },
+    "reviewNote": { "it": "La fonte parla del mese, ma non stabilisce un'uscita quotidiana della scheda.", "fur": "La font e fevele dal mês, ma no stabilìs une jessude ogni dì de schede." }
+  },
+  {
+    "id": "review-george-mark",
+    "reviewStage": "candidate",
+    "replacesCandidateId": "ost-0050-san-giorgio-primavera",
+    "title": { "it": "San Giorgio e San Marco: due soglie di primavera", "fur": "Sant Zorç e Sant Marc: dôs sueis de Vierte" },
+    "text": {
+      "it": "Il 23 e il 25 aprile, San Giorgio e San Marco segnavano una soglia del calendario agricolo. Con San Giorgio si apriva la stagione dei pascoli liberi; la festa di San Marco coincideva con la Rogazione maggiore, che benediceva la campagna nella nuova stagione. Nel Friuli occidentale, il 25 aprile era anche occasione per andare all'aperto e cucinare una frittata con il salame. Due date vicine tenevano insieme lavori, riti e gesti di festa, senza essere un'unica usanza identica in ogni paese.",
+      "fur": "Ai 23 e ai 25 di Avrîl, Sant Zorç e Sant Marc a segnavin une suee tal calendari agricûl. Cun Sant Zorç si vierzeve la stagjon dai pascui libars; la fieste di Sant Marc e colave adun cu la Rogazion Maiôr, che e consacrave la campagne te gnove stagjon. Tal Friûl di soreli, ai 25 di Avrîl si lave ancje tal viert e si cusinave une fretaie cul salam. Dôs datis dongje a metevin adun voris, rîts e gjescj di fieste, cence jessi une usance compagne in ogni paîs."
+    },
+    "period": { "it": "23 e 25 aprile · date documentate", "fur": "23 e 25 di Avrîl · datis documentadis" },
+    "section": { "it": "Correzione della bozza San Giorgio", "fur": "Corezion de propueste Sant Zorç" },
+    "source": {
+      "label": "La Vita Cattolica · 17 aprile 2024, p. 29",
+      "url": "https://arlef.it/app/uploads/stampa-friulana/16_-_17-04-2024_vc-33.pdf#page=1"
+    },
+    "reviewNote": { "it": "Sostituisce la proposta che usava una pagina di Ostermann su tradizioni slovene. Ambito e formulazione IT/FUR da rivedere.", "fur": "E sostituìs la propueste fondade suntune pagjine di Ostermann su tradizions slovenis. Ambit e formulazion IT/FUR di tornâ a viodi." }
+  }
+]
