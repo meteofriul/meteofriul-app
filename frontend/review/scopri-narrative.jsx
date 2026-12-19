@@ -10,6 +10,7 @@ import frequentCandidates from "./ostermannFrequentNarrativeDrafts.json";
 import secondFrequentCandidates from "./ostermannFrequentNarrativeDraftsTranche05.json";
 import thirdFrequentCandidates from "./ostermannFrequentNarrativeDraftsTranche06.json";
 import fourthFrequentCandidates from "./ostermannFrequentNarrativeDraftsTranche07.json";
+import fifthFrequentCandidates from "./ostermannFrequentNarrativeDraftsTranche08.json";
 import winterCandidates from "./ostermannWinterCandidateDrafts.json";
 import weatherContextReview from "../src/data/discover/weatherContextReview.json";
 import { getDiscoverSeasonLabel, getDiscoverTypeLabel } from "../src/copy/discoverCopy";
@@ -18,9 +19,12 @@ import { PilotDiscoverCard } from "../src/features/discover/PilotDiscoverCard";
 
 const originalsById = new Map(originals.map((record) => [record.id, record]));
 const windCandidate = winterCandidates.find((record) => record.id === "ost-0005-lessico-venti");
+const candeloraCandidate = winterCandidates.find((record) => record.id === "ost-0056-candelora-inverno");
 const eightFrequencyCandidates = [...thirdFrequentCandidates, windCandidate];
+const lastFrequencyCandidates = [...fifthFrequentCandidates, candeloraCandidate];
 const allReviews = [...frequentCandidates, ...secondFrequentCandidates, ...eightFrequencyCandidates, ...fourthFrequentCandidates,
-  ...winterCandidates.filter((record) => record.id !== windCandidate.id), ...tranche03, ...tranche02, ...drafts];
+  ...lastFrequencyCandidates, ...winterCandidates.filter((record) => ![windCandidate.id, candeloraCandidate.id].includes(record.id)),
+  ...tranche03, ...tranche02, ...drafts];
 const archiveOnlyIds = new Set(weatherContextReview.editorialDecision.recordIds);
 const dates = {
   "ost-0025-rane-vacche-pioggia": { it: "Primavera, estate e autunno · Almanacco", fur: "Primevere, istât e sierade · Almanac" },
@@ -40,6 +44,10 @@ const dates = {
   "ost-0043-brina-neve-valanghe": { it: "Inverno · Almanacco", fur: "Invier · Almanac" },
   "ost-0060-ore-del-giorno": { it: "Ipotesi: tutto l'anno · Almanacco", fur: "Ipotesi: dut l'an · Almanac" },
   "ost-0005-lessico-venti": { it: "Tutto l'anno · Almanacco", fur: "Dut l'an · Almanac" },
+  "ost-0008-vento-aloni-neve": { it: "Tutto l'anno · Almanacco", fur: "Dut l'an · Almanac" },
+  "ost-0041-neve-abbondanza": { it: "Inverno · Almanacco", fur: "Invier · Almanac" },
+  "ost-0020-vento-palme-annata": { it: "Domenica delle Palme · Almanacco", fur: "Domenie des Palmis · Almanac" },
+  "ost-0050-san-giorgio-primavera": { it: "23 aprile · Almanacco", fur: "23 di Avrîl · Almanac" },
   "ost-0021-segni-animali-vento": { it: "Ipotesi: tutto l'anno · Almanacco", fur: "Ipotesi: dut l'an · Almanac" },
   "ost-0056-candelora-inverno": { it: "2 febbraio · Almanacco", fur: "2 di Fevrâr · Almanac" },
   "ost-0042-vespe-neve-inverno": { it: "Estate e inverno · Archivio", fur: "Istât e invier · Archivi" },
@@ -85,7 +93,7 @@ function makeCard(record, language, isDraft) {
         : source.text[language],
     type,
     typeLabel: getDiscoverTypeLabel(type, language),
-    seasonLabel: getDiscoverSeasonLabel(record.seasons[0], language),
+    seasonLabel: getDiscoverSeasonLabel(record.seasons.includes("all") ? "all" : record.seasons[0], language),
   };
 }
 
@@ -94,7 +102,7 @@ export function Review() {
   const [selectedId, setSelectedId] = useState(frequentCandidates[0].id);
   const [archiveDate, setArchiveDate] = useState("2027-01-01");
   const selected = allReviews.find((record) => record.id === selectedId) || frequentCandidates[0];
-  const isFrequentCandidate = [...frequentCandidates, ...secondFrequentCandidates, ...eightFrequencyCandidates, ...fourthFrequentCandidates]
+  const isFrequentCandidate = [...frequentCandidates, ...secondFrequentCandidates, ...eightFrequencyCandidates, ...fourthFrequentCandidates, ...lastFrequencyCandidates]
     .some((record) => record.id === selected.id);
   const sourcePages = [selected.sourceTextPage, selected.sourceAdditionalTextPage]
     .filter(Boolean).sort((first, second) => first - second).join("–");
@@ -109,7 +117,7 @@ export function Review() {
     <header className="review-header">
       <small>Meteo Friûl · Scopri</small>
       <h1>Le schede che raccontano</h1>
-      <p>Confronto fra le schede attuali, le proposte e i racconti collegati nel ramo. Le prime sedici proposte riguardano le schede brevi più frequenti nella rotazione. Anteprima locale, non pubblicata.</p>
+      <p>Confronto fra le schede attuali, le proposte e i racconti collegati nel ramo. Le prime ventuno proposte coprono tutte le schede ancora brevi selezionate nella rotazione 2026–27. Anteprima locale, non pubblicata.</p>
     </header>
     <div className="review-controls">
       <label htmlFor="review-card">Scheda

@@ -41,7 +41,10 @@
   {
     "id": "ost-0056-candelora-inverno",
     "reviewStage": "candidate",
+    "selectionFrequency730": 2,
     "sourceTextPage": 34,
+    "sourcePdfPage": 59,
+    "sourceNote": "Il proverbio della Candelora e quello di San Biagio sono accostati sulla pagina: Ostermann segnala che le credenze stagionali possono contraddirsi.",
     "seasons": ["inverno"],
     "languageStatus": { "it": "draft", "fur": "draft" },
     "title": { "it": "La Candelora e l'inverno che tornava", "fur": "La Cjandelore e l'invier che al tornave" },
