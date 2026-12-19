@@ -1,0 +1,34 @@
+[
+  {
+    "id": "ost-0006-colore-luna-pronostici",
+    "reviewStage": "candidate",
+    "selectionFrequency730": 10,
+    "sourceTextPage": 77,
+    "sourcePdfPage": 102,
+    "sourceNote": "La pagina associa tre colori della luna a pioggia, vento e bel tempo; subito dopo registra la regola del quarto giorno dopo il plenilunio.",
+    "seasons": ["all"],
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "Tre colori per leggere la luna", "fur": "Trê colôrs par lei la lune" },
+    "text": {
+      "it": "In una pagina di pronostici, Ostermann registra tre colori della luna: bluastra per la pioggia, rossa per il vento, bianca per il bel tempo. Subito dopo annota un'altra regola: il quarto giorno dopo il plenilunio avrebbe indicato l'andamento del resto della lunazione. Una sfumatura e un giorno preciso diventavano così due modi diversi di chiedere al cielo che tempo sarebbe venuto.",
+      "fur": "Intune pagjine di pronostics, Ostermann al regjistre trê colôrs de lune: bluiastre pe ploie, rosse pal vint, blancje pal biel timp. Subit dopo al note une altre regule: il timp dal cuart dì dopo de lune plene al varès dât il segnâl pal rest di chê lune. Une sfumadure e un dì precis a deventavin cussì dôs manieris di domandâ al cîl ce timp che al sarès rivât."
+    }
+  },
+  {
+    "id": "ost-0039-segni-grandine",
+    "reviewStage": "candidate",
+    "selectionFrequency730": 10,
+    "sourceTextPage": 97,
+    "sourceAdditionalTextPage": 96,
+    "sourcePdfPage": 122,
+    "sourceAdditionalPdfPage": 121,
+    "sourceNote": "Il passo inizia con le nubi color cenere a pagina 96 e prosegue a pagina 97 con vacche, capre e fumo dei fuochi dell'Epifania.",
+    "seasons": ["primavera", "estate"],
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "Nubi, animali e fumo prima della grandine", "fur": "Nûi, animâi e fum prime de tampieste" },
+    "text": {
+      "it": "Nella raccolta di Ostermann i segni di grandine non stavano solo nel cielo. Si guardavano nubi color cenere che giravano sotto altre nubi, vacche che annusavano la terra e capre che si stringevano nel sonno. C'era anche un presagio di calendario: il fumo basso dei fuochi dell'Epifania, diretto a tramontana, faceva temere grandine frequente nell'anno. Una pagina mostra come osservazioni e credenze si intrecciavano davanti a un pericolo per i campi.",
+      "fur": "Te racuelte di Ostermann i segns di tampieste no jerin dome tal cîl. Si cjalavin nûi dal colôr de cinise che a ziravin sot di altris nûi, vacjis che a nasavin la tiere e cjavris che si strenzevin plui dal solit par durmî. Al jere ancje un pronostic dal calendari: il fum bas dai fûcs de Epifanie, che al leve viers tramontane, al faseve teme tante tampiestis tal an. Une pagjine e mostre cemût che lis osservazions e lis credincis a stevin dongje denant di un pericul pai cjamps."
+    }
+  }
+]
