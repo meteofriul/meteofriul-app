@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import "../src/ui/index.css";
 import { getDiscoverSeasonLabel, getDiscoverTypeLabel } from "../src/copy/discoverCopy";
 import { pickDailyTradition } from "../src/domain/almanac/almanacData";
+import { getApprovedDiscoverStory } from "../src/domain/discover/discoverStoryApproval";
 import { PilotDiscoverCard } from "../src/features/discover/PilotDiscoverCard";
 
 const weatherCases = {
@@ -32,10 +33,11 @@ export function RotationPreview() {
     return { date, item: pickDailyTradition(date, weather) };
   });
   const first = rows[0]?.item;
+  const story = getApprovedDiscoverStory(first, language);
   const card = first ? {
     id: first.id,
-    title: first.title?.[language] || first.title?.it,
-    text: first.appShort?.[language] || first.text?.[language] || first.appShort?.it,
+    title: story?.title || first.title?.[language] || first.title?.it,
+    text: story?.body || first.appShort?.[language] || first.text?.[language] || first.appShort?.it,
     type: first.type,
     typeLabel: getDiscoverTypeLabel(first.type, language),
     seasonLabel: getDiscoverSeasonLabel(first.seasons?.[0] || "all", language),
@@ -45,7 +47,7 @@ export function RotationPreview() {
     <header className="rotation-header">
       <small>Meteo Friûl · Scopri</small>
       <h1>Come ruotano le tradizioni</h1>
-      <p>Anteprima locale della regola proposta per l'Almanacco. Scegli una data e confronta le condizioni simulate: un segno popolare non viene dedotto dal meteo del giorno.</p>
+      <p>Anteprima locale della regola proposta per l'Almanacco. Scegli una data e confronta le condizioni simulate: un segno popolare non viene dedotto dal meteo del giorno. La scheda mostra il testo che Scopri usa oggi: racconto esteso se revisionato, altrimenti frase breve.</p>
     </header>
     <div className="rotation-controls">
       <label htmlFor="rotation-date">Primo giorno
@@ -65,15 +67,19 @@ export function RotationPreview() {
     <p className="rotation-note">Prova non pubblicata. Le schede restano disponibili e ruotano come racconti storici; cambiare il meteo non inventa un alone, un arcobaleno o altri segni non osservati. Le date precise hanno sempre precedenza.</p>
     <section className="rotation-section mf-discover-view mf-discover-view--editorial">
       <h2>Scheda del primo giorno</h2>
+      {first ? <p className="rotation-story-status">{story ? "Racconto esteso in Scopri" : "Solo testo breve in Scopri: revisione narrativa ancora da fare"}</p> : null}
       {card ? <PilotDiscoverCard card={card} sectionId="traditions" sourceLabel="Ostermann 1894" language={language} /> : null}
     </section>
     <section className="rotation-section">
       <h2>Prossimi 14 giorni</h2>
-      <div className="rotation-list">{rows.map(({ date, item }) => <div className="rotation-row" key={date.toISOString()}>
-        <span>{new Intl.DateTimeFormat(language === "fur" ? "fur-IT" : "it-IT", { day: "2-digit", month: "short" }).format(date)}</span>
-        <strong>{item?.title?.[language] || item?.title?.it || "—"}</strong>
-        <span>{category(item)}</span>
-      </div>)}</div>
+      <div className="rotation-list">{rows.map(({ date, item }) => {
+        const rowStory = getApprovedDiscoverStory(item, language);
+        return <div className="rotation-row" key={date.toISOString()}>
+          <span>{new Intl.DateTimeFormat(language === "fur" ? "fur-IT" : "it-IT", { day: "2-digit", month: "short" }).format(date)}</span>
+          <strong>{rowStory?.title || item?.title?.[language] || item?.title?.it || "—"}</strong>
+          <span>{category(item)} · {rowStory ? "Esteso" : "Breve"}</span>
+        </div>;
+      })}</div>
     </section>
   </main>;
 }
