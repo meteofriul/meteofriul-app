@@ -21,3 +21,5 @@ Le 98 apparizioni quotidiane si concentrano in **febbraio (28), ottobre (20), no
 Per l'Archivio, una prova di sola diagnosi senza `ost-0002` nel catalogo ha trovato un'altra scheda in tutti i 730 giorni; nei cinque giorni interessati sono state scelte due volte una storia sull'alpeggio invernale, due volte i casoni di Grado e una volta i caffè storici di Trieste. Questo dimostra che l'Archivio non dipende da quella scheda per la copertura; non giustifica da solo un cambiamento del catalogo.
 
 Il conteggio diagnostico è stato eseguito con un test locale temporaneo, poi rimosso; la suite ordinaria usa il selettore reale ed è rimasta verde. Il comportamento con tag meteo disponibili può differire dalla simulazione senza meteo. Nessuna AAB o pubblicazione è stata eseguita.
+
+La successiva [selezione di racconti non lunari e simulazione invernale](SCOPRI_WINTER_ROTATION_SCENARIO_20261219.md) confronta tre ipotesi progressive senza cambiare la rotazione dell'app.

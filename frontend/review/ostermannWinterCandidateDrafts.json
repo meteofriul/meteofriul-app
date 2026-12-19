@@ -1,0 +1,50 @@
+[
+  {
+    "id": "ost-0060-ore-del-giorno",
+    "reviewStage": "candidate",
+    "sourceTextPage": 62,
+    "seasons": ["all"],
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "Quando il giorno aveva sette nomi", "fur": "Cuant che il dì al veve siet nons" },
+    "text": {
+      "it": "Ostermann divide la giornata con parole friulane: alba, mattina, mezzodì, dopo gustât, sera, avemaria e ora di notte. Ai nomi si aggiungevano i suoni: a mezzogiorno e all'Ave Maria le campane scandivano il tempo. In molti paesi, il sabato al tramonto suonavano per annunciare la festa. Le ore passavano attraverso la luce, le parole e le campane.",
+      "fur": "Ostermann al divid il dì cun peraulis furlanis: albe, matine, miesdì, dopo gustât, sere, avemarie e ore di gnot. Ai nons si zontavin i suns: a miesdì e ae avemarie lis cjampanis a segnavin il timp. In tancj paîs, il sabide sul lâ jù dal soreli a sunavin par nunziâ la fieste. Lis oris a passavin tra la lûs, lis peraulis e lis cjampanis."
+    }
+  },
+  {
+    "id": "ost-0005-lessico-venti",
+    "reviewStage": "candidate",
+    "sourceTextPage": 69,
+    "seasons": ["all"],
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "Dal refolo alla bufera", "fur": "Dal refui ae buere" },
+    "text": {
+      "it": "Ostermann annota molti nomi per l'aria in movimento: «ajarin», «ventisèl», «reful», «buere» e «trombe» sono solo alcuni. Distingue poi i venti chiamati secondo la provenienza, fra cui Levantin, garbin e tramontan. La lunga lista racconta quanto fosse ricco il lessico usato per parlare del vento. È una pagina di parole e memoria, non la descrizione del vento che soffia oggi.",
+      "fur": "Ostermann al note tancj nons pal aiar in moviment: «ajarin», «ventisèl», «reful», «buere» e «trombe» a son dome cualchidun. Po al disting i vints clamâts daûr de direzion, fra chescj Levantin, garbin e tramontan. La lungje liste e conte cetant che al jere siôr il lessic doprât par fevelâ dal vint. E je une pagjine di peraulis e memorie, no la descrizion dal vint che al sofle vuê."
+    }
+  },
+  {
+    "id": "ost-0021-segni-animali-vento",
+    "reviewStage": "candidate",
+    "sourceTextPage": 71,
+    "seasons": ["all"],
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "I corvi, le galline e il vento", "fur": "I corfs, lis gjalinis e il vint" },
+    "text": {
+      "it": "Nel capitolo sul vento, Ostermann registra corvi che gracchiano e battono le ali, galline che si spolverano, allodole dal canto più insistente e anatre che si bagnano e si puliscono. Gesti quotidiani degli animali diventavano, per chi li osservava, indizi del tempo. Il libro conserva quel modo di guardare; non racconta che cosa fanno gli animali oggi e non sostituisce un bollettino.",
+      "fur": "Tal cjapitul sul vint Ostermann al regjistre corfs che a fasin rumôr e a sbatin lis alis, gjalinis te polvar, lodulis che a cjantin plui dal solit e anadis che si bagnin e si netin cul bec. I gjests di ogni dì dai animâi a deventavin, par cui che ju cjalave, segns dal timp. Il libri al conserve chel mût di cjalâ; nol conte ce che a fasin i animâi vuê e nol sostituìs un boletin."
+    }
+  },
+  {
+    "id": "ost-0056-candelora-inverno",
+    "reviewStage": "candidate",
+    "sourceTextPage": 34,
+    "seasons": ["inverno"],
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "La Candelora e l'inverno che tornava", "fur": "La Cjandelore e l'invier che al tornave" },
+    "text": {
+      "it": "Il 2 febbraio, alla Candelora, un proverbio diceva che con il cielo coperto si usciva dall'inverno, mentre con il sole si era ancora a metà. Ostermann riporta anche il detto del giorno dopo, San Biagio: il sole avrebbe fatto tornare l'inverno proprio quando sembrava arrivare l'estate. Il diario di Del Negro ricordava la Candelora in molti anni. Erano modi di interrogare il passaggio delle stagioni, non una previsione affidabile.",
+      "fur": "Ai 2 di Fevrâr, ae Cjandelore, un proverbi al diseve che cul cîl cuviert si jessive dal invier, intant che cul soreli si jere ancjemò a mieç. Ostermann al riporte ancje il det dal dì dopo, San Blâs: il soreli al varès fat tornâ l'invier propit cuant che si pensave al istât. Il diari di Del Negro al ricuardave la Cjandelore in tancj agns. A jerin manieris di cjalâ il passaç des stagjons, no une prevision sigure."
+    }
+  }
+]

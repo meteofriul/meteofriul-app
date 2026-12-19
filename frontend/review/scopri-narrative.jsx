@@ -6,15 +6,20 @@ import originals from "../src/data/ostermannCulturalDiscover.json";
 import drafts from "../src/data/ostermannNarrativeReview.json";
 import tranche02 from "../src/data/ostermannNarrativeReviewTranche02.json";
 import tranche03 from "../src/data/ostermannNarrativeReviewTranche03.json";
+import winterCandidates from "./ostermannWinterCandidateDrafts.json";
 import weatherContextReview from "../src/data/discover/weatherContextReview.json";
 import { getDiscoverSeasonLabel, getDiscoverTypeLabel } from "../src/copy/discoverCopy";
 import { buildDiscoverViewModel } from "../src/features/discover/discoverViewModel";
 import { PilotDiscoverCard } from "../src/features/discover/PilotDiscoverCard";
 
 const originalsById = new Map(originals.map((record) => [record.id, record]));
-const allReviews = [...tranche03, ...tranche02, ...drafts];
+const allReviews = [...winterCandidates, ...tranche03, ...tranche02, ...drafts];
 const archiveOnlyIds = new Set(weatherContextReview.editorialDecision.recordIds);
 const dates = {
+  "ost-0060-ore-del-giorno": { it: "Ipotesi: tutto l'anno · Almanacco", fur: "Ipotesi: dut l'an · Almanac" },
+  "ost-0005-lessico-venti": { it: "Ipotesi: tutto l'anno · Almanacco", fur: "Ipotesi: dut l'an · Almanac" },
+  "ost-0021-segni-animali-vento": { it: "Ipotesi: tutto l'anno · Almanacco", fur: "Ipotesi: dut l'an · Almanac" },
+  "ost-0056-candelora-inverno": { it: "2 febbraio · Almanacco", fur: "2 di Fevrâr · Almanac" },
   "ost-0042-vespe-neve-inverno": { it: "Estate e inverno · Archivio", fur: "Istât e invier · Archivi" },
   "ost-0061-giornate-dei-santi": { it: "Estate e inverno · Archivio", fur: "Istât e invier · Archivi" },
   "ost-0022-bissaboga-trombe-vento": { it: "Estate", fur: "Istât" },
@@ -64,9 +69,9 @@ function makeCard(record, language, isDraft) {
 
 export function Review() {
   const [language, setLanguage] = useState("it");
-  const [selectedId, setSelectedId] = useState(tranche03[0].id);
+  const [selectedId, setSelectedId] = useState(winterCandidates[0].id);
   const [archiveDate, setArchiveDate] = useState("2027-01-01");
-  const selected = allReviews.find((record) => record.id === selectedId) || tranche03[0];
+  const selected = allReviews.find((record) => record.id === selectedId) || winterCandidates[0];
   const current = originalsById.get(selected.id);
   const isFur = language === "fur";
   const archive = buildDiscoverViewModel({
@@ -78,7 +83,7 @@ export function Review() {
     <header className="review-header">
       <small>Meteo Friûl · Scopri</small>
       <h1>Le schede che raccontano</h1>
-      <p>Confronto fra la scheda precedente e il racconto collegato nel ramo. Anteprima locale, non pubblicata.</p>
+      <p>Confronto fra le schede attuali, le proposte e i racconti collegati nel ramo. Anteprima locale, non pubblicata.</p>
     </header>
     <div className="review-controls">
       <label htmlFor="review-card">Scheda
@@ -88,17 +93,19 @@ export function Review() {
       </label>
       <button type="button" onClick={() => setLanguage(isFur ? "it" : "fur")}>{isFur ? "Italiano" : "Furlan"}</button>
     </div>
-    <p className="review-note">Revisione IT/FUR assistita, senza controllo linguistico indipendente. Finestra di calendario: {dates[selected.id][language]}.</p>
+    <p className="review-note">{selected.reviewStage === "candidate"
+      ? "Proposta IT/FUR da rivedere: testo e finestra ipotetica non sono collegati all'app."
+      : "Revisione IT/FUR assistita, senza controllo linguistico indipendente."} Finestra di calendario: {dates[selected.id][language]}.</p>
     {current ? <section className="review-section mf-discover-view mf-discover-view--editorial">
       <h2>Versione precedente</h2>
       <PilotDiscoverCard card={makeCard(selected, language, false)} sectionId="traditions" sourceLabel="Ostermann 1894" language={language} />
     </section> : null}
     <section className="review-section mf-discover-view mf-discover-view--editorial">
-      <h2>Nuova scheda nel ramo</h2>
+      <h2>{selected.reviewStage === "candidate" ? "Proposta non collegata all'app" : "Nuova scheda nel ramo"}</h2>
       <PilotDiscoverCard card={makeCard(selected, language, true)} sectionId="traditions" sourceLabel="Ostermann 1894" language={language} />
       <p>Fonte nel volume: pagina {selected.sourceTextPage}{selected.sourceAdditionalTextPage ? `–${selected.sourceAdditionalTextPage}` : ""}.</p>
     </section>
-    <section className="review-section mf-discover-view mf-discover-view--editorial">
+    {selected.reviewStage === "candidate" ? null : <section className="review-section mf-discover-view mf-discover-view--editorial">
       <h2>Archivio Scopri: selezione reale</h2>
       <div className="review-controls"><label htmlFor="review-archive-date">Giorno simulato
         <select id="review-archive-date" value={archiveDate} onChange={(event) => setArchiveDate(event.target.value)}>
@@ -109,7 +116,7 @@ export function Review() {
       </label></div>
       {archive ? <PilotDiscoverCard card={archive} sectionId="archive" sourceLabel={archive.sourceLabel} language={language} /> : null}
       <p>Questa scheda proviene dal selettore dell’Archivio con data e lingua indicate sopra.</p>
-    </section>
+    </section>}
   </main>;
 }
 
