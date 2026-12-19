@@ -9,6 +9,7 @@ import tranche03 from "../src/data/ostermannNarrativeReviewTranche03.json";
 import frequentCandidates from "./ostermannFrequentNarrativeDrafts.json";
 import secondFrequentCandidates from "./ostermannFrequentNarrativeDraftsTranche05.json";
 import thirdFrequentCandidates from "./ostermannFrequentNarrativeDraftsTranche06.json";
+import fourthFrequentCandidates from "./ostermannFrequentNarrativeDraftsTranche07.json";
 import winterCandidates from "./ostermannWinterCandidateDrafts.json";
 import weatherContextReview from "../src/data/discover/weatherContextReview.json";
 import { getDiscoverSeasonLabel, getDiscoverTypeLabel } from "../src/copy/discoverCopy";
@@ -18,7 +19,7 @@ import { PilotDiscoverCard } from "../src/features/discover/PilotDiscoverCard";
 const originalsById = new Map(originals.map((record) => [record.id, record]));
 const windCandidate = winterCandidates.find((record) => record.id === "ost-0005-lessico-venti");
 const eightFrequencyCandidates = [...thirdFrequentCandidates, windCandidate];
-const allReviews = [...frequentCandidates, ...secondFrequentCandidates, ...eightFrequencyCandidates,
+const allReviews = [...frequentCandidates, ...secondFrequentCandidates, ...eightFrequencyCandidates, ...fourthFrequentCandidates,
   ...winterCandidates.filter((record) => record.id !== windCandidate.id), ...tranche03, ...tranche02, ...drafts];
 const archiveOnlyIds = new Set(weatherContextReview.editorialDecision.recordIds);
 const dates = {
@@ -34,6 +35,9 @@ const dates = {
   "ost-0023-gallo-sole-rosso-nebbia": { it: "Tutto l'anno · Almanacco", fur: "Dut l'an · Almanac" },
   "ost-0053-uccelli-marini-pioggia": { it: "Tutto l'anno · Almanacco", fur: "Dut l'an · Almanac" },
   "ost-0057-alcione-igroscopio": { it: "Tutto l'anno · Almanacco", fur: "Dut l'an · Almanac" },
+  "ost-0059-pareli-aloni-lunari": { it: "Tutto l'anno · Almanacco", fur: "Dut l'an · Almanac" },
+  "ost-0045-arcobaleno-tempo": { it: "Tutto l'anno · Almanacco", fur: "Dut l'an · Almanac" },
+  "ost-0043-brina-neve-valanghe": { it: "Inverno · Almanacco", fur: "Invier · Almanac" },
   "ost-0060-ore-del-giorno": { it: "Ipotesi: tutto l'anno · Almanacco", fur: "Ipotesi: dut l'an · Almanac" },
   "ost-0005-lessico-venti": { it: "Tutto l'anno · Almanacco", fur: "Dut l'an · Almanac" },
   "ost-0021-segni-animali-vento": { it: "Ipotesi: tutto l'anno · Almanacco", fur: "Ipotesi: dut l'an · Almanac" },
@@ -90,7 +94,7 @@ export function Review() {
   const [selectedId, setSelectedId] = useState(frequentCandidates[0].id);
   const [archiveDate, setArchiveDate] = useState("2027-01-01");
   const selected = allReviews.find((record) => record.id === selectedId) || frequentCandidates[0];
-  const isFrequentCandidate = [...frequentCandidates, ...secondFrequentCandidates, ...eightFrequencyCandidates]
+  const isFrequentCandidate = [...frequentCandidates, ...secondFrequentCandidates, ...eightFrequencyCandidates, ...fourthFrequentCandidates]
     .some((record) => record.id === selected.id);
   const sourcePages = [selected.sourceTextPage, selected.sourceAdditionalTextPage]
     .filter(Boolean).sort((first, second) => first - second).join("–");
@@ -105,7 +109,7 @@ export function Review() {
     <header className="review-header">
       <small>Meteo Friûl · Scopri</small>
       <h1>Le schede che raccontano</h1>
-      <p>Confronto fra le schede attuali, le proposte e i racconti collegati nel ramo. Le prime tredici proposte riguardano le schede brevi più frequenti nella rotazione. Anteprima locale, non pubblicata.</p>
+      <p>Confronto fra le schede attuali, le proposte e i racconti collegati nel ramo. Le prime sedici proposte riguardano le schede brevi più frequenti nella rotazione. Anteprima locale, non pubblicata.</p>
     </header>
     <div className="review-controls">
       <label htmlFor="review-card">Scheda

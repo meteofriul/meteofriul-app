@@ -55,8 +55,8 @@
     "languageStatus": { "it": "draft", "fur": "draft" },
     "title": { "it": "Il gallo di Nodares e il sole rosso", "fur": "Il gjal di Nodares e il soreli ros" },
     "text": {
-      "it": "Un gallo che cantava a ore insolite faceva pensare a un cambiamento del tempo. Nel diario citato da Ostermann, quello di Nodares cantò alle tre di notte e si sperò nella pioggia. La pagina passa poi al sole: rosso al mattino annunciava pioggia per la sera, rosso al tramonto bel tempo per il giorno dopo. Una nebbia leggera che si alzava all'alba era invece un segno favorevole.",
-      "fur": "Un gjal che al cjantave fûr ore al faseve pensâ a un cambiament dal timp. Tal diari citât di Ostermann, chel di Nodares al cjantà a trê oris di gnot e si sperà te ploie. La pagjine e passe po al soreli: ros la matine al nunziave ploie pe sere, ros al tramont biel timp pal dì dopo. Une fumate lizere che si jevave ae albe e jere invezit un bon segnâl."
+      "it": "Un gallo che cantava a ore insolite faceva pensare a un cambiamento del tempo. Nel diario citato da Ostermann, quello di Nodares cantò alle tre di notte, facendo sperare nella pioggia. Poi si guardava il sole: rosso al mattino annunciava pioggia per la sera, rosso al tramonto bel tempo per il giorno dopo. Una nebbia leggera che si alzava all'alba era invece un segno favorevole.",
+      "fur": "Un gjal che al cjantave fûr ore al faseve pensâ a un cambiament dal timp. Tal diari citât di Ostermann, chel di Nodares al cjantà a trê oris di gnot, fasint sperâ te ploie. Po si cjalave il soreli: ros la matine al nunziave ploie pe sere, ros al tramont biel timp pal dì dopo. Une fumate lizere che si jevave ae albe e jere invezit un bon segnâl."
     }
   },
   {
@@ -72,8 +72,8 @@
     "languageStatus": { "it": "draft", "fur": "draft" },
     "title": { "it": "Gli uccelli prima della burrasca", "fur": "I uciei prime de burascje" },
     "text": {
-      "it": "Anatre che si bagnavano e ripulivano le penne, gru in volo rapido e disordinato, uccelli d'acqua che lasciavano il mare per l'entroterra: per Ostermann erano segnali di burrasca. Alla lista aggiunge cornacchie che camminavano verso il mare o gracchiavano sulla riva, e allodole che cantavano più del solito. La pioggia veniva cercata nei movimenti e nelle voci degli uccelli, fra costa e terra.",
-      "fur": "Anadis che si bagnavin e si netavin lis plumis, gruis in svol svelt e cence ordin, uciei di aghe che a lassavin il mâr par lâ viers l'intern: par Ostermann a jerin segns di burascje. Ae liste al zonte lis çoris che a cjaminavin viers il mâr o che a craçavin su la rive, e lis lodulis che a cjantavin plui dal solit. La ploie e vignive cirude tai moviments e tes vôs dai uciei, fra cueste e tiere."
+      "it": "Anatre che si bagnavano e ripulivano le penne, gru in volo rapido e disordinato, uccelli d'acqua che lasciavano il mare per l'entroterra: per Ostermann erano segnali di burrasca. Sulla riva, le cornacchie camminavano verso il mare o gracchiavano; al mattino, le allodole cantavano più del solito. La pioggia veniva cercata nei movimenti e nelle voci degli uccelli, fra costa e terra.",
+      "fur": "Anadis che si bagnavin e si netavin lis plumis, gruis in svol svelt e cence ordin, uciei di aghe che a lassavin il mâr par lâ viers l'intern: par Ostermann a jerin segns di burascje. Su la rive, lis çoris a cjaminavin viers il mâr o a craçavin; la matine, lis lodulis a cjantavin plui dal solit. La ploie e vignive cirude tai moviments e tes vôs dai uciei, fra cueste e tiere."
     }
   },
   {
@@ -87,8 +87,8 @@
     "languageStatus": { "it": "draft", "fur": "draft" },
     "title": { "it": "L'alcione appeso in casa", "fur": "L'alcion picjât in cjase" },
     "text": {
-      "it": "In alcune stanze si appendeva un alcione ucciso, ritenuto di buon augurio. Ostermann racconta che, secondo la credenza, le sue penne si sollevavano quando si avvicinava la pioggia e tornavano lisce col bel tempo. Un uccello diventava così un presunto igroscopio domestico. Il particolare dell'animale ucciso fa parte dell'usanza descritta: senza di esso, il racconto cambierebbe significato.",
-      "fur": "In ciertis stancis si picjave un alcion copât, tignût di bon auguri. Ostermann al conte che, daûr de credince, lis sôs plumis si jevavin cuant che si svicinave la ploie e a tornavin lissis cul biel timp. Un uciel al deventave cussì un igroscopi di cjase, secont chel che si crodeve. Il detai dal animâl copât al fâs part de usance descrite: cence di chel, il cont al cambiarès significât."
+      "it": "In alcune stanze si appendeva un alcione ucciso, ritenuto di buon augurio. Ostermann racconta che, secondo la credenza, le sue penne si sollevavano quando si avvicinava la pioggia e tornavano lisce col bel tempo. L'animale appeso diventava un presunto igroscopio domestico. La ricerca di segni del tempo arrivava così fin dentro casa, sulle sue penne.",
+      "fur": "In ciertis stancis si picjave un alcion copât, tignût di bon auguri. Ostermann al conte che, daûr de credince, lis sôs plumis si jevavin cuant che si svicinave la ploie e a tornavin lissis cul biel timp. L'animâl picjât al deventave un igroscopi di cjase, secont chel che si crodeve. La ricercje di segns dal timp e rivave cussì fin dentri cjase, su lis sôs plumis."
     }
   }
 ]
