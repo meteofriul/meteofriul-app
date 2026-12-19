@@ -28,8 +28,33 @@ Ho eseguito il selettore reale `pickDailyTradition` per **ogni giorno del 2026 e
 
 Nell'ultimo scenario le 40 selezioni della luna generale si distribuiscono così: febbraio 6, ottobre 10, novembre 10, dicembre 14. Le date specifiche controllate mantengono la precedenza: **2 febbraio** Candelora e **25 dicembre** fieno, in entrambi gli anni. La ripetizione consecutiva massima resta però **28 giorni**, per la scheda `ost-0027-marzo-aprile-annata` a marzo: aggiungere candidati invernali non risolve questo problema distinto.
 
-## Decisione e prossima verifica
+## Secondo controllo: testi IT/FUR
 
-**Nessuna modifica della rotazione ora.** Il calo ipotetico da 98 a 40 è promettente, ma due dei tre racconti aggiunti contraddirebbero la decisione editoriale che li limita all'Archivio. Prima di spostarli occorre valutare esplicitamente se i loro nuovi testi storici giustificano l'ingresso nell'Almanacco, rivedere IT/FUR e simulare anche con i contesti meteo previsti. Un cambiamento successivo dovrà verificare la copertura quotidiana, le date specifiche, la distribuzione mensile e le serie consecutive, includendo marzo. Questo rapporto non approva automaticamente la promozione delle bozze.
+Ho rivisto le quattro bozze contro le scansioni, oltre all'OCR: le ore e i segnali delle campane a p. 62, il lessico del vento a p. 69, gli animali a p. 71, Candelora e San Biagio a p. 34. Nei testi ho tolto il tramonto del sabato, non necessario per raccontare il segnale di festa; ho distinto i nomi generici del vento da quelli di direzione; ho precisato che i comportamenti animali erano **indizi del vento nella tradizione**; ho mantenuto Candelora il 2 febbraio e San Biagio il giorno dopo. Le chiuse distinguono il racconto storico dal meteo osservato oggi. Ho controllato alcuni lemmi con [ARLeF](https://arlef.it/it/lingua-e-cultura/lingua/) (`siet`, `buere`) e il [dizionario Lenghe Furlane](https://lenghefurlane.eu/it/definizione/?diz=it-fur&leme=allodola) (`lodule`), oltre alla locuzione [«invezit di»](https://lenghefurlane.eu/it/definizione/?diz=it-fur&leme=invece). Sono controlli puntuali: **IT/FUR restano bozze**, senza revisione linguistica indipendente o approvazione per l'app.
+
+## Secondo controllo: meteo e marzo
+
+Un test locale temporaneo ha ripercorso i 730 giorni con il selettore reale, usando **contesti sintetici**: nessun meteo; sempre sereno, pioggia, vento oppure neve; un ciclo di queste quattro condizioni; e un ciclo con un giorno senza meteo ogni cinque. Sono prove di comportamento, non una serie meteorologica reale. Tutti gli scenari hanno restituito una scheda in ogni giorno e hanno conservato il 2 febbraio (Candelora) e il 25 dicembre (fieno) in entrambi gli anni.
+
+| Ipotesi | Luna generale senza meteo | Luna generale nel ciclo misto | Serie massima di marzo senza meteo | Scheda marzo/aprile nei 62 giorni di marzo |
+| --- | ---: | ---: | ---: | ---: |
+| Regole attuali | 98 | 20 | **28** | 59 |
+| Tre candidate annuali, priorità 6 | 40 | 4 | **28** | 59 |
+| Solo priorità della scheda marzo/aprile da 9 a 6 | 98 | 20 | **28** | 59 |
+| Marzo/aprile come mesi, stessa priorità 9 | 98 | 20 | **19** | 45 |
+| Marzo/aprile come mesi e priorità 6 | 112 | 22 | **1** | 12 |
+| Tre candidate + marzo/aprile come mesi e priorità 6 | 48 | 6 | **1** | 6 |
+
+Per «come mesi» il test ha rimosso l'intervallo `03-01..04-30`, impostato marzo e aprile come mesi e consentito entrambe le parti di marzo; è una **variante sperimentale di metadati**, non un cambiamento approvato. Abbassare soltanto la priorità non riduce la serie, perché l'intervallo ha un rango temporale superiore. La soluzione mensile bilanciata interrompe la serie di marzo, ma nel biennio senza meteo porta le selezioni della luna generale da 98 a 112; con le tre candidate passano da 40 a 48. Senza meteo, la serie massima dell'intero calendario diventa **21 giorni a settembre**, quindi il solo marzo non esaurisce il problema.
+
+Con meteo disponibile in tutti i giorni sintetici, la luna generale appare **zero volte** sia prima sia dopo le tre candidate: il selettore sceglie prima un record con tag meteo compatibile. Le candidate annuali, quindi, non migliorano quella parte dell'esperienza. Il caso estremo di neve sintetica continua mostra **81 giorni consecutivi** di `ost-0008-vento-aloni-neve`, invariati nelle ipotesi provate. Non è una previsione di 81 giorni di neve; segnala che un singolo tag può dominare a lungo e che la [policy dell'Archivio Scopri](../../frontend/src/data/discover/weatherContextReview.json) non modifica automaticamente l'eleggibilità meteo dell'Almanacco.
+
+## Decisione dopo i due controlli
+
+**Nessuna modifica del catalogo o della rotazione dell'app in questo passaggio.** `ost-0060` è una candidata coerente per l'Almanacco, ma il selettore la nasconderebbe nei giorni con tag meteo. `ost-0005` e `ost-0021` restano nell'Archivio, secondo la policy attuale; `ost-0056` conserva la data esatta. La nuova copy rimane nell'anteprima. Promuovere tutte e tre le candidate sulla base del solo calo 98→40 sarebbe prematuro.
+
+Il prossimo intervento tecnico utile è progettare una rotazione che alterni racconti meteorologici e generali senza trasformare tag generici in osservazioni non possedute, e che limiti la dominanza di un intervallo esteso come marzo/aprile. Va simulata di nuovo su tutte le stagioni e verificata contro la fonte prima di entrare nell'app. I risultati qui registrati non approvano automaticamente le bozze IT/FUR né il cambio di policy.
+
+Verifiche del 19 dicembre: simulazione temporanea superata con copertura dei 730 giorni e precedenza delle date precise in tutti gli scenari; file diagnostico rimosso dopo aver registrato i risultati. JSON delle quattro bozze valido, IT e FUR presenti in tutte. Anteprima mobile verificata nel browser interno per le quattro schede, senza troncamenti osservati; `npm run lint`, `npm run build` e `git diff --check` superati. L'anteprima non è inclusa in `frontend/dist`.
 
 Riferimento precedente: [frequenza della scheda generale della luna](SCOPRI_LUNA_FREQUENCY_AUDIT_20261219.md). Nessuna AAB, pubblicazione Web o modifica di dati live è stata eseguita.
