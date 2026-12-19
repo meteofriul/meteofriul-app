@@ -36,7 +36,7 @@ function simulate(mixedWeather = false) {
   return rows;
 }
 
-describe("proposed extended Scopri narrative rotation", () => {
+describe("hypothetical extended Almanacco narrative rotation", () => {
   it("covers each day with a bilingual long story in the 2026–27 calendar", () => {
     expect(candidates).toHaveLength(21);
     expect(candidatesById.size).toBe(21);

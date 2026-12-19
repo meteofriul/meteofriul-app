@@ -1,5 +1,7 @@
 # Scopri: ultime cinque schede brevi e simulazione dei racconti estesi — 19 dicembre 2026
 
+**Precisazione successiva:** la simulazione numerica qui sotto usa il selettore dell'**Almanacco** (`pickDailyTradition`) e sostituisce i testi brevi solo in memoria. Non misura la rotazione dell'Archivio **Scopri**, che segue un selettore diverso. Il [controllo successivo](SCOPRI_ARCHIVE_MATERIAL_RESEARCH_20261219.md) misura la sezione Scopri effettiva. Le 21 bozze di questa serie non sono tutte visibili nella rotazione quotidiana di Scopri.
+
 ## Ambito
 
 Questa tranche chiude la stesura delle **21 proposte IT/FUR** per le schede ancora brevi selezionate nel calendario dell'Almanacco 2026–2027. Quattro bozze sono nuove in [`ostermannFrequentNarrativeDraftsTranche08.json`](../../frontend/review/ostermannFrequentNarrativeDraftsTranche08.json); la quinta, Candelora, era già in [`ostermannWinterCandidateDrafts.json`](../../frontend/review/ostermannWinterCandidateDrafts.json) ed è stata ricontrollata sulla pagina originale. Restano tutte `candidate` e `draft`: i testi, le finestre e la selezione dell'app non cambiano. Mercati e dati live non sono interessati.

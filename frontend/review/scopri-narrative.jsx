@@ -117,7 +117,7 @@ export function Review() {
     <header className="review-header">
       <small>Meteo Friûl · Scopri</small>
       <h1>Le schede che raccontano</h1>
-      <p>Confronto fra le schede attuali, le proposte e i racconti collegati nel ramo. Le prime ventuno proposte coprono tutte le schede ancora brevi selezionate nella rotazione 2026–27. Anteprima locale, non pubblicata.</p>
+      <p>Confronto fra le schede attuali, le proposte e i racconti collegati nel ramo. Le prime ventuno proposte coprono le schede ancora brevi nella rotazione dell’Almanacco 2026–27; Scopri usa una selezione distinta. Anteprima locale, non pubblicata.</p>
     </header>
     <div className="review-controls">
       <label htmlFor="review-card">Scheda
