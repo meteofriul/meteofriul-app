@@ -10,6 +10,15 @@ import { PilotDiscoverCard } from "../src/features/discover/PilotDiscoverCard";
 import { baseDiscoverRecords, hayTrialDiscoverRecords } from "./scopriSeasonalScenario";
 
 const location = { city: "Pordenone", province: "Pordenone", region: "Friuli Venezia Giulia" };
+const reviewDates = {
+  "review-march-work": "2026-03-21",
+  "review-april-silkworms": "2026-04-02",
+  "review-july-carved-harvest": "2026-07-23",
+  "review-july-claut-hay": "2026-07-22",
+  "review-september-stores": "2026-09-05",
+};
+const requestedId = new URLSearchParams(globalThis.location?.search).get("card");
+const initialId = drafts.some(record => record.id === requestedId) ? requestedId : drafts[0].id;
 
 function archiveOn(date, language, sourceRecords) {
   return buildDiscoverViewModel({ today: date, location, language, sourceRecords })
@@ -32,8 +41,8 @@ function toCard(record, language) {
 
 export function Review() {
   const [language, setLanguage] = useState("it");
-  const [selectedId, setSelectedId] = useState(drafts[0].id);
-  const [previewDate, setPreviewDate] = useState("2026-04-02");
+  const [selectedId, setSelectedId] = useState(initialId);
+  const [previewDate, setPreviewDate] = useState(reviewDates[initialId] || "2026-04-02");
   const selected = drafts.find((record) => record.id === selectedId) || drafts[0];
   const previous = oldCandidates.find((record) => record.id === selected.replacesCandidateId);
   const isFur = language === "fur";
@@ -42,11 +51,7 @@ export function Review() {
 
   function chooseRecord(id) {
     setSelectedId(id);
-    if (id === "review-march-work") setPreviewDate("2026-03-21");
-    if (id === "review-april-silkworms") setPreviewDate("2026-04-02");
-    if (id === "review-july-carved-harvest") setPreviewDate("2026-07-23");
-    if (id === "review-july-claut-hay") setPreviewDate("2026-07-22");
-    if (id === "review-september-stores") setPreviewDate("2026-09-05");
+    if (reviewDates[id]) setPreviewDate(reviewDates[id]);
   }
 
   return <main className="review-shell mf-tab-page--discover">
@@ -55,7 +60,6 @@ export function Review() {
       <h1>Nuove storie dalle fonti</h1>
       <p>Racconti per marzo, aprile, luglio e settembre, una proposta sui riti della pioggia e la correzione della bozza su San Giorgio. Per luglio ci sono due racconti distinti: la pietra di Coderno e la fienagione a Claut. Sono bozze IT/FUR: nessuna è collegata al catalogo dell’app.</p>
       <a href="/review/scopri-narrative.html">Vai alla revisione delle schede precedenti</a>
-      <br /><a href="/review/calendar-sun-moon-layout.html">Valuta la disposizione di Calendario, Sole e Luna</a>
     </header>
     <div className="review-controls">
       <label htmlFor="review-card">Proposta
