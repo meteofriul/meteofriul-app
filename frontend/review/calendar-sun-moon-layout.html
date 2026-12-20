@@ -27,9 +27,9 @@
       .card-label { color: #0c6389; font-size: .7rem; font-weight: 850; text-transform: uppercase; letter-spacing: .04em; }
       .card h3 { font-size: 1.14rem; margin: 7px 0 8px; line-height: 1.2; }
       .card p { color: #4f6571; font-size: .85rem; line-height: 1.45; margin: 0; }
-      .quick-date { font-size: .78rem; font-weight: 750; color: #496574; }
-      .moon-chip { display: inline-flex; gap: 7px; align-items: center; margin: 13px 0 12px; padding: 7px 11px; background: #eaf3fa; border-radius: 999px; color: #174e76; font-size: .76rem; font-weight: 750; }
       .link-look { display: block; border-top: 1px solid #e3edf2; padding-top: 11px; color: #075784; font-size: .82rem; font-weight: 850; }
+      .why .card { border-left: 4px solid #6fa7c9; }
+      .why .link-look { margin-top: 14px; }
       .calendar .card-label { color: #247150; }
       .calendar .card { border-left: 4px solid #65aa82; }
       .calendar .story { margin-top: 12px; background: #fffdf7; border-color: #eedfb5; border-left: 4px solid #d3a855; }
@@ -48,25 +48,24 @@
   <body>
     <main>
       <header class="hero">
-        <span class="eyebrow">Meteo Friûl · anteprima di struttura</span>
+        <span class="eyebrow">Meteo Friûl · mappa della struttura attuale</span>
         <h1>Calendario, Sole e Luna</h1>
-        <p>Proposta da valutare: in Home un richiamo breve con la fase lunare; in Scopri il calendario e i racconti; in Meteo gli orari e i dettagli di Sole e Luna. I contenuti e gli orari qui sotto sono illustrativi. Questa pagina non cambia l’app.</p>
+        <p>La Home pubblicata mostra «I perché del Friûl» al posto della card Calendario. Il Calendario e i racconti sono in Scopri; orari e dettagli di Sole e Luna sono in Meteo. Le card qui sotto illustrano questa disposizione: non sono schermate live e questa pagina non cambia l’app.</p>
         <a href="/review/scopri-new-material.html">Torna alle bozze delle schede Scopri</a>
       </header>
 
       <div class="layout">
-        <section class="surface">
-          <h2>Home · colpo d’occhio</h2>
+        <section class="surface why">
+          <h2>Home · domanda del giorno</h2>
           <div class="phone">
             <div class="screen-top">METEO FRIÛL</div>
             <div class="screen">
               <p class="caption">Tra le anteprime della giornata</p>
               <article class="card">
-                <span class="card-label">Calendario</span>
-                <h3>Oggi in Friuli</h3>
-                <p class="quick-date">Data e santo del giorno</p>
-                <span class="moon-chip" aria-label="Fase della luna di esempio">☾ &nbsp; Fase lunare</span>
-                <span class="link-look">Apri Calendario in Scopri →</span>
+                <span class="card-label">I perché del Friûl</span>
+                <h3>Una domanda sul territorio</h3>
+                <p>La domanda del giorno conduce alla sua risposta nella sezione Scopri.</p>
+                <span class="link-look">Scopri la risposta →</span>
               </article>
             </div>
           </div>
@@ -110,11 +109,11 @@
       </div>
 
       <div class="rationale">
-        <p><strong>Home:</strong> la fase lunare è un’informazione rapida. L’aggiunta proposta completa il richiamo attuale a Calendario.</p>
-        <p><strong>Scopri:</strong> il calendario apre la lettura; i racconti hanno spazio, senza copiare la scheda tecnica di Meteo.</p>
-        <p><strong>Meteo:</strong> conserva il dettaglio locale di Sole e Luna e il percorso di approfondimento già presente.</p>
+        <p><strong>Home:</strong> la domanda del giorno occupa lo spazio in cui il codice prevede Calendario come ripiego. Il catalogo copre tutte le date.</p>
+        <p><strong>Scopri:</strong> il Calendario apre la pagina con data e santo; i racconti sono nelle sezioni culturali successive.</p>
+        <p><strong>Meteo:</strong> la card Sole e Luna mostra il riepilogo locale e apre i dettagli astronomici.</p>
       </div>
-      <section class="note"><h2>Stato della proposta</h2><p>Il pilota oggi mostra già Calendario in Scopri e Sole e Luna in Meteo. La sola differenza suggerita da questa anteprima è la fase lunare sintetica nella card Calendario della Home. Serve una prova reale in IT/FUR e su schermo stretto prima di decidere se applicarla.</p></section>
+      <section class="note"><h2>Decisione ancora aperta</h2><p>Questa anteprima rappresenta la disposizione attuale. Se vorremo rendere visibili Calendario o fase lunare anche in Home, dovremo decidere dove inserirli rispetto a «I perché del Friûl» e provarli nella vera interfaccia in IT/FUR. Nessuna aggiunta alla Home è stata approvata o applicata.</p></section>
     </main>
   </body>
 </html>
