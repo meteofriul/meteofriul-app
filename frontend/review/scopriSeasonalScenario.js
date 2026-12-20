@@ -3,7 +3,16 @@ import drafts from "./scopriNewMaterialDrafts.json";
 
 export const marchDraft = drafts.find((record) => record.id === "review-march-work");
 export const septemberDraft = drafts.find((record) => record.id === "review-september-stores");
+export const aprilDraft = drafts.find((record) => record.id === "review-april-silkworms");
+export const julyDraft = drafts.find((record) => record.id === "review-july-carved-harvest");
 export const baseDiscoverRecords = getDiscoverCulturalRecords();
+
+const scenarioPresentation = {
+  [marchDraft.id]: { type: "calendario", season: "primavera" },
+  [aprilDraft.id]: { type: "vita_quotidiana", season: "primavera" },
+  [julyDraft.id]: { type: "agricoltura", season: "estate" },
+  [septemberDraft.id]: { type: "agricoltura", season: "autunno" },
+};
 
 // Review-only input. Temporary eligibility lets the real selector compare
 // hypothetical cards; these flags do not approve or publish the drafts.
@@ -11,9 +20,9 @@ export function makeReviewScenarioRecord(draft, calendar) {
   return {
     id: draft.id,
     section: "archivio_tradizioni",
-    type: draft.id === marchDraft.id ? "calendario" : "agricoltura",
+    type: scenarioPresentation[draft.id].type,
     priority: 9,
-    seasons: [draft.id === marchDraft.id ? "primavera" : "autunno"],
+    seasons: [scenarioPresentation[draft.id].season],
     editorialStatus: "ready_it",
     languageStatus: { it: "approved", fur: "approved" },
     title: draft.title,
@@ -27,4 +36,10 @@ export const proposedDiscoverRecords = [
   ...baseDiscoverRecords,
   makeReviewScenarioRecord(marchDraft, { ...marchDraft.calendarProposal, recurrence: "date_range" }),
   makeReviewScenarioRecord(septemberDraft, { ...septemberDraft.calendarProposal, recurrence: "date_range" }),
+];
+
+export const expandedDiscoverRecords = [
+  ...proposedDiscoverRecords,
+  makeReviewScenarioRecord(aprilDraft, { ...aprilDraft.calendarProposal, recurrence: "date_range" }),
+  makeReviewScenarioRecord(julyDraft, julyDraft.calendarProposal),
 ];
