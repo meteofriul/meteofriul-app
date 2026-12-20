@@ -28,10 +28,10 @@ describe("Scopri comparison preview", () => {
     expect(content).toContain(why.question);
     expect(model.focus?.title).toBeTruthy();
     expect(content).toContain(model.focus.title);
-    const links = [...document.querySelectorAll(".review-index a")];
-    expect(links.length).toBeGreaterThan(3);
-    for (const link of links) {
-      const target = document.querySelector(link.getAttribute("href"));
+    const options = [...document.querySelectorAll('.review-index option:not([value=""])')];
+    expect(options.length).toBeGreaterThan(3);
+    for (const option of options) {
+      const target = document.getElementById(`review-${option.value}`);
       expect(target?.textContent.trim()).toBeTruthy();
     }
   });
@@ -39,8 +39,8 @@ describe("Scopri comparison preview", () => {
   it.each(["pordenone", "udine", "trieste", "gorizia"])("does not link to an empty rubric for %s", placeId => {
     const document = new JSDOM(renderToStaticMarkup(<Proposal language="it" placeId={placeId} />))
       .window.document;
-    for (const link of document.querySelectorAll(".review-index a")) {
-      const target = document.querySelector(link.getAttribute("href"));
+    for (const option of document.querySelectorAll('.review-index option:not([value=""])')) {
+      const target = document.getElementById(`review-${option.value}`);
       expect(target?.textContent.trim()).toBeTruthy();
     }
   });

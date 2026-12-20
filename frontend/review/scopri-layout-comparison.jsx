@@ -106,10 +106,14 @@ export function Proposal({ language, placeId }) {
 
   return <main className="mf-tab-page mf-tab-page--discover review-proposal">
     <nav className="review-index" aria-label="Indice delle rubriche di Scopri">
-      <span>Vai alla rubrica</span>
-      <div className="review-index__links">
-        {index.map(item => <a href={`#review-${item.id}`} key={item.id}>{item.label}</a>)}
-      </div>
+      <label htmlFor="review-jump">Vai a una rubrica</label>
+      <select id="review-jump" defaultValue="" onChange={event => {
+        document.getElementById(`review-${event.target.value}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        event.target.value = "";
+      }}>
+        <option value="" disabled>Scegli una rubrica</option>
+        {index.map(item => <option value={item.id} key={item.id}>{item.label}</option>)}
+      </select>
     </nav>
     <div className="mf-discover-view mf-discover-view--editorial">
       <div className="review-rubric" id="review-calendar">
@@ -191,11 +195,11 @@ export function Comparison() {
         <iframe title="Scopri attuale" src={paneUrl("current")} />
       </section>
       <section className="review-column">
-        <div className="review-column-heading"><span>02</span><div><h2>Scopri con indice</h2><p>Rubriche precise e tutte le schede visibili. Prova i collegamenti.</p></div></div>
-        <iframe title="Proposta Scopri con indice" src={paneUrl("proposal")} />
+        <div className="review-column-heading"><span>02</span><div><h2>Scopri con rubriche</h2><p>Tutte le schede visibili, con un solo comando per raggiungere una rubrica.</p></div></div>
+        <iframe title="Proposta Scopri con rubriche" src={paneUrl("proposal")} />
       </section>
     </div>
-    <p className="review-footnote">La selezione cambia con il giorno, il comune e la lingua come nell’app. Questo indice è una proposta di navigazione: schede, testi e fonti restano quelli attuali.</p>
+    <p className="review-footnote">La selezione cambia con il giorno, il comune e la lingua come nell’app. Il menu è una proposta di navigazione; le sue etichette sono ancora in italiano. Schede, testi e fonti restano quelli attuali.</p>
   </main>;
 }
 
