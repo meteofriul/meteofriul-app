@@ -36,6 +36,24 @@
     "reviewNote": { "it": "La fonte documenta giugno e luglio; scegliere luglio come mese, senza imporre un intervallo esatto, è una proposta di rotazione. La pietra di Coderno racconta gli attrezzi storici, distinta dalla rievocazione a Fagagna. Alcune identificazioni nella fonte sono incerte; IT/FUR da rivedere.", "fur": "La font e documente Jugn e Lui; sielzi Lui come mês, cence imponi un periodi precîs, e je une propueste pe rotazion. La piere di Coder e conte i imprescj storics, divierse de rievocazion a Fagagne. Cualchi identificazion te font e je incierte; IT/FUR di tornâ a viodi." }
   },
   {
+    "id": "review-july-claut-hay",
+    "reviewStage": "candidate",
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "Il fieno magro dei prati di Claut", "fur": "Il fen magri dai prâts di Claut" },
+    "text": {
+      "it": "Nelle valli del Friuli occidentale, i prati non concimati davano un solo taglio, fra il 10 luglio e il 20 agosto. Uno studio sulla fienagione a Claut racconta la partenza prima dell'alba: falce e cote per chi tagliava, gerla, acqua, cibo e rastrello per il resto della famiglia. L'erba veniva sparsa per asciugare e raccolta in piccoli mucchi la sera, perché la rugiada non la rovinasse. Dal pendio si portava a casa il «fieno magro»: un lavoro di molti gesti per preparare il foraggio degli animali.",
+      "fur": "Tes valadis dal Friûl ocidentâl, i prâts no concimâts a vignivin falçâts dome une volte, jenfri i 10 di Lui e i 20 di Avost. Un studi sul fâ fen a Claut al conte la partence prime de albe: falç e côt par cui che al taiave, gerle, aghe, mangjâ e restel pal rest de famee. La jerbe e vignive sparniçade par fâle secjâ e metude in piçui mûcs la sere, par che la rosade no le ruvinàs. Di chescj prâts si puartave a cjase il «fen magri»: une vore di tancj gjescj par preparâ il fen pai animâi."
+    },
+    "period": { "it": "21 luglio – 20 agosto · finestra proposta", "fur": "21 di Lui – 20 di Avost · periodi proponût" },
+    "calendarProposal": { "dateRanges": ["07-21..08-20"], "recurrence": "date_range", "sectionId": "archive" },
+    "section": { "it": "Archivio e tradizioni", "fur": "Archivi e tradizions" },
+    "source": {
+      "label": "Regione FVG · Tiere Furlane 25, pp. 32–33",
+      "url": "https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/economia-imprese/agricoltura-foreste/tiere-furlane/allegati/TF25.pdf#page=33"
+    },
+    "reviewNote": { "it": "La fonte documenta il 10 luglio – 20 agosto. Iniziare il 21 è una scelta editoriale proposta per alternare il racconto con la Canicola, senza occupare da solo la prima parte di luglio. È distinta dalla scheda sull'alpeggio carnico. IT/FUR da rivedere.", "fur": "La font e documente dai 10 di Lui ai 20 di Avost. Tacâ ai 21 al è une sielte editoriâl proponude par alternâ il cont cu la Canicule, cence ocupâ di bessôl la prime part di Lui. E je divierse de schede sul alpeç cjargnel. IT/FUR di tornâ a viodi." }
+  },
+  {
     "id": "review-march-work",
     "reviewStage": "candidate",
     "languageStatus": { "it": "draft", "fur": "draft" },

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { buildDiscoverViewModel } from "../src/features/discover/discoverViewModel";
 import {
-  aprilDraft, baseDiscoverRecords, expandedDiscoverRecords, julyDraft,
+  aprilDraft, baseDiscoverRecords, expandedDiscoverRecords, hayDraft, hayTrialDiscoverRecords, julyDraft,
   makeReviewScenarioRecord, marchDraft, proposedDiscoverRecords, septemberDraft,
 } from "./scopriSeasonalScenario";
 
@@ -17,6 +17,11 @@ const scenarios = {
   ],
   proposed: proposedDiscoverRecords,
   expanded: expandedDiscoverRecords,
+  hayTrial: hayTrialDiscoverRecords,
+  haySourceRange: [
+    ...expandedDiscoverRecords,
+    makeReviewScenarioRecord(hayDraft, { dateRanges: ["07-10..08-20"], recurrence: "date_range" }),
+  ],
   julyFullRange: [
     ...expandedDiscoverRecords.filter((record) => record.id !== julyDraft.id),
     makeReviewScenarioRecord(julyDraft, { dateRanges: ["07-01..07-31"], recurrence: "date_range" }),
@@ -67,11 +72,13 @@ function summarize(rows) {
     newDays: { march: rows.filter((row) => row.id === marchDraft.id).length,
       september: rows.filter((row) => row.id === septemberDraft.id).length,
       april: rows.filter((row) => row.id === aprilDraft.id).length,
-      july: rows.filter((row) => row.id === julyDraft.id).length },
+      july: rows.filter((row) => row.id === julyDraft.id).length,
+      hay: rows.filter((row) => row.id === hayDraft.id).length },
     sampleNewDates: { march: rows.filter((row) => row.id === marchDraft.id).slice(0, 3).map((row) => row.date),
       september: rows.filter((row) => row.id === septemberDraft.id).slice(0, 3).map((row) => row.date),
       april: rows.filter((row) => row.id === aprilDraft.id).slice(0, 3).map((row) => row.date),
-      july: rows.filter((row) => row.id === julyDraft.id).slice(0, 3).map((row) => row.date) },
+      july: rows.filter((row) => row.id === julyDraft.id).slice(0, 3).map((row) => row.date),
+      hay: rows.filter((row) => row.id === hayDraft.id).slice(0, 3).map((row) => row.date) },
     march19: rows.filter((row) => row.date.endsWith("03-19")).map((row) => row.id),
   };
 }
@@ -102,6 +109,12 @@ describe("Scopri sourced seasonal window research", () => {
     expect(results.expanded.recentSeven).toBeLessThan(results.proposed.recentSeven);
     expect(results.expanded.thinWindows).toBeLessThan(results.proposed.thinWindows);
     expect(results.julyFullRange.july.adjacent).toBeGreaterThan(results.expanded.july.adjacent);
+    expect(results.hayTrial.changedExactOrMovable).toBe(0);
+    expect(results.hayTrial.newDays.hay).toBeGreaterThan(0);
+    expect(results.hayTrial.adjacent).toBeLessThan(results.expanded.adjacent);
+    expect(results.hayTrial.recentSeven).toBeLessThan(results.expanded.recentSeven);
+    expect(results.hayTrial.thinWindows).toBeLessThan(results.expanded.thinWindows);
+    expect(results.haySourceRange.recentSeven).toBeGreaterThan(results.hayTrial.recentSeven);
     console.info(JSON.stringify(results));
   }, 30000);
 });

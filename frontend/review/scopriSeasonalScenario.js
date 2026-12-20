@@ -5,12 +5,14 @@ export const marchDraft = drafts.find((record) => record.id === "review-march-wo
 export const septemberDraft = drafts.find((record) => record.id === "review-september-stores");
 export const aprilDraft = drafts.find((record) => record.id === "review-april-silkworms");
 export const julyDraft = drafts.find((record) => record.id === "review-july-carved-harvest");
+export const hayDraft = drafts.find((record) => record.id === "review-july-claut-hay");
 export const baseDiscoverRecords = getDiscoverCulturalRecords();
 
 const scenarioPresentation = {
   [marchDraft.id]: { type: "calendario", season: "primavera" },
   [aprilDraft.id]: { type: "vita_quotidiana", season: "primavera" },
   [julyDraft.id]: { type: "agricoltura", season: "estate" },
+  [hayDraft.id]: { type: "agricoltura", season: "estate" },
   [septemberDraft.id]: { type: "agricoltura", season: "autunno" },
 };
 
@@ -42,4 +44,9 @@ export const expandedDiscoverRecords = [
   ...proposedDiscoverRecords,
   makeReviewScenarioRecord(aprilDraft, { ...aprilDraft.calendarProposal, recurrence: "date_range" }),
   makeReviewScenarioRecord(julyDraft, julyDraft.calendarProposal),
+];
+
+export const hayTrialDiscoverRecords = [
+  ...expandedDiscoverRecords,
+  makeReviewScenarioRecord(hayDraft, hayDraft.calendarProposal),
 ];
