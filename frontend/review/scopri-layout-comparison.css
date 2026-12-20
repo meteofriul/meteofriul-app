@@ -21,11 +21,15 @@ body { margin: 0; color: #17364b; font-family: system-ui, -apple-system, "Segoe 
 .review-footnote { margin: 22px 0 0; padding: 15px 18px; border-radius: 14px; background: #fff; color: #4a6371; font-size: .86rem; line-height: 1.5; }
 .review-embed { min-height: 100vh; background: #c1e0ec; padding: 16px 14px 36px; }
 .review-embed .mf-tab-page--discover { padding: 0; }
-.review-proposal .mf-discover-view { padding-top: 14px; }
-.review-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; background: #eff8fa; border: 1px solid #b7d4df; border-radius: 14px; padding: 5px; }
-.review-groups button { min-width: 0; min-height: 48px; border: 0; border-radius: 10px; padding: 7px 5px; background: transparent; color: #315a6d; font: inherit; font-size: .76rem; font-weight: 800; line-height: 1.2; cursor: pointer; }
-.review-groups button.is-active { background: #125f8a; color: #fff; box-shadow: 0 2px 6px #124f762b; }
-.review-groups button:focus-visible { outline: 3px solid #e6a233; outline-offset: 2px; }
+.review-proposal .mf-discover-view { padding-top: 16px; }
+.review-index { position: sticky; top: 0; z-index: 5; padding: 10px; border: 1px solid #b7d4df; border-radius: 14px; background: #eff8fa; box-shadow: 0 4px 12px #16496916; }
+.review-index > span { display: block; margin: 0 2px 8px; color: #3e697b; font-size: .71rem; font-weight: 850; letter-spacing: .04em; text-transform: uppercase; }
+.review-index__links { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
+.review-index a { flex: none; display: inline-flex; align-items: center; min-height: 38px; padding: 6px 11px; border: 1px solid #b9d1db; border-radius: 100px; background: #fff; color: #16577a; font-size: .78rem; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.review-index a:hover, .review-index a:focus-visible { color: #fff; background: #125f8a; outline: 2px solid #e6a233; outline-offset: 1px; }
+.review-rubric { min-width: 0; scroll-margin-top: 105px; }
+.review-rubric:target { outline: 2px solid #d5a548; outline-offset: 5px; border-radius: 8px; }
+.review-rubric .mf-discover-section + .mf-discover-section { margin-top: 14px; }
 .review-proposal .mf-discover-source { margin-top: 10px; }
 @media (max-width: 820px) {
   .review-comparison { padding: 14px 12px 36px; }

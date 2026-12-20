@@ -20,14 +20,28 @@ describe("Scopri comparison preview", () => {
   it.each(["it", "fur"])("shows the real Why and municipality record in %s", language => {
     const model = buildDiscoverViewModel({ language, location, municipalityLocation: location, today: new Date() });
     const why = getPilotWhyContentForDate(language, new Date());
-    const today = new JSDOM(renderToStaticMarkup(<Proposal language={language} placeId="pordenone" />))
-      .window.document.body.textContent;
-    const near = new JSDOM(renderToStaticMarkup(<Proposal language={language} placeId="pordenone" initialGroup="near" />))
-      .window.document.body.textContent;
+    const document = new JSDOM(renderToStaticMarkup(<Proposal language={language} placeId="pordenone" />))
+      .window.document;
+    const content = document.body.textContent;
 
     expect(why.question).toBeTruthy();
-    expect(today).toContain(why.question);
+    expect(content).toContain(why.question);
     expect(model.focus?.title).toBeTruthy();
-    expect(near).toContain(model.focus.title);
+    expect(content).toContain(model.focus.title);
+    const links = [...document.querySelectorAll(".review-index a")];
+    expect(links.length).toBeGreaterThan(3);
+    for (const link of links) {
+      const target = document.querySelector(link.getAttribute("href"));
+      expect(target?.textContent.trim()).toBeTruthy();
+    }
+  });
+
+  it.each(["pordenone", "udine", "trieste", "gorizia"])("does not link to an empty rubric for %s", placeId => {
+    const document = new JSDOM(renderToStaticMarkup(<Proposal language="it" placeId={placeId} />))
+      .window.document;
+    for (const link of document.querySelectorAll(".review-index a")) {
+      const target = document.querySelector(link.getAttribute("href"));
+      expect(target?.textContent.trim()).toBeTruthy();
+    }
   });
 });

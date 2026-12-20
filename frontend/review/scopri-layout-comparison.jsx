@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { CalendarDays } from "lucide-react";
+import { CalendarDays, Sprout } from "lucide-react";
 
 import "../src/ui/index.css";
 import { getUiShellCopy } from "../src/app/uiShellCopy";
 import { FIXED_FVG_PLACES } from "../src/data/fvgPlaces";
 import { buildAlmanacViewModel } from "../src/features/almanac/almanacViewModel";
-import { DiscoverCard, DiscoverView, OtherSaints, AlmanacCulture } from "../src/features/discover/DiscoverView";
+import { DiscoverCard, DiscoverView, OtherSaints } from "../src/features/discover/DiscoverView";
 import { buildDiscoverViewModel } from "../src/features/discover/discoverViewModel";
 import { buildPilotCalendarSummary } from "../src/features/discover/pilotCalendarSummary";
+import { buildPilotDiscoverCulture } from "../src/features/discover/pilotDiscoverSections";
 import { getPilotMunicipalityContext } from "../src/features/discover/pilotMunicipalityContext";
 import { getPilotWhyContentForDate } from "../src/features/discover/pilotWhyContent";
 import { PilotWhyCard } from "../src/features/discover/PilotWhyCard";
@@ -69,8 +70,7 @@ export function ModelSection({ section, model, language }) {
   </section>;
 }
 
-export function Proposal({ language, placeId, initialGroup = "today" }) {
-  const [activeGroup, setActiveGroup] = useState(initialGroup);
+export function Proposal({ language, placeId }) {
   const today = new Date();
   const activeLocation = selectedLocation(placeId);
   const municipalityContext = getPilotMunicipalityContext({ activeLocation });
@@ -92,30 +92,34 @@ export function Proposal({ language, placeId, initialGroup = "today" }) {
     model.focus,
     ...sections.filter(item => !["traditional-sayings", "rituals", "archive"].includes(item.id)).flatMap(item => item.cards),
   ].filter(Boolean);
-  const groups = [
-    { id: "today", label: "Oggi nel Friûl" },
-    { id: "near", label: "Vicino a te" },
-    { id: "stories", label: "Storie e tradizioni" },
-  ];
+  const culture = buildPilotDiscoverCulture({ calendar, sections, language, copy: model.copy, excludedCards });
+  const hasMemories = Boolean(section("today-memory")?.cards.length || section("local-memory-secondary")?.cards.length);
+  const index = [
+    { id: "calendar", label: "Calendario", visible: true },
+    { id: "why", label: "I perché", visible: true },
+    { id: "place", label: model.focus?.visualKind === "municipality" ? "Comune" : "In primo piano", visible: Boolean(model.focus) },
+    { id: "memories", label: "Memorie", visible: hasMemories },
+    { id: "sayings", label: "Si diceva che…", visible: culture.sayings.cards.length > 0 },
+    { id: "traditions", label: "Tradizioni", visible: culture.traditions.cards.length > 0 },
+    { id: "earth", label: "Consiglio della terra", visible: culture.earth.items.length > 0 },
+  ].filter(item => item.visible);
 
   return <main className="mf-tab-page mf-tab-page--discover review-proposal">
-    <nav className="review-groups" aria-label="Gruppi proposti per Scopri">
-      {groups.map(group => <button
-        type="button"
-        key={group.id}
-        className={activeGroup === group.id ? "is-active" : ""}
-        aria-current={activeGroup === group.id ? "page" : undefined}
-        onClick={() => setActiveGroup(group.id)}
-      >{group.label}</button>)}
+    <nav className="review-index" aria-label="Indice delle rubriche di Scopri">
+      <span>Vai alla rubrica</span>
+      <div className="review-index__links">
+        {index.map(item => <a href={`#review-${item.id}`} key={item.id}>{item.label}</a>)}
+      </div>
     </nav>
     <div className="mf-discover-view mf-discover-view--editorial">
-      {activeGroup === "today" ? <>
+      <div className="review-rubric" id="review-calendar">
         <CalendarCard calendar={calendar} language={language} />
+      </div>
+      <div className="review-rubric" id="review-why">
         <PilotWhyCard content={getPilotWhyContentForDate(language, today)} />
-        <ModelSection section={section("today-memory")} model={model} language={language} />
-      </> : null}
-      {activeGroup === "near" ? <>
-        {model.focus ? <section className="mf-discover-focus" aria-labelledby="proposal-focus-title">
+      </div>
+      {model.focus ? <div className="review-rubric" id="review-place">
+        <section className="mf-discover-focus" aria-labelledby="proposal-focus-title">
           <h2 className="mf-discover-focus__label" id="proposal-focus-title">
             {model.focus.visualKind === "municipality" ? model.copy.selectedMunicipalitySectionTitle : model.focusTitle}
           </h2>
@@ -127,17 +131,28 @@ export function Proposal({ language, placeId, initialGroup = "today" }) {
             internalLabel={model.focus.visualKind === "municipality" ? model.copy.municipalityKicker : ""}
             municipalityMilestonesTitle={model.copy.municipalityMilestonesTitle}
           />
-        </section> : null}
+        </section>
+      </div> : null}
+      {hasMemories ? <div className="review-rubric" id="review-memories">
+        <ModelSection section={section("today-memory")} model={model} language={language} />
         <ModelSection section={section("local-memory-secondary")} model={model} language={language} />
-      </> : null}
-      {activeGroup === "stories" ? <AlmanacCulture
-        calendar={calendar}
-        sections={sections}
-        language={language}
-        copy={model.copy}
-        excludedCards={excludedCards}
-      /> : null}
-      {activeGroup === "stories" ? <p className="mf-discover-source">{model.sourceLine}</p> : null}
+      </div> : null}
+      {culture.sayings.cards.length ? <div className="review-rubric" id="review-sayings">
+        <ModelSection section={culture.sayings} model={model} language={language} />
+      </div> : null}
+      {culture.traditions.cards.length ? <section className="mf-discover-section review-rubric" id="review-traditions" aria-labelledby="proposal-traditions-title">
+        <h2 id="proposal-traditions-title">{culture.traditions.title}</h2>
+        <div className="mf-discover-grid">
+          {culture.traditions.cards.map(card => <DiscoverCard key={card.id} card={card} sectionId="traditions" language={language} furPendingLabel={model.copy.furPending} />)}
+        </div>
+      </section> : null}
+      {culture.earth.items.length ? <section className="review-rubric" id="review-earth" aria-labelledby="proposal-earth-title">
+        <aside className="mf-discover-earth-tip">
+          <h3 id="proposal-earth-title"><Sprout size={18} aria-hidden="true" />{culture.earth.title}</h3>
+          <ul role="list">{culture.earth.items.map(item => <li key={item}>{item}</li>)}</ul>
+        </aside>
+      </section> : null}
+      <p className="mf-discover-source">{model.sourceLine}</p>
     </div>
   </main>;
 }
@@ -155,7 +170,7 @@ export function Comparison() {
     <header className="review-header">
       <span className="review-eyebrow">Meteo Friûl · anteprima di Scopri</span>
       <h1>Stesse schede, due modi di trovarle</h1>
-      <p>Confronta Scopri attuale con una proposta che raggruppa i contenuti di oggi, quelli vicini al comune scelto e le storie. Le due viste leggono il catalogo reale dell’app. La proposta cambia solo la disposizione nell’anteprima.</p>
+      <p>Confronta Scopri attuale con una pagina che permette di raggiungere subito ogni rubrica. Le voci compaiono solo quando hanno contenuto. Le due viste leggono il catalogo reale dell’app.</p>
       <div className="review-facts"><span>{dateLabel}</span><span>Catalogo attuale</span><span>Nessuna modifica all’app</span></div>
     </header>
     <div className="review-controls">
@@ -176,11 +191,11 @@ export function Comparison() {
         <iframe title="Scopri attuale" src={paneUrl("current")} />
       </section>
       <section className="review-column">
-        <div className="review-column-heading"><span>02</span><div><h2>Scopri raggruppato</h2><p>Tre accessi alle stesse schede. Prova i pulsanti nella schermata.</p></div></div>
-        <iframe title="Proposta Scopri raggruppato" src={paneUrl("proposal")} />
+        <div className="review-column-heading"><span>02</span><div><h2>Scopri con indice</h2><p>Rubriche precise e tutte le schede visibili. Prova i collegamenti.</p></div></div>
+        <iframe title="Proposta Scopri con indice" src={paneUrl("proposal")} />
       </section>
     </div>
-    <p className="review-footnote">La selezione cambia con il giorno, il comune e la lingua come nell’app. Le etichette dei nuovi gruppi sono una proposta di navigazione da valutare; le schede e le loro fonti restano quelle attuali.</p>
+    <p className="review-footnote">La selezione cambia con il giorno, il comune e la lingua come nell’app. Questo indice è una proposta di navigazione: schede, testi e fonti restano quelli attuali.</p>
   </main>;
 }
 
