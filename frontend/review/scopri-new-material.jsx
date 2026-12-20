@@ -7,10 +7,11 @@ import oldCandidates from "./ostermannFrequentNarrativeDraftsTranche08.json";
 import { getDiscoverTypeLabel } from "../src/copy/discoverCopy";
 import { buildDiscoverViewModel } from "../src/features/discover/discoverViewModel";
 import { PilotDiscoverCard } from "../src/features/discover/PilotDiscoverCard";
-import { baseDiscoverRecords, hayTrialDiscoverRecords } from "./scopriSeasonalScenario";
+import { baseDiscoverRecords, hayTrialDiscoverRecords, marchEarlyTrialDiscoverRecords } from "./scopriSeasonalScenario";
 
 const location = { city: "Pordenone", province: "Pordenone", region: "Friuli Venezia Giulia" };
 const reviewDates = {
+  "review-march-magredis-vine": "2026-03-09",
   "review-march-work": "2026-03-21",
   "review-april-silkworms": "2026-04-02",
   "review-july-carved-harvest": "2026-07-23",
@@ -53,7 +54,9 @@ export function Review() {
   const previous = oldCandidates.find((record) => record.id === selected.replacesCandidateId);
   const isFur = language === "fur";
   const baselineArchive = selected.calendarProposal ? archiveOn(previewDate, language, baseDiscoverRecords) : null;
-  const proposedArchive = selected.calendarProposal ? archiveOn(previewDate, language, hayTrialDiscoverRecords) : null;
+  const trialRecords = selected.id === "review-march-magredis-vine"
+    ? marchEarlyTrialDiscoverRecords : hayTrialDiscoverRecords;
+  const proposedArchive = selected.calendarProposal ? archiveOn(previewDate, language, trialRecords) : null;
 
   function chooseRecord(id) {
     setSelectedId(id);
@@ -90,7 +93,7 @@ export function Review() {
     </div>
     {selected.calendarProposal ? <section className="review-section mf-discover-view mf-discover-view--editorial">
       <h2>Confronto della rotazione Scopri</h2>
-      <p>Selezione dell’Archivio nella data scelta. Le cinque proposte di calendario sono aggiunte solo in memoria per questo confronto; nell’app resta la versione attuale.</p>
+      <p>Selezione dell’Archivio nella data scelta. Le proposte di calendario sono aggiunte solo in memoria per questo confronto; nell’app resta la versione attuale.</p>
       <div className="review-controls"><label htmlFor="review-date">Giorno simulato
         <input id="review-date" type="date" min="2026-01-01" max="2027-12-31" value={previewDate} onChange={(event) => setPreviewDate(event.target.value)} />
       </label></div>

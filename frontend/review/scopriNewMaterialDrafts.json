@@ -54,6 +54,24 @@
     "reviewNote": { "it": "La fonte documenta il 10 luglio – 20 agosto. Iniziare il 21 è una scelta editoriale proposta per alternare il racconto con la Canicola, senza occupare da solo la prima parte di luglio. È distinta dalla scheda sull'alpeggio carnico. IT/FUR da rivedere.", "fur": "La font e documente dai 10 di Lui ai 20 di Avost. Tacâ ai 21 al è une sielte editoriâl proponude par alternâ il cont cu la Canicule, cence ocupâ di bessôl la prime part di Lui. E je divierse de schede sul alpeç cjargnel. IT/FUR di tornâ a viodi." }
   },
   {
+    "id": "review-march-magredis-vine",
+    "reviewStage": "candidate",
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "Marzo dipinto nella vigna di Magredis", "fur": "Març piturât te vigne di Magredis" },
+    "text": {
+      "it": "Nella chiesetta di San Pietro a Magredis di Povoletto, un ciclo di affreschi del tardo Quattrocento racconta i dodici mesi. Per marzo il pittore scelse la vigna: un uomo pota una vite appoggiata a un albero vivo e porta alla cintura un mazzo di vimini per legarne i tralci. Nella stessa scena una donna sembra preparare talee per nuove piante. L'affresco non fissa una data per potare: conserva sul muro gesti e attrezzi di un lavoro che segnava il ritorno della primavera.",
+      "fur": "Te gleseute di San Pieri a Magredis di Povoletto, un cicli di afrescs de fin dal Cuatricent al conte i dodis mês. Par Març il pitôr al à sielt la vigne: un om al pode une vît poiade a un arbul vîf e al puarte te cente un maç di vencs par leâ i tralçs. Te stesse scene une femine e somee preparâ taleis par gnovis plantis. L'afresc nol fisse une date pe podadure: al conserve sul mûr gjescj e imprescj di un lavôr che al segnave il tornâ de vierte."
+    },
+    "period": { "it": "Marzo documentato · 1–18 marzo proposti", "fur": "Març documentât · 1–18 di Març proponûts" },
+    "calendarProposal": { "dateRanges": ["03-01..03-18"], "recurrence": "date_range", "sectionId": "archive" },
+    "section": { "it": "Archivio e tradizioni", "fur": "Archivi e tradizions" },
+    "source": {
+      "label": "Regione FVG · Tiere Furlane 27, p. 53",
+      "url": "https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/economia-imprese/agricoltura-foreste/tiere-furlane/allegati/TF27.pdf#page=53"
+    },
+    "reviewNote": { "it": "ERPAC documenta il ciclo dei mesi di Magredis; Tiere Furlane descrive vite, vimini e possibile preparazione delle talee. La fonte assegna la scena a marzo, non ai giorni 1–18: quella è una finestra editoriale da valutare. Testo IT/FUR in bozza, senza immagini riutilizzate.", "fur": "ERPAC al documente il cicli dai mês di Magredis; Tiere Furlane e descrîf la vît, i vencs e la pussibile preparazion des taleis. La font e assegne la scene a Març, no ai dîs 1–18: chel al è un periodi editoriâl di valutâ. Test IT/FUR in stampe, cence imagjinis tornadis a doprâ." }
+  },
+  {
     "id": "review-march-work",
     "reviewStage": "candidate",
     "languageStatus": { "it": "draft", "fur": "draft" },

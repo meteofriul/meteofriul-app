@@ -2,6 +2,7 @@ import { getDiscoverCulturalRecords } from "../src/domain/discover/discoverCultu
 import drafts from "./scopriNewMaterialDrafts.json";
 
 export const marchDraft = drafts.find((record) => record.id === "review-march-work");
+export const marchEarlyDraft = drafts.find((record) => record.id === "review-march-magredis-vine");
 export const septemberDraft = drafts.find((record) => record.id === "review-september-stores");
 export const aprilDraft = drafts.find((record) => record.id === "review-april-silkworms");
 export const julyDraft = drafts.find((record) => record.id === "review-july-carved-harvest");
@@ -10,6 +11,7 @@ export const baseDiscoverRecords = getDiscoverCulturalRecords();
 
 const scenarioPresentation = {
   [marchDraft.id]: { type: "calendario", season: "primavera" },
+  [marchEarlyDraft.id]: { type: "calendario", season: "primavera" },
   [aprilDraft.id]: { type: "vita_quotidiana", season: "primavera" },
   [julyDraft.id]: { type: "agricoltura", season: "estate" },
   [hayDraft.id]: { type: "agricoltura", season: "estate" },
@@ -49,4 +51,9 @@ export const expandedDiscoverRecords = [
 export const hayTrialDiscoverRecords = [
   ...expandedDiscoverRecords,
   makeReviewScenarioRecord(hayDraft, hayDraft.calendarProposal),
+];
+
+export const marchEarlyTrialDiscoverRecords = [
+  ...hayTrialDiscoverRecords,
+  makeReviewScenarioRecord(marchEarlyDraft, marchEarlyDraft.calendarProposal),
 ];

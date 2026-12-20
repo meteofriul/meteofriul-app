@@ -3,7 +3,8 @@ import { describe, expect, it } from "vitest";
 import { buildDiscoverViewModel } from "../src/features/discover/discoverViewModel";
 import {
   aprilDraft, baseDiscoverRecords, expandedDiscoverRecords, hayDraft, hayTrialDiscoverRecords, julyDraft,
-  makeReviewScenarioRecord, marchDraft, proposedDiscoverRecords, septemberDraft,
+  makeReviewScenarioRecord, marchDraft, marchEarlyDraft, marchEarlyTrialDiscoverRecords,
+  proposedDiscoverRecords, septemberDraft,
 } from "./scopriSeasonalScenario";
 
 const location = { city: "Pordenone", province: "Pordenone", region: "Friuli Venezia Giulia" };
@@ -18,6 +19,7 @@ const scenarios = {
   proposed: proposedDiscoverRecords,
   expanded: expandedDiscoverRecords,
   hayTrial: hayTrialDiscoverRecords,
+  marchEarlyTrial: marchEarlyTrialDiscoverRecords,
   haySourceRange: [
     ...expandedDiscoverRecords,
     makeReviewScenarioRecord(hayDraft, { dateRanges: ["07-10..08-20"], recurrence: "date_range" }),
@@ -63,6 +65,11 @@ function summarize(rows) {
       (window) => window.month)).map(([month, entries]) => [month, entries.length]),
     march: { adjacent: adjacent("03"), ids: Object.entries(Object.groupBy(byMonth("03"), (row) => row.id))
       .map(([id, entries]) => [id, entries.length]).sort((a, b) => b[1] - a[1]).slice(0, 5) },
+    earlyMarch: Object.fromEntries([2026, 2027].map((year) => {
+      const entries = rows.filter((row) => row.date >= `${year}-03-01` && row.date <= `${year}-03-18`);
+      return [year, { magredis: entries.filter((row) => row.id === marchEarlyDraft.id).length,
+        ostermann: entries.filter((row) => row.id === "ost-0027-marzo-aprile-annata").length }];
+    })),
     april: { adjacent: adjacent("04"), ids: Object.entries(Object.groupBy(byMonth("04"), (row) => row.id))
       .map(([id, entries]) => [id, entries.length]).sort((a, b) => b[1] - a[1]).slice(0, 5) },
     july: { adjacent: adjacent("07"), ids: Object.entries(Object.groupBy(byMonth("07"), (row) => row.id))
@@ -73,12 +80,14 @@ function summarize(rows) {
       september: rows.filter((row) => row.id === septemberDraft.id).length,
       april: rows.filter((row) => row.id === aprilDraft.id).length,
       july: rows.filter((row) => row.id === julyDraft.id).length,
-      hay: rows.filter((row) => row.id === hayDraft.id).length },
+      hay: rows.filter((row) => row.id === hayDraft.id).length,
+      marchEarly: rows.filter((row) => row.id === marchEarlyDraft.id).length },
     sampleNewDates: { march: rows.filter((row) => row.id === marchDraft.id).slice(0, 3).map((row) => row.date),
       september: rows.filter((row) => row.id === septemberDraft.id).slice(0, 3).map((row) => row.date),
       april: rows.filter((row) => row.id === aprilDraft.id).slice(0, 3).map((row) => row.date),
       july: rows.filter((row) => row.id === julyDraft.id).slice(0, 3).map((row) => row.date),
-      hay: rows.filter((row) => row.id === hayDraft.id).slice(0, 3).map((row) => row.date) },
+      hay: rows.filter((row) => row.id === hayDraft.id).slice(0, 3).map((row) => row.date),
+      marchEarly: rows.filter((row) => row.id === marchEarlyDraft.id).slice(0, 3).map((row) => row.date) },
     march19: rows.filter((row) => row.date.endsWith("03-19")).map((row) => row.id),
   };
 }
@@ -86,6 +95,7 @@ function summarize(rows) {
 describe("Scopri sourced seasonal window research", () => {
   it("compares source-faithful calendars without changing the catalog", () => {
     const results = {};
+    const scenarioRows = {};
     const baselineRows = simulate(scenarios.baseline, "it");
     for (const [name, sourceRecords] of Object.entries(scenarios)) {
       const itRows = name === "baseline" ? baselineRows : simulate(sourceRecords, "it");
@@ -94,6 +104,7 @@ describe("Scopri sourced seasonal window research", () => {
       expect(itRows.map((row) => row.id)).toEqual(furRows.map((row) => row.id));
       expect(itRows.every((row) => row.id && row.text)).toBe(true);
       expect(furRows.every((row) => row.id && row.text)).toBe(true);
+      scenarioRows[name] = itRows;
       results[name] = { ...summarize(itRows), changedExactOrMovable: itRows.filter((row, index) => (
         baselineRows[index].rank < 2 && baselineRows[index].id !== row.id
       )).length };
@@ -115,6 +126,18 @@ describe("Scopri sourced seasonal window research", () => {
     expect(results.hayTrial.recentSeven).toBeLessThan(results.expanded.recentSeven);
     expect(results.hayTrial.thinWindows).toBeLessThan(results.expanded.thinWindows);
     expect(results.haySourceRange.recentSeven).toBeGreaterThan(results.hayTrial.recentSeven);
+    expect(results.marchEarlyTrial.changedExactOrMovable).toBe(0);
+    expect(results.marchEarlyTrial.newDays.marchEarly).toBeGreaterThan(0);
+    expect(results.marchEarlyTrial.march.adjacent).toBeLessThan(results.hayTrial.march.adjacent);
+    expect(results.marchEarlyTrial.thinWindows).toBeLessThan(results.hayTrial.thinWindows);
+    expect(results.marchEarlyTrial.april.ids[0]).toEqual(results.hayTrial.april.ids[0]);
+    expect(results.marchEarlyTrial.march19).toEqual(results.hayTrial.march19);
+    expect(results.marchEarlyTrial.earlyMarch[2026].magredis).toBeGreaterThan(0);
+    expect(results.marchEarlyTrial.earlyMarch[2027].magredis).toBeGreaterThan(0);
+    expect(scenarioRows.marchEarlyTrial.filter((row) => row.id === marchEarlyDraft.id)
+      .every((row) => row.date.slice(5) <= "03-18" && row.date.slice(5) >= "03-01")).toBe(true);
+    expect([...new Set(scenarioRows.hayTrial.map((row) => row.id))]
+      .filter((id) => !scenarioRows.marchEarlyTrial.some((row) => row.id === id))).toEqual([]);
     console.info(JSON.stringify(results));
   }, 30000);
 });
