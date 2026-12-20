@@ -17,8 +17,14 @@ const reviewDates = {
   "review-july-claut-hay": "2026-07-22",
   "review-september-stores": "2026-09-05",
 };
-const requestedId = new URLSearchParams(globalThis.location?.search).get("card");
+const query = new URLSearchParams(globalThis.location?.search);
+const requestedId = query.get("card");
 const initialId = drafts.some(record => record.id === requestedId) ? requestedId : drafts[0].id;
+const requestedDate = query.get("date");
+const validRequestedDate = /^202[67]-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/u.test(requestedDate || "")
+  && new Date(`${requestedDate}T12:00:00Z`).toISOString().slice(0, 10) === requestedDate;
+const initialDate = validRequestedDate
+  ? requestedDate : reviewDates[initialId] || "2026-04-02";
 
 function archiveOn(date, language, sourceRecords) {
   return buildDiscoverViewModel({ today: date, location, language, sourceRecords })
@@ -42,7 +48,7 @@ function toCard(record, language) {
 export function Review() {
   const [language, setLanguage] = useState("it");
   const [selectedId, setSelectedId] = useState(initialId);
-  const [previewDate, setPreviewDate] = useState(reviewDates[initialId] || "2026-04-02");
+  const [previewDate, setPreviewDate] = useState(initialDate);
   const selected = drafts.find((record) => record.id === selectedId) || drafts[0];
   const previous = oldCandidates.find((record) => record.id === selected.replacesCandidateId);
   const isFur = language === "fur";
