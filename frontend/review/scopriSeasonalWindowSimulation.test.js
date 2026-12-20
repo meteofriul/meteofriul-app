@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { buildDiscoverViewModel } from "../src/features/discover/discoverViewModel";
+import { getMajWeekendDates, getMajWeekendReviewRecords } from "./scopriMajWeekendScenario";
 import {
   aprilDraft, baseDiscoverRecords, expandedDiscoverRecords, hayDraft, hayTrialDiscoverRecords, julyDraft,
   makeReviewScenarioRecord, marchDraft, marchEarlyDraft, marchEarlyTrialDiscoverRecords,
@@ -20,6 +21,10 @@ const scenarios = {
   expanded: expandedDiscoverRecords,
   hayTrial: hayTrialDiscoverRecords,
   marchEarlyTrial: marchEarlyTrialDiscoverRecords,
+  maySundayTrial: marchEarlyTrialDiscoverRecords.map((record) => record.id === "institutional-archive-maj-lucinico"
+    ? { ...record, dateRanges: [], nthWeekdayDates: [{ month: 5, weekday: 0, ordinal: 1 }] }
+    : record),
+  mayWeekendTrial: getMajWeekendReviewRecords,
   marchFullMonthTrial: [
     ...hayTrialDiscoverRecords,
     makeReviewScenarioRecord(marchEarlyDraft, { dateRanges: ["03-01..03-31"], recurrence: "date_range", sectionId: "archive" }),
@@ -39,7 +44,8 @@ function simulate(sourceRecords, language) {
   for (const year of [2026, 2027]) {
     for (let utc = Date.UTC(year, 0, 1, 12); new Date(utc).getUTCFullYear() === year; utc += 86400000) {
       const date = new Date(utc);
-      const card = buildDiscoverViewModel({ today: date, location, language, sourceRecords })
+      const recordsForDate = typeof sourceRecords === "function" ? sourceRecords(date) : sourceRecords;
+      const card = buildDiscoverViewModel({ today: date, location, language, sourceRecords: recordsForDate })
         .sections.find((section) => section.id === "archive")?.cards[0];
       rows.push({ date: date.toISOString().slice(0, 10), id: card?.id,
         rank: card?.temporalRank, text: card?.text });
@@ -145,6 +151,47 @@ describe("Scopri sourced seasonal window research", () => {
     expect(results.marchFullMonthTrial.changedExactOrMovable).toBe(0);
     expect(results.marchFullMonthTrial.newDays.march).toBeLessThan(results.marchEarlyTrial.newDays.march);
     expect(results.marchFullMonthTrial.thinWindows).toBe(results.marchEarlyTrial.thinWindows);
+    const sundayMajDates = scenarioRows.maySundayTrial.filter((row) => row.id === "institutional-archive-maj-lucinico")
+      .map((row) => row.date);
+    expect(sundayMajDates).toEqual(["2026-05-03", "2027-05-02"]);
+    const weekendMajDates = scenarioRows.mayWeekendTrial.filter((row) => row.id === "institutional-archive-maj-lucinico")
+      .map((row) => row.date);
+    expect(weekendMajDates).toEqual(["2026-05-02", "2026-05-03", "2027-05-01", "2027-05-02"]);
+    expect(getMajWeekendDates(2033).map((date) => date.toISOString().slice(0, 10)))
+      .toEqual(["2033-04-30", "2033-05-01"]);
+    for (let year = 2026; year <= 2033; year += 1) {
+      for (const date of getMajWeekendDates(year)) {
+        const selected = buildDiscoverViewModel({ today: date, location, language: "it",
+          sourceRecords: getMajWeekendReviewRecords(date) })
+          .sections.find((section) => section.id === "archive")?.cards[0];
+        expect(selected?.id).toBe("institutional-archive-maj-lucinico");
+      }
+    }
+    expect(results.mayWeekendTrial.changedExactOrMovable).toBe(0);
+    console.info(JSON.stringify({ maySundayComparison: {
+      current: { thinWindows: results.marchEarlyTrial.thinWindows,
+        adjacent: results.marchEarlyTrial.adjacent,
+        majDates: scenarioRows.marchEarlyTrial.filter((row) => row.id === "institutional-archive-maj-lucinico")
+          .map((row) => row.date) },
+      sunday: { thinWindows: results.maySundayTrial.thinWindows,
+        adjacent: results.maySundayTrial.adjacent, majDates: sundayMajDates },
+      weekend: { thinWindows: results.mayWeekendTrial.thinWindows,
+        adjacent: results.mayWeekendTrial.adjacent, majDates: weekendMajDates },
+      changedExactOrMovable: results.maySundayTrial.changedExactOrMovable,
+    } }));
+    const residualRows = scenarioRows.marchEarlyTrial;
+    const thinStarts = residualRows.slice(0, -6).flatMap((row, index) => {
+      const week = residualRows.slice(index, index + 7);
+      return new Set(week.map((entry) => entry.id)).size <= 3
+        ? [{ start: row.date, end: week.at(-1).date, ids: week.map((entry) => entry.id) }] : [];
+    });
+    const adjacentPairs = residualRows.flatMap((row, index) => (
+      index > 0 && row.id === residualRows[index - 1].id
+        ? [{ start: residualRows[index - 1].date, end: row.date, id: row.id }] : []
+    ));
+    const topIds = Object.entries(Object.groupBy(residualRows, (row) => row.id))
+      .map(([id, entries]) => [id, entries.length]).sort((a, b) => b[1] - a[1]).slice(0, 12);
+    console.info(JSON.stringify({ residualDetail: { thinStarts, adjacentPairs, topIds } }));
     console.info(JSON.stringify({ marchWindowComparison: Object.fromEntries(
       ["hayTrial", "marchEarlyTrial", "marchFullMonthTrial"].map((name) => [name, {
         march: results[name].march, earlyMarch: results[name].earlyMarch,
