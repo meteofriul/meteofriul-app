@@ -21,6 +21,8 @@ Il test usa `buildDiscoverViewModel` per tutti i 730 giorni del 2026–2027 in I
 
 Nell'ipotesi del fine settimana, le quattro date sono **2–3 maggio 2026** e **1–2 maggio 2027**. Le due ripetizioni consecutive del Maj sono volute: permettono di raccontare una pratica che la fonte documenta su due giorni. Il test verifica anche il caso in cui la prima domenica sia il **1° maggio**: nel 2033 il sabato precedente è il **30 aprile**. Nelle prove 2026–2033 il Maj è selezionato in entrambe le date calcolate.
 
+Le altre ripetizioni consecutive nello scenario di partenza sono singole coppie: **Bacio delle Croci** (16–17 maggio 2026), **Orione, Sirio e Pleiadi** (1–2 gennaio 2027) e la bozza **«Dal campo alle scorte»** (9–10 settembre 2027). Non spiegano la settimana poco varia di maggio. La bozza di settembre resta fuori dall'app; Orione è un candidato a un controllo separato di tono e frequenza. Questa diagnosi non ne modifica le date.
+
 La **prima domenica soltanto** è già rappresentabile con `nthWeekdayDates` nell'attuale selettore, ma perde la vigilia e lascia la storia visibile un solo giorno all'anno. L'ipotesi **sabato–domenica** corrisponde meglio al rilievo del 1973 e mantiene una presenza moderata. La prova la rappresenta con un record calcolato in memoria per ciascun anno; il catalogo statico attuale non dispone ancora di una regola per la coppia mobile. Non si può promuovere la simulazione scambiandola per una correzione già implementata.
 
 ## Anteprima e decisione proposta
