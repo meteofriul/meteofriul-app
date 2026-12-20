@@ -55,6 +55,7 @@ export function Review() {
       <h1>Nuove storie dalle fonti</h1>
       <p>Racconti per marzo, aprile, luglio e settembre, una proposta sui riti della pioggia e la correzione della bozza su San Giorgio. Per luglio ci sono due racconti distinti: la pietra di Coderno e la fienagione a Claut. Sono bozze IT/FUR: nessuna è collegata al catalogo dell’app.</p>
       <a href="/review/scopri-narrative.html">Vai alla revisione delle schede precedenti</a>
+      <br /><a href="/review/calendar-sun-moon-layout.html">Valuta la disposizione di Calendario, Sole e Luna</a>
     </header>
     <div className="review-controls">
       <label htmlFor="review-card">Proposta
