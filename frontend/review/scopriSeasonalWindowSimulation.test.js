@@ -20,6 +20,10 @@ const scenarios = {
   expanded: expandedDiscoverRecords,
   hayTrial: hayTrialDiscoverRecords,
   marchEarlyTrial: marchEarlyTrialDiscoverRecords,
+  marchFullMonthTrial: [
+    ...hayTrialDiscoverRecords,
+    makeReviewScenarioRecord(marchEarlyDraft, { dateRanges: ["03-01..03-31"], recurrence: "date_range", sectionId: "archive" }),
+  ],
   haySourceRange: [
     ...expandedDiscoverRecords,
     makeReviewScenarioRecord(hayDraft, { dateRanges: ["07-10..08-20"], recurrence: "date_range" }),
@@ -138,6 +142,16 @@ describe("Scopri sourced seasonal window research", () => {
       .every((row) => row.date.slice(5) <= "03-18" && row.date.slice(5) >= "03-01")).toBe(true);
     expect([...new Set(scenarioRows.hayTrial.map((row) => row.id))]
       .filter((id) => !scenarioRows.marchEarlyTrial.some((row) => row.id === id))).toEqual([]);
+    expect(results.marchFullMonthTrial.changedExactOrMovable).toBe(0);
+    expect(results.marchFullMonthTrial.newDays.march).toBeLessThan(results.marchEarlyTrial.newDays.march);
+    expect(results.marchFullMonthTrial.thinWindows).toBe(results.marchEarlyTrial.thinWindows);
+    console.info(JSON.stringify({ marchWindowComparison: Object.fromEntries(
+      ["hayTrial", "marchEarlyTrial", "marchFullMonthTrial"].map((name) => [name, {
+        march: results[name].march, earlyMarch: results[name].earlyMarch,
+        thinWindows: results[name].thinWindows, newDays: results[name].newDays,
+        march19: results[name].march19,
+      }]),
+    ) }));
     console.info(JSON.stringify(results));
-  }, 30000);
+  }, 60000);
 });
