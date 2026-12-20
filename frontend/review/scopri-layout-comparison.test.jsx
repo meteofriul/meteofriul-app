@@ -28,20 +28,15 @@ describe("Scopri comparison preview", () => {
     expect(content).toContain(why.question);
     expect(model.focus?.title).toBeTruthy();
     expect(content).toContain(model.focus.title);
-    const options = [...document.querySelectorAll('.review-index option:not([value=""])')];
-    expect(options.length).toBeGreaterThan(3);
-    for (const option of options) {
-      const target = document.getElementById(`review-${option.value}`);
-      expect(target?.textContent.trim()).toBeTruthy();
-    }
+    expect(document.querySelector(".review-proposal nav")).toBeNull();
+    expect(document.querySelector(".mf-discover-view")?.firstElementChild?.classList.contains("mf-discover-why")).toBe(true);
   });
 
-  it.each(["pordenone", "udine", "trieste", "gorizia"])("does not link to an empty rubric for %s", placeId => {
+  it.each(["pordenone", "udine", "trieste", "gorizia"])("shows only populated sections for %s", placeId => {
     const document = new JSDOM(renderToStaticMarkup(<Proposal language="it" placeId={placeId} />))
       .window.document;
-    for (const option of document.querySelectorAll('.review-index option:not([value=""])')) {
-      const target = document.getElementById(`review-${option.value}`);
-      expect(target?.textContent.trim()).toBeTruthy();
+    for (const section of document.querySelectorAll(".mf-discover-view > section")) {
+      expect(section.textContent.trim()).toBeTruthy();
     }
   });
 });

@@ -93,37 +93,11 @@ export function Proposal({ language, placeId }) {
     ...sections.filter(item => !["traditional-sayings", "rituals", "archive"].includes(item.id)).flatMap(item => item.cards),
   ].filter(Boolean);
   const culture = buildPilotDiscoverCulture({ calendar, sections, language, copy: model.copy, excludedCards });
-  const hasMemories = Boolean(section("today-memory")?.cards.length || section("local-memory-secondary")?.cards.length);
-  const index = [
-    { id: "calendar", label: "Calendario", visible: true },
-    { id: "why", label: "I perché", visible: true },
-    { id: "place", label: model.focus?.visualKind === "municipality" ? "Comune" : "In primo piano", visible: Boolean(model.focus) },
-    { id: "memories", label: "Memorie", visible: hasMemories },
-    { id: "sayings", label: "Si diceva che…", visible: culture.sayings.cards.length > 0 },
-    { id: "traditions", label: "Tradizioni", visible: culture.traditions.cards.length > 0 },
-    { id: "earth", label: "Consiglio della terra", visible: culture.earth.items.length > 0 },
-  ].filter(item => item.visible);
 
   return <main className="mf-tab-page mf-tab-page--discover review-proposal">
-    <nav className="review-index" aria-label="Indice delle rubriche di Scopri">
-      <label htmlFor="review-jump">Vai a una rubrica</label>
-      <select id="review-jump" defaultValue="" onChange={event => {
-        document.getElementById(`review-${event.target.value}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
-        event.target.value = "";
-      }}>
-        <option value="" disabled>Scegli una rubrica</option>
-        {index.map(item => <option value={item.id} key={item.id}>{item.label}</option>)}
-      </select>
-    </nav>
     <div className="mf-discover-view mf-discover-view--editorial">
-      <div className="review-rubric" id="review-calendar">
-        <CalendarCard calendar={calendar} language={language} />
-      </div>
-      <div className="review-rubric" id="review-why">
-        <PilotWhyCard content={getPilotWhyContentForDate(language, today)} />
-      </div>
-      {model.focus ? <div className="review-rubric" id="review-place">
-        <section className="mf-discover-focus" aria-labelledby="proposal-focus-title">
+      <PilotWhyCard content={getPilotWhyContentForDate(language, today)} />
+      {model.focus ? <section className="mf-discover-focus" aria-labelledby="proposal-focus-title">
           <h2 className="mf-discover-focus__label" id="proposal-focus-title">
             {model.focus.visualKind === "municipality" ? model.copy.selectedMunicipalitySectionTitle : model.focusTitle}
           </h2>
@@ -135,22 +109,18 @@ export function Proposal({ language, placeId }) {
             internalLabel={model.focus.visualKind === "municipality" ? model.copy.municipalityKicker : ""}
             municipalityMilestonesTitle={model.copy.municipalityMilestonesTitle}
           />
-        </section>
-      </div> : null}
-      {hasMemories ? <div className="review-rubric" id="review-memories">
-        <ModelSection section={section("today-memory")} model={model} language={language} />
-        <ModelSection section={section("local-memory-secondary")} model={model} language={language} />
-      </div> : null}
-      {culture.sayings.cards.length ? <div className="review-rubric" id="review-sayings">
-        <ModelSection section={culture.sayings} model={model} language={language} />
-      </div> : null}
-      {culture.traditions.cards.length ? <section className="mf-discover-section review-rubric" id="review-traditions" aria-labelledby="proposal-traditions-title">
+      </section> : null}
+      <ModelSection section={section("today-memory")} model={model} language={language} />
+      <ModelSection section={section("local-memory-secondary")} model={model} language={language} />
+      <ModelSection section={culture.sayings} model={model} language={language} />
+      {culture.traditions.cards.length ? <section className="mf-discover-section" aria-labelledby="proposal-traditions-title">
         <h2 id="proposal-traditions-title">{culture.traditions.title}</h2>
         <div className="mf-discover-grid">
           {culture.traditions.cards.map(card => <DiscoverCard key={card.id} card={card} sectionId="traditions" language={language} furPendingLabel={model.copy.furPending} />)}
         </div>
       </section> : null}
-      {culture.earth.items.length ? <section className="review-rubric" id="review-earth" aria-labelledby="proposal-earth-title">
+      <CalendarCard calendar={calendar} language={language} />
+      {culture.earth.items.length ? <section aria-labelledby="proposal-earth-title">
         <aside className="mf-discover-earth-tip">
           <h3 id="proposal-earth-title"><Sprout size={18} aria-hidden="true" />{culture.earth.title}</h3>
           <ul role="list">{culture.earth.items.map(item => <li key={item}>{item}</li>)}</ul>
@@ -174,7 +144,7 @@ export function Comparison() {
     <header className="review-header">
       <span className="review-eyebrow">Meteo Friûl · anteprima di Scopri</span>
       <h1>Stesse schede, due modi di trovarle</h1>
-      <p>Confronta Scopri attuale con una pagina che permette di raggiungere subito ogni rubrica. Le voci compaiono solo quando hanno contenuto. Le due viste leggono il catalogo reale dell’app.</p>
+      <p>Confronta Scopri attuale con un ordine di lettura più narrativo: un racconto in apertura, poi territorio e memorie, infine detti, tradizioni e calendario. Nessun nuovo menu o contenuto: le due viste leggono il catalogo reale dell’app.</p>
       <div className="review-facts"><span>{dateLabel}</span><span>Catalogo attuale</span><span>Nessuna modifica all’app</span></div>
     </header>
     <div className="review-controls">
@@ -195,11 +165,11 @@ export function Comparison() {
         <iframe title="Scopri attuale" src={paneUrl("current")} />
       </section>
       <section className="review-column">
-        <div className="review-column-heading"><span>02</span><div><h2>Scopri con rubriche</h2><p>Tutte le schede visibili, con un solo comando per raggiungere una rubrica.</p></div></div>
-        <iframe title="Proposta Scopri con rubriche" src={paneUrl("proposal")} />
+        <div className="review-column-heading"><span>02</span><div><h2>Scopri come lettura</h2><p>Un racconto in apertura; le altre rubriche seguono senza comandi aggiunti.</p></div></div>
+        <iframe title="Proposta Scopri come lettura" src={paneUrl("proposal")} />
       </section>
     </div>
-    <p className="review-footnote">La selezione cambia con il giorno, il comune e la lingua come nell’app. Il menu è una proposta di navigazione; le sue etichette sono ancora in italiano. Schede, testi e fonti restano quelli attuali.</p>
+    <p className="review-footnote">La selezione cambia con il giorno, il comune e la lingua come nell’app. La proposta cambia solo ordine e rilievo delle schede nell’anteprima; testi e fonti restano quelli attuali.</p>
   </main>;
 }
 
