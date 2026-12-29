@@ -1,5 +1,30 @@
 # Allarmi Meteo Friûl — controllo live del 29 dicembre 2026
 
+## Seguito operativo dello stesso giorno
+
+Questo rapporto conserva la fotografia delle 08:10–08:33 UTC. Dopo quel
+rilievo, FVG e nazionale sono stati recuperati sul ciclo ICON
+`20261229T000000Z`; il [verbale del recupero](ICON_SOURCE_BUDGET_PREVENTION_20261229.md)
+registra commit, digest, fence, readback Storage/HTTP e limiti. Il monitor
+schedulato delle **11:40 UTC** ha registrato per entrambi `complete=true`,
+`check_state=0`, `critical_active=0` e telemetria `confirmed`. I due Scheduler
+ICON sono tornati agli orari originali.
+
+Una corsa nazionale ordinaria avviata manualmente alle 11:22 UTC, fuori
+finestra, ha restituito `outside_recovery_window`; non ha cambiato fence o
+puntatore e non dimostra l'esito del prossimo slot delle 18:00. La verifica
+dei job a valle (Avvisi locali e sintesi) resta distinta dal recupero dei
+dati ICON. Le altre priorità Eventi e CAMS descritte sotto sono quelle del
+rilievo mattutino, non un nuovo controllo di fine giornata.
+
+La corsa **programmata** Avvisi locali delle 12:00 UTC,
+`meteofriul-local-notice-kszh5`, è terminata `Completed=True`: 29 valutazioni
+sul ciclo `20261229T000000Z`, `source_failed=0`, nessuna valutazione
+impossibile, esito `no_candidate`. `sent=0` significa che non c'erano
+candidati, non che la fonte fosse indisponibile. Le sintesi mattutina e
+serale vanno ancora osservate nei prossimi slot naturali; il successo di
+Avvisi locali non dimostra l'invio FCM ai singoli dispositivi.
+
 ## Ambito e metodo
 
 Rilievo in sola lettura tra le **08:10 e le 08:33 UTC** (09:10–09:33 CET),
