@@ -21,7 +21,7 @@ di gravità impostato, non l'assenza di un problema.
 
 | Priorità | Stato verificato | Impatto e prossima decisione |
 | --- | --- | --- |
-| **P0 — ICON FVG e nazionale** | Entrambi bloccati in `manual_review` sul ciclo `20261226T120000Z`, con **23 esecuzioni consecutive fallite ciascuno**. Il monitor li considera critici. | Nuove previsioni non pubblicate. FVG HTTP 200 ma ciclo vecchio; endpoint nazionale `pilot.json` e `resolve.json` HTTP **503**. Diagnosi del limite di acquisizione e protocollo di recupero controllato prima di qualsiasi altra corsa. |
+| **P0 — ICON FVG e nazionale** | Entrambi bloccati in `manual_review` sul ciclo `20261226T120000Z`, con **23 esecuzioni consecutive fallite ciascuno**. Il monitor li considera critici. | Nuove previsioni non pubblicate. FVG HTTP 200 ma ciclo vecchio; endpoint nazionale `pilot.json` e `resolve.json` HTTP **503**. Verificare il recupero della fence e prevenire nuovi claim su cicli fuori budget. |
 | **P1 — sintesi e avvisi locali** | La sintesi serale ha fallito tre giorni consecutivi; quella mattutina oggi. Gli avvisi locali hanno **11 fallimenti orari consecutivi** dopo l'ultimo successo del 28 dicembre alle 21:00 UTC. | Mancano gli invii automatici previsti. Sono effetti a valle del blocco dei dati ICON, con cause specifiche da ricontrollare dopo il recupero dei prodotti. |
 | **P2 — Eventi** | Refresh e ripresa condizionale completati; API HTTP 200 con 251 eventi nel campione Udine/20 km, ma `catalog_status=degraded`. | Tre fonti non verificate oggi: CSS Udine, Le Giornate del Cinema Muto, MESS. Non è un fallimento globale del job né uno svuotamento dell'intero catalogo. |
 | **P3 — CAMS** | Tre corse fallite il 25 dicembre; da quella del 25 alle 15:00 UTC, 17 corse consecutive riuscite. Puntatore pubblico HTTP 200 sul ciclo del 28 dicembre. | Incidente del 25 recuperato. Controllare ancora la freschezza quando parte lo slot del 29 alle 09:00 UTC. |
@@ -56,9 +56,10 @@ serale `20261226T120000Z`. L'acquisizione FVG e nazionale si è fermata con
 `ValueError` in `run_pilot.py`, funzione `StreamingReader.chunks`, **riga
 235**. Il codice in quel punto rifiuta un file oltre **100 MiB** o il totale
 delle letture oltre **1.250 MiB**. I log non registrano il `Content-Length`
-del file né i byte cumulati: **non è ancora dimostrato quale dei due limiti
-sia stato superato**, né se la fonte abbia cambiato dimensione. Non bisogna
-alzare la soglia alla cieca.
+del file né i byte cumulati: da soli non dimostrano quale soglia sia stata
+superata. La misura successiva degli indici pubblici, riportata in fondo al
+documento, conferma che il ciclo supera **entrambe** le soglie. Non bisogna
+alzare i limiti alla cieca.
 
 Entrambe le fence durevoli in Storage sono in `manual_review`, con il solo
 record `acquisition.json` del ciclo fallito e senza checkpoint completo.
@@ -173,12 +174,11 @@ Disattivate: `PROVA EMAIL - monitor ICON2I - collaudo 2026-10-16` e
 
 ## Ordine di intervento proposto, senza modifiche in questo audit
 
-1. **Misurare il limite ICON** sul ciclo del 26 dicembre con sole richieste
-   metadati consentite: dimensione del file selezionato, byte cumulati,
-   URL/identità della variabile e confronto con i limiti `100/1250 MiB`.
-   Verificare anche la fonte corrente e una riproduzione isolata. La
-   telemetria di un `ValueError` dovrebbe registrare quale limite è stato
-   superato, senza riportare payload o credenziali.
+1. **Prevenire il blocco ICON:** controllare le dimensioni con richieste
+   metadati prima del claim, lasciare il ciclo fuori budget senza fence e
+   riprovare al ciclo successivo. Registrare soglia e dimensione nei log,
+   senza payload o credenziali. Il controllo è in preparazione in un ramo
+   distinto; non è distribuito al momento di questo rapporto.
 2. **Preparare il recupero controllato di entrambe le fence.** Catturare
    generazione/hash dello stato, verificare assenza di checkpoint e di writer
    concorrenti, correggere la causa e collaudare un ciclo nuovo. Usare il
@@ -229,3 +229,23 @@ Disattivate: `PROVA EMAIL - monitor ICON2I - collaudo 2026-10-16` e
 
 Questo verbale fotografa il Cloud alle ore indicate; non è una conferma di
 recupero successivo.
+
+## Aggiornamento diagnostico delle 08:45–08:50 UTC
+
+La lettura dei 14 indici pubblici ICON, senza scaricare file GRIB, ha misurato
+il ciclo fallito `2026122612` a **1.786.349.490 byte** complessivi; il file
+più grande è **128.590.503 byte**. Le soglie del lettore sono rispettivamente
+**1.310.720.000** e **104.857.600 byte**. Già `T_2M` è di **128.587.839
+byte**: la [directory pubblica del file](https://meteohub.agenziaitaliameteo.it/nwp/ICON-2I_SURFACE_PRESSURE_LEVELS/2026122612/T_2M/)
+mostra il valore e una richiesta HEAD ha confermato il medesimo
+`Content-Length`. Anche il totale supera il budget. Il ciclo `2026122900`
+misura **1.145.725.156 byte** negli indici, entro entrambe le soglie; il
+collaudo della nuova preflight con HEAD ha contato **1.145.737.623 byte**
+inclusi i pochi byte delle directory. La differenza fra cicli spiega perché
+un aumento permanente delle soglie farebbe scaricare molto più materiale per
+un'anomalia circoscritta.
+
+Questa diagnosi **non cambia lo stato Cloud**: le fence del ciclo fallito
+restano da recuperare con prova di assenza di checkpoint e scrittori
+concorrenti. La prevenzione per i cicli futuri è distinta dal recupero di
+questo incidente.
