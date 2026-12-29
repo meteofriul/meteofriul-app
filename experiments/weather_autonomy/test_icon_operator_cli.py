@@ -66,19 +66,55 @@ class OperatorCliTests(TestCase):
         self.session = Mock()
         self.session.get.side_effect = lambda url, timeout: Response(self.routes[url])
 
-    def evidence(self, execution=None):
+    def evidence(self, execution=None, operator_mode="national"):
         return LiveCloudEvidence(self.session, project=PROJECT, region=REGION, job=JOB,
             scheduler=SCHEDULER, operator_job=OPERATOR_JOB, image=IMAGE,
             source_commit=COMMIT, state_bucket=PROJECT + "-state",
             data_bucket=PROJECT + "-data", object_prefix="pilot",
             writer_inventory=self.inventory, operator_service_account=SERVICE_ACCOUNT,
-            execution=execution, clock=lambda: NOW)
+            execution=execution, clock=lambda: NOW, operator_mode=operator_mode)
 
     def test_read_only_inspection_and_isolated_operator_gate(self):
         self.assertTrue(self.evidence().guard()["legacy_invocations_blocked"])
         self.assertTrue(self.evidence(OPERATOR_JOB + "-one").guard()["deployed_fence_aware"])
         self.assertTrue(all(call.args[0].startswith("https://") for call in self.session.get.call_args_list))
         self.assertTrue(all(call.kwargs["timeout"] == 15 for call in self.session.get.call_args_list))
+
+    def test_fvg_budget_operator_requires_its_own_command_and_approval(self):
+        container = self.operator["template"]["template"]["containers"][0]
+        container["command"] = ["python", "icon_fvg_operator_cli.py"]
+        container["env"][0] = {"name": "WEATHER_FVG_BUDGET_OPERATOR", "value": "approved"}
+        self.assertTrue(self.evidence(OPERATOR_JOB + "-one", operator_mode="fvg_budget")
+                        .guard()["deployed_fence_aware"])
+        with self.assertRaises(ValueError):
+            self.evidence(OPERATOR_JOB + "-one").guard()
+        container["env"][0]["value"] = "disabled"
+        with self.assertRaises(ValueError):
+            self.evidence(OPERATOR_JOB + "-one", operator_mode="fvg_budget").guard()
+
+    def test_inventory_must_be_fresh_on_entry_but_survives_slow_verification(self):
+        from datetime import timedelta
+        execution = OPERATOR_JOB + "-one"
+        stale = self.evidence(execution)
+        stale.clock = lambda: NOW + timedelta(minutes=3)
+        with self.assertRaisesRegex(ValueError, "isolation evidence"):
+            stale.guard()
+
+        evidence = self.evidence(execution)
+        evidence.guard()
+        evidence.clock = lambda: NOW + timedelta(minutes=3)
+        self.assertTrue(evidence.guard()["legacy_invocations_blocked"])
+        self.inventory["other_writers_blocked"] = False
+        with self.assertRaisesRegex(ValueError, "isolation evidence"):
+            evidence.guard()
+        self.inventory["other_writers_blocked"] = True
+        self.scheduler["state"] = "ENABLED"
+        with self.assertRaisesRegex(ValueError, "scheduler"):
+            evidence.guard()
+        self.scheduler["state"] = "PAUSED"
+        evidence.clock = lambda: NOW + timedelta(seconds=1801)
+        with self.assertRaisesRegex(ValueError, "isolation evidence"):
+            evidence.guard()
 
     def test_scheduler_image_executions_inventory_and_runtime_fail_closed(self):
         changes = [

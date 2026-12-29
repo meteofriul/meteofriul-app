@@ -58,9 +58,13 @@ def verify_preparation(state, bundle, catalog, points):
 
 
 def discover_run(now, high_water):
-    from run_pilot import StreamingReader, discover_complete_run, SourceRunNotAdvanced
+    from run_pilot import (StreamingReader, discover_complete_run,
+        preflight_source_budget, SourceRunNotAdvanced)
     try:
-        run, _time, _axis, _urls = discover_complete_run(StreamingReader(), now, source_run_high_water=high_water)
+        reader = StreamingReader()
+        run, _time, _axis, urls = discover_complete_run(reader, now,
+            source_run_high_water=high_water)
+        preflight_source_budget(reader, urls, run)
         return run
     except SourceRunNotAdvanced:
         return None

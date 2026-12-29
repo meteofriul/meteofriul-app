@@ -1,5 +1,11 @@
 # Meteo Friûl
 
+**ICON, recupero del 29 dicembre 2026.** I job FVG e nazionale sono tornati
+al ciclo `20261229T000000Z`; Scheduler riattivati e dati pubblici verificati.
+Il monitor delle 11:40 UTC ha confermato freschezza e copertura. Sono cambiati
+solo i worker meteo e gli operatori Cloud: nessuna nuova app Web o Android.
+[Diagnosi, modifica e verifiche](docs/operations/ICON_SOURCE_BUDGET_PREVENTION_20261229.md).
+
 **Centro di gestione, ritiro del 4 dicembre 2026.** Rimossi sei tag API
 Sponsor/Webcam storici senza cambiare i cinque tag del pannello né il 100% del
 traffico app sulla revisione Play. Sponsor resta OFF; le 35 Webcam restano
