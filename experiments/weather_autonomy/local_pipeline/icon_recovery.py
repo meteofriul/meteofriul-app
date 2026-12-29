@@ -63,12 +63,16 @@ def run_id(value):
 
 
 def discovery(now, high_water):
-    """Only bounded public HTML listings, never GRIB acquisition."""
+    """Read public listings and HEAD sizes, never GRIB bodies."""
     from run_pilot import discover_complete_run, SourceRunNotAdvanced
-    from probe_icon2i import PublicReader
+    from run_pilot import StreamingReader, preflight_source_budget, MAX_BYTES
     try:
-        run, *_ = discover_complete_run(PublicReader(max_bytes=4 * 1024**2), now,
-                                        source_run_high_water=high_water)
+        reader = StreamingReader()
+        reader.max_bytes = 4 * 1024**2  # Bound directory HTML separately.
+        run, _time, _axis, urls = discover_complete_run(reader, now,
+            source_run_high_water=high_water)
+        reader.max_bytes = MAX_BYTES
+        preflight_source_budget(reader, urls, run)
         return run
     except SourceRunNotAdvanced:
         return None
@@ -236,6 +240,11 @@ class Recovery:
                                else result("ready", "source_complete", cycle))
                 break
             except Exception as error:
+                from run_pilot import SourceBudgetExceeded
+                if isinstance(error, SourceBudgetExceeded):
+                    emit("icon_source_budget", **{**error_fields(error), "severity": "WARNING"})
+                    outcome = result("pending", error.reason_code)
+                    break
                 if not transient(error):
                     outcome = result("manual_review", "source_probe_invalid")
                     break
