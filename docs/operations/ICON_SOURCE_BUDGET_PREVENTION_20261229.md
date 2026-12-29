@@ -46,18 +46,33 @@ sono classificati come semplici dimensioni fuori budget.
   `2026122900` accettato con 1.145.737.623 byte compresi i metadati.
 - I due adapter di discovery, FVG e nazionale, hanno restituito `2026122900`
   nella stessa prova in sola lettura. Non sono stati avviati job Cloud.
+- Dopo l'aggiunta dell'operatore FVG, **213 test offline** sul lettore,
+  recupero, operatori, worker e contratto runtime sono passati. Le prove
+  includono interruzioni prima del CAS, risposte perse e rifiuto di prove
+  incomplete o di una fence cambiata.
 
 ## Stato operativo e passaggi ancora necessari
 
-Questa modifica è **solo nel ramo locale**. Non ha riparato le fence già in
-`manual_review`: i record del 26 dicembre non contengono una prova durevole
-del tipo di errore, quindi un nuovo binario non deve cancellarli né ignorarli
-automaticamente. Per l'incidente attuale serve una transizione una tantum
-con prova di assenza di checkpoint, puntatore pubblico verificato, nessun
-writer concorrente, record immutabile e CAS sulla generazione della fence.
-Il [protocollo nazionale precedente](ICON_MANUAL_REVIEW_OPERATOR_DESIGN_20261125.md)
-è un riferimento, ma non copre FVG e richiede una verifica delle condizioni
-attuali. Non basta distribuire la nuova immagine.
+Questa modifica è **nel ramo della PR, non nei job live**. Le fence già in
+`manual_review` non contengono una prova durevole del tipo di errore: un nuovo
+binario non deve cancellarle né ignorarle automaticamente. Per l'incidente
+attuale è stato preparato un operatore FVG isolato. Richiede Scheduler in
+pausa, zero esecuzioni attive, immagine e commit approvati, prova recente di
+isolamento degli altri writer, generazione/hash esatti della fence, claim
+originale, assenza di checkpoint e manifest, puntatore pubblico verificato e
+dimensione del file fallito oltre il limite. Scrive prima un incidente
+immutabile, poi applica CAS alla fence per tornare al ciclo **già pubblicato**.
+Non scarica GRIB né pubblica dati. Il job ordinario potrà quindi selezionare
+un ciclo nuovo con la preflight. Una risposta persa viene riconciliata con
+l'incidente e la fence; non si ripete una scrittura alla cieca.
+
+L'operatore nazionale usa il
+[protocollo esistente](ICON_MANUAL_REVIEW_OPERATOR_DESIGN_20261125.md), con
+la stessa verifica delle condizioni live. Nessuno dei due operatori è stato
+eseguito durante la preparazione. Il file pubblico del 26 dicembre potrebbe
+uscire dalla finestra del provider: l'operatore FVG registra la misura nel
+record immutabile prima del CAS, così un'interruzione dopo quel punto può
+essere ripresa senza leggere nuovamente la fonte.
 
 Prima di un cutover pubblico: CI della PR, inventario delle immagini e dei
 writer, prova isolata del percorso di recupero per entrambi i prodotti,

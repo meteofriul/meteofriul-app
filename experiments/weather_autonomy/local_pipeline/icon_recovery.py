@@ -469,6 +469,141 @@ class Recovery:
             return self.publish(owner, prepared, publish, verify)
         return self.acquire_and_publish(owner, new_run, slot, checkpoint, acquire, publish, verify)
 
+    def rebase_fvg_budget_failure(self, *, now, incident_id, expected_etag,
+            expected_owner_sha256, failed_run, published_run, execution,
+            quiescent, guard_clock, current_run, verify, checkpoint,
+            manifest_absent, source_budget):
+        """One-off FVG operator handoff to the last verified public cycle.
+
+        It does not acquire or publish. The failed owner and claim remain
+        immutable; an incident is written before the active-owner CAS. Only a
+        later ordinary execution may claim a newly preflighted source cycle.
+        """
+        if self.product != "fvg":
+            raise ValueError("FVG budget handoff is FVG-only")
+        if (not isinstance(now, datetime) or now.tzinfo is None
+                or not isinstance(incident_id, str) or not _INCIDENT.fullmatch(incident_id)
+                or not isinstance(expected_etag, str) or not _ETAG.fullmatch(expected_etag)
+                or not isinstance(expected_owner_sha256, str) or not _SHA256.fullmatch(expected_owner_sha256)
+                or not isinstance(execution, str) or not _OWNER.fullmatch(execution)
+                or not re.search(r"(?:^|-)operator(?:-|$)", execution)
+                or not callable(guard_clock)):
+            raise ValueError("invalid FVG operator identity or evidence")
+        failed_run, published_run = (run_id(value) for value in (failed_run, published_run))
+        if not published_run < failed_run or utc_run(failed_run) > now.astimezone(timezone.utc):
+            raise ValueError("FVG operator cycle order is invalid")
+
+        def proof(old, recorded_budget=None):
+            if current_run() != published_run or verify(published_run) is not True:
+                raise FenceLost("FVG public pointer is not the verified baseline")
+            claim = self.state.get(self.prefix + f"runs/{failed_run}/acquisition.json")
+            if claim.body != canonical_json_bytes({**old.record, "phase": "acquiring"}):
+                raise FenceLost("FVG failed acquisition claim differs")
+            if checkpoint(failed_run, old.record["slot"]) is not None or manifest_absent(failed_run) is not True:
+                raise ValueError("FVG failed cycle has a checkpoint or public manifest")
+            from run_pilot import CONTRACTS, MAX_BYTES, MAX_FILE_BYTES
+            measured = source_budget(failed_run) if recorded_budget is None else recorded_budget
+            if (not isinstance(measured, dict)
+                    or set(measured) != {"reason_code", "source_run_id", "observed_bytes",
+                                         "limit_bytes", "component"}
+                    or measured["source_run_id"] != failed_run
+                    or measured["reason_code"] not in {"icon_source_file_size_exceeded",
+                                                       "icon_source_total_size_exceeded"}
+                    or measured["component"] not in CONTRACTS
+                    or type(measured["observed_bytes"]) is not int
+                    or type(measured["limit_bytes"]) is not int
+                    or measured["observed_bytes"] <= measured["limit_bytes"]
+                    or measured["limit_bytes"] != (MAX_FILE_BYTES if measured["reason_code"]
+                        == "icon_source_file_size_exceeded" else MAX_BYTES)):
+                raise ValueError("FVG source budget evidence is invalid")
+            return hashlib.sha256(claim.body).hexdigest(), measured
+
+        guard = self.operator_guard(quiescent, guard_clock)
+        key = self.prefix + f"incidents/{incident_id}.json"
+        try:
+            saved_obj = self.state.get(key)
+        except ObjectNotFound:
+            saved_obj = None
+        if saved_obj is None:
+            old = self.active()
+            if (old is None or old.etag != expected_etag
+                    or old.record["phase"] != "manual_review"
+                    or old.record["source_run_id"] != failed_run
+                    or hashlib.sha256(canonical_json_bytes(old.record)).hexdigest() != expected_owner_sha256):
+                raise FenceLost("FVG failed owner differs from operator evidence")
+            claim_sha256, measured = proof(old)
+            new_record = {"schema_version": 1, "product": "fvg", "phase": "completed",
+                          "source_run_id": published_run,
+                          "slot": published_run[:8] + ("-am" if published_run[9:11] == "00" else "-pm"),
+                          "execution": execution, "fence": uuid4().hex}
+            incident = {"schema_version": 1, "kind": "icon_fvg_budget_rebase",
+                        "incident_id": incident_id, "product": "fvg", "failed_owner": old.record,
+                        "failed_owner_etag": old.etag, "failed_owner_sha256": expected_owner_sha256,
+                        "failed_claim_sha256": claim_sha256, "source_budget": measured,
+                        "published_source_run_id": published_run, "new_owner": new_record,
+                        "quiescence_at_creation": guard,
+                        "created_at_utc": now.astimezone(timezone.utc).replace(microsecond=0).strftime("%Y-%m-%dT%H:%M:%SZ")}
+            saved_obj, _created = self.create_record(key, incident)
+        saved = json.loads(saved_obj.body)
+        from run_pilot import CONTRACTS, MAX_BYTES, MAX_FILE_BYTES
+        budget = saved.get("source_budget") if isinstance(saved, dict) else None
+        expected_limit = (MAX_FILE_BYTES if isinstance(budget, dict)
+            and budget.get("reason_code") == "icon_source_file_size_exceeded" else MAX_BYTES)
+        if (not isinstance(saved, dict) or canonical_json_bytes(saved) != saved_obj.body
+                or set(saved) != {"schema_version", "kind", "incident_id", "product", "failed_owner",
+                                  "failed_owner_etag", "failed_owner_sha256", "failed_claim_sha256",
+                                  "source_budget", "published_source_run_id", "new_owner",
+                                  "quiescence_at_creation", "created_at_utc"}
+                or saved["schema_version"] != 1 or saved["kind"] != "icon_fvg_budget_rebase"
+                or saved["incident_id"] != incident_id or saved["product"] != "fvg"
+                or saved["failed_owner_etag"] != expected_etag
+                or saved["failed_owner_sha256"] != expected_owner_sha256
+                or saved["failed_owner"]["source_run_id"] != failed_run
+                or saved["failed_owner"]["phase"] != "manual_review"
+                or saved["published_source_run_id"] != published_run
+                or saved["new_owner"]["source_run_id"] != published_run
+                or saved["new_owner"]["phase"] != "completed"
+                or saved["new_owner"]["execution"] != execution
+                or saved["new_owner"]["fence"] == saved["failed_owner"]["fence"]
+                or not isinstance(saved["failed_claim_sha256"], str)
+                or not _SHA256.fullmatch(saved["failed_claim_sha256"])
+                or not isinstance(budget, dict)
+                or set(budget) != {"reason_code", "source_run_id", "observed_bytes", "limit_bytes", "component"}
+                or budget["reason_code"] not in {"icon_source_file_size_exceeded",
+                                                 "icon_source_total_size_exceeded"}
+                or budget["source_run_id"] != failed_run or budget["component"] not in CONTRACTS
+                or type(budget["observed_bytes"]) is not int
+                or type(budget["limit_bytes"]) is not int
+                or budget["observed_bytes"] <= budget["limit_bytes"]
+                or budget["limit_bytes"] != expected_limit
+                or not isinstance(saved["quiescence_at_creation"], dict)
+                or set(saved["quiescence_at_creation"]) != {"scheduler_paused", "active_executions",
+                    "deployed_fence_aware", "legacy_invocations_blocked", "observed_at_utc",
+                    "evidence_sha256"}):
+            raise ValueError("invalid FVG budget incident record")
+        old_record, new_record = saved["failed_owner"], saved["new_owner"]
+        if (hashlib.sha256(canonical_json_bytes(old_record)).hexdigest() != expected_owner_sha256
+                or set(new_record) != set(old_record)
+                or new_record["product"] != "fvg"
+                or new_record["slot"] != published_run[:8] + ("-am" if published_run[9:11] == "00" else "-pm")
+                or not _INCIDENT.fullmatch(new_record["fence"])):
+            raise ValueError("FVG budget incident owner differs")
+        owner = self.active()
+        if owner is not None and owner.record == new_record:
+            if current_run() != published_run or verify(published_run) is not True:
+                raise FenceLost("FVG rebased public pointer changed")
+            return result("no_op", "fvg_budget_rebase_already_completed", published_run)
+        if owner is None or owner.record != old_record or owner.etag != expected_etag:
+            raise FenceLost("FVG operator incident lost active owner")
+        claim_sha256, measured = proof(owner, saved["source_budget"])
+        if claim_sha256 != saved["failed_claim_sha256"] or measured != saved["source_budget"]:
+            raise FenceLost("FVG failed cycle evidence changed")
+        self.operator_guard(quiescent, guard_clock)
+        owner = self.replace(owner, new_record)
+        if current_run() != published_run or verify(published_run) is not True:
+            raise FenceLost("FVG public pointer changed after rebase")
+        return result("no_op", "fvg_budget_rebased_to_verified_publication", published_run)
+
     def operator_guard(self, quiescent, guard_clock):
         """Require a live maintenance attestation, not a zero-executions snapshot."""
         if not callable(quiescent) or not callable(guard_clock):
