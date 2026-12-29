@@ -108,6 +108,7 @@ class LiveCloudEvidence:
         self.execution = execution
         self.operator_mode = operator_mode
         self.clock = clock or (lambda: datetime.now(timezone.utc))
+        self._verified_inventory_signature = None
         self.run_root = f"projects/{project}/locations/{region}/jobs/"
         self.scheduler_name = f"projects/{project}/locations/{region}/jobs/{scheduler}"
 
@@ -152,14 +153,20 @@ class LiveCloudEvidence:
         expected = {"schema_version", "project", "region", "state_bucket", "data_bucket",
                     "object_prefix", "scheduled_job", "operator_job", "approved_image",
                     "approved_source_commit", "other_writers_blocked", "observed_at_utc"}
-        return (isinstance(item, dict) and set(item) == expected and item["schema_version"] == 1
+        if not isinstance(item, dict) or set(item) != expected:
+            return False
+        signature = hashlib.sha256(json.dumps(item, sort_keys=True,
+            separators=(",", ":"), ensure_ascii=True).encode("utf-8")).hexdigest()
+        age_seconds = (now - _utc(item["observed_at_utc"])).total_seconds()
+        max_age_seconds = 1800 if signature == self._verified_inventory_signature else 60
+        return (item["schema_version"] == 1
             and item["project"] == self.project and item["region"] == self.region
             and item["state_bucket"] == self.state_bucket and item["data_bucket"] == self.data_bucket
             and item["object_prefix"] == self.object_prefix and item["scheduled_job"] == self.job
             and item["operator_job"] == self.operator_job and item["approved_image"] == self.image
             and item["approved_source_commit"] == self.source_commit
             and item["other_writers_blocked"] is True
-            and 0 <= (now - _utc(item["observed_at_utc"])).total_seconds() <= 60)
+            and 0 <= age_seconds <= max_age_seconds)
 
     def guard(self):
         now = self.clock().astimezone(timezone.utc)
@@ -223,6 +230,9 @@ class LiveCloudEvidence:
             "active_executions": 0}
         evidence_hash = hashlib.sha256(json.dumps(fingerprint, sort_keys=True,
             separators=(",", ":"), ensure_ascii=True).encode("utf-8")).hexdigest()
+        self._verified_inventory_signature = hashlib.sha256(json.dumps(
+            self.writer_inventory, sort_keys=True, separators=(",", ":"),
+            ensure_ascii=True).encode("utf-8")).hexdigest()
         return {"scheduler_paused": True, "active_executions": 0,
                 "deployed_fence_aware": True, "legacy_invocations_blocked": True,
                 "observed_at_utc": now.replace(microsecond=0).strftime("%Y-%m-%dT%H:%M:%SZ"),

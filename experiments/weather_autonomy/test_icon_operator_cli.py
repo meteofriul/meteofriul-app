@@ -92,6 +92,30 @@ class OperatorCliTests(TestCase):
         with self.assertRaises(ValueError):
             self.evidence(OPERATOR_JOB + "-one", operator_mode="fvg_budget").guard()
 
+    def test_inventory_must_be_fresh_on_entry_but_survives_slow_verification(self):
+        from datetime import timedelta
+        execution = OPERATOR_JOB + "-one"
+        stale = self.evidence(execution)
+        stale.clock = lambda: NOW + timedelta(minutes=3)
+        with self.assertRaisesRegex(ValueError, "isolation evidence"):
+            stale.guard()
+
+        evidence = self.evidence(execution)
+        evidence.guard()
+        evidence.clock = lambda: NOW + timedelta(minutes=3)
+        self.assertTrue(evidence.guard()["legacy_invocations_blocked"])
+        self.inventory["other_writers_blocked"] = False
+        with self.assertRaisesRegex(ValueError, "isolation evidence"):
+            evidence.guard()
+        self.inventory["other_writers_blocked"] = True
+        self.scheduler["state"] = "ENABLED"
+        with self.assertRaisesRegex(ValueError, "scheduler"):
+            evidence.guard()
+        self.scheduler["state"] = "PAUSED"
+        evidence.clock = lambda: NOW + timedelta(seconds=1801)
+        with self.assertRaisesRegex(ValueError, "isolation evidence"):
+            evidence.guard()
+
     def test_scheduler_image_executions_inventory_and_runtime_fail_closed(self):
         changes = [
             (self.scheduler, "state", "ENABLED"),

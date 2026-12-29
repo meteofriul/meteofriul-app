@@ -50,6 +50,14 @@ sono classificati come semplici dimensioni fuori budget.
   recupero, operatori, worker e contratto runtime sono passati. Le prove
   includono interruzioni prima del CAS, risposte perse e rifiuto di prove
   incomplete o di una fence cambiata.
+- L'ispezione FVG isolata nel Cloud ha verificato la fence `manual_review` e il
+  puntatore pubblico. La lettura autenticata dei payload richiede oltre un
+  minuto: la prima versione della guardia avrebbe considerato scaduta la prova
+  dei writer durante la stessa esecuzione. La prova ora deve essere fresca
+  all'ingresso (60 secondi); il medesimo operatore può riutilizzarla per non
+  oltre 30 minuti, mentre Scheduler, immagini ed esecuzioni vengono riletti a
+  ogni controllo. I test rifiutano una prova inizialmente vecchia, modificata
+  o oltre la durata massima.
 
 ## Stato operativo e passaggi ancora necessari
 
