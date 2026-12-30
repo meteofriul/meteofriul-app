@@ -150,10 +150,13 @@ def main() -> int:
         add(surface="Scopri", kind="reused_saying",
             record_id=f"saying-almanac-{proverb['id']}", ready=ready,
             title={"it": proverb.get("it"), "fur": proverb.get("fur")},
-            body=descriptor.get("summary"), source=proverb.get("source"),
+            # buildReusedAlmanacRecord in traditionalSayings.js currently sets
+            # summary to empty strings, regardless of descriptor fields.
+            # Audit the effective UI body, not a future descriptor draft.
+            body={"it": "", "fur": ""}, source=proverb.get("source"),
             it_status=review.get("it"), fur_status=review.get("fur"),
             path="discover/traditionalSayingAlmanacReuse.json",
-            flags=("no_scopri_context" if ready and not descriptor.get("summary") else "",))
+            flags=("no_scopri_context" if ready else "",))
 
     for month, tips in read("almanac/earthTips.json").items():
         for index, tip in enumerate(tips):
@@ -166,13 +169,16 @@ def main() -> int:
                 path="almanac/earthTips.json",
                 flags=("no_item_review_metadata" if not tip.get("editorialReview") else "",))
 
+    saints = read("almanac/saints.json")
     for day, profile in read("almanac/saintProfiles.json").items():
+        saint = saints.get(day, saints.get("default", {}))
         add(surface="Almanacco calendar", kind="saint_profile", record_id=day,
             ready=profile.get("description_it_status") == "curated"
                   and profile.get("description_fur_status") == "curated",
-            title={"it": day, "fur": day},
+            title={"it": saint.get("name_it"), "fur": saint.get("name_fur")},
             body={"it": profile.get("description_it"), "fur": profile.get("description_fur")},
-            source=profile.get("profile_source"),
+            source={"label": profile.get("profile_source"),
+                    "url": profile.get("profile_source_url")},
             it_status=profile.get("description_it_status"),
             fur_status=profile.get("description_fur_status"),
             path="almanac/saintProfiles.json")

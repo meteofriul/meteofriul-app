@@ -114,7 +114,7 @@ describe("visible Scopri editorial inventory", () => {
       .filter((row) => row.group === "traditions" && row.textIt === row.textFur)
       .map((row) => row.id)).toEqual([]);
     expect([...result.visibleTexts.values()]
-      .filter((row) => /\b(?:TODO|TBD|placeholder|lorem ipsum)\b/iu
+      .filter((row) => /\b(?:TODO|TBD|placeholder|lorem ipsum|qui il tono deve|chi il ton al à di|testo da rivedere)\b/iu
         .test([row.titleIt, row.titleFur, row.textIt, row.textFur].join(" ")))
       .map((row) => row.id)).toEqual([]);
     expect([...result.groups.traditions.values()]

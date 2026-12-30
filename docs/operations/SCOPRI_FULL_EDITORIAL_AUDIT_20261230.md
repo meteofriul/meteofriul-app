@@ -9,7 +9,8 @@ Pordenone nel 2026–2027 e la presenza dei testi di alcune rubriche. **Non
 verificava che ogni detto avesse una spiegazione, non cercava istruzioni di
 lavorazione nel corpo delle card, non copriva la qualità di tutte le Memorie,
 né risolveva gli stati IT ancora in bozza.** Il ramo Scopri non è quindi
-editorialmente pronto per il merge. La PR resta in bozza; l'app non è cambiata.
+editorialmente pronto per il merge. La PR resta in bozza; la versione pubblica
+dell'app non è cambiata.
 
 L'[inventario per record](SCOPRI_FULL_EDITORIAL_INVENTORY_20261230.csv) è
 generato da `python scripts/audit-scopri-editorial.py`. Contiene 2.231 righe:
@@ -34,20 +35,23 @@ state rilette indipendentemente una per una.
 ## Difetti accertati nella vista Scopri
 
 1. **69 detti senza contesto.** I 69 record riusati da
-   `traditionalSayingAlmanacReuse.json` hanno `summary` vuoto e il componente
-   mostra solo la citazione. Tutti e 69 compaiono almeno una volta nella
+   `traditionalSayingAlmanacReuse.json` non hanno un contesto. Il lettore
+   `traditionalSayings.js` imposta inoltre `summary` a stringa vuota: compilare
+   il solo descrittore non basterebbe a far comparire la spiegazione. Il
+   componente mostra così solo la citazione. Tutti e 69 compaiono nella
    simulazione di Pordenone; 11 schede dedicate hanno un corpo. Il contratto
    descrive «Si diceva che…» come un detto *spiegato e contestualizzato*.
    L'audit precedente richiedeva soltanto il titolo dei detti, quindi non
    poteva rilevare questa lacuna. Aggiungere una frase generica uguale a tutte
    non la risolverebbe: ogni spiegazione deve interpretare proprio quel detto,
    conservare IT/FUR e distinguere la credenza dalla previsione attuale.
-2. **Una frase di lavorazione arriva in UI.**
-   `ost-0017-erbe-san-giovanni-unguento` compare nella rotazione; il corpo
-   contiene «Qui il tono deve restare storico…» e l'equivalente FUR. È una
-   direttiva redazionale, non un racconto. Non va sostituita con un fatto
-   storico inventato: prima si verifica la pagina della fonte e si prepara un
-   testo nuovo per le due lingue.
+2. **Frase di lavorazione rimossa nel ramo.**
+   `ost-0017-erbe-san-giovanni-unguento` compare nella rotazione e mostrava
+   «Qui il tono deve restare storico…» con l'equivalente FUR. Le due frasi
+   interne sono state tolte dal record UI, senza aggiungere fatti non verificati.
+   Il racconto resta breve: occorre controllare la pagina della fonte prima di
+   estenderlo e approvare il testo IT/FUR. Il test della rotazione ora intercetta
+   esplicitamente istruzioni editoriali come questa nelle card selezionate.
 3. **17 schede Ostermann non soddisfano la regola di approvazione IT.** La
    selezione ammette `ready_it`/`archive_context` con FUR approvato; per 17
    schede senza racconto esteso approvato il catalogo conserva IT
@@ -63,7 +67,8 @@ state rilette indipendentemente una per una.
    agronomica, non precederla.
 
 Questi blocchi riguardano **117 record distinti**: 69 detti, 17 schede
-Ostermann e 31 consigli. La frase interna è già compresa nelle 17 schede.
+Ostermann e 31 consigli. La scheda con la frase rimossa resta fra le 17 per
+lo stato IT `ready_draft` e per la revisione della fonte da completare.
 
 ## Qualità da rivedere, senza bocciare automaticamente i record
 
@@ -98,9 +103,9 @@ Ostermann e 31 consigli. La frase interna è già compresa nelle 17 schede.
 
 ## Ordine di lavoro e criterio di chiusura
 
-1. Rivedere la pagina di Ostermann per `ost-0017`, scrivere il racconto IT/FUR
-   senza istruzioni interne, mostrarlo in anteprima e aggiungere un controllo
-   che bocci questo tipo di testo nelle card selezionate.
+1. Rivedere la pagina di Ostermann per `ost-0017` e scrivere un racconto IT/FUR
+   più completo; la frase interna è già stata tolta e il controllo che la
+   intercetta è stato aggiunto.
 2. Per tutti gli 80 detti, registrare il testo effettivo in Scopri e la sua
    funzione. Scrivere e verificare un contesto specifico IT/FUR per i 69
    riusi; il controllo deve richiedere un corpo distinto dalla citazione.
@@ -129,6 +134,7 @@ la preparazione Web e ogni build o pubblicazione Android.
 - Gate stretto: uscita 1 con 117 record bloccanti, come previsto.
 - `scopriVisibleEditorialAudit.test.js` con `--configLoader native`: 2 test
   superati; l'output diagnostico conferma 69 detti riusati con corpo vuoto e
-  la presenza di `ost-0017` nella vista simulata.
-- Nessuna scheda, selettore, UI, app installata o servizio remoto è stato
-  cambiato da questo audit.
+  la presenza di `ost-0017` nella vista simulata. Il test include ora le frasi
+  di lavorazione fra quelle vietate.
+- Il solo testo UI di `ost-0017` è stato corretto nel ramo. Nessun selettore,
+  app installata o servizio remoto è stato cambiato da questo controllo.

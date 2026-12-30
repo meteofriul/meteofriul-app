@@ -4,6 +4,8 @@
 ramo non copriva tutte le rubriche: l'inventario completo ha trovato 117 record
 con blocchi editoriali e una coda di testi da rileggere. [Rapporto e inventario](docs/operations/SCOPRI_FULL_EDITORIAL_AUDIT_20261230.md).
 La PR 101 resta in bozza; `main`, Web e Android pubblicati sono invariati.
+Nel ramo è stata tolta una nota interna dalla scheda di San Giovanni; il test
+IT/FUR della rotazione passa, mentre 117 record restano da risolvere.
 
 **ICON, recupero del 29 dicembre 2026.** I job FVG e nazionale sono tornati
 al ciclo `20261229T000000Z`; Scheduler riattivati e dati pubblici verificati.

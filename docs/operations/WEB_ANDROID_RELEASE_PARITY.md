@@ -4,6 +4,8 @@
 non è pronto per il merge: [inventario e lacune](SCOPRI_FULL_EDITORIAL_AUDIT_20261230.md).
 Nessun nuovo artefatto Web o Android è stato preparato o pubblicato; la parità
 delle versioni pubblicate non cambia per questo audit.
+La rimozione della nota interna dalla scheda di San Giovanni è limitata al
+ramo Scopri e non costituisce una nuova verifica di parità Web/Android.
 
 **ICON backend, 29 dicembre 2026.** I worker che alimentano FVG e nazionale
 sono stati aggiornati e i dati pubblici sono sul ciclo `20261229T000000Z`.

@@ -4,6 +4,8 @@
 rettifica la precedente chiusura editoriale: 117 record di Scopri hanno
 blocchi di contenuto o revisione; la PR 101 resta in bozza. Il controllo non
 modifica la release Android 300040 né la Web pubblicata.
+Nel ramo è stata rimossa una nota di lavorazione dalla scheda di San Giovanni;
+il controllo IT/FUR passa, ma l'audit stretto segnala ancora 117 record.
 
 **ICON, 29 dicembre.** I job meteo FVG e nazionale sono stati recuperati e
 pubblicano il ciclo `20261229T000000Z`; i due Scheduler sono tornati agli
