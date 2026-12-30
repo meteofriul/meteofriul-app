@@ -48,7 +48,9 @@ state rilette indipendentemente una per una.
 2. **Frase di lavorazione rimossa nel ramo.**
    `ost-0017-erbe-san-giovanni-unguento` compare nella rotazione e mostrava
    «Qui il tono deve restare storico…» con l'equivalente FUR. Le due frasi
-   interne sono state tolte dal record UI, senza aggiungere fatti non verificati.
+   interne sono state tolte tramite una correzione di sola visualizzazione,
+   senza modificare il catalogo storico vincolato da hash né aggiungere fatti
+   non verificati.
    Il racconto resta breve: occorre controllare la pagina della fonte prima di
    estenderlo e approvare il testo IT/FUR. Il test della rotazione ora intercetta
    esplicitamente istruzioni editoriali come questa nelle card selezionate.
@@ -136,5 +138,7 @@ la preparazione Web e ogni build o pubblicazione Android.
   superati; l'output diagnostico conferma 69 detti riusati con corpo vuoto e
   la presenza di `ost-0017` nella vista simulata. Il test include ora le frasi
   di lavorazione fra quelle vietate.
-- Il solo testo UI di `ost-0017` è stato corretto nel ramo. Nessun selettore,
+- Il solo testo UI di `ost-0017` è stato corretto nel ramo tramite
+  `discover/ostermannDisplayCorrections.json`; il catalogo storico resta
+  identico e i test che ne verificano l'hash passano. Nessun selettore,
   app installata o servizio remoto è stato cambiato da questo controllo.

@@ -114,6 +114,8 @@ def main() -> int:
         f"ostermannNarrativeReviewTranche{number:02d}.json" for number in range(2, 6)
     ]
     reviews = {item["id"]: item for path in review_paths for item in read(path)}
+    display_corrections = {item["id"]: item for item in
+                           read("discover/ostermannDisplayCorrections.json")["records"]}
     raw_culture = read("ostermannCulturalDiscover.json")
     for path in ("ostermannCulturalDiscover.json", "discover/institutionalRituals.json",
                  "discover/institutionalArchive.json"):
@@ -121,16 +123,19 @@ def main() -> int:
             if record["id"] == "ost-0050-san-giorgio-primavera":
                 continue  # Superseded in Scopri only; still in the Almanacco source.
             reviewed = reviews.get(record["id"])
+            display_correction = display_corrections.get(record["id"])
             status = record.get("languageStatus") or {}
             ready = record.get("readyForUi") is not False and record.get("editorialStatus") in (
                 "ready_it", "archive_context")
             add(surface="Scopri", kind="culture", record_id=record["id"],
                 ready=ready, title=reviewed.get("title") if reviewed else record.get("title"),
-                body=reviewed.get("text") if reviewed else record.get("text"),
+                body=reviewed.get("text") if reviewed else
+                     (display_correction.get("text") if display_correction else record.get("text")),
                 source=record.get("source"),
                 it_status="approved_story" if reviewed else status.get("it"),
                 fur_status="approved_story" if reviewed else status.get("fur"),
-                path=path,
+                path=f"{path} + discover/ostermannDisplayCorrections.json"
+                     if display_correction else path,
                 flags=("it_not_approved" if ready and not reviewed and status.get("it") != "approved" else "",))
 
     sayings = read("discover/traditionalSayings.json")["records"]

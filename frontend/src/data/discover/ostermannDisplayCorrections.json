@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Display-only removal of internal editorial instructions while the historical Ostermann source snapshot remains pinned.",
+  "records": [
+    {
+      "id": "ost-0017-erbe-san-giovanni-unguento",
+      "text": {
+        "it": "La notte di San Giovanni concentra molte credenze sulle erbe: raccolte in quel momento, potevano entrare in racconti di protezione, malia o trasformazione.",
+        "fur": "La gnot di San Zuan e met adun tantis crodincis su lis jerbis: racoltis in chel moment, a podevin jentrâ in raconts di protezion, malie o trasformazion."
+      },
+      "reviewStatus": "partial_source_review_pending",
+      "note": "Only the internal editorial instruction was removed; no historical claim or new Friulian translation was added."
+    }
+  ]
+}
