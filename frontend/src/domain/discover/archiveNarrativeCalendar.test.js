@@ -16,7 +16,7 @@ describe("Scopri narrative archive calendar", () => {
   it("keeps the source snapshots and the archive inventory stable", () => {
     expect(originalRecords.find((item) => item.id === "ost-0055-orione-sirio-pleiadi")?.recurrence)
       .toBe("seasonal");
-    expect(catalog).toHaveLength(114);
+    expect(catalog).toHaveLength(116);
     expect(record("ost-0055-sirio-canicola")).toBeUndefined();
     expect(record("ost-0055-orione-sirio-pleiadi").dateRanges).toEqual(["01-01..01-31"]);
   });

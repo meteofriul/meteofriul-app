@@ -23,8 +23,8 @@ describe("buildDiscoverEditorialCalendarAudit", () => {
     expect(audit.summary.memory.daysShown).toBe(366);
     expect(audit.summary.saying.daysShown).toBe(366);
     expect(audit.summary.archive.daysShown).toBe(366);
-    expect(audit.summary.ritual.daysShown).toBe(48);
-    expect(audit.summary.ritual.uniqueUsed).toBe(22);
+    expect(audit.summary.ritual.daysShown).toBe(50);
+    expect(audit.summary.ritual.uniqueUsed).toBe(23);
     expect(audit.summary.ritual.usedIds).toEqual(expect.arrayContaining([
       "institutional-ritual-carnival-masks",
       "institutional-ritual-cidulis-cercivento",
@@ -43,6 +43,7 @@ describe("buildDiscoverEditorialCalendarAudit", () => {
       "institutional-ritual-fagagna-trebbiatura",
       "institutional-ritual-pignano-immacolata",
       "institutional-ritual-paularo-femenate",
+      "institutional-ritual-pioggia-tra-madonis",
     ]));
     expect(audit.summary.ritual.longestConsecutiveRepeat.days).toBeLessThanOrEqual(6);
     expect(audit.summary.visibleCollisions).toEqual([]);
@@ -92,7 +93,7 @@ describe("buildDiscoverEditorialCalendarAudit", () => {
         "institutional-archive-carso-ghiacciaie-pietra",
         ...weatherContextReview.editorialDecision.recordIds,
       ]));
-      expect(audit.summary.ritual.daysShown).toBe(48);
+      expect(audit.summary.ritual.daysShown).toBe(50);
       expect(audit.summary.ritual.longestConsecutiveRepeat.days).toBeLessThanOrEqual(6);
       expect(audit.rows.find((row) => row.date === `${year}-08-05`).ritual?.id)
         .toBe("institutional-ritual-titiano-madonna-neve");
@@ -113,6 +114,8 @@ describe("buildDiscoverEditorialCalendarAudit", () => {
         expect(audit.rows.filter((row) => row.ritual?.id === id).map((row) => row.date))
           .toEqual([`${year}-${date}`]);
       }
+      expect(audit.rows.filter((row) => row.ritual?.id === "institutional-ritual-pioggia-tra-madonis")
+        .map((row) => row.date)).toEqual([`${year}-07-16`, `${year}-08-15`]);
       const julySundays = {
         2026: ["05", "12"], 2027: ["04", "11"], 2028: ["02", "09"],
         2029: ["01", "08"], 2030: ["07", "14"], 2031: ["06", "13"],
@@ -135,7 +138,7 @@ describe("buildDiscoverEditorialCalendarAudit", () => {
     const eligible = new Set(audits.flatMap((audit) => audit.summary.ritual.eligibleIds));
     const used = new Set(audits.flatMap((audit) => audit.summary.ritual.usedIds));
 
-    expect(eligible.size).toBe(27);
+    expect(eligible.size).toBe(28);
     expect(used).toEqual(eligible);
   }, 30_000); // Also allow the six-year test to run alone with an empty cache.
 

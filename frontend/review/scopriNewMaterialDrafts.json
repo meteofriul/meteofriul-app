@@ -1,8 +1,8 @@
 [
   {
     "id": "review-july-carved-harvest",
-    "reviewStage": "candidate",
-    "languageStatus": { "it": "draft", "fur": "draft" },
+    "reviewStage": "promoted",
+    "languageStatus": { "it": "approved", "fur": "approved" },
     "title": { "it": "La mietitura scolpita nella pietra", "fur": "La sesoladure sculpide te piere" },
     "text": {
       "it": "A Coderno, nella chiesa di Santa Giuliana, il piedistallo di un'acquasantiera del primo Cinquecento mostra le figure degli attrezzi usati nei campi. Lo studio pubblicato dalla Regione vi riconosce una falce per mietere il grano e un trebbiatoio con carrello; altri segni, consumati dal tempo, restano di interpretazione incerta. La scena racconta mietitura e trebbiatura, lavori che un tempo occupavano giugno e luglio. Negli anni Sessanta le mietitrebbie ridussero quel lavoro a poche ore.",
@@ -15,12 +15,12 @@
       "label": "Regione FVG · Tiere Furlane 28, pp. 47–50",
       "url": "https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/economia-imprese/agricoltura-foreste/tiere-furlane/allegati/TF28.pdf#page=48"
     },
-    "reviewNote": { "it": "La fonte documenta giugno e luglio: la proposta usa quei due mesi senza inventare date precise. La pietra di Coderno mostra figure di attrezzi, distinta dalla rievocazione a Fagagna. La formulazione IT/FUR è stata riletta sulle fonti, senza certificazione linguistica indipendente.", "fur": "La font e documente Jugn e Lui: la propueste e dopre chei doi mês cence inventâ datis precis. La piere di Coder e mostre figuris di imprescj, divierse de rievocazion a Fagagne. La formulazion IT/FUR e je stade tornade a lei su lis fonts, cence certificazion linguistiche indipendente." }
+    "reviewNote": { "it": "Integrata nel catalogo locale dopo il controllo assistito IT/FUR e della rotazione; nessuna certificazione linguistica indipendente.", "fur": "Metude tal catalic locâl dopo il control assistît IT/FUR e de rotazion; cence certificazion linguistiche indipendente." }
   },
   {
     "id": "review-july-rain-ritual",
-    "reviewStage": "candidate",
-    "languageStatus": { "it": "draft", "fur": "draft" },
+    "reviewStage": "promoted",
+    "languageStatus": { "it": "approved", "fur": "approved" },
     "title": { "it": "Quando si chiamava la pioggia", "fur": "Cuant che si clamave la ploie" },
     "text": {
       "it": "Tra la Madonna del Carmine, il 16 luglio, e l'Assunta, il 15 agosto, la siccità era temuta per le coltivazioni. Mario Martinis racconta di messe, novene e processioni per chiedere la pioggia. C'erano anche cortei spontanei, senza sacerdote: attraversavano i campi arsi portando croci, immagini sacre o reliquie, fino ai corsi d'acqua in secca e alle cappelle vicine all'acqua. Il rito dava una forma collettiva all'attesa della pioggia e alla paura di perdere il raccolto.",
@@ -33,12 +33,12 @@
       "label": "La Vita Cattolica · 27 luglio 2022, p. 29",
       "url": "https://arlef.it/app/uploads/stampa-friulana/vc_27-07_pagjine-furlane-pag-29.pdf#page=1"
     },
-    "reviewNote": { "it": "È una pratica storica, non una tecnica meteorologica. La prova la richiama nei Riti il 16 luglio e il 15 agosto, confini documentati del periodo: non attribuisce a quei giorni una specifica processione. Nessun altro giorno viene occupato.", "fur": "E je une pratiche storiche, no une tecniche meteorologjiche. La prove le riclame tai Rîts ai 16 di Lui e ai 15 di Avost, confins documentâts dal periodi: no met une procession precise in chês datis. Nissun altri dì al ven ocupât." }
+    "reviewNote": { "it": "La scheda è nel catalogo locale dei Riti il 16 luglio e il 15 agosto, come richiamo al periodo storico. Non attribuisce a quei giorni una specifica processione.", "fur": "La schede e je tal catalic locâl dai Rîts ai 16 di Lui e ai 15 di Avost, come riclam al periodi storic. No met une procession precise in chês datis." }
   },
   {
     "id": "review-george-mark",
-    "reviewStage": "candidate",
-    "languageStatus": { "it": "draft", "fur": "draft" },
+    "reviewStage": "promoted",
+    "languageStatus": { "it": "approved", "fur": "approved" },
     "replacesCandidateId": "ost-0050-san-giorgio-primavera",
     "title": { "it": "San Giorgio e San Marco: due soglie di primavera", "fur": "Sant Zorç e Sant Marc: dôs sueis de Vierte" },
     "text": {
@@ -52,6 +52,6 @@
       "label": "La Vita Cattolica · 17 aprile 2024, p. 29",
       "url": "https://arlef.it/app/uploads/stampa-friulana/16_-_17-04-2024_vc-33.pdf#page=1"
     },
-    "reviewNote": { "it": "Sostituisce la proposta basata su una pagina di Ostermann sulle tradizioni slovene. La prova la mostra il 23 aprile; il 25 resta la Rogazione del Matajur già presente in Scopri. IT/FUR e sostituzione restano da approvare.", "fur": "E sostituìs la propueste fondade suntune pagjine di Ostermann su lis tradizions slovenis. La prove le mostre ai 23 di Avrîl; ai 25 e reste la Rogazion dal Matajur za presinte in Scopri. IT/FUR e sostituzion a restin di aprovâ." }
+    "reviewNote": { "it": "Nel catalogo locale sostituisce la selezione Scopri tratta da Ostermann il 23 aprile; il 25 resta la Rogazione del Matajur. Il catalogo Ostermann condiviso non cambia.", "fur": "Tal catalic locâl e sostituìs la selezion Scopri gjavade fûr di Ostermann ai 23 di Avrîl; ai 25 e reste la Rogazion dal Matajur. Il catalic Ostermann condividût nol cambie." }
   }
 ]

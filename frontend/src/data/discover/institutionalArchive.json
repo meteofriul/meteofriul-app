@@ -2720,5 +2720,112 @@
         ]
       }
     }
+  },
+  {
+    "id": "institutional-archive-coderno-mietitura-pilacorte",
+    "sourceId": "review-july-carved-harvest",
+    "candidateId": "review-july-carved-harvest",
+    "canonicalKey": "coderno-santa-giuliana-mietitura-trebbiatura",
+    "section": "archivio_tradizioni",
+    "type": "agricoltura",
+    "recurrence": "seasonal",
+    "months": [6, 7],
+    "seasons": ["estate"],
+    "areas": ["coderno", "sedegliano"],
+    "priority": 10,
+    "editorialStatus": "ready_it",
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "readyForUi": true,
+    "title": {
+      "it": "La mietitura scolpita nella pietra",
+      "fur": "La sesoladure sculpide te piere"
+    },
+    "text": {
+      "it": "A Coderno, nella chiesa di Santa Giuliana, il piedistallo di un'acquasantiera del primo Cinquecento mostra le figure degli attrezzi usati nei campi. Lo studio pubblicato dalla Regione vi riconosce una falce per mietere il grano e un trebbiatoio con carrello; altri segni, consumati dal tempo, restano di interpretazione incerta. La scena racconta mietitura e trebbiatura, lavori che un tempo occupavano giugno e luglio. Negli anni Sessanta le mietitrebbie ridussero quel lavoro a poche ore.",
+      "fur": "A Coder, te glesie di Sante Zuliane, sul pedistâl di une pile de aghe sante dai prins dal Cinccent si viodin lis figuris dai imprescj doprâts tai cjamps. Il studi publicât de Regjon al ricognòs une sesule par sesolâ il forment e un imprest cun cjaruç pe batidure; altris segns, consumâts dal timp, a restin di interpretazion incierte. La sene e conte la sesoladure e la batidure, voris che une volte a ocupavin Jugn e Lui. Tai agns Sessante lis mietitrebiis a àn ridusût chel lavôr a pocjis oris."
+    },
+    "appShort": {
+      "it": "A Coderno, le figure incise nell'acquasantiera raccontano la mietitura e la trebbiatura del grano.",
+      "fur": "A Coder, lis figuris incidudis te pile de aghe sante a contin la sesoladure e la batidure dal forment."
+    },
+    "source": {
+      "label": "Regione FVG · Tiere Furlane 28, Giovanni Puppatti",
+      "url": "https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/economia-imprese/agricoltura-foreste/tiere-furlane/allegati/TF28.pdf#page=48",
+      "type": "institutional_publication",
+      "checkedAt": "2026-12-30",
+      "rightsNote": "Sintesi originale dello studio; nessuna immagine o figura riprodotta."
+    },
+    "sourceStatus": "controllato",
+    "sourceNote": "La fonte distingue le figure incise dagli attrezzi reali e segnala che alcuni segni sono incerti. I mesi giugno e luglio descrivono il lavoro agricolo storico e sono una finestra editoriale, non la datazione dell'opera o un evento attuale.",
+    "languageReview": {
+      "fur": {
+        "approvalBasis": "user_delegated_assisted_editorial_review",
+        "reviewMethod": "assisted_standard_reference_review",
+        "reviewer": "assistant",
+        "independentHumanReview": false,
+        "approvedAt": "2026-12-30",
+        "approvalNote": "Controllo assistito IT/FUR e della fonte su richiesta del proprietario; non è una certificazione linguistica indipendente.",
+        "reviewDocument": "docs/operations/SCOPRI_PENDING_SOURCE_DRAFTS_REVIEW_20261230.md",
+        "references": [
+          { "url": "https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/economia-imprese/agricoltura-foreste/tiere-furlane/allegati/TF28.pdf#page=48", "note": "Lo studio usa sesule, batidure e imprescj e documenta gli attrezzi raffigurati." },
+          { "url": "https://arlef.it/app/uploads/documenti/DPReg_Toponimi_ALLEGATO.pdf#page=154", "note": "Coder è il toponimo friulano ufficiale." },
+          { "url": "https://www2.ung.si/~jezik/furlanscina/Furlanska_slovnica_2008_Janez_Erat.pdf#page=28", "note": "Attestazione di cjaruç." },
+          { "url": "https://www.techefriulane.it/download.aspx?s=DTMI_RTIYIlDKL8dZZ-nAxY-EcuhNkwzkOXi_6ZhH_CEjjisVaqkWBGEWRcgKLod0#page=157", "note": "Attestazione di mietitrebie." }
+        ]
+      }
+    }
+  },
+  {
+    "id": "institutional-archive-san-giorgio-san-marco",
+    "sourceId": "review-george-mark",
+    "candidateId": "review-george-mark",
+    "replacesCandidateId": "ost-0050-san-giorgio-primavera",
+    "canonicalKey": "friuli-san-giorgio-san-marco-calendario-agricolo",
+    "section": "archivio_tradizioni",
+    "type": "calendario",
+    "recurrence": "fixed_date",
+    "dateAnchors": ["04-23"],
+    "seasons": ["primavera"],
+    "areas": ["friuli", "friuli_occidentale"],
+    "priority": 8,
+    "editorialStatus": "ready_it",
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "readyForUi": true,
+    "title": {
+      "it": "San Giorgio e San Marco: due soglie di primavera",
+      "fur": "Sant Zorç e Sant Marc: dôs sueis de Vierte"
+    },
+    "text": {
+      "it": "Il 23 e il 25 aprile, San Giorgio e San Marco segnavano una soglia del calendario agricolo. Con San Giorgio si apriva la stagione dei pascoli liberi; la festa di San Marco coincideva con la Rogazione maggiore, che benediceva la campagna nella nuova stagione. Nel Friuli occidentale, il 25 aprile era anche occasione per andare all'aperto e cucinare una frittata con il salame. Due date vicine tenevano insieme lavori, riti e gesti di festa, senza essere un'unica usanza identica in ogni paese.",
+      "fur": "Ai 23 e ai 25 di Avrîl, Sant Zorç e Sant Marc a segnavin une suee tal calendari agricûl. Cun Sant Zorç si vierzeve la stagjon dai pascui libars; la fieste di Sant Marc e colave adun cu la Rogazion Maiôr, che e consacrave la campagne te gnove stagjon. Tal Friûl di soreli a mont, ai 25 di Avrîl si lave ancje tal viert e si cusinave une fertaie cul salam. Dôs datis dongje a metevin adun voris, rîts e gjescj di fieste, cence jessi une usance compagne in ogni paîs."
+    },
+    "appShort": {
+      "it": "San Giorgio apriva i pascoli; San Marco univa rogazioni e gesti di festa.",
+      "fur": "Sant Zorç al vierzeve i pascui; Sant Marc al meteve adun rogazions e gjescj di fieste."
+    },
+    "source": {
+      "label": "La Vita Cattolica · Mario Martinis, 17 aprile 2024",
+      "url": "https://arlef.it/app/uploads/stampa-friulana/16_-_17-04-2024_vc-33.pdf#page=1",
+      "type": "cultural_periodical",
+      "checkedAt": "2026-12-30",
+      "rightsNote": "Racconto originale basato sull'articolo in friulano; nessuna immagine riprodotta."
+    },
+    "sourceStatus": "controllato",
+    "sourceNote": "La fonte distingue il 23 aprile (San Giorgio) dal 25 (San Marco e Rogazione maggiore). La scheda è proposta il 23; il 25 resta la scheda locale della Rogazione del Matajur nella sezione Riti. Sostituisce in Scopri il racconto Ostermann ambientato in tradizioni slovene, senza cambiare la fonte condivisa con l'Almanacco.",
+    "languageReview": {
+      "fur": {
+        "approvalBasis": "user_delegated_assisted_editorial_review",
+        "reviewMethod": "assisted_standard_reference_review",
+        "reviewer": "assistant",
+        "independentHumanReview": false,
+        "approvedAt": "2026-12-30",
+        "approvalNote": "Controllo assistito del racconto italiano e friulano direttamente sull'articolo friulano; non è una certificazione indipendente.",
+        "reviewDocument": "docs/operations/SCOPRI_PENDING_SOURCE_DRAFTS_REVIEW_20261230.md",
+        "references": [
+          { "url": "https://arlef.it/app/uploads/stampa-friulana/16_-_17-04-2024_vc-33.pdf#page=1", "note": "L'articolo documenta le due date, i pascoli, la Rogazion Maiôr e la fertaie cul salam." },
+          { "url": "https://arlef.it/app/uploads/stampa-friulana/patrie_avricc82l_2024_cerce.pdf#page=3", "note": "Conferma terminologia e data della Rogazion Maiôr in friulano." }
+        ]
+      }
+    }
   }
 ]

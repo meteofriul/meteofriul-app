@@ -1,8 +1,18 @@
-import { getDiscoverCulturalRecords } from "../src/domain/discover/discoverCulturalRecords";
+import { getDiscoverCulturalRecords, getOstermannCulturalRecords } from "../src/domain/discover/discoverCulturalRecords";
 import drafts from "./scopriNewMaterialDrafts.json";
 
 export const julyDraft = drafts.find((record) => record.id === "review-july-carved-harvest");
-export const baseDiscoverRecords = getDiscoverCulturalRecords();
+export const currentDiscoverRecords = getDiscoverCulturalRecords();
+export const oldSanGiorgio = getOstermannCulturalRecords()
+  .find((record) => record.id === "ost-0050-san-giorgio-primavera");
+const promotedIds = new Set([
+  "institutional-archive-coderno-mietitura-pilacorte",
+  "institutional-ritual-pioggia-tra-madonis",
+  "institutional-archive-san-giorgio-san-marco",
+]);
+// Recreate the catalog before this tranche for the historical rotation comparisons.
+export const baseDiscoverRecords = [oldSanGiorgio,
+  ...currentDiscoverRecords.filter((record) => !promotedIds.has(record.id))];
 export const farraArchive = baseDiscoverRecords.find((record) => record.id === "institutional-archive-farra-bachi-da-seta");
 export const magredisArchive = baseDiscoverRecords.find((record) => record.id === "institutional-archive-magredis-potatura-vite");
 export const sanGiuseppeArchive = baseDiscoverRecords.find((record) => record.id === "institutional-archive-san-giuseppe-lumi");
@@ -20,8 +30,8 @@ const scenarioPresentation = {
   "review-george-mark": { type: "calendario", season: "primavera", priority: 8 },
 };
 
-// Review-only input. Temporary eligibility lets the real selector compare
-// hypothetical cards; these flags do not approve or publish the drafts.
+// Review-only replay of the former drafts against the pre-promotion baseline.
+// Runtime eligibility is recorded separately in the approved catalog entries.
 export function makeReviewScenarioRecord(draft, calendar) {
   const presentation = scenarioPresentation[draft.id];
   return {

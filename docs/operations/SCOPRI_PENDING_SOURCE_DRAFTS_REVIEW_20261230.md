@@ -2,9 +2,10 @@
 
 Questa verifica riguarda le tre nuove proposte conservate in
 [`scopriNewMaterialDrafts.json`](../../frontend/review/scopriNewMaterialDrafts.json).
-Sono tutte `candidate`, con testo IT e FUR ancora `draft`. La prova nel browser
-aggiunge le schede soltanto in memoria: non modifica il catalogo dell'app, la Web
-pubblica o Android. La disposizione attuale di Scopri resta invariata.
+Le sezioni fino a «Confine dell'inventario» documentano la verifica **prima**
+dell'integrazione. Il 30 dicembre, dopo il controllo delegato dei testi IT/FUR,
+le tre schede sono state aggiunte al catalogo del ramo Scopri; lo stato attuale
+è precisato in fondo al documento. La disposizione di Scopri resta invariata.
 
 | Proposta | Verifica della fonte e del racconto | Esito prima dell'integrazione |
 | --- | --- | --- |
@@ -29,8 +30,8 @@ giugno e 22 luglio 2027. IT e FUR selezionano gli stessi identificativi.
 Questi conteggi riguardano il catalogo **locale del ramo** al 30 dicembre, non
 una versione pubblicata. La simulazione non certifica la qualità linguistica.
 
-L'[anteprima nel pilota](http://127.0.0.1:5174/review/scopri-new-material.html?card=review-july-carved-harvest&date=2026-06-04)
-mostra il 4 giugno, il confronto con il catalogo del ramo e il comando IT/FUR.
+L'[anteprima nel pilota](http://127.0.0.1:5174/review/scopri-new-material.html?card=review-july-carved-harvest)
+mostra il confronto con il catalogo del ramo e il comando IT/FUR.
 Il menu «Scheda» permette di leggere anche le altre due proposte e confrontare
 le rispettive selezioni nella data indicata.
 
@@ -79,7 +80,7 @@ documenta 21 riscritture brevi ancora fuori dal testo runtime e segnala anche
 il metadato ambiguo della scheda degli aloni (`ost-0008`): `inverno` e `all`
 convivono nel catalogo. Va chiarito prima di integrare quella riscrittura.
 
-## Stato e prossimo controllo
+## Esito della verifica prima dell'integrazione
 
 Le tre proposte hanno ora testo e collocazione **verificati in bozza**, senza
 approvazione linguistica indipendente. Prima di promuoverle occorre una lettura
@@ -102,3 +103,30 @@ conflitti con `main` (`ddca1fd0`). Il merge non ha cambiato file frontend;
 dopo il merge, i cinque gruppi di test mirati a collocazione, finestre e
 catalogo hanno superato **48 test**. Questa è una verifica del ramo locale,
 non un'integrazione in `main` o una pubblicazione dell'app.
+
+## Integrazione nel catalogo del ramo — 30 dicembre 2026
+
+Su richiesta del proprietario, la lettura finale IT/FUR è stata svolta in
+modo **assistito** sulle tre fonti: lo studio di Giovanni Puppatti per Coderno
+e le due pagine in friulano di Mario Martinis per pioggia e San Giorgio.
+Questa delega consente l'approvazione editoriale nel ramo, ma non equivale a
+certificazione linguistica indipendente o approvazione frase per frase.
+`languageStatus` è `approved` per le due lingue e
+`languageReview.fur.independentHumanReview` è `false` in ciascun record.
+
+| Scheda nel catalogo locale | Regola | Separazione preservata |
+| --- | --- | --- |
+| `institutional-archive-coderno-mietitura-pilacorte` | Mesi giugno e luglio nell'Archivio; priorità 10. Nel catalogo reale compare sei volte nel 2026–2027, tre per anno. | La priorità 9 della prima integrazione dava soltanto tre uscite; la prova della priorità 10 ripristina le sei uscite della simulazione, senza perdere altri racconti o spostare date protette. |
+| `institutional-ritual-pioggia-tra-madonis` | Riti il 16 luglio e il 15 agosto. | Sono richiami al periodo storico, non il programma di processioni nelle due date. La scheda non riempie la sezione negli altri giorni. |
+| `institutional-archive-san-giorgio-san-marco` | Archivio il 23 aprile. | La precedente selezione `ost-0050-san-giorgio-primavera` è esclusa **solo da Scopri**. Il catalogo Ostermann condiviso resta intatto; il 25 aprile resta alla Rogazione del Matajur nella sezione Riti. |
+
+Il [confronto nel browser](http://127.0.0.1:5174/review/scopri-new-material.html?card=review-july-carved-harvest)
+ora legge i **record reali del ramo**, con selezione IT/FUR, fonte e data.
+I vecchi scenari restano nei test come confronto storico prima/dopo; non sono
+la sorgente usata dall'app. Nessuna Web o versione Android è stata pubblicata.
+
+Dopo l'integrazione locale, la suite frontend completa ha superato **5.189
+test** (13 saltati); anche `npm run lint`, `npm run build` e i controlli mirati
+sono passati. Al momento del controllo `adb devices -l` non mostrava
+dispositivi collegati. La verifica su telefono e la CI della PR restano
+passaggi separati prima di un eventuale merge in `main`.

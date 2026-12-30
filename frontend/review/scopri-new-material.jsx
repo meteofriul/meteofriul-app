@@ -2,32 +2,40 @@ import { useState } from "react";
 import { createRoot } from "react-dom/client";
 
 import "../src/ui/index.css";
-import drafts from "./scopriNewMaterialDrafts.json";
-import oldCandidates from "./ostermannFrequentNarrativeDraftsTranche08.json";
 import { getDiscoverTypeLabel } from "../src/copy/discoverCopy";
 import { buildDiscoverViewModel } from "../src/features/discover/discoverViewModel";
 import { PilotDiscoverCard } from "../src/features/discover/PilotDiscoverCard";
 import {
-  baseDiscoverRecords, clautArchive, farraArchive, getPendingDraftTrialRecords, magredisArchive,
+  clautArchive, currentDiscoverRecords, farraArchive, magredisArchive, oldSanGiorgio,
   sanGiuseppeArchive, septemberArchive,
 } from "./scopriSeasonalScenario";
 
 const location = { city: "Pordenone", province: "Pordenone", region: "Friuli Venezia Giulia" };
-const reviewCards = [farraArchive, magredisArchive, sanGiuseppeArchive, clautArchive, septemberArchive, ...drafts];
+const promoted = [
+  "institutional-archive-coderno-mietitura-pilacorte",
+  "institutional-ritual-pioggia-tra-madonis",
+  "institutional-archive-san-giorgio-san-marco",
+].map((id) => currentDiscoverRecords.find((record) => record.id === id));
+const reviewCards = [farraArchive, magredisArchive, sanGiuseppeArchive,
+  clautArchive, septemberArchive, ...promoted];
 const archiveLabels = {
   [farraArchive.id]: { name: "Farra", period: { it: "1–30 aprile", fur: "1–30 di Avrîl" } },
   [magredisArchive.id]: { name: "Magredis", period: { it: "1–18 marzo", fur: "1–18 di Març" } },
   [sanGiuseppeArchive.id]: { name: "San Giuseppe", period: { it: "19–31 marzo", fur: "19–31 di Març" } },
   [clautArchive.id]: { name: "Claut", period: { it: "21 luglio – 10 agosto", fur: "21 di Lui – 10 di Avost" } },
   [septemberArchive.id]: { name: "settembre", period: { it: "1–30 settembre", fur: "1–30 di Setembar" } },
+  [promoted[0].id]: { name: "Coderno", period: { it: "giugno e luglio", fur: "Jugn e Lui" } },
+  [promoted[1].id]: { name: "Pioggia", sectionId: "rituals",
+    period: { it: "16 luglio e 15 agosto", fur: "16 di Lui e 15 di Avost" } },
+  [promoted[2].id]: { name: "San Giorgio", period: { it: "23 aprile", fur: "23 di Avrîl" } },
 };
 const reviewDates = {
   [magredisArchive.id]: "2026-03-02",
   [sanGiuseppeArchive.id]: "2027-03-19",
   [farraArchive.id]: "2026-04-01",
-  "review-july-carved-harvest": "2026-06-04",
-  "review-july-rain-ritual": "2026-07-16",
-  "review-george-mark": "2026-04-23",
+  [promoted[0].id]: findFirstCodernoDate(),
+  [promoted[1].id]: "2026-07-16",
+  [promoted[2].id]: "2026-04-23",
   [clautArchive.id]: "2026-07-22",
   [septemberArchive.id]: "2026-09-05",
 };
@@ -46,16 +54,22 @@ function cardOn(date, language, sectionId, sourceRecords) {
     .sections.find((section) => section.id === sectionId)?.cards[0];
 }
 
+function findFirstCodernoDate() {
+  for (let day = 0; day < 61; day += 1) {
+    const date = new Date(Date.UTC(2026, 5, 1 + day, 12)).toISOString().slice(0, 10);
+    if (cardOn(date, "it", "archive", currentDiscoverRecords)?.id === promoted[0].id) return date;
+  }
+  return "2026-06-01";
+}
+
 function toCard(record, language) {
-  const type = record.type || (record.id === "review-july-rain-ritual" ? "rito"
-    : record.id === "review-july-carved-harvest" ? "agricoltura" : "calendario");
   return {
     id: record.id,
     title: record.title[language],
     text: record.text[language],
-    type,
-    typeLabel: getDiscoverTypeLabel(type, language),
-    seasonLabel: (record.period || archiveLabels[record.id].period)[language],
+    type: record.type,
+    typeLabel: getDiscoverTypeLabel(record.type, language),
+    seasonLabel: archiveLabels[record.id].period[language],
   };
 }
 
@@ -65,17 +79,15 @@ export function Review() {
   const [previewDate, setPreviewDate] = useState(initialDate);
   const selected = reviewCards.find((record) => record.id === selectedId);
   const archived = archiveLabels[selected.id];
-  const hasCalendar = archived || selected.calendarProposal;
-  const sectionId = selected.calendarProposal?.sectionId || "archive";
-  const previous = oldCandidates.find((record) => record.id === selected.replacesCandidateId);
+  const sectionId = archived.sectionId || "archive";
   const isFur = language === "fur";
   const sectionName = sectionId === "rituals"
     ? isFur ? "Rîts e crodincis" : "Riti e credenze"
     : isFur ? "Archivi e tradizions" : "Archivio e tradizioni";
-  const recordsWithoutSelected = archived ? baseDiscoverRecords.filter((record) => record !== selected) : undefined;
-  const baselineCard = hasCalendar ? cardOn(previewDate, language, sectionId, recordsWithoutSelected) : null;
-  const proposedCard = hasCalendar
-    ? cardOn(previewDate, language, sectionId, archived ? undefined : getPendingDraftTrialRecords(selected)) : null;
+  const recordsWithoutSelected = currentDiscoverRecords.filter((record) => record !== selected);
+  if (selected.replacesCandidateId) recordsWithoutSelected.push(oldSanGiorgio);
+  const baselineCard = cardOn(previewDate, language, sectionId, recordsWithoutSelected);
+  const proposedCard = cardOn(previewDate, language, sectionId, currentDiscoverRecords);
 
   function chooseRecord(id) {
     setSelectedId(id);
@@ -96,35 +108,27 @@ export function Review() {
       </label>
       <button type="button" onClick={() => setLanguage(isFur ? "it" : "fur")}>{isFur ? "Italiano" : "Furlan"}</button>
     </div>
-    <p className="review-note">{archived
-      ? `${isFur ? "Schede tal Archivi dal ram locâl" : "Scheda nell’Archivio del ramo locale"} · ${archived.period[language]}`
-      : <>{selected.section[language]}. {selected.reviewNote[language]}</>}</p>
-    {previous ? <section className="review-section mf-discover-view mf-discover-view--editorial">
-      <h2>Bozza precedente da sostituire</h2>
-      <PilotDiscoverCard card={{ id: previous.id, title: previous.title[language], text: previous.text[language], type: "calendario", typeLabel: isFur ? "Calendari" : "Calendario", seasonLabel: previous.seasons.join(", ") }} sectionId="traditions" sourceLabel="Ostermann 1894" language={language} />
-    </section> : null}
+    <p className="review-note">{isFur ? "Schede tal catalic dal ram locâl" : "Scheda nel catalogo del ramo locale"} · {archived.period[language]}</p>
     <section className="review-section mf-discover-view mf-discover-view--editorial">
-      <h2>{archived ? "Scheda del catalogo" : "Nuova proposta"}</h2>
+      <h2>Scheda del catalogo</h2>
       <PilotDiscoverCard card={toCard(selected, language)} sectionId="traditions" sourceLabel={selected.source.label} language={language} />
     </section>
     <div className="review-source">
       <p><strong>{isFur ? "Font" : "Fonte"}:</strong> <a href={selected.source.url} target="_blank" rel="noreferrer">{selected.source.label}</a></p>
-      {!archived ? <p>{isFur ? "Il test e la colocazion te rotazion a son ancjemò di aprovâ." : "Testo e collocazione nella rotazione sono ancora da approvare."}</p> : null}
     </div>
-    {hasCalendar ? <section className="review-section mf-discover-view mf-discover-view--editorial">
+    <section className="review-section mf-discover-view mf-discover-view--editorial">
       <h2>Confronto della rotazione Scopri</h2>
-      <p>{archived ? `Selezione dell’Archivio con e senza la scheda di ${archived.name}.`
-        : `Selezione di ${sectionName} nella data scelta. Le bozze sono aggiunte solo in memoria per questo confronto.`}</p>
+      <p>Selezione di {sectionName} con e senza la scheda di {archived.name}.</p>
       <div className="review-controls"><label htmlFor="review-date">Giorno simulato
         <input id="review-date" type="date" min="2026-01-01" max="2027-12-31" value={previewDate} onChange={(event) => setPreviewDate(event.target.value)} />
       </label></div>
-      <h2>{archived ? `Senza la scheda di ${archived.name}` : "Nel catalogo del ramo"}</h2>
+      <h2>Senza la scheda di {archived.name}</h2>
       {baselineCard ? <PilotDiscoverCard card={baselineCard} sectionId={sectionId} sourceLabel={baselineCard.sourceLabel} language={language} />
         : <p>{isFur ? "Nissune schede selezionade in cheste sezion." : "Nessuna scheda selezionata in questa sezione."}</p>}
-      <h2>{archived ? "Nel catalogo del ramo" : "Con la proposta"}</h2>
+      <h2>Nel catalogo del ramo</h2>
       {proposedCard ? <PilotDiscoverCard card={{ ...proposedCard, id: `comparison-${proposedCard.id}` }} sectionId={sectionId} sourceLabel={proposedCard.sourceLabel} language={language} />
         : <p>{isFur ? "Nissune schede selezionade in cheste sezion." : "Nessuna scheda selezionata in questa sezione."}</p>}
-    </section> : null}
+    </section>
   </main>;
 }
 

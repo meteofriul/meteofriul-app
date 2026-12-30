@@ -15,9 +15,11 @@ describe("discover cultural records", () => {
     const records = getDiscoverCulturalRecords();
 
     expect(ostermannRecords).toHaveLength(63);
-    expect(institutionalRituals).toHaveLength(17);
-    expect(institutionalArchive).toHaveLength(34);
-    expect(records).toHaveLength(114);
+    expect(institutionalRituals).toHaveLength(18);
+    expect(institutionalArchive).toHaveLength(36);
+    expect(records).toHaveLength(116);
+    expect(records.some((record) => record.id === "ost-0050-san-giorgio-primavera")).toBe(false);
+    expect(ostermannRecords.some((record) => record.id === "ost-0050-san-giorgio-primavera")).toBe(true);
     expect(new Set(records.map((record) => record.id)).size).toBe(records.length);
     expect(institutionalRituals.every((record) => (
       record.section === "riti_credenze_popolari" &&

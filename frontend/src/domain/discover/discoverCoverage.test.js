@@ -7,8 +7,8 @@ describe("discover content coverage", () => {
     const summary = getDiscoverCoverageSummary();
 
     expect(summary.dailyTarget).toBe(366);
-    expect(summary.discover.curatedReady).toBe(114);
-    expect(summary.discover.curatedFurApproved).toBe(114);
+    expect(summary.discover.curatedReady).toBe(116);
+    expect(summary.discover.curatedFurApproved).toBe(116);
     expect(summary.discover.localMemoryReady).toBe(567);
     expect(summary.discover.localMemoryExactDateDays).toBe(366);
     expect(summary.discover.localMemoryAllExactDateDays).toBe(366);

@@ -1414,5 +1414,56 @@
         ]
       }
     }
+  },
+  {
+    "id": "institutional-ritual-pioggia-tra-madonis",
+    "sourceId": "review-july-rain-ritual",
+    "candidateId": "review-july-rain-ritual",
+    "canonicalKey": "friuli-pioggia-processioni-tra-madonis",
+    "section": "riti_credenze_popolari",
+    "type": "rito",
+    "recurrence": "fixed_dates",
+    "dateAnchors": ["07-16", "08-15"],
+    "seasons": ["estate"],
+    "areas": ["friuli"],
+    "priority": 9,
+    "editorialStatus": "ready_it",
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "readyForUi": true,
+    "title": {
+      "it": "Quando si chiamava la pioggia",
+      "fur": "Cuant che si clamave la ploie"
+    },
+    "text": {
+      "it": "Tra la Madonna del Carmine, il 16 luglio, e l'Assunta, il 15 agosto, la siccità era temuta per le coltivazioni. Mario Martinis racconta di messe, novene e processioni per chiedere la pioggia. C'erano anche cortei spontanei, senza sacerdote: attraversavano i campi arsi portando croci, immagini sacre o reliquie, fino ai corsi d'acqua in secca e alle cappelle vicine all'acqua. Il rito dava una forma collettiva all'attesa della pioggia e alla paura di perdere il raccolto.",
+      "fur": "Jenfri la Madone dal Carmin, ai 16 di Lui, e la Assunzion, ai 15 di Avost, il sut al jere un pericul pes coltivazions. Mario Martinis al conte di messis, novenis e processions par domandâ la ploie. A jerin ancje corteus spontanis, cence predi: a passavin pai cjamps brusâts dal sut cun crôs, imagjinis sacris o relicuiis, fin ai riui in secje e aes gleseutis dongje de aghe. Il rît al dave une forme comunitarie ae spiete de ploie e ae pôre di pierdi la racuelte."
+    },
+    "appShort": {
+      "it": "Fra il 16 luglio e il 15 agosto, processioni e preghiere chiedevano sollievo dalla siccità.",
+      "fur": "Jenfri i 16 di Lui e i 15 di Avost, processions e preieris a domandavin jutori cuintri il sut."
+    },
+    "source": {
+      "label": "La Vita Cattolica · Mario Martinis, 27 luglio 2022",
+      "url": "https://arlef.it/app/uploads/stampa-friulana/vc_27-07_pagjine-furlane-pag-29.pdf#page=1",
+      "type": "cultural_periodical",
+      "checkedAt": "2026-12-30",
+      "rightsNote": "Sintesi originale dell'articolo in friulano; nessuna immagine riprodotta."
+    },
+    "sourceStatus": "controllato",
+    "sourceNote": "La fonte documenta il periodo tra il 16 luglio e il 15 agosto e pratiche storiche, non una processione svolta necessariamente nei due giorni di confine. La selezione limitata a quelle due date è un richiamo editoriale per non ripetere il rito durante l'intero periodo. Non descrive una tecnica meteorologica né un programma attuale.",
+    "languageReview": {
+      "fur": {
+        "approvalBasis": "user_delegated_assisted_editorial_review",
+        "reviewMethod": "assisted_standard_reference_review",
+        "reviewer": "assistant",
+        "independentHumanReview": false,
+        "approvedAt": "2026-12-30",
+        "approvalNote": "Controllo assistito IT/FUR direttamente sull'articolo in friulano; non è una certificazione linguistica indipendente.",
+        "reviewDocument": "docs/operations/SCOPRI_PENDING_SOURCE_DRAFTS_REVIEW_20261230.md",
+        "references": [
+          { "url": "https://arlef.it/app/uploads/stampa-friulana/vc_27-07_pagjine-furlane-pag-29.pdf#page=1", "note": "L'articolo documenta tra lis dôs Madonis, messe, novene, processioni e il lessico del racconto." }
+        ]
+      }
+    }
   }
 ]

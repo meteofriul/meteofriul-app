@@ -6,7 +6,10 @@ import { applyApprovedOstermannNarratives } from "./approvedOstermannNarratives"
 import { applyArchiveCalendarCorrections } from "./archiveCalendarCorrections";
 
 export const discoverCulturalRecords = applyArchiveCalendarCorrections([
-  ...applyApprovedOstermannNarratives(applyDiscoverWeatherEditorialPolicy(ostermannCulturalRecords), { includeSirio: false }),
+  ...applyApprovedOstermannNarratives(applyDiscoverWeatherEditorialPolicy(ostermannCulturalRecords), { includeSirio: false })
+    // The local San Giorgio/San Marco story replaces this selection in Scopri only.
+    // Keep the shared Ostermann catalog intact for Almanacco and source audits.
+    .filter((record) => record.id !== "ost-0050-san-giorgio-primavera"),
   ...institutionalRituals,
   ...institutionalArchive,
 ]);

@@ -336,10 +336,10 @@ describe("Scopri sourced seasonal window research", () => {
     console.info(JSON.stringify({ septemberComparison: comparison, changedDays: changed.length, dates }));
   }, 30000);
 
-  it("adds Claut to the live summer rotation while keeping other stories and protected dates", () => {
+  it("replays the Claut introduction without losing other stories or protected dates", () => {
     const baseline = simulate(beforeClautDiscoverRecords, "it");
-    const active = simulate(undefined, "it");
-    const activeFur = simulate(undefined, "fur");
+    const active = simulate(baseDiscoverRecords, "it");
+    const activeFur = simulate(baseDiscoverRecords, "fur");
     const activeIds = new Set(active.map((row) => row.id));
     expect(active).toHaveLength(730);
     expect(active.map((row) => row.id)).toEqual(activeFur.map((row) => row.id));
@@ -391,8 +391,8 @@ describe("Scopri sourced seasonal window research", () => {
       changedDays: active.filter((row, index) => row.id !== baseline[index].id).length }));
   }, 30000);
 
-  it("keeps Coderno as a draft and compares its documented months with a rigid July window", () => {
-    const baseline = simulate(undefined, "it");
+  it("replays Coderno's documented months against a rigid July window", () => {
+    const baseline = simulate(baseDiscoverRecords, "it");
     const withDraft = (calendar) => [
       ...baseDiscoverRecords, makeReviewScenarioRecord(julyDraft, calendar),
     ];
@@ -401,7 +401,8 @@ describe("Scopri sourced seasonal window research", () => {
     const julyOnly = simulate(withDraft({ months: [7], recurrence: "seasonal" }), "it");
     const rigid = simulate(withDraft({ dateRanges: ["07-01..07-20"], recurrence: "date_range" }), "it");
     const dates = (rows) => rows.filter((row) => row.id === julyDraft.id).map((row) => row.date);
-    expect(julyDraft.languageStatus).toEqual({ it: "draft", fur: "draft" });
+    expect(julyDraft.languageStatus).toEqual({ it: "approved", fur: "approved" });
+    expect(julyDraft.reviewStage).toBe("promoted");
     expect(baseDiscoverRecords.some((record) => record.id === julyDraft.id)).toBe(false);
     expect(julyDraft.calendarProposal.months).toEqual([6, 7]);
     expect(dates(julyOnly)).toHaveLength(2);

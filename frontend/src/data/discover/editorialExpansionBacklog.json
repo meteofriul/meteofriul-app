@@ -215,11 +215,11 @@
       "status": "editorial_research_gap",
       "priority": "high",
       "currentSnapshot": {
-        "catalogRecords": 29,
-        "calendarizableRecords": 27,
+      "catalogRecords": 30,
+      "calendarizableRecords": 28,
         "weatherDependentRecords": 2,
-        "recordsUsedInPordenone2028": 22,
-        "daysShownInPordenone2028": 48
+      "recordsUsedInPordenone2028": 23,
+      "daysShownInPordenone2028": 50
       },
       "latestEditorialBatch": {
         "batchId": "ritual-research-wave-07",
@@ -286,10 +286,10 @@
       "status": "runtime_context_gap",
       "priority": "medium",
       "currentSnapshot": {
-      "catalogRecords": 85,
-      "calendarizableRecords": 69,
+      "catalogRecords": 86,
+      "calendarizableRecords": 70,
         "weatherDependentRecords": 16,
-      "recordsUsedIn2028": 67,
+      "recordsUsedIn2028": 68,
         "daysShownIn2028": 366,
         "longestConsecutiveRepeatDays": 2,
         "exactRecordsCoveredByMemoryOfTheDay": 2
