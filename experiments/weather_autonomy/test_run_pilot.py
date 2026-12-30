@@ -141,6 +141,9 @@ class FakeResponse:
 class StreamingReaderTests(unittest.TestCase):
     url = f"{pilot.BASE}{RUN}/T_2M/synthetic.grib"
 
+    def field_urls(self):
+        return {field: f"{pilot.BASE}{RUN}/{field}/synthetic.grib" for field in pilot.CONTRACTS}
+
     def reader(self, response):
         # Avoid requests dependency and never create a real network session.
         reader = pilot.StreamingReader.__new__(pilot.StreamingReader)
@@ -228,6 +231,48 @@ class StreamingReaderTests(unittest.TestCase):
             list(reader.chunks(self.url))
         self.assertEqual(reader.bytes_read, 11)
         self.assertTrue(response.closed)
+
+    def test_source_size_preflight_rejects_large_file_without_body_download(self):
+        response = FakeResponse(b"", headers={"Content-Length": str(pilot.MAX_FILE_BYTES + 1)})
+        reader = self.reader(response)
+        reader.session.head.return_value = response
+        with self.assertRaises(pilot.SourceBudgetExceeded) as caught:
+            pilot.preflight_source_budget(reader, self.field_urls(), RUN)
+        self.assertEqual(caught.exception.reason_code, "icon_source_file_size_exceeded")
+        self.assertEqual(caught.exception.weather_diagnostics["observed_bytes"], pilot.MAX_FILE_BYTES + 1)
+        self.assertEqual(caught.exception.weather_diagnostics["component"], "T_2M")
+        self.assertTrue(response.closed)
+        reader.session.get.assert_not_called()
+        reader.session.head.assert_called_once()
+
+    def test_source_size_preflight_checks_aggregate_before_acquisition(self):
+        responses = [FakeResponse(b"", headers={"Content-Length": str(99 * 1024**2)})
+                     for _ in pilot.CONTRACTS]
+        reader = self.reader(responses[0])
+        reader.session.head.side_effect = responses
+        with self.assertRaises(pilot.SourceBudgetExceeded) as caught:
+            pilot.preflight_source_budget(reader, self.field_urls(), RUN)
+        self.assertEqual(caught.exception.reason_code, "icon_source_total_size_exceeded")
+        self.assertEqual(caught.exception.weather_diagnostics["limit_bytes"], pilot.MAX_BYTES)
+        self.assertTrue(all(response.closed for response in responses[:reader.session.head.call_count]))
+        reader.session.get.assert_not_called()
+
+    def test_source_size_preflight_allows_bounded_cycle_and_rejects_bad_url(self):
+        responses = [FakeResponse(b"", headers={"Content-Length": str(80 * 1024**2)})
+                     for _ in pilot.CONTRACTS]
+        reader = self.reader(responses[0])
+        reader.bytes_read = 1024
+        reader.session.head.side_effect = responses
+        self.assertEqual(pilot.preflight_source_budget(reader, self.field_urls(), RUN),
+                         1024 + len(pilot.CONTRACTS) * 80 * 1024**2)
+        self.assertTrue(all(response.closed for response in responses))
+        reader.session.get.assert_not_called()
+        bad = self.field_urls()
+        bad["T_2M"] = "https://example.com/file.grib"
+        next_reader = self.reader(FakeResponse(b""))
+        with self.assertRaises(ValueError):
+            pilot.preflight_source_budget(next_reader, bad, RUN)
+        next_reader.session.head.assert_not_called()
 
     def test_body_larger_than_declared_never_succeeds(self):
         response = FakeResponse(framed_message()+b"extra", headers={"Content-Length": "20"})

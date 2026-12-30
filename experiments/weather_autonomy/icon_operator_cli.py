@@ -85,7 +85,8 @@ class LiveCloudEvidence:
 
     def __init__(self, session, *, project, region, job, scheduler, operator_job,
                  image, source_commit, state_bucket, data_bucket, object_prefix, writer_inventory,
-                 operator_service_account=None, execution=None, clock=None):
+                 operator_service_account=None, execution=None, clock=None,
+                 operator_mode="national"):
         for value, pattern in ((project, _PROJECT), (region, _NAME), (job, _NAME),
                                (scheduler, _NAME), (operator_job, _NAME),
                                (state_bucket, _BUCKET), (data_bucket, _BUCKET),
@@ -95,7 +96,7 @@ class LiveCloudEvidence:
         if (not isinstance(image, str) or "@" not in image
                 or not _DIGEST.fullmatch(image.rsplit("@", 1)[-1])
                 or not isinstance(source_commit, str) or not _COMMIT.fullmatch(source_commit)
-                or operator_job == job):
+                or operator_job == job or operator_mode not in {"national", "fvg_budget"}):
             raise ValueError("approved isolated ICON image and operator job required")
         self.session = session
         self.project, self.region, self.job = project, region, job
@@ -105,7 +106,9 @@ class LiveCloudEvidence:
         self.writer_inventory = writer_inventory
         self.operator_service_account = operator_service_account
         self.execution = execution
+        self.operator_mode = operator_mode
         self.clock = clock or (lambda: datetime.now(timezone.utc))
+        self._verified_inventory_signature = None
         self.run_root = f"projects/{project}/locations/{region}/jobs/"
         self.scheduler_name = f"projects/{project}/locations/{region}/jobs/{scheduler}"
 
@@ -150,14 +153,20 @@ class LiveCloudEvidence:
         expected = {"schema_version", "project", "region", "state_bucket", "data_bucket",
                     "object_prefix", "scheduled_job", "operator_job", "approved_image",
                     "approved_source_commit", "other_writers_blocked", "observed_at_utc"}
-        return (isinstance(item, dict) and set(item) == expected and item["schema_version"] == 1
+        if not isinstance(item, dict) or set(item) != expected:
+            return False
+        signature = hashlib.sha256(json.dumps(item, sort_keys=True,
+            separators=(",", ":"), ensure_ascii=True).encode("utf-8")).hexdigest()
+        age_seconds = (now - _utc(item["observed_at_utc"])).total_seconds()
+        max_age_seconds = 1800 if signature == self._verified_inventory_signature else 60
+        return (item["schema_version"] == 1
             and item["project"] == self.project and item["region"] == self.region
             and item["state_bucket"] == self.state_bucket and item["data_bucket"] == self.data_bucket
             and item["object_prefix"] == self.object_prefix and item["scheduled_job"] == self.job
             and item["operator_job"] == self.operator_job and item["approved_image"] == self.image
             and item["approved_source_commit"] == self.source_commit
             and item["other_writers_blocked"] is True
-            and 0 <= (now - _utc(item["observed_at_utc"])).total_seconds() <= 60)
+            and 0 <= age_seconds <= max_age_seconds)
 
     def guard(self):
         now = self.clock().astimezone(timezone.utc)
@@ -186,6 +195,10 @@ class LiveCloudEvidence:
             if operator.get("name") != self.run_root + self.operator_job or operator_image != self.image:
                 raise ValueError("ICON operator job image differs")
             try:
+                command = ("icon_operator_cli.py" if self.operator_mode == "national"
+                           else "icon_fvg_operator_cli.py")
+                approval_name = ("WEATHER_NATIONAL_ACQUISITION" if self.operator_mode == "national"
+                                 else "WEATHER_FVG_BUDGET_OPERATOR")
                 template = operator["template"]
                 task = template["template"]
                 container = task["containers"][0]
@@ -197,8 +210,8 @@ class LiveCloudEvidence:
                     and float(timeout[:-1]) >= 1800
                     and memory in {"2Gi", "3Gi", "4Gi", "5Gi", "6Gi", "7Gi", "8Gi"}
                     and service_account == self.operator_service_account
-                    and container["command"] == ["python", "icon_operator_cli.py"]
-                    and _env_value(operator_env, "WEATHER_NATIONAL_ACQUISITION") == "approved"
+                    and container["command"] == ["python", command]
+                    and _env_value(operator_env, approval_name) == "approved"
                     and _env_value(operator_env, "WEATHER_SOURCE_COMMIT") == self.source_commit)
             except (KeyError, IndexError, TypeError, ValueError):
                 isolated = False
@@ -217,6 +230,9 @@ class LiveCloudEvidence:
             "active_executions": 0}
         evidence_hash = hashlib.sha256(json.dumps(fingerprint, sort_keys=True,
             separators=(",", ":"), ensure_ascii=True).encode("utf-8")).hexdigest()
+        self._verified_inventory_signature = hashlib.sha256(json.dumps(
+            self.writer_inventory, sort_keys=True, separators=(",", ":"),
+            ensure_ascii=True).encode("utf-8")).hexdigest()
         return {"scheduler_paused": True, "active_executions": 0,
                 "deployed_fence_aware": True, "legacy_invocations_blocked": True,
                 "observed_at_utc": now.replace(microsecond=0).strftime("%Y-%m-%dT%H:%M:%SZ"),

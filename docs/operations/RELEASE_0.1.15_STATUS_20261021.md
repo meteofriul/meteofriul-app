@@ -1,4 +1,11 @@
-# Stato release 0.1.15 e lavoro salvato — aggiornato al 4 dicembre 2026
+# Stato release 0.1.15 e lavoro salvato — aggiornato al 29 dicembre 2026
+
+**ICON, 29 dicembre.** I job meteo FVG e nazionale sono stati recuperati e
+pubblicano il ciclo `20261229T000000Z`; i due Scheduler sono tornati agli
+orari originali. Il monitor delle 11:40 UTC ha confermato freschezza e
+copertura per entrambi. Questa è una modifica backend: Android 300040 e la
+Web app non sono stati ricompilati né ripubblicati.
+[Evidenza e limiti](ICON_SOURCE_BUDGET_PREVENTION_20261229.md).
 
 **Centro di gestione, ritiro tag del 4 dicembre.** Sei tag Sponsor/Webcam
 storici sono stati rimossi; i cinque tag attivi del pannello e il 100% del

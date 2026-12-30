@@ -11,6 +11,7 @@ from unittest.mock import Mock, patch
 from local_pipeline.contract_v1 import canonical_json_bytes
 from local_pipeline.icon_recovery import Recovery, FenceLost, FEATURE_FLAG, enabled, window, result
 from local_pipeline.sqlite_object_store import SQLiteObjectStore
+from run_pilot import SourceBudgetExceeded
 
 NOW = datetime(2026, 10, 31, 6, tzinfo=timezone.utc)
 RUN = "20261031T000000Z"
@@ -74,6 +75,22 @@ class RecoveryTests(TestCase):
         self.assertEqual(statuses, ["pending", "pending", "pending", "published"])
         self.assertEqual(self.acquisitions, [RUN])
         self.assertEqual(len(self.state.list_keys(self.recovery.prefix+"runs/")), 1)
+
+    def test_oversized_source_waits_without_fence_then_recovers_on_new_cycle(self):
+        self.discover.side_effect = [
+            SourceBudgetExceeded(kind="file", observed=128587839,
+                                 limit=100 * 1024**2, run="2026103100", field="T_2M"),
+            "2026110100",
+        ]
+        first = self.call()
+        self.assertEqual(first, result("pending", "icon_source_file_size_exceeded"))
+        self.assertIsNone(self.recovery.active())
+        self.assertEqual(self.acquisitions, [])
+        self.assertEqual(self.call(execution="owner-one-retry"), first)
+        self.assertEqual(self.discover.call_count, 1)
+        next_day = self.call(now=NOW + timedelta(days=1), execution="owner-next-day")
+        self.assertEqual(next_day["status"], "published")
+        self.assertEqual(self.acquisitions, ["20261101T000000Z"])
 
     def test_cloud_task_retry_and_duplicate_execution_reuse_poll(self):
         self.discover.return_value = None

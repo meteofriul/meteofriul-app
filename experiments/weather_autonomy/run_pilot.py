@@ -54,6 +54,25 @@ for _key, _short, _unit, _param in (
 CONTRACTS["VMAX_10M"] = dict(suffix="heightAboveGround-10", level_type="heightAboveGround",
                               level=10, units="m s**-1", short_name="max_i10fg",
                               step_type="max", param_id=237318)
+
+
+class SourceBudgetExceeded(ValueError):
+    """A public file/cycle is too large to acquire within the approved bounds."""
+
+    def __init__(self, *, kind, observed, limit, run, field, stage="source_size_preflight"):
+        if (kind not in {"file", "total"} or field not in CONTRACTS
+                or stage not in {"source_size_preflight", "source_variable_stream"}):
+            raise ValueError("Invalid ICON source budget evidence")
+        self.reason_code = f"icon_source_{kind}_size_exceeded"
+        self.source_run_id = datetime.strptime(run, "%Y%m%d%H").strftime("%Y%m%dT%H0000Z")
+        self.weather_diagnostics = {
+            "provider": "icon2i", "stage": stage,
+            "source_run_id": self.source_run_id, "reason_code": self.reason_code,
+            "observed_bytes": observed, "limit_bytes": limit, "component": field,
+        }
+        super().__init__("ICON source exceeds the approved download budget")
+
+
 META_KEYS = ("shortName", "paramId", "units", "typeOfLevel", "level", "dataDate", "dataTime",
              "validityDate", "validityTime", "startStep", "endStep", "stepUnits", "stepType",
              "gridType", "numberOfPoints", "Ni", "Nj", "uvRelativeToGrid", "md5GridSection",
@@ -231,8 +250,15 @@ class StreamingReader(PublicReader):
             if not raw_length.isdigit():
                 raise ValueError("Missing bounded Content-Length")
             total = int(raw_length)
-            if not 20 <= total <= MAX_FILE_BYTES or self.bytes_read + total > self.max_bytes:
+            if total < 20:
                 raise ValueError("File or total download budget exceeded")
+            if total > MAX_FILE_BYTES or self.bytes_read + total > self.max_bytes:
+                run, field = parsed.path.rsplit("/", 3)[-3:-1]
+                kind = "file" if total > MAX_FILE_BYTES else "total"
+                raise SourceBudgetExceeded(kind=kind,
+                    observed=total if kind == "file" else self.bytes_read + total,
+                    limit=MAX_FILE_BYTES if kind == "file" else self.max_bytes,
+                    run=run, field=field, stage="source_variable_stream")
             iterator = iter(response.iter_content(64 * 1024))
             while True:
                 started = time.perf_counter()
@@ -404,6 +430,43 @@ def _field_urls_for_run(reader, run):
             raise IncompletePublicRun(f"Run {run} has missing/ambiguous field {field}")
         urls[field] = matches[0]
     return urls
+
+
+def preflight_source_budget(reader, field_urls, run):
+    """Check selected public file sizes without downloading a GRIB or claiming a cycle.
+
+    HEAD is supported by this source. Streaming still enforces the same bounds
+    during acquisition in case a file changes after this read-only check.
+    """
+    if set(field_urls) != set(CONTRACTS):
+        raise ValueError("ICON source preflight field set differs")
+    total = reader.bytes_read
+    for field in CONTRACTS:
+        url = field_urls[field]
+        parsed = urlparse(url)
+        if (not url.startswith(BASE) or parsed.hostname != urlparse(BASE).hostname
+                or not parsed.path.endswith(".grib") or parsed.query):
+            raise ValueError("Only anonymous public ICON variable files allowed")
+        response = reader.session.head(url, timeout=(15, 45), allow_redirects=False)
+        try:
+            if response.status_code != 200:
+                raise PublicHTTPError(response.status_code, operation="source_variable")
+            if response.headers.get("Content-Encoding", "identity") != "identity":
+                raise ValueError("Expected uncompressed selected-variable HEAD")
+            raw_length = response.headers.get("Content-Length", "")
+            if not raw_length.isdigit():
+                raise ValueError("Missing bounded selected-variable Content-Length")
+            size = int(raw_length)
+            if not 20 <= size <= MAX_FILE_BYTES:
+                raise SourceBudgetExceeded(kind="file", observed=size,
+                                           limit=MAX_FILE_BYTES, run=run, field=field)
+            total += size
+            if total > reader.max_bytes:
+                raise SourceBudgetExceeded(kind="total", observed=total,
+                                           limit=reader.max_bytes, run=run, field=field)
+        finally:
+            response.close()
+    return total
 
 
 def _validated_source_run_id(source_run_id):

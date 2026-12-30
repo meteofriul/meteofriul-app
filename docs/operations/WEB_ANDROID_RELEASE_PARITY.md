@@ -1,5 +1,13 @@
 # Allineamento della Web App con Android
 
+**ICON backend, 29 dicembre 2026.** I worker che alimentano FVG e nazionale
+sono stati aggiornati e i dati pubblici sono sul ciclo `20261229T000000Z`.
+Il monitor delle 11:40 UTC ha confermato entrambi i prodotti.
+Gli artefatti Web e Android restano quelli già pubblicati: entrambi leggono
+le API meteo aggiornate. Il recupero dei job non è un nuovo test di UI,
+Safari o dispositivo Android.
+[Readback e limiti](ICON_SOURCE_BUDGET_PREVENTION_20261229.md).
+
 **Tag API storici del pannello, 4 dicembre 2026.** Sei tag Sponsor/Webcam
 obsoleti sono stati rimossi dal servizio Cloud Run. I tag correnti del
 pannello e il traffico app restano invariati; non è cambiato alcun artefatto
