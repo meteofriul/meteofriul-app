@@ -1,17 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import { buildAlmanacViewModel } from "../src/features/almanac/almanacViewModel";
-import { buildDiscoverViewModel } from "../src/features/discover/discoverViewModel";
 import { buildPilotCalendarSummary } from "../src/features/discover/pilotCalendarSummary";
 import { buildPilotDiscoverCulture } from "../src/features/discover/pilotDiscoverSections";
+import { buildPilotDiscoverSelection } from "../src/features/discover/pilotDiscoverSelection";
 
 const location = { city: "Pordenone", province: "Pordenone", region: "Friuli Venezia Giulia" };
 
 function visibleCulture(date, language) {
-  const model = buildDiscoverViewModel({ today: date, location, language });
-  const calendar = buildPilotCalendarSummary(buildAlmanacViewModel({
-    date, now: date, language, location,
-  }));
+  const { model, almanac } = buildPilotDiscoverSelection({ today: date, location, language });
+  const calendar = buildPilotCalendarSummary(almanac);
   const excludedCards = [
     model.focus,
     ...model.sections
@@ -37,6 +34,7 @@ function audit() {
   const missing = [];
   const idMismatches = [];
   const adjacent = [];
+  const emptyTraditionDays = [];
   let previous = null;
 
   for (const year of [2026, 2027]) {
@@ -76,6 +74,7 @@ function audit() {
         groups.earth.set(item, row);
       }
       const traditionIds = it.traditions.cards.map((card) => card.id);
+      if (!traditionIds.length) emptyTraditionDays.push(key);
       if (previous) {
         const repeated = traditionIds.filter((id) => previous.ids.includes(id));
         if (repeated.length) adjacent.push({ date: key, ids: repeated,
@@ -87,7 +86,7 @@ function audit() {
       previous = { date: key, ids: traditionIds, meta: it.auditMeta };
     }
   }
-  return { groups, missing, idMismatches, adjacent };
+  return { groups, missing, idMismatches, adjacent, emptyTraditionDays };
 }
 
 describe("visible Scopri editorial inventory", () => {
@@ -104,6 +103,8 @@ describe("visible Scopri editorial inventory", () => {
     const result = audit();
     expect(result.idMismatches).toEqual([]);
     expect(result.missing).toEqual([]);
+    expect(result.emptyTraditionDays).toEqual([]);
+    expect(result.adjacent.length).toBeLessThan(100);
     expect([...result.groups.traditions.values()]
       .filter((row) => row.id.startsWith("ost-") && (row.minWordsIt < 20 || row.minWordsFur < 20))
       .map((row) => row.id)).toEqual([]);
@@ -116,6 +117,7 @@ describe("visible Scopri editorial inventory", () => {
         shortestTraditions: summarize("traditions").slice(0, 12),
         monthlyTips: summarize("earth"),
         adjacentTraditionDays: result.adjacent.length,
+        emptyTraditionDays: result.emptyTraditionDays,
         frequentAdjacentTraditions: Object.entries(result.adjacent.flatMap((day) => day.ids)
           .reduce((counts, id) => ({ ...counts, [id]: (counts[id] || 0) + 1 }), {}))
           .sort((first, second) => second[1] - first[1]).slice(0, 12),

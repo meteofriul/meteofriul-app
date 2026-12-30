@@ -137,6 +137,7 @@ function getPageSourceLine({ copy, focus, sections }) {
 }
 
 export function buildDiscoverViewModel({
+  avoidStoryIds = [],
   language = "it",
   location,
   localMemorySource,
@@ -211,11 +212,28 @@ export function buildDiscoverViewModel({
     excludedContentKeys: reservedDailyContentKeys,
   });
   if (dailyRitualRecord) reservedDailyContentKeys.add(getContentKey(dailyRitualRecord));
-  const dailyArchiveRecord = pickDiscoverTemporalRecord(archiveRecords, today, {
+  const archiveOptions = {
     blendBroader: true,
     excludedContentKeys: reservedDailyContentKeys,
     offset: 1,
-  });
+  };
+  const originalArchiveRecord = pickDiscoverTemporalRecord(archiveRecords, today, archiveOptions);
+  const avoidIds = new Set(avoidStoryIds);
+  const canRotateArchive = originalArchiveRecord
+    && getDiscoverTemporalRank(originalArchiveRecord, today) >= 2
+    && (avoidIds.has(originalArchiveRecord.id) || avoidIds.has(getContentKey(originalArchiveRecord)));
+  const alternateArchiveRecord = canRotateArchive
+    ? pickDiscoverTemporalRecord(archiveRecords, today, {
+      ...archiveOptions,
+      excludedContentKeys: new Set([
+        ...reservedDailyContentKeys,
+        ...archiveRecords
+          .filter((record) => avoidIds.has(record.id) || avoidIds.has(getContentKey(record)))
+          .map(getContentKey),
+      ]),
+    })
+    : null;
+  const dailyArchiveRecord = alternateArchiveRecord || originalArchiveRecord;
   const focus = municipalityProfile
     || locationFocus
     || (genericFocusRecord ? buildCard(genericFocusRecord, languageKey, today) : null);

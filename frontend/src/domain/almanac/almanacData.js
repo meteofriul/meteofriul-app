@@ -213,12 +213,7 @@ function pickHistoricalFromPool(items, date) {
   return sorted[slot % sorted.length];
 }
 
-export function pickDailyTradition(date, weather = null) {
-  // Weather tags cannot establish that an animal, halo or other folk sign was
-  // actually observed. Keep these records as historical rotation material.
-  void weather;
-  const effectiveDate = toDate(date);
-  const items = Array.isArray(culturalItems) ? culturalItems.filter(isEligibleCulturalItem) : [];
+function selectDailyTradition(items, effectiveDate) {
   const rankedItems = items
     .map((item) => ({ item, rank: getDiscoverTemporalRank(item, effectiveDate) }))
     .filter(({ rank }) => rank !== null);
@@ -256,6 +251,20 @@ export function pickDailyTradition(date, weather = null) {
   }
 
   return (historicalDay ? historicalSelection : null) || periodSelection || historicalSelection;
+}
+
+export function pickDailyTradition(date, weather = null, avoidStoryIds = []) {
+  // Weather tags cannot establish that a folk sign was observed.
+  void weather;
+  const effectiveDate = toDate(date);
+  const items = Array.isArray(culturalItems) ? culturalItems.filter(isEligibleCulturalItem) : [];
+  const selected = selectDailyTradition(items, effectiveDate);
+  const avoided = new Set(avoidStoryIds);
+  if (!selected || getDiscoverTemporalRank(selected, effectiveDate) < 2
+    || (!avoided.has(selected.id) && !avoided.has(selected.candidateId))) return selected;
+
+  const alternatives = items.filter((item) => !avoided.has(item.id) && !avoided.has(item.candidateId));
+  return selectDailyTradition(alternatives, effectiveDate) || selected;
 }
 
 function getProverbById(id) {
@@ -534,19 +543,28 @@ export function pickDailyProverb(date, weather = null, dailyProverbs = schedule.
 export function pickEarthTips(date, weather = null, count = 1) {
   const effectiveDate = toDate(date);
   const { monthKey } = formatAlmanacKey(effectiveDate);
-  const monthlyTips = earthTips[monthKey] || [];
+  const monthlyTips = earthTips[monthKey] || earthTips.default || [];
   const weatherTags = new Set(getWeatherAlmanacTags(weather));
-  const scored = monthlyTips.map((item, index) => ({
+  const general = monthlyTips.filter((item) => !item.requiresWeatherTag);
+  const matchingWeather = monthlyTips.filter((item) => (
+    item.requiresWeatherTag && weatherTags.has(item.requiresWeatherTag)
+  ));
+  const weekOffset = general.length
+    ? Math.floor((effectiveDate.getDate() - 1) / 7) % general.length : 0;
+  const scored = general.map((item, index) => ({
     item,
     index,
     score: Array.isArray(item.tags) ? item.tags.filter((tag) => weatherTags.has(tag)).length : 0,
   }));
-  // Keep the general monthly advice stable when Discover has no live weather.
-  // Rotating by day could surface conditional advice such as "Se nevica" on a
-  // day without snow; weather matches still take precedence when available.
-  const ordered = [...scored].sort((first, second) => second.score - first.score || first.index - second.index);
+  // Change general advice in weekly blocks; never infer rain or snow from the
+  // calendar alone. A matching observed condition takes precedence.
+  const orderedGeneral = [...scored].sort((first, second) => (
+    second.score - first.score
+    || (first.index - weekOffset + general.length) % general.length
+      - (second.index - weekOffset + general.length) % general.length
+  )).map((entry) => entry.item);
 
-  return ordered.slice(0, count).map((entry) => entry.item);
+  return [...matchingWeather, ...orderedGeneral].slice(0, count);
 }
 
 export function getSaintForDate(date) {
@@ -559,6 +577,7 @@ export function getSaintForDate(date) {
 }
 
 export function buildAlmanacData({
+  avoidStoryIds = [],
   date = new Date(),
   location = DEFAULT_LOCATION,
   now = new Date(),
@@ -583,7 +602,7 @@ export function buildAlmanacData({
       timeZone: location.timeZone || DEFAULT_LOCATION.timeZone,
     }),
     tips: pickEarthTips(effectiveDate, weather),
-    tradition: pickDailyTradition(effectiveDate, weather),
+    tradition: pickDailyTradition(effectiveDate, weather, avoidStoryIds),
   };
 }
 
