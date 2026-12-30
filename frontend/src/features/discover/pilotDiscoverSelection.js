@@ -13,36 +13,47 @@ function excludedCards(model) {
   ].filter(Boolean);
 }
 
-// Coordinate the two independent selectors against the preceding civil day's
-// unadjusted pilot selection. The catalogue and dated selections stay intact.
+function selectDay({ date, language, location, municipalityLocation, avoidStoryIds = [] }) {
+  return {
+    model: buildDiscoverViewModel({
+      avoidStoryIds, today: date, language, location, municipalityLocation,
+    }),
+    almanac: buildAlmanacViewModel({
+      avoidStoryIds, date, now: date, language, location,
+    }),
+  };
+}
+
+function visibleStoryIds({ model, almanac }, language) {
+  const previousCulture = buildPilotDiscoverCulture({
+    calendar: almanac,
+    sections: model.sections,
+    language,
+    copy: model.copy,
+    excludedCards: excludedCards(model),
+  });
+  return previousCulture.traditions.cards
+    .flatMap((card) => [card.id, card.contentKey])
+    .filter(Boolean);
+}
+
+// Replay the civil week from its beginning so every day in that week sees the
+// same previous-day selection. Dated stories still win.
 export function buildPilotDiscoverSelection({
   today = new Date(), language = "it", location, municipalityLocation = location,
 } = {}) {
-  const previousDate = new Date(today);
-  previousDate.setDate(previousDate.getDate() - 1);
-  const previousModel = buildDiscoverViewModel({
-    today: previousDate, language, location, municipalityLocation,
+  const weekStart = new Date(today);
+  weekStart.setDate(weekStart.getDate() - (weekStart.getDay() + 6) % 7);
+  const beforeWeek = new Date(weekStart);
+  beforeWeek.setDate(beforeWeek.getDate() - 1);
+  let previous = selectDay({
+    date: beforeWeek, language, location, municipalityLocation,
   });
-  const previousCalendar = buildAlmanacViewModel({
-    date: previousDate, now: previousDate, language, location,
-  });
-  const previousCulture = buildPilotDiscoverCulture({
-    calendar: previousCalendar,
-    sections: previousModel.sections,
-    language,
-    copy: previousModel.copy,
-    excludedCards: excludedCards(previousModel),
-  });
-  const avoidStoryIds = previousCulture.traditions.cards
-    .flatMap((card) => [card.id, card.contentKey])
-    .filter(Boolean);
-
-  return {
-    model: buildDiscoverViewModel({
-      avoidStoryIds, today, language, location, municipalityLocation,
-    }),
-    almanac: buildAlmanacViewModel({
-      avoidStoryIds, date: today, now: today, language, location,
-    }),
-  };
+  for (const cursor = new Date(weekStart); cursor <= today; cursor.setDate(cursor.getDate() + 1)) {
+    previous = selectDay({
+      date: new Date(cursor), language, location, municipalityLocation,
+      avoidStoryIds: visibleStoryIds(previous, language),
+    });
+  }
+  return previous;
 }

@@ -31,6 +31,7 @@ function words(value) {
 
 function audit() {
   const groups = { sayings: new Map(), traditions: new Map(), earth: new Map() };
+  const visibleTexts = new Map();
   const missing = [];
   const idMismatches = [];
   const adjacent = [];
@@ -62,6 +63,10 @@ function audit() {
           row.minWordsFur = Math.min(row.minWordsFur, words(counterpart?.text || counterpart?.title));
           row.dates.push(key);
           groups[group].set(card.id, row);
+          if (!visibleTexts.has(card.id)) visibleTexts.set(card.id, {
+            id: card.id, group, titleIt: card.title, titleFur: counterpart?.title,
+            textIt: card.text, textFur: counterpart?.text, source: card.sourceLabel,
+          });
         }
       }
       for (const [index, item] of it.earth.items.entries()) {
@@ -86,7 +91,7 @@ function audit() {
       previous = { date: key, ids: traditionIds, meta: it.auditMeta };
     }
   }
-  return { groups, missing, idMismatches, adjacent, emptyTraditionDays };
+  return { groups, visibleTexts, missing, idMismatches, adjacent, emptyTraditionDays };
 }
 
 describe("visible Scopri editorial inventory", () => {
@@ -104,7 +109,14 @@ describe("visible Scopri editorial inventory", () => {
     expect(result.idMismatches).toEqual([]);
     expect(result.missing).toEqual([]);
     expect(result.emptyTraditionDays).toEqual([]);
-    expect(result.adjacent.length).toBeLessThan(100);
+    expect(result.adjacent.length).toBeLessThan(50);
+    expect([...result.visibleTexts.values()]
+      .filter((row) => row.group === "traditions" && row.textIt === row.textFur)
+      .map((row) => row.id)).toEqual([]);
+    expect([...result.visibleTexts.values()]
+      .filter((row) => /\b(?:TODO|TBD|placeholder|lorem ipsum)\b/iu
+        .test([row.titleIt, row.titleFur, row.textIt, row.textFur].join(" ")))
+      .map((row) => row.id)).toEqual([]);
     expect([...result.groups.traditions.values()]
       .filter((row) => row.id.startsWith("ost-") && (row.minWordsIt < 20 || row.minWordsFur < 20))
       .map((row) => row.id)).toEqual([]);
@@ -116,13 +128,14 @@ describe("visible Scopri editorial inventory", () => {
         counts: Object.fromEntries(Object.entries(result.groups).map(([name, rows]) => [name, rows.size])),
         shortestTraditions: summarize("traditions").slice(0, 12),
         monthlyTips: summarize("earth"),
+        visibleTexts: [...result.visibleTexts.values()],
         adjacentTraditionDays: result.adjacent.length,
         emptyTraditionDays: result.emptyTraditionDays,
         frequentAdjacentTraditions: Object.entries(result.adjacent.flatMap((day) => day.ids)
           .reduce((counts, id) => ({ ...counts, [id]: (counts[id] || 0) + 1 }), {}))
           .sort((first, second) => second[1] - first[1]).slice(0, 12),
-        adjacentOrigins: result.adjacent.slice(0, 15).map((day) => ({ date: day.date, origins: day.origins })),
+        adjacentOrigins: result.adjacent.map((day) => ({ date: day.date, origins: day.origins })),
       }));
     }
-  }, 30000);
+  }, 60000);
 });

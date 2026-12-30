@@ -1,9 +1,11 @@
+import { createHash } from "node:crypto";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import archiveResearchWave01 from "../../data/discover/archiveResearchWave01.json";
 import archiveResearchWave02 from "../../data/discover/archiveResearchWave02.json";
+import editorialRevisions from "../../data/discover/archiveEditorialRevisions.json";
 import { buildDiscoverEditorialCalendarAudit } from "../../features/discover/discoverEditorialCalendarAudit";
 import { DiscoverCard } from "../../features/discover/DiscoverView";
 import { buildDiscoverViewModel } from "../../features/discover/discoverViewModel";
@@ -22,6 +24,7 @@ const FIRST_PROMOTIONS = {
 
 const researchRecords = [...archiveResearchWave01.records, ...archiveResearchWave02.records];
 const researchById = new Map(researchRecords.map((record) => [record.id, record]));
+const revisionsById = new Map(editorialRevisions.records.map((record) => [record.id, record]));
 const PROMOTIONS = {
   ...FIRST_PROMOTIONS,
   ...Object.fromEntries(researchRecords.filter((record) => !FIRST_PROMOTIONS[record.id])
@@ -70,7 +73,14 @@ describe("institutional archive approved batches", () => {
         ...runtimeTemporal,
       });
       expect(record.title).toEqual(research.title);
-      expect(record.text).toEqual(research.draftCopy);
+      const revision = revisionsById.get(record.id);
+      if (revision) {
+        expect(record.source.url).toBe(revision.sourceUrl);
+        expect(createHash("sha256").update(JSON.stringify(record.text)).digest("hex"))
+          .toBe(revision.sha256JsonText);
+      } else {
+        expect(record.text).toEqual(research.draftCopy);
+      }
       expect(record.appShort).toEqual(research.draftAppShort);
       expect(record.source).toEqual(research.source);
       expect(record.areas).toEqual(research.geographicScope);

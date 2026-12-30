@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scopri · revisione finale dei racconti</title>
+    <style>
+      body { margin: 0; background: #c1e0ec; color: #153c55; font-family: system-ui, sans-serif; }
+      main { max-width: 930px; margin: auto; padding: 22px 18px 70px; }
+      header { background: white; border-radius: 20px; padding: 22px; box-shadow: 0 8px 20px #173a5718; }
+      h1 { margin: 0 0 8px; font-size: 1.6rem; }
+      p { line-height: 1.5; }
+      label { display: inline-flex; gap: 10px; align-items: center; margin: 14px 0 8px; font-weight: 700; }
+      select { min-height: 42px; border: 1px solid #9dbccd; border-radius: 10px; padding: 7px; font: inherit; }
+      .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+      .review-card { min-width: 0; }
+      .review-card small { display: block; margin: 0 0 7px; font-weight: 700; }
+      .review-card .mf-discover-card { margin: 0; }
+      @media(max-width: 520px) { main { padding: 12px 13px 50px; } header { padding: 16px; } }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./scopri-editorial-closure.jsx"></script>
+  </body>
+</html>
