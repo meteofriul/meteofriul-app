@@ -1,28 +1,28 @@
 [
   {
     "id": "ost-0025-rane-vacche-pioggia",
-    "reviewStage": "candidate",
+    "reviewStage": "promoted",
     "selectionFrequency730": 24,
     "sourceTextPage": 79,
     "sourcePdfPage": 104,
     "sourceNote": "La pagina accosta il canto della rana alle vacche che salgono o scendono dai monti e al montanon.",
     "seasons": ["primavera", "estate", "autunno"],
-    "languageStatus": { "it": "draft", "fur": "draft" },
+    "languageStatus": { "it": "approved", "fur": "approved" },
     "title": { "it": "Rane e vacche: il tempo negli animali", "fur": "Crots e vacjis: il timp tai animâi" },
     "text": {
-      "it": "Si ascoltava il canto della rana e si guardavano le vacche salire o scendere dal monte. Per i proverbi raccolti da Ostermann, la rana che canta annuncia pioggia; il cammino delle vacche fa aspettare il «montanon», un acquazzone. Il tempo si cercava anche così: non solo nel cielo, ma nel prato e lungo i sentieri della montagna.",
-      "fur": "Si scoltave il cjant dai crots e si cjalavin lis vacjis lâ sù o jù de mont. Tai proverbis racuelts di Ostermann, il crot che al cjante al nunziave ploie; il lâ des vacjis al faseve spietâ il «montanon», une ploie fuarte. Il timp si cirive ancje cussì: no dome tal cîl, ma tal prât e dilunc dai trois de mont."
+      "it": "A giugno, quando le vacche salivano ai pascoli di montagna, e a settembre, quando tornavano, si aspettava il «montanon», un forte acquazzone. Ostermann registra questo detto accanto a quello sulla rana che canta e annuncia pioggia. Nella vita dei campi, il passaggio delle mandrie e la voce degli animali diventavano segni popolari per leggere il tempo. Sono credenze raccolte nell'Ottocento, non indicazioni per prevedere la pioggia di oggi.",
+      "fur": "In Jugn, cuant che lis vacjis a lavin sù tai pascui di mont, e in Setembar, cuant che a tornavin, si spietave il «montanon», une ploie fuarte. Ostermann al regjistre chest det dongje di chel sul crot che al cjante e al nunzie ploie. Te vite dai cjamps, la salide e la discesa des mandriis e la vôs dai animâi a deventavin segns popolârs par lei il timp. A son credincis racueltis tal Votcent, no indicazions par previodi la ploie di vuê."
     }
   },
   {
     "id": "ost-0031-stelle-burrasca",
-    "reviewStage": "candidate",
+    "reviewStage": "promoted",
     "selectionFrequency730": 16,
     "sourceTextPage": 8,
     "sourcePdfPage": 33,
     "sourceNote": "La pagina distingue il pallore improvviso delle stelle, il loro aspetto estivo con levante e la luminosità autunnale.",
     "seasons": ["estate", "autunno", "all"],
-    "languageStatus": { "it": "draft", "fur": "draft" },
+    "languageStatus": { "it": "approved", "fur": "approved" },
     "title": { "it": "Tre presagi fra le stelle", "fur": "Trê pronostics jenfri lis stelis" },
     "text": {
       "it": "Una notte limpida non garantiva sempre bel tempo agli occhi di chi osservava le stelle. Ostermann annota che il loro improvviso pallore, senza nubi né nebbia, faceva temere una burrasca. D'estate, stelle apparentemente più grandi con vento di levante annunciavano pioggia vicina; d'autunno, stelle più luminose e rade promettevano tempo stabile. Tre letture della stessa volta celeste, legate alla stagione e tramandate come pronostici popolari.",
@@ -31,13 +31,13 @@
   },
   {
     "id": "ost-0007-grandine-temporale",
-    "reviewStage": "candidate",
+    "reviewStage": "promoted",
     "selectionFrequency730": 14,
     "sourceTextPage": 101,
     "sourcePdfPage": 126,
     "sourceNote": "La pagina riunisce detti sul tuono, sul gesto di suonare dopo l'inizio della tempesta e sulla grandine di maggio.",
     "seasons": ["primavera", "estate"],
-    "languageStatus": { "it": "draft", "fur": "draft" },
+    "languageStatus": { "it": "approved", "fur": "approved" },
     "title": { "it": "Il tuono e la paura per i campi", "fur": "Il ton e la pôre pai cjamps" },
     "text": {
       "it": "Il tuono poteva annunciare pioggia oppure grandine. Nei proverbi raccolti da Ostermann, suonare le campane contro il maltempo quando la tempesta era già iniziata arrivava troppo tardi. Un altro detto immagina i campi di maggio rimasti senza nulla dopo la grandine. Dietro quelle parole c'è la paura concreta di perdere il raccolto, insieme al gesto rituale con cui si provava a difenderlo.",
@@ -46,13 +46,13 @@
   },
   {
     "id": "ost-0046-erba-da-pioggia",
-    "reviewStage": "candidate",
+    "reviewStage": "promoted",
     "selectionFrequency730": 10,
     "sourceTextPage": 202,
     "sourcePdfPage": 227,
     "sourceNote": "La voce Jerbe da ploe identifica la carlina e descrive la chiusura dei fiori di notte e con l'aria umida.",
     "seasons": ["all"],
-    "languageStatus": { "it": "draft", "fur": "draft" },
+    "languageStatus": { "it": "approved", "fur": "approved" },
     "title": { "it": "La carlina che leggeva l'aria", "fur": "La carline che e leieve l'arie" },
     "text": {
       "it": "Ostermann inserisce la carlina in un elenco di piante con nomi friulani: la chiama «jerbe da ploe». Spiega che i fiori si chiudono di notte e quando l'aria è molto umida o minaccia pioggia. Per questo venivano consultati come un igroscopio. La carlina entrava così nelle osservazioni quotidiane: il suo fiore dava una forma visibile ai cambiamenti dell'aria.",

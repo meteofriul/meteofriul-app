@@ -62,6 +62,7 @@ function buildCard(record, language, date) {
   return {
     id: record.id,
     contentKey: record.candidateId || record.id,
+    replacesCandidateId: record.replacesCandidateId || "",
     title: story?.title || localizedValue(record.title, contentLanguage),
     text: story?.body || localizedValue(record.text, contentLanguage),
     type: record.type,

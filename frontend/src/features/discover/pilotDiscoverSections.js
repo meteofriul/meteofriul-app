@@ -116,6 +116,9 @@ export function buildPilotDiscoverCulture({
   }
   if (!saying) saying = index.take(almanacProverb(calendar));
   const selectedAlmanac = almanacTradition(calendar, languageKey);
+  const selectedAlmanacAliases = selectedAlmanac ? identityAliases(selectedAlmanac) : [];
+  const isSuperseded = [...cardsFor("rituals"), ...cardsFor("archive")]
+    .some((card) => selectedAlmanacAliases.includes(text(card.replacesCandidateId)));
   const preferredStory = getApprovedDiscoverStory(calendar.raw?.tradition, languageKey)
     ? selectedAlmanac : null;
   const archiveCards = cardsFor("archive").map((card) => (
@@ -125,7 +128,7 @@ export function buildPilotDiscoverCulture({
   const traditions = [
     ...cardsFor("rituals"),
     ...archiveCards,
-    selectedAlmanac,
+    isSuperseded ? null : selectedAlmanac,
   ].map(card => index.take(card)).filter(Boolean);
   const tipKeys = new Set();
   const earthItems = (Array.isArray(calendar.earth?.items) ? calendar.earth.items : [])

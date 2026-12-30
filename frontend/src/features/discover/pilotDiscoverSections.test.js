@@ -87,6 +87,16 @@ describe("buildPilotDiscoverCulture", () => {
     expect(result.traditions.cards).toEqual([ritual]);
   });
 
+  it("keeps a local replacement without repeating the old Almanac story", () => {
+    const data = calendar();
+    data.raw.tradition.id = "old-story";
+    const replacement = { ...ritual, id: "local-story", contentKey: "local-story",
+      replacesCandidateId: "old-story", text: "Il nuovo racconto locale è completo e documentato." };
+    const result = buildPilotDiscoverCulture({ calendar: data,
+      sections: [{ id: "archive", cards: [replacement] }] });
+    expect(result.traditions.cards).toEqual([replacement]);
+  });
+
   it("preserves different ritual/archive records, metadata and source notes", () => {
     const archive = { ...ritual, id: "archive-one", contentKey: "archive-one", text: "Un documento diverso sulla vita nel paese.", type: "vita_quotidiana", selectionKind: "rotation", sourceLabel: "ERPAC FVG" };
     const result = buildPilotDiscoverCulture({
@@ -182,6 +192,7 @@ describe("buildPilotDiscoverCulture", () => {
       .toEqual(expect.objectContaining({ title: data.raw.tradition.discoverStory.fur.title, text: data.raw.tradition.discoverStory.fur.text }));
     expect(data.tradition.body).toBe("Riassunto breve del rito.");
   });
+
 
   it("prefers the approved daily story when archive rotation selects the same record", () => {
     const data = calendar();

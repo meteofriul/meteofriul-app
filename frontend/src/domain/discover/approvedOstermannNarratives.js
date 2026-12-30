@@ -1,9 +1,11 @@
 import narrativeReviews from "../../data/ostermannNarrativeReview.json";
 import tranche02Reviews from "../../data/ostermannNarrativeReviewTranche02.json";
 import tranche03Reviews from "../../data/ostermannNarrativeReviewTranche03.json";
+import tranche04Reviews from "../../data/ostermannNarrativeReviewTranche04.json";
+import tranche05Reviews from "../../data/ostermannNarrativeReviewTranche05.json";
 import { applyOstermannCalendarCorrections } from "./ostermannCalendarCorrections";
 
-const approvedStories = [...narrativeReviews, ...tranche02Reviews, ...tranche03Reviews].filter((story) =>
+const approvedStories = [...narrativeReviews, ...tranche02Reviews, ...tranche03Reviews, ...tranche04Reviews, ...tranche05Reviews].filter((story) =>
   story.languageStatus?.it === "approved"
   && story.languageStatus?.fur === "approved"
   && story.title?.it && story.title?.fur
@@ -27,6 +29,7 @@ export function applyApprovedOstermannNarratives(records, { includeSirio = true 
         dateRanges: story.dateRanges,
         seasons: story.seasons,
       } : {}),
+      ...(record.id === "ost-0001-nubi-pioggia" ? { sourceStatus: "controllato_parziale" } : {}),
       discoverStory: { it: { title: story.title.it, text: story.text.it },
         fur: { title: story.title.fur, text: story.text.fur } },
       discoverStoryReview: { it: "approved", fur: "approved",

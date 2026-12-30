@@ -4,6 +4,8 @@ import { describe, expect, it } from "vitest";
 import originalRecords from "../../data/ostermannCulturalDiscover.json";
 import tranche02 from "../../data/ostermannNarrativeReviewTranche02.json";
 import tranche03 from "../../data/ostermannNarrativeReviewTranche03.json";
+import tranche04 from "../../data/ostermannNarrativeReviewTranche04.json";
+import tranche05 from "../../data/ostermannNarrativeReviewTranche05.json";
 import weatherContextReview from "../../data/discover/weatherContextReview.json";
 import { getDiscoverCulturalRecords, getOstermannCulturalRecords } from "./discoverCulturalRecords";
 import { applyDiscoverWeatherEditorialPolicy } from "./discoverWeatherEditorialPolicy";
@@ -21,7 +23,7 @@ const OVERRIDES = {
 };
 const transformed = applyDiscoverWeatherEditorialPolicy(originalRecords);
 const byId = new Map(transformed.map((record) => [record.id, record]));
-const narrativeIds = new Set([...tranche02, ...tranche03].map((record) => record.id));
+const narrativeIds = new Set([...tranche02, ...tranche03, ...tranche04, ...tranche05].map((record) => record.id));
 
 function deepFreeze(value) {
   if (value && typeof value === "object") {

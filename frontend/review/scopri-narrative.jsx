@@ -6,6 +6,8 @@ import originals from "../src/data/ostermannCulturalDiscover.json";
 import drafts from "../src/data/ostermannNarrativeReview.json";
 import tranche02 from "../src/data/ostermannNarrativeReviewTranche02.json";
 import tranche03 from "../src/data/ostermannNarrativeReviewTranche03.json";
+import tranche04 from "../src/data/ostermannNarrativeReviewTranche04.json";
+import tranche05 from "../src/data/ostermannNarrativeReviewTranche05.json";
 import frequentCandidates from "./ostermannFrequentNarrativeDrafts.json";
 import secondFrequentCandidates from "./ostermannFrequentNarrativeDraftsTranche05.json";
 import thirdFrequentCandidates from "./ostermannFrequentNarrativeDraftsTranche06.json";
@@ -14,6 +16,7 @@ import fifthFrequentCandidates from "./ostermannFrequentNarrativeDraftsTranche08
 import winterCandidates from "./ostermannWinterCandidateDrafts.json";
 import weatherContextReview from "../src/data/discover/weatherContextReview.json";
 import { getDiscoverSeasonLabel, getDiscoverTypeLabel } from "../src/copy/discoverCopy";
+import { getDiscoverRecordSeasons } from "../src/domain/discover/discoverTemporalSelection";
 import { buildDiscoverViewModel } from "../src/features/discover/discoverViewModel";
 import { PilotDiscoverCard } from "../src/features/discover/PilotDiscoverCard";
 
@@ -25,6 +28,7 @@ const lastFrequencyCandidates = [...fifthFrequentCandidates, candeloraCandidate]
 const allReviews = [...frequentCandidates, ...secondFrequentCandidates, ...eightFrequencyCandidates, ...fourthFrequentCandidates,
   ...lastFrequencyCandidates, ...winterCandidates.filter((record) => ![windCandidate.id, candeloraCandidate.id].includes(record.id)),
   ...tranche03, ...tranche02, ...drafts];
+const linkedIds = new Set([...drafts, ...tranche02, ...tranche03, ...tranche04, ...tranche05].map((record) => record.id));
 const archiveOnlyIds = new Set(weatherContextReview.editorialDecision.recordIds);
 const dates = {
   "ost-0025-rane-vacche-pioggia": { it: "Primavera, estate e autunno · Almanacco", fur: "Primevere, istât e sierade · Almanac" },
@@ -44,7 +48,7 @@ const dates = {
   "ost-0043-brina-neve-valanghe": { it: "Inverno · Almanacco", fur: "Invier · Almanac" },
   "ost-0060-ore-del-giorno": { it: "Ipotesi: tutto l'anno · Almanacco", fur: "Ipotesi: dut l'an · Almanac" },
   "ost-0005-lessico-venti": { it: "Tutto l'anno · Almanacco", fur: "Dut l'an · Almanac" },
-  "ost-0008-vento-aloni-neve": { it: "Tutto l'anno · Almanacco", fur: "Dut l'an · Almanac" },
+  "ost-0008-vento-aloni-neve": { it: "Inverno nella vista Scopri · Almanacco", fur: "Invier te viste Scuvierç · Almanac" },
   "ost-0041-neve-abbondanza": { it: "Inverno · Almanacco", fur: "Invier · Almanac" },
   "ost-0020-vento-palme-annata": { it: "Domenica delle Palme · Almanacco", fur: "Domenie des Palmis · Almanac" },
   "ost-0050-san-giorgio-primavera": { it: "23 aprile · Almanacco", fur: "23 di Avrîl · Almanac" },
@@ -93,7 +97,8 @@ function makeCard(record, language, isDraft) {
         : source.text[language],
     type,
     typeLabel: getDiscoverTypeLabel(type, language),
-    seasonLabel: getDiscoverSeasonLabel(record.seasons.includes("all") ? "all" : record.seasons[0], language),
+    seasonLabel: getDiscoverSeasonLabel(getDiscoverRecordSeasons(record).includes("all")
+      ? "all" : getDiscoverRecordSeasons(record)[0], language),
   };
 }
 
@@ -117,7 +122,7 @@ export function Review() {
     <header className="review-header">
       <small>Meteo Friûl · Scopri</small>
       <h1>Le schede che raccontano</h1>
-      <p>Confronto fra le schede attuali, le proposte e i racconti collegati nel ramo. Le prime ventuno proposte coprono le schede ancora brevi nella rotazione dell’Almanacco 2026–27; Scopri usa una selezione distinta. Anteprima locale, non pubblicata.</p>
+      <p>Confronto fra i testi precedenti e quelli collegati alla vista Scopri nel ramo. La selezione comprende anche la tradizione dell’Almanacco: la simulazione copre entrambi i percorsi. Anteprima locale, non pubblicata.</p>
     </header>
     <div className="review-controls">
       <label htmlFor="review-card">Scheda
@@ -127,7 +132,7 @@ export function Review() {
       </label>
       <button type="button" onClick={() => setLanguage(isFur ? "it" : "fur")}>{isFur ? "Italiano" : "Furlan"}</button>
     </div>
-    <p className="review-note">{selected.reviewStage === "candidate"
+    <p className="review-note">{!linkedIds.has(selected.id)
       ? isFrequentCandidate
         ? "Proposta IT/FUR da rivedere: il testo non è collegato all'app e la finestra attuale resta invariata."
         : "Proposta IT/FUR da rivedere: testo e finestra ipotetica non sono collegati all'app."
@@ -137,12 +142,12 @@ export function Review() {
       <PilotDiscoverCard card={makeCard(selected, language, false)} sectionId="traditions" sourceLabel="Ostermann 1894" language={language} />
     </section> : null}
     <section className="review-section mf-discover-view mf-discover-view--editorial">
-      <h2>{selected.reviewStage === "candidate" ? "Proposta non collegata all'app" : "Nuova scheda nel ramo"}</h2>
+      <h2>{!linkedIds.has(selected.id) ? "Proposta non collegata all'app" : "Nuova scheda nel ramo"}</h2>
       <PilotDiscoverCard card={makeCard(selected, language, true)} sectionId="traditions" sourceLabel="Ostermann 1894" language={language} />
       <p>Fonte nel volume: {selected.sourceAdditionalTextPage ? "pagine" : "pagina"} {sourcePages}.</p>
       {selected.sourceNote ? <p>Passo controllato: {selected.sourceNote}</p> : null}
     </section>
-    {selected.reviewStage === "candidate" ? null : <section className="review-section mf-discover-view mf-discover-view--editorial">
+    {!linkedIds.has(selected.id) ? null : <section className="review-section mf-discover-view mf-discover-view--editorial">
       <h2>Archivio Scopri: selezione reale</h2>
       <div className="review-controls"><label htmlFor="review-archive-date">Giorno simulato
         <select id="review-archive-date" value={archiveDate} onChange={(event) => setArchiveDate(event.target.value)}>

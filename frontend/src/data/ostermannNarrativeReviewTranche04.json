@@ -1,0 +1,43 @@
+[
+  {
+    "id": "ost-0025-rane-vacche-pioggia",
+    "sourceTextPage": 79,
+    "sourceAdditionalTextPage": 296,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "title": { "it": "Rane e vacche: il tempo negli animali", "fur": "Crots e vacjis: il timp tai animâi" },
+    "text": {
+      "it": "A giugno, quando le vacche salivano ai pascoli di montagna, e a settembre, quando tornavano, si aspettava il «montanon», un forte acquazzone. Ostermann registra questo detto accanto a quello sulla rana che canta e annuncia pioggia. Nella vita dei campi, il passaggio delle mandrie e la voce degli animali diventavano segni popolari per leggere il tempo. Sono credenze raccolte nell'Ottocento, non indicazioni per prevedere la pioggia di oggi.",
+      "fur": "In Jugn, cuant che lis vacjis a lavin sù tai pascui di mont, e in Setembar, cuant che a tornavin, si spietave il «montanon», une ploie fuarte. Ostermann al regjistre chest det dongje di chel sul crot che al cjante e al nunzie ploie. Te vite dai cjamps, la salide e la discesa des mandriis e la vôs dai animâi a deventavin segns popolârs par lei il timp. A son credincis racueltis tal Votcent, no indicazions par previodi la ploie di vuê."
+    }
+  },
+  {
+    "id": "ost-0031-stelle-burrasca",
+    "sourceTextPage": 8,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "title": { "it": "Tre presagi fra le stelle", "fur": "Trê pronostics jenfri lis stelis" },
+    "text": {
+      "it": "Una notte limpida non garantiva sempre bel tempo agli occhi di chi osservava le stelle. Ostermann annota che il loro improvviso pallore, senza nubi né nebbia, faceva temere una burrasca. D'estate, stelle apparentemente più grandi con vento di levante annunciavano pioggia vicina; d'autunno, stelle più luminose e rade promettevano tempo stabile. Tre letture della stessa volta celeste, legate alla stagione e tramandate come pronostici popolari.",
+      "fur": "Une gnot serene no voleve dî simpri biel timp pai vôi di cui che al cjalave lis stelis. Ostermann al note che il lôr impalidî di colp, cence nûi ni fumate, al faseve teme une burascje. D'istât, stelis che a someavin plui grandis cul vint di levante a nunziavin ploie dongje; d'autun, stelis plui luminosis e plui raris a prometevin biel timp. Trê leturis dal stes cîl, leadis ae stagjon e tramandadis come pronostics popolârs."
+    }
+  },
+  {
+    "id": "ost-0007-grandine-temporale",
+    "sourceTextPage": 101,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "title": { "it": "Il tuono e la paura per i campi", "fur": "Il ton e la pôre pai cjamps" },
+    "text": {
+      "it": "Il tuono poteva annunciare pioggia oppure grandine. Nei proverbi raccolti da Ostermann, suonare le campane contro il maltempo quando la tempesta era già iniziata arrivava troppo tardi. Un altro detto immagina i campi di maggio rimasti senza nulla dopo la grandine. Dietro quelle parole c'è la paura concreta di perdere il raccolto, insieme al gesto rituale con cui si provava a difenderlo.",
+      "fur": "Il ton al podeve nunziâ ploie o tampieste. Tai proverbis racuelts di Ostermann, sunâ lis cjampanis cuintri il mal timp cuant che la burascje e jere za scomençade al rivave masse tart. Un altri det al imagjine i cjamps di Mai restâts cence nuie dopo de tampieste. Daûr di chês peraulis e je la pôre concrete di pierdi il racuelt, insiemi al gjest rituâl par cirî di difindilu."
+    }
+  },
+  {
+    "id": "ost-0046-erba-da-pioggia",
+    "sourceTextPage": 202,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "title": { "it": "La carlina che leggeva l'aria", "fur": "La carline che e leieve l'arie" },
+    "text": {
+      "it": "Ostermann inserisce la carlina in un elenco di piante con nomi friulani: la chiama «jerbe da ploe». Spiega che i fiori si chiudono di notte e quando l'aria è molto umida o minaccia pioggia. Per questo venivano consultati come un igroscopio. La carlina entrava così nelle osservazioni quotidiane: il suo fiore dava una forma visibile ai cambiamenti dell'aria.",
+      "fur": "Ostermann al met la carline intune liste di plantis cui nons furlans: le clame «jerbe da ploe». Al spieghe che i flôrs si sierin di gnot e cuant che l'arie e je une vore umide o e minace ploie. Par chest la int ju cjalave par capî la umiditât. La carline e jentrave cussì tes osservazions di ogni dì: il so flôr al dave une forme visibile ai cambiaments de arie."
+    }
+  }
+]
