@@ -96,3 +96,9 @@ storici: normalizzano soltanto la successiva correzione della ricorrenza del
 Maj al primo fine settimana di maggio. Il test di rotazione biennale ha un
 limite di tempo esplicito di 30 secondi per tollerare il carico della suite,
 senza cambiare le sue asserzioni.
+
+Il ramo `codex/scopri-culture-variety-20261218` è stato poi riallineato senza
+conflitti con `main` (`ddca1fd0`). Il merge non ha cambiato file frontend;
+dopo il merge, i cinque gruppi di test mirati a collocazione, finestre e
+catalogo hanno superato **48 test**. Questa è una verifica del ramo locale,
+non un'integrazione in `main` o una pubblicazione dell'app.
