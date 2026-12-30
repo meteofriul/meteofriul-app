@@ -1,5 +1,11 @@
 # Scopri: chiusura editoriale assistita del catalogo, 30 dicembre 2026
 
+> **Rettifica del 30 dicembre:** questa chiusura riguardava la rotazione
+> Pordenone e un insieme limitato di controlli testuali. L'
+> [inventario completo successivo](SCOPRI_FULL_EDITORIAL_AUDIT_20261230.md)
+> ha trovato lacune editoriali reali; il ramo non va considerato pronto per
+> il merge finché non vengono risolte e verificate.
+
 ## Decisione
 
 La revisione editoriale del **catalogo attualmente selezionato nella vista pilota Scopri** è chiusa nel ramo `codex/scopri-culture-variety-20261218`. I testi restano una revisione assistita IT/FUR, non una certificazione linguistica indipendente. Il ramo non è ancora integrato in `main`: la prova tecnica su telefono Android reale resta separata e necessaria prima della promozione. Nessuna AAB, installazione, Web o app pubblica è stata modificata da questa passata.

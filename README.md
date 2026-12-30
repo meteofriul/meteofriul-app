@@ -1,5 +1,10 @@
 # Meteo Friûl
 
+**Scopri, audit editoriale del 30 dicembre 2026.** La precedente chiusura del
+ramo non copriva tutte le rubriche: l'inventario completo ha trovato 117 record
+con blocchi editoriali e una coda di testi da rileggere. [Rapporto e inventario](docs/operations/SCOPRI_FULL_EDITORIAL_AUDIT_20261230.md).
+La PR 101 resta in bozza; `main`, Web e Android pubblicati sono invariati.
+
 **ICON, recupero del 29 dicembre 2026.** I job FVG e nazionale sono tornati
 al ciclo `20261229T000000Z`; Scheduler riattivati e dati pubblici verificati.
 Il monitor delle 11:40 UTC ha confermato freschezza e copertura. Sono cambiati

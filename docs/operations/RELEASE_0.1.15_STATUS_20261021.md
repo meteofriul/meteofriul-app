@@ -1,4 +1,9 @@
-# Stato release 0.1.15 e lavoro salvato — aggiornato al 29 dicembre 2026
+# Stato release 0.1.15 e lavoro salvato — aggiornato al 30 dicembre 2026
+
+**Scopri, 30 dicembre.** L'[audit completo dei cataloghi locali](SCOPRI_FULL_EDITORIAL_AUDIT_20261230.md)
+rettifica la precedente chiusura editoriale: 117 record di Scopri hanno
+blocchi di contenuto o revisione; la PR 101 resta in bozza. Il controllo non
+modifica la release Android 300040 né la Web pubblicata.
 
 **ICON, 29 dicembre.** I job meteo FVG e nazionale sono stati recuperati e
 pubblicano il ciclo `20261229T000000Z`; i due Scheduler sono tornati agli

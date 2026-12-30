@@ -1,5 +1,10 @@
 # Allineamento della Web App con Android
 
+**Scopri, audit locale del 30 dicembre 2026.** Il ramo editoriale della PR 101
+non è pronto per il merge: [inventario e lacune](SCOPRI_FULL_EDITORIAL_AUDIT_20261230.md).
+Nessun nuovo artefatto Web o Android è stato preparato o pubblicato; la parità
+delle versioni pubblicate non cambia per questo audit.
+
 **ICON backend, 29 dicembre 2026.** I worker che alimentano FVG e nazionale
 sono stati aggiornati e i dati pubblici sono sul ciclo `20261229T000000Z`.
 Il monitor delle 11:40 UTC ha confermato entrambi i prodotti.
