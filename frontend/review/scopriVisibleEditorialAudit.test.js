@@ -6,8 +6,8 @@ import { buildPilotDiscoverSelection } from "../src/features/discover/pilotDisco
 
 const location = { city: "Pordenone", province: "Pordenone", region: "Friuli Venezia Giulia" };
 
-function visibleCulture(date, language) {
-  const { model, almanac } = buildPilotDiscoverSelection({ today: date, location, language });
+function visibleCulture(date, language, place = location) {
+  const { model, almanac } = buildPilotDiscoverSelection({ today: date, location: place, language });
   const calendar = buildPilotCalendarSummary(almanac);
   const excludedCards = [
     model.focus,
@@ -52,8 +52,7 @@ function audit() {
         }
         for (const card of itCards) {
           const counterpart = furCards.find((candidate) => candidate.id === card.id);
-          if (!card.title || !counterpart?.title
-            || (group === "traditions" && (!card.text || !counterpart.text))) {
+          if (!card.title || !counterpart?.title || !card.text || !counterpart.text) {
             missing.push({ date: key, group, id: card.id });
           }
           const row = groups[group].get(card.id) || { id: card.id, title: card.title,
@@ -95,6 +94,35 @@ function audit() {
 }
 
 describe("visible Scopri editorial inventory", () => {
+  it("keeps text and the same selection in both languages across all four provinces", () => {
+    const places = [
+      { city: "Pordenone", province: "Pordenone", region: "Friuli Venezia Giulia" },
+      { city: "Udine", province: "Udine", region: "Friuli Venezia Giulia" },
+      { city: "Gorizia", province: "Gorizia", region: "Friuli Venezia Giulia" },
+      { city: "Trieste", province: "Trieste", region: "Friuli Venezia Giulia" },
+    ];
+    for (const place of places) {
+      for (const year of [2026, 2027]) {
+        for (let month = 0; month < 12; month += 1) {
+          for (const day of [1, 15, 28]) {
+            const date = new Date(Date.UTC(year, month, day, 12));
+            const itCulture = visibleCulture(date, "it", place);
+            const furCulture = visibleCulture(date, "fur", place);
+            for (const group of ["sayings", "traditions"]) {
+              const itCards = itCulture[group].cards;
+              const furCards = furCulture[group].cards;
+              expect(itCards.map(({ id }) => id)).toEqual(furCards.map(({ id }) => id));
+              for (let index = 0; index < itCards.length; index += 1) {
+                expect(itCards[index].text?.trim()).toBeTruthy();
+                expect(furCards[index].text?.trim()).toBeTruthy();
+              }
+            }
+          }
+        }
+      }
+    }
+  }, 60000);
+
   it("shows the Friulian San Giorgio story without its displaced short version", () => {
     for (const language of ["it", "fur"]) {
       const ids = visibleCulture(new Date(Date.UTC(2026, 3, 23, 12)), language)
@@ -108,6 +136,7 @@ describe("visible Scopri editorial inventory", () => {
     const result = audit();
     expect(result.idMismatches).toEqual([]);
     expect(result.missing).toEqual([]);
+    expect(result.groups.sayings.size).toBe(80);
     expect(result.emptyTraditionDays).toEqual([]);
     expect(result.adjacent.length).toBeLessThan(50);
     expect([...result.visibleTexts.values()]

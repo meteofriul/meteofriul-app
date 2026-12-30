@@ -1,11 +1,12 @@
 # Meteo Friûl
 
-**Scopri, audit editoriale del 30 dicembre 2026.** La precedente chiusura del
-ramo non copriva tutte le rubriche: l'inventario completo ha trovato 117 record
-con blocchi editoriali e una coda di testi da rileggere. [Rapporto e inventario](docs/operations/SCOPRI_FULL_EDITORIAL_AUDIT_20261230.md).
+**Scopri, audit editoriale del 30 dicembre 2026.** Il censimento ampliato di
+2.597 record include anche 366 domande «I perché del Friûl», omesse al primo
+controllo. Nel ramo sono state aggiunte spiegazioni IT/FUR per i 69 proverbi
+riusati e tolta una nota interna dalla scheda di San Giovanni. Il gate segnala
+413 verifiche aperte: 365 «perché», 17 Ostermann, 31 Consigli della terra.
+Le code di Memorie e Almanacco sono [registrate per record](docs/operations/SCOPRI_FULL_EDITORIAL_AUDIT_20261230.md).
 La PR 101 resta in bozza; `main`, Web e Android pubblicati sono invariati.
-Nel ramo è stata tolta una nota interna dalla scheda di San Giovanni; il test
-IT/FUR della rotazione passa, mentre 117 record restano da risolvere.
 
 **ICON, recupero del 29 dicembre 2026.** I job FVG e nazionale sono tornati
 al ciclo `20261229T000000Z`; Scheduler riattivati e dati pubblici verificati.

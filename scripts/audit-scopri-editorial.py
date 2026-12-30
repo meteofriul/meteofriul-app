@@ -11,6 +11,7 @@ import csv
 import json
 import re
 from collections import Counter
+from datetime import date, timedelta
 from pathlib import Path
 
 
@@ -28,6 +29,9 @@ FORMULAIC_MEMORY = re.compile(
     r"da raccontare con tono|utile per dare spazio|non tutto deve diventare)\b",
     re.IGNORECASE,
 )
+UNEXPECTED_SCRIPT = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
+WHY_ABSOLUTE = re.compile(r"\b(?:unico|unica|solo|sola|sempre|mai|nessun[oa]?)\b", re.IGNORECASE)
+WHY_HEALTH = re.compile(r"\b(?:medicina|cura|guar|salute|malattia|tossic)\w*", re.IGNORECASE)
 ROWS: list[dict[str, str]] = []
 
 
@@ -42,12 +46,16 @@ def localized(value, language: str) -> str:
 
 
 def source_label(source) -> str:
+    if isinstance(source, list):
+        return " · ".join(filter(None, (source_label(item) for item in source)))
     if isinstance(source, dict):
         return str(source.get("label") or source.get("url") or "").strip()
     return str(source or "").strip()
 
 
 def source_url(source) -> str:
+    if isinstance(source, list):
+        return " | ".join(filter(None, (source_url(item) for item in source)))
     return str(source.get("url") or "").strip() if isinstance(source, dict) else ""
 
 
@@ -56,8 +64,10 @@ def add(*, surface: str, kind: str, record_id: str, ready: bool,
         path: str, requires_body: bool = True, flags=()):
     it_title, fur_title = localized(title, "it"), localized(title, "fur")
     it_body, fur_body = localized(body, "it"), localized(body, "fur")
-    findings = list(flags)
-    if ready:
+    findings = [flag for flag in flags if flag]
+    if not ready:
+        findings.append("not_ready")
+    if ready or kind == "why":
         if not it_title or not fur_title:
             findings.append("missing_title")
         if requires_body and (not it_body or not fur_body):
@@ -66,6 +76,10 @@ def add(*, surface: str, kind: str, record_id: str, ready: bool,
             findings.append("missing_source_metadata")
         if META_COPY.search(" ".join((it_title, fur_title, it_body, fur_body))):
             findings.append("internal_editorial_copy")
+        if UNEXPECTED_SCRIPT.search(" ".join((it_title, fur_title, it_body, fur_body))):
+            findings.append("unexpected_script")
+        if it_body and it_body == fur_body and len(it_body.split()) >= 8:
+            findings.append("identical_it_fur_body")
         if kind == "memory" and FORMULAIC_MEMORY.search(it_body):
             findings.append("formulaic_memory_candidate")
         if kind == "memory" and 0 < len(it_body.split()) < 20:
@@ -87,6 +101,7 @@ def main() -> int:
     parser.add_argument("--strict", action="store_true", help="fail while Scopri editorial blockers remain")
     args = parser.parse_args()
     profiles = read("discover/municipalityProfiles.json")["profiles"]
+    milestone_sources = read("discover/municipalityMilestoneSources.json")
     for profile in profiles:
         ready = profile.get("readyForUi") is True
         status = profile.get("languageStatus") or {}
@@ -97,7 +112,8 @@ def main() -> int:
         for milestone in profile.get("milestones") or []:
             add(surface="Scopri", kind="municipality_milestone",
                 record_id=f"{profile['id']}:{milestone['id']}", ready=ready,
-                title=milestone.get("label"), source=milestone.get("source") or profile.get("source"),
+                title=milestone.get("label"), source=milestone.get("source")
+                    or milestone_sources.get(milestone["id"]) or profile.get("source"),
                 it_status=(milestone.get("languageReview") or {}).get("it", {}).get("approvalBasis", "inherited"),
                 fur_status=(milestone.get("languageReview") or {}).get("fur", {}).get("approvalBasis", "inherited"),
                 path="discover/municipalityProfiles.json", requires_body=False)
@@ -109,6 +125,40 @@ def main() -> int:
             title=record.get("title"), body=record.get("summary"),
             source=record.get("source"), it_status=status.get("it"),
             fur_status=status.get("fur"), path="discover/localMemory.json")
+
+    why_catalog = read("discover/pilotWhyCatalog.json")
+    why_first = read("discover/pilotWhyPalmanova.json")
+    why_records = why_catalog["records"]
+    why_schedule = why_catalog["schedule"]
+    why_ids = [record["id"] for record in why_records]
+    why_by_id = {record["id"]: record for record in why_records}
+    leap_days = {(date(2028, 1, 1) + timedelta(days=offset)).strftime("%m-%d")
+                 for offset in range(366)}
+    if len(why_ids) != len(why_by_id) or set(why_schedule) != leap_days or any(
+        record_id not in why_by_id or day not in why_by_id[record_id].get("dateKeys", [])
+        for day, record_id in why_schedule.items()
+    ):
+        raise ValueError("Il calendario I perché ha date mancanti, ID sconosciuti o finestre incoerenti")
+    scheduled_ids = set(why_schedule.values())
+    for raw in why_records:
+        record = {**raw, **why_first} if raw["id"] == "why-001" else raw
+        review = record.get("review") or {}
+        source_checked = bool(review.get("sourceCheckedAt"))
+        answer = record.get("answer") or {}
+        body = {language: " ".join(answer.get(language)) if isinstance(answer.get(language), list)
+                else answer.get(language, "") for language in ("it", "fur")}
+        add(surface="Scopri", kind="why", record_id=raw["id"],
+            ready=raw["id"] in scheduled_ids,
+            title=record.get("question"), body=body,
+            source=record.get("sources"),
+            it_status=review.get("method") or why_catalog["metadata"].get("editorialStatus"),
+            fur_status=review.get("furReviewMethod") or why_catalog["metadata"].get("friulianReviewStatus"),
+            path="discover/pilotWhyCatalog.json + discover/pilotWhyPalmanova.json"
+                if raw["id"] == "why-001" else "discover/pilotWhyCatalog.json",
+            flags=("why_source_review_open" if not source_checked else "",
+                   "why_not_scheduled" if raw["id"] not in scheduled_ids else "",
+                   "absolute_claim_candidate" if WHY_ABSOLUTE.search(body["it"]) else "",
+                   "health_claim_candidate" if WHY_HEALTH.search(body["it"]) else ""))
 
     review_paths = ["ostermannNarrativeReview.json"] + [
         f"ostermannNarrativeReviewTranche{number:02d}.json" for number in range(2, 6)
@@ -148,20 +198,30 @@ def main() -> int:
             path="discover/traditionalSayings.json")
 
     proverbs = {item["id"]: item for item in read("almanac/proverbs.json")}
-    for descriptor in read("discover/traditionalSayingAlmanacReuse.json")["records"]:
+    descriptors = read("discover/traditionalSayingAlmanacReuse.json")["records"]
+    contexts_catalog = read("discover/traditionalSayingContexts.json")
+    context_rows = contexts_catalog["records"]
+    contexts = {item["proverbId"]: item for item in context_rows}
+    descriptor_ids = [item["proverbId"] for item in descriptors]
+    if len(contexts) != len(context_rows) or set(contexts) != set(descriptor_ids):
+        raise ValueError("Il catalogo dei contesti non corrisponde esattamente ai proverbi riusati")
+    context_approved = (contexts_catalog.get("review") or {}).get("it") == "approved" and (
+        contexts_catalog.get("review") or {}).get("fur") == "approved"
+    for descriptor in descriptors:
         proverb = proverbs[descriptor["proverbId"]]
+        context = contexts[descriptor["proverbId"]]
         review = proverb.get("editorialReview") or {}
         ready = review.get("it") == review.get("fur") == "approved"
         add(surface="Scopri", kind="reused_saying",
             record_id=f"saying-almanac-{proverb['id']}", ready=ready,
             title={"it": proverb.get("it"), "fur": proverb.get("fur")},
-            # buildReusedAlmanacRecord in traditionalSayings.js currently sets
-            # summary to empty strings, regardless of descriptor fields.
-            # Audit the effective UI body, not a future descriptor draft.
-            body={"it": "", "fur": ""}, source=proverb.get("source"),
+            body=context.get("summary") if context_approved else None,
+            source=proverb.get("source"),
             it_status=review.get("it"), fur_status=review.get("fur"),
-            path="discover/traditionalSayingAlmanacReuse.json",
-            flags=("no_scopri_context" if ready else "",))
+            path="discover/traditionalSayingAlmanacReuse.json + discover/traditionalSayingContexts.json",
+            flags=("no_scopri_context" if ready and (
+                not context_approved or not localized(context.get("summary"), "it")
+                or not localized(context.get("summary"), "fur")) else "",))
 
     for month, tips in read("almanac/earthTips.json").items():
         for index, tip in enumerate(tips):
@@ -208,8 +268,11 @@ def main() -> int:
         writer = csv.DictWriter(handle, fieldnames=ROWS[0].keys(), lineterminator="\n")
         writer.writeheader()
         writer.writerows(ROWS)
-    hard_flags = {"internal_editorial_copy", "no_scopri_context", "it_not_approved",
-                  "missing_source_metadata", "no_item_review_metadata"}
+    hard_flags = {"internal_editorial_copy", "unexpected_script",
+                  "no_scopri_context", "it_not_approved",
+                  "why_source_review_open", "why_not_scheduled",
+                  "missing_title", "missing_body", "missing_source_metadata",
+                  "no_item_review_metadata"}
     blockers = [row for row in ROWS if row["surface"].startswith("Scopri")
                 and any(flag in hard_flags for flag in row["flags"].split("|"))]
     print(json.dumps({

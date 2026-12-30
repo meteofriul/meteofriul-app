@@ -1,11 +1,11 @@
 # Stato release 0.1.15 e lavoro salvato — aggiornato al 30 dicembre 2026
 
-**Scopri, 30 dicembre.** L'[audit completo dei cataloghi locali](SCOPRI_FULL_EDITORIAL_AUDIT_20261230.md)
-rettifica la precedente chiusura editoriale: 117 record di Scopri hanno
-blocchi di contenuto o revisione; la PR 101 resta in bozza. Il controllo non
-modifica la release Android 300040 né la Web pubblicata.
-Nel ramo è stata rimossa una nota di lavorazione dalla scheda di San Giovanni;
-il controllo IT/FUR passa, ma l'audit stretto segnala ancora 117 record.
+**Scopri, 30 dicembre.** L'[audit ampliato dei cataloghi locali](SCOPRI_FULL_EDITORIAL_AUDIT_20261230.md)
+rettifica la precedente chiusura editoriale. I 69 proverbi riusati hanno ora
+spiegazioni IT/FUR nel ramo. Il censimento include anche 366 «perché» prima
+omessi; il gate segnala 413 verifiche aperte: 365 «perché», 17 Ostermann e
+31 Consigli della terra. La PR 101 resta in bozza.
+Nessuna modifica alla release Android 300040 o alla Web pubblicata.
 
 **ICON, 29 dicembre.** I job meteo FVG e nazionale sono stati recuperati e
 pubblicano il ciclo `20261229T000000Z`; i due Scheduler sono tornati agli

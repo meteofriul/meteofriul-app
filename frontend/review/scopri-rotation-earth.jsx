@@ -5,6 +5,8 @@ import "../src/ui/index.css";
 import { buildPilotDiscoverCulture } from "../src/features/discover/pilotDiscoverSections";
 import { buildPilotDiscoverSelection } from "../src/features/discover/pilotDiscoverSelection";
 import { PilotDiscoverCard } from "../src/features/discover/PilotDiscoverCard";
+import { getPilotWhyContentForDate } from "../src/features/discover/pilotWhyContent";
+import { PilotWhyCard } from "../src/features/discover/PilotWhyCard";
 
 const location = { city: "Pordenone", province: "Pordenone", region: "Friuli Venezia Giulia" };
 
@@ -19,7 +21,8 @@ function dayData(date, language) {
   const culture = buildPilotDiscoverCulture({
     calendar: almanac, sections: model.sections, language, copy: model.copy, excludedCards,
   });
-  return { date, dayLabel: almanac.dayLabel, culture };
+  return { date, dayLabel: almanac.dayLabel, culture,
+    why: getPilotWhyContentForDate(language, date) };
 }
 
 export function Day({ day, language, repeatedIds }) {
@@ -36,6 +39,10 @@ export function Day({ day, language, repeatedIds }) {
     </div>) : <p className="review-empty">{language === "fur" ? "Nissun raccont in cheste date." : "Nessun racconto in questa data."}</p>}
     <h3>{culture.earth.title}</h3>
     {culture.earth.items.map((tip) => <p className="review-tip" key={tip}>{tip}</p>)}
+    {day.why ? <details className="review-why">
+      <summary>{day.why.rubric}: {day.why.question}</summary>
+      <PilotWhyCard content={day.why} />
+    </details> : null}
   </section>;
 }
 
