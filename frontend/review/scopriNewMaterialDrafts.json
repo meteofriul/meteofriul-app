@@ -1,93 +1,21 @@
 [
   {
-    "id": "review-april-silkworms",
-    "reviewStage": "candidate",
-    "languageStatus": { "it": "draft", "fur": "draft" },
-    "title": { "it": "Quando i bachi entravano in cucina", "fur": "Cuant che i cavalîrs a jentravin in cusine" },
-    "text": {
-      "it": "Nel Goriziano le uova dei bachi da seta passavano l'inverno al fresco. Quando in aprile spuntavano le prime foglie di gelso, le famiglie le facevano schiudere al caldo; il museo di Farra ricorda che si consigliava perfino di tenerle nel letto. I piccoli bachi vivevano dapprima in cucina, nutriti con foglie tenere spezzettate più volte, anche di notte. La seta cominciava così dentro casa, con un lavoro che coinvolgeva anche bambini e anziani, prima delle filande e dei torcitoi.",
-      "fur": "Tal Gurizan i ûfs dai cavalîrs de sede a passavin l'invier tal fresc. Cuant che in Avrîl a saltavin fûr lis primis fueis dal morâr, lis fameis ju fasevin vierzi al cjalt; il museu di Fare al ricuarde che si conseave fintremai di tignîju tal jet. I piçui cavalîrs a vivevin prime in cusine, nudrîts cun fueis tenaris speçadis plui voltis, ancje di gnot. La sede e scomençave cussì dentri de cjase, cuntun lavôr che al cjapave dentri ancje fruts e personis anzianis, prime des filandis e dai torcitoris."
-    },
-    "period": { "it": "Aprile · mese documentato", "fur": "Avrîl · mês documentât" },
-    "calendarProposal": { "dateRanges": ["04-01..04-30"], "sectionId": "archive" },
-    "section": { "it": "Archivio e tradizioni", "fur": "Archivi e tradizions" },
-    "source": {
-      "label": "Comune di Farra d'Isonzo · L'allevamento del baco da seta",
-      "url": "https://www.comune.farradisonzo.go.it/it/cultura-14714/museo-di-documentazione-della-civilta-contadina-friulana-14715/sezioni-del-museo-25716/lallevamento-del-baco-da-seta-19747"
-    },
-    "reviewNote": { "it": "Il mese è indicato dalla fonte. La schiusa domestica nel Goriziano è diversa dal torcitoio di Gorizia e dal gelso dei fuochi di giugno già presenti in Scopri. IT/FUR da rivedere.", "fur": "Il mês al è indicât de font. La schiuse in cjase tal Gurizan e je divierse dal torcitoi di Gurize e dal morâr dai fûcs di Jugn za presints in Scopri. IT/FUR di tornâ a viodi." }
-  },
-  {
     "id": "review-july-carved-harvest",
     "reviewStage": "candidate",
     "languageStatus": { "it": "draft", "fur": "draft" },
     "title": { "it": "La mietitura scolpita nella pietra", "fur": "La sesoladure sculpide te piere" },
     "text": {
-      "it": "A Coderno, nella chiesa di Santa Giuliana, il piedistallo di un'acquasantiera del primo Cinquecento conserva i segni del lavoro nei campi. Uno studio pubblicato dalla Regione vi riconosce una falce per il grano e un attrezzo con carrello per la trebbiatura; altri segni, consumati dal tempo, restano incerti. Mietitura e trebbiatura occupavano giugno e luglio: nella pietra è rimasta la fatica di settimane che le macchine avrebbero poi ridotto a poche ore.",
-      "fur": "A Coder, te glesie di Sante Zuliane, il pedistâl di une pile de aghe sante dai prins dal Cinccent al conserve i segns dal lavôr tai cjamps. Un studi publicât de Regjon al ricognòs une sesule pal forment e un imprest cun cjaruç pe batidure; altris segns, consumâts dal timp, a restin incerts. La sesoladure e la batidure a ocupavin Jugn e Lui: te piere e je restade la fadie di setemanis che lis machinis a varessin po ridusût a pocjis oris."
+      "it": "A Coderno, nella chiesa di Santa Giuliana, il piedistallo di un'acquasantiera del primo Cinquecento mostra le figure degli attrezzi usati nei campi. Lo studio pubblicato dalla Regione vi riconosce una falce per mietere il grano e un trebbiatoio con carrello; altri segni, consumati dal tempo, restano di interpretazione incerta. La scena racconta mietitura e trebbiatura, lavori che un tempo occupavano giugno e luglio. Negli anni Sessanta le mietitrebbie ridussero quel lavoro a poche ore.",
+      "fur": "A Coder, te glesie di Sante Zuliane, sul pedistâl di une pile de aghe sante dai prins dal Cinccent si viodin lis figuris dai imprescj doprâts tai cjamps. Il studi publicât de Regjon al ricognòs une sesule par sesolâ il forment e un imprest cun cjaruç pe batidure; altris segns, consumâts dal timp, a restin di interpretazion incierte. La sene e conte la sesoladure e la batidure, voris che une volte a ocupavin Jugn e Lui. Tai agns Sessante lis mietitrebiis a àn ridusût chel lavôr a pocjis oris."
     },
-    "period": { "it": "Giugno e luglio · mesi documentati; luglio proposto", "fur": "Jugn e Lui · mês documentâts; Lui proponût" },
-    "calendarProposal": { "months": [7], "recurrence": "seasonal", "sectionId": "archive" },
+    "period": { "it": "Giugno e luglio · mesi documentati e proposti", "fur": "Jugn e Lui · mês documentâts e proponûts" },
+    "calendarProposal": { "months": [6, 7], "recurrence": "seasonal", "sectionId": "archive" },
     "section": { "it": "Archivio e tradizioni", "fur": "Archivi e tradizions" },
     "source": {
       "label": "Regione FVG · Tiere Furlane 28, pp. 47–50",
       "url": "https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/economia-imprese/agricoltura-foreste/tiere-furlane/allegati/TF28.pdf#page=48"
     },
-    "reviewNote": { "it": "La fonte documenta giugno e luglio; scegliere luglio come mese, senza imporre un intervallo esatto, è una proposta di rotazione. La pietra di Coderno racconta gli attrezzi storici, distinta dalla rievocazione a Fagagna. Alcune identificazioni nella fonte sono incerte; IT/FUR da rivedere.", "fur": "La font e documente Jugn e Lui; sielzi Lui come mês, cence imponi un periodi precîs, e je une propueste pe rotazion. La piere di Coder e conte i imprescj storics, divierse de rievocazion a Fagagne. Cualchi identificazion te font e je incierte; IT/FUR di tornâ a viodi." }
-  },
-  {
-    "id": "review-july-claut-hay",
-    "reviewStage": "candidate",
-    "languageStatus": { "it": "draft", "fur": "draft" },
-    "title": { "it": "Il fieno magro dei prati di Claut", "fur": "Il fen magri dai prâts di Claut" },
-    "text": {
-      "it": "Nelle valli del Friuli occidentale, i prati non concimati davano un solo taglio, fra il 10 luglio e il 20 agosto. Uno studio sulla fienagione a Claut racconta la partenza prima dell'alba: falce e cote per chi tagliava, gerla, acqua, cibo e rastrello per il resto della famiglia. L'erba veniva sparsa per asciugare e raccolta in piccoli mucchi la sera, perché la rugiada non la rovinasse. Dal pendio si portava a casa il «fieno magro»: un lavoro di molti gesti per preparare il foraggio degli animali.",
-      "fur": "Tes valadis dal Friûl ocidentâl, i prâts no concimâts a vignivin falçâts dome une volte, jenfri i 10 di Lui e i 20 di Avost. Un studi sul fâ fen a Claut al conte la partence prime de albe: falç e côt par cui che al taiave, gerle, aghe, mangjâ e restel pal rest de famee. La jerbe e vignive sparniçade par fâle secjâ e metude in piçui mûcs la sere, par che la rosade no le ruvinàs. Di chescj prâts si puartave a cjase il «fen magri»: une vore di tancj gjescj par preparâ il fen pai animâi."
-    },
-    "period": { "it": "21 luglio – 20 agosto · finestra proposta", "fur": "21 di Lui – 20 di Avost · periodi proponût" },
-    "calendarProposal": { "dateRanges": ["07-21..08-20"], "recurrence": "date_range", "sectionId": "archive" },
-    "section": { "it": "Archivio e tradizioni", "fur": "Archivi e tradizions" },
-    "source": {
-      "label": "Regione FVG · Tiere Furlane 25, pp. 32–33",
-      "url": "https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/economia-imprese/agricoltura-foreste/tiere-furlane/allegati/TF25.pdf#page=33"
-    },
-    "reviewNote": { "it": "La fonte documenta il 10 luglio – 20 agosto. Iniziare il 21 è una scelta editoriale proposta per alternare il racconto con la Canicola, senza occupare da solo la prima parte di luglio. È distinta dalla scheda sull'alpeggio carnico. IT/FUR da rivedere.", "fur": "La font e documente dai 10 di Lui ai 20 di Avost. Tacâ ai 21 al è une sielte editoriâl proponude par alternâ il cont cu la Canicule, cence ocupâ di bessôl la prime part di Lui. E je divierse de schede sul alpeç cjargnel. IT/FUR di tornâ a viodi." }
-  },
-  {
-    "id": "review-march-magredis-vine",
-    "reviewStage": "candidate",
-    "languageStatus": { "it": "draft", "fur": "draft" },
-    "title": { "it": "Marzo sul muro di Magredis", "fur": "Març sul mûr di Magredis" },
-    "text": {
-      "it": "Nella chiesetta di San Pietro a Magredis di Povoletto, un ciclo di affreschi del tardo Quattrocento racconta i dodici mesi. In marzo, un uomo pota una vite sostenuta da un albero vivo. Non usa le forbici: il taglio si fa con una lama ricurva, mentre alla cintura tiene un mazzo di vimini per legare i tralci. Accanto a lui, una donna sembra preparare talee per nuove piante. L'affresco conserva i gesti di una vigna diversa dai filari di oggi.",
-      "fur": "Te gleseute di San Pieri a Magredis di Povoletto, un cicli di afrescs de fin dal Cuatricent al conte i dodis mês. In Març, un om al cuince une vît che e cres dongje di un arbul. Nol dopre lis fuarpiis: al taie cuntune lame curve, intant che te cinture al ten un maç di vencs par leâ i tralçs. Dongje di lui, une femine e somee preparâ taleis par gnovis plantis. L'afresc al conserve i gjescj di une vigne divierse dai filârs di vuê."
-    },
-    "period": { "it": "Marzo documentato · 1–18 marzo proposti", "fur": "Març documentât · 1–18 di Març proponûts" },
-    "calendarProposal": { "dateRanges": ["03-01..03-18"], "recurrence": "date_range", "sectionId": "archive" },
-    "section": { "it": "Archivio e tradizioni", "fur": "Archivi e tradizions" },
-    "source": {
-      "label": "Regione FVG · Tiere Furlane 27, p. 53",
-      "url": "https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/economia-imprese/agricoltura-foreste/tiere-furlane/allegati/TF27.pdf#page=53"
-    },
-    "reviewNote": { "it": "ERPAC documenta il ciclo dei mesi di Magredis; Tiere Furlane descrive vite, vimini e possibile preparazione delle talee. La fonte assegna la scena a marzo, non ai giorni 1–18: quella è una finestra editoriale da valutare. Testo IT/FUR in bozza, senza immagini riutilizzate.", "fur": "ERPAC al documente il cicli dai mês di Magredis; Tiere Furlane e descrîf la vît, i vencs e la pussibile preparazion des taleis. La font e assegne la scene a Març, no ai dîs 1–18: chel al è un periodi editoriâl di valutâ. Test IT/FUR in stampe, cence imagjinis tornadis a doprâ." }
-  },
-  {
-    "id": "review-march-work",
-    "reviewStage": "candidate",
-    "languageStatus": { "it": "draft", "fur": "draft" },
-    "title": { "it": "Marzo allungava la giornata", "fur": "Març al slungjave la zornade" },
-    "text": {
-      "it": "Il 19 marzo, festa di San Giuseppe, apriva una nuova annata di lavoro nel calendario rurale friulano. Nei cortili si preparavano carri e attrezzi; negli orti si trapiantavano le piantine tenute al riparo dal freddo, mentre in vigna si finivano concimazioni e nuovi impianti. Con le giornate più lunghe si restava nei campi fino a sera e in casa non si accendevano più i lumi delle veglie. La primavera si vedeva nei gesti e negli orari di ogni giorno.",
-      "fur": "Ai 19 di Març, la fieste di Sant Josef e vierzeve une gnove anade di lavôr tal calendari rurâl furlan. Tai curtii si preparavin cjars e imprescj; tai orts si straplantavin lis plantutis tignudis al ripâr dal frêt, intant che tes vignis si finivin lis concimazions e i gnûfs implants. Cul slungjâsi des zornadis, si restave tai cjamps fin sot sere e a cjase no si impiavin plui i ferâi des veglis. La Vierte si faseve viodi tai gjescj e tai oraris di ogni dì."
-    },
-    "period": { "it": "19–31 marzo · finestra proposta", "fur": "19–31 di Març · periodi proponût" },
-    "calendarProposal": { "dateRanges": ["03-19..03-31"], "sectionId": "archive" },
-    "section": { "it": "Archivio e tradizioni", "fur": "Archivi e tradizions" },
-    "source": {
-      "label": "La Patrie dal Friûl · marzo 2024, p. 7 (PDF p. 3)",
-      "url": "https://arlef.it/app/uploads/stampa-friulana/patrie_marccca7_2024_cerce.pdf#page=3"
-    },
-    "reviewNote": { "it": "Il 19 marzo è attestato; il 31 chiude il mese descritto dalla fonte. L'intervallo è una scelta editoriale da approvare.", "fur": "I 19 di Març al è documentât; ai 31 si siere il mês descrit de font. Il periodi al è une sielte editoriâl di aprovâ." }
+    "reviewNote": { "it": "La fonte documenta giugno e luglio: la proposta usa quei due mesi senza inventare date precise. La pietra di Coderno mostra figure di attrezzi, distinta dalla rievocazione a Fagagna. La formulazione IT/FUR è stata riletta sulle fonti, senza certificazione linguistica indipendente.", "fur": "La font e documente Jugn e Lui: la propueste e dopre chei doi mês cence inventâ datis precis. La piere di Coder e mostre figuris di imprescj, divierse de rievocazion a Fagagne. La formulazion IT/FUR e je stade tornade a lei su lis fonts, cence certificazion linguistiche indipendente." }
   },
   {
     "id": "review-july-rain-ritual",
@@ -99,30 +27,13 @@
       "fur": "Jenfri la Madone dal Carmin, ai 16 di Lui, e la Assunzion, ai 15 di Avost, il sut al jere un pericul pes coltivazions. Mario Martinis al conte di messis, novenis e processions par domandâ la ploie. A jerin ancje corteus spontanis, cence predi: a passavin pai cjamps brusâts dal sut cun crôs, imagjinis sacris o relicuiis, fin ai riui in secje e aes gleseutis dongje de aghe. Il rît al dave une forme comunitarie ae spiete de ploie e ae pôre di pierdi la racuelte."
     },
     "period": { "it": "16 luglio – 15 agosto · fonte verificata", "fur": "16 di Lui – 15 di Avost · font verificade" },
+    "calendarProposal": { "dateAnchors": ["07-16", "08-15"], "recurrence": "fixed_dates", "sectionId": "rituals" },
     "section": { "it": "Riti e credenze · proposta", "fur": "Rîts e crodincis · propueste" },
     "source": {
       "label": "La Vita Cattolica · 27 luglio 2022, p. 29",
       "url": "https://arlef.it/app/uploads/stampa-friulana/vc_27-07_pagjine-furlane-pag-29.pdf#page=1"
     },
-    "reviewNote": { "it": "È una pratica storica, non una tecnica meteorologica. In Riti non riduce da sola i ritorni della Canicola nell'Archivio.", "fur": "E je une pratiche storiche, no une tecniche meteorologjiche. Tai Rîts no ridûs bessole lis ripetizions de Canicule tal Archivi." }
-  },
-  {
-    "id": "review-september-stores",
-    "reviewStage": "candidate",
-    "languageStatus": { "it": "draft", "fur": "draft" },
-    "title": { "it": "Dal campo alle scorte", "fur": "Dai cjamps aes scortis" },
-    "text": {
-      "it": "A settembre la campagna friulana cambiava ritmo. Uva, frutta, patate e mais passavano dalle colline e dai campi ai cortili, dove si trasformavano i prodotti e si preparavano le scorte. Il raccolto non finiva con la vendemmia: ciò che la terra aveva dato doveva trovare posto nelle cantine e nei granai per affrontare l'inverno. Così il lavoro si spostava dai campi verso la casa, mentre le giornate diventavano più corte.",
-      "fur": "A Setembar la campagne furlane e mudave ritmi. Ue, pomis, patatis e blave a rivavin des culinis e dai cjamps tai curtii, dulà che si trasformavin i prodots e si preparavin lis scortis. La racuelte no finive cu la vendemie: ce che la tiere e veve dât al jere di meti in cjanive e tai granârs par passâ l'invier. Cussì il lavôr si spostave dai cjamps viers la cjase, intant che lis zornadis si fasevin plui curtis."
-    },
-    "period": { "it": "1–30 settembre · finestra proposta", "fur": "1–30 di Setembar · periodi proponût" },
-    "calendarProposal": { "dateRanges": ["09-01..09-30"], "sectionId": "archive" },
-    "section": { "it": "Archivio e tradizioni", "fur": "Archivi e tradizions" },
-    "source": {
-      "label": "La Vita Cattolica · 18 settembre 2024, p. 31",
-      "url": "https://arlef.it/app/uploads/stampa-friulana/vc_18-09-2024.pdf#page=1"
-    },
-    "reviewNote": { "it": "La fonte tratta settembre come mese del raccolto; l'intero mese è la finestra candidata, non un'uscita quotidiana garantita.", "fur": "La font e fevele di Setembar come mês de racuelte; dut il mês al è il periodi proponût, no une jessude garantide ogni dì." }
+    "reviewNote": { "it": "È una pratica storica, non una tecnica meteorologica. La prova la richiama nei Riti il 16 luglio e il 15 agosto, confini documentati del periodo: non attribuisce a quei giorni una specifica processione. Nessun altro giorno viene occupato.", "fur": "E je une pratiche storiche, no une tecniche meteorologjiche. La prove le riclame tai Rîts ai 16 di Lui e ai 15 di Avost, confins documentâts dal periodi: no met une procession precise in chês datis. Nissun altri dì al ven ocupât." }
   },
   {
     "id": "review-george-mark",
@@ -132,14 +43,15 @@
     "title": { "it": "San Giorgio e San Marco: due soglie di primavera", "fur": "Sant Zorç e Sant Marc: dôs sueis de Vierte" },
     "text": {
       "it": "Il 23 e il 25 aprile, San Giorgio e San Marco segnavano una soglia del calendario agricolo. Con San Giorgio si apriva la stagione dei pascoli liberi; la festa di San Marco coincideva con la Rogazione maggiore, che benediceva la campagna nella nuova stagione. Nel Friuli occidentale, il 25 aprile era anche occasione per andare all'aperto e cucinare una frittata con il salame. Due date vicine tenevano insieme lavori, riti e gesti di festa, senza essere un'unica usanza identica in ogni paese.",
-      "fur": "Ai 23 e ai 25 di Avrîl, Sant Zorç e Sant Marc a segnavin une suee tal calendari agricûl. Cun Sant Zorç si vierzeve la stagjon dai pascui libars; la fieste di Sant Marc e colave adun cu la Rogazion Maiôr, che e consacrave la campagne te gnove stagjon. Tal Friûl di soreli, ai 25 di Avrîl si lave ancje tal viert e si cusinave une fretaie cul salam. Dôs datis dongje a metevin adun voris, rîts e gjescj di fieste, cence jessi une usance compagne in ogni paîs."
+      "fur": "Ai 23 e ai 25 di Avrîl, Sant Zorç e Sant Marc a segnavin une suee tal calendari agricûl. Cun Sant Zorç si vierzeve la stagjon dai pascui libars; la fieste di Sant Marc e colave adun cu la Rogazion Maiôr, che e consacrave la campagne te gnove stagjon. Tal Friûl di soreli a mont, ai 25 di Avrîl si lave ancje tal viert e si cusinave une fertaie cul salam. Dôs datis dongje a metevin adun voris, rîts e gjescj di fieste, cence jessi une usance compagne in ogni paîs."
     },
     "period": { "it": "23 e 25 aprile · date documentate", "fur": "23 e 25 di Avrîl · datis documentadis" },
+    "calendarProposal": { "dateAnchors": ["04-23"], "recurrence": "fixed_date", "sectionId": "archive" },
     "section": { "it": "Correzione della bozza San Giorgio", "fur": "Corezion de propueste Sant Zorç" },
     "source": {
       "label": "La Vita Cattolica · 17 aprile 2024, p. 29",
       "url": "https://arlef.it/app/uploads/stampa-friulana/16_-_17-04-2024_vc-33.pdf#page=1"
     },
-    "reviewNote": { "it": "Sostituisce la proposta che usava una pagina di Ostermann su tradizioni slovene. Ambito e formulazione IT/FUR da rivedere.", "fur": "E sostituìs la propueste fondade suntune pagjine di Ostermann su tradizions slovenis. Ambit e formulazion IT/FUR di tornâ a viodi." }
+    "reviewNote": { "it": "Sostituisce la proposta basata su una pagina di Ostermann sulle tradizioni slovene. La prova la mostra il 23 aprile; il 25 resta la Rogazione del Matajur già presente in Scopri. IT/FUR e sostituzione restano da approvare.", "fur": "E sostituìs la propueste fondade suntune pagjine di Ostermann su lis tradizions slovenis. La prove le mostre ai 23 di Avrîl; ai 25 e reste la Rogazion dal Matajur za presinte in Scopri. IT/FUR e sostituzion a restin di aprovâ." }
   }
 ]

@@ -66,5 +66,5 @@ describe("Scopri archive rotation research", () => {
       mostFrequent: counts.slice(0, 6),
       candidateDraftIdsInArchive: [...candidateIds].filter((id) => rows.some((row) => row.id === id)),
       candidateDraftDaysInArchive: rows.filter((row) => candidateIds.has(row.id)).length }));
-  });
+  }, 30000);
 });

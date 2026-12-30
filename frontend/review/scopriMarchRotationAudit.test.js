@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { buildDiscoverViewModel } from "../src/features/discover/discoverViewModel";
 import { getDiscoverTemporalRank } from "../src/domain/discover/discoverTemporalSelection";
-import { baseDiscoverRecords, hayTrialDiscoverRecords } from "./scopriSeasonalScenario";
+import { beforeMagredisDiscoverRecords, hayTrialDiscoverRecords, sanGiuseppeArchive } from "./scopriSeasonalScenario";
 
 const location = { city: "Pordenone", province: "Pordenone", region: "Friuli Venezia Giulia" };
 
@@ -24,7 +24,7 @@ function summarize(rows) {
     thinWindows: march.filter((_, index) => new Set(rows.slice(index, index + 7).map(row => row.id)).size <= 3).length,
     days1to18: counts(march.slice(0, 18)).slice(0, 4),
     days19to31: counts(march.slice(18)).slice(0, 4),
-    selectedMarchDraft: march.filter(row => row.id === "review-march-work").map(row => row.date),
+    selectedSanGiuseppe: march.filter(row => row.id === sanGiuseppeArchive.id).map(row => row.date),
   };
 }
 
@@ -63,7 +63,7 @@ function summarizeYearRows(rows) {
       && row.id === "ost-0027-marzo-aprile-annata").length,
     ostermannApril: rows.filter(row => row.date.slice(5, 7) === "04"
       && row.id === "ost-0027-marzo-aprile-annata").length,
-    marchDraft: rows.filter(row => row.id === "review-march-work").length,
+    sanGiuseppe: rows.filter(row => row.id === sanGiuseppeArchive.id).length,
     ids: counts.map(([id]) => id),
   };
 }
@@ -71,7 +71,7 @@ function summarizeYearRows(rows) {
 describe("Scopri March archive rotation", () => {
   it("locates the remaining repetition without changing the catalog", () => {
     const results = {};
-    for (const [name, sourceRecords] of Object.entries({ current: baseDiscoverRecords, trial: hayTrialDiscoverRecords })) {
+    for (const [name, sourceRecords] of Object.entries({ beforeMagredis: beforeMagredisDiscoverRecords, trial: hayTrialDiscoverRecords })) {
       results[name] = {};
       for (const year of [2026, 2027]) {
         const itRows = marchRows(sourceRecords, year, "it");
@@ -86,9 +86,9 @@ describe("Scopri March archive rotation", () => {
         && getDiscoverTemporalRank(record, "2026-03-10") === 2)
       .map(record => record.id);
     expect(rankTwoOnMarch10).toContain("ost-0027-marzo-aprile-annata");
-    expect(rankTwoOnMarch10).not.toContain("review-march-work");
+    expect(rankTwoOnMarch10).not.toContain(sanGiuseppeArchive.id);
     expect(results.trial[2026].thinWindows + results.trial[2027].thinWindows)
-      .toBeLessThan(results.current[2026].thinWindows + results.current[2027].thinWindows);
+      .toBeLessThan(results.beforeMagredis[2026].thinWindows + results.beforeMagredis[2027].thinWindows);
     console.info(JSON.stringify({ results, rankTwoOnMarch10 }));
   });
 

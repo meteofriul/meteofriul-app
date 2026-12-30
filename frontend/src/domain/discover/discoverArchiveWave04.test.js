@@ -14,6 +14,7 @@ import { buildDiscoverViewModel } from "../../features/discover/discoverViewMode
 import culturalRecords from "./discoverCulturalRecords";
 import { isCuratedDiscoverPublished, isCuratedDiscoverUiReady } from "./discoverCulturalReadiness";
 import { getDiscoverTemporalRank } from "./discoverTemporalSelection";
+import { getHistoricalArchivePrefix } from "./discoverArchiveTestHelpers";
 
 const MANIAGO = "institutional-archive-maniago-maglio-ascolto";
 const PESARIIS = "institutional-archive-pesariis-orologi-portici";
@@ -28,8 +29,8 @@ const PRESERVED_DIGEST = "a33c0a3cfd40008ebe12ca8763c22ecfc23ef5ddb485ebd2e602e7
 const runtimeById = new Map(archive.map((record) => [record.id, record]));
 
 describe("discover archive wave 04", () => {
-  it("appends three distinct material-culture cards without changing the first 23", () => {
-    expect(createHash("sha256").update(JSON.stringify(archive.slice(0, 23))).digest("hex"))
+  it("preserves the first 23 records apart from the reviewed Maj calendar correction", () => {
+    expect(createHash("sha256").update(JSON.stringify(getHistoricalArchivePrefix(archive, 23))).digest("hex"))
       .toBe(PRESERVED_DIGEST);
     expect(archive.slice(23, 26).map(({ id }) => id)).toEqual(IDS);
     expect(research.preservedCatalog).toEqual({ records: 23, sha256Json: PRESERVED_DIGEST });

@@ -1,32 +1,35 @@
 import { getDiscoverCulturalRecords } from "../src/domain/discover/discoverCulturalRecords";
 import drafts from "./scopriNewMaterialDrafts.json";
 
-export const marchDraft = drafts.find((record) => record.id === "review-march-work");
-export const marchEarlyDraft = drafts.find((record) => record.id === "review-march-magredis-vine");
-export const septemberDraft = drafts.find((record) => record.id === "review-september-stores");
-export const aprilDraft = drafts.find((record) => record.id === "review-april-silkworms");
 export const julyDraft = drafts.find((record) => record.id === "review-july-carved-harvest");
-export const hayDraft = drafts.find((record) => record.id === "review-july-claut-hay");
 export const baseDiscoverRecords = getDiscoverCulturalRecords();
+export const farraArchive = baseDiscoverRecords.find((record) => record.id === "institutional-archive-farra-bachi-da-seta");
+export const magredisArchive = baseDiscoverRecords.find((record) => record.id === "institutional-archive-magredis-potatura-vite");
+export const sanGiuseppeArchive = baseDiscoverRecords.find((record) => record.id === "institutional-archive-san-giuseppe-lumi");
+export const septemberArchive = baseDiscoverRecords.find((record) => record.id === "institutional-archive-settembre-scorte");
+export const clautArchive = baseDiscoverRecords.find((record) => record.id === "institutional-archive-claut-fieno-magro");
+export const beforeClautDiscoverRecords = baseDiscoverRecords.filter((record) => record !== clautArchive);
+export const beforeSeptemberDiscoverRecords = beforeClautDiscoverRecords.filter((record) => record !== septemberArchive);
+export const beforeSanGiuseppeDiscoverRecords = beforeSeptemberDiscoverRecords.filter((record) => record !== sanGiuseppeArchive);
+export const beforeMagredisDiscoverRecords = beforeSanGiuseppeDiscoverRecords.filter((record) => record !== magredisArchive);
+export const beforeFarraDiscoverRecords = beforeMagredisDiscoverRecords.filter((record) => record !== farraArchive);
 
 const scenarioPresentation = {
-  [marchDraft.id]: { type: "calendario", season: "primavera" },
-  [marchEarlyDraft.id]: { type: "calendario", season: "primavera" },
-  [aprilDraft.id]: { type: "vita_quotidiana", season: "primavera" },
-  [julyDraft.id]: { type: "agricoltura", season: "estate" },
-  [hayDraft.id]: { type: "agricoltura", season: "estate" },
-  [septemberDraft.id]: { type: "agricoltura", season: "autunno" },
+  [julyDraft.id]: { type: "agricoltura", season: "estate", priority: 9 },
+  "review-july-rain-ritual": { type: "rito", season: "estate", priority: 9 },
+  "review-george-mark": { type: "calendario", season: "primavera", priority: 8 },
 };
 
 // Review-only input. Temporary eligibility lets the real selector compare
 // hypothetical cards; these flags do not approve or publish the drafts.
 export function makeReviewScenarioRecord(draft, calendar) {
+  const presentation = scenarioPresentation[draft.id];
   return {
     id: draft.id,
-    section: "archivio_tradizioni",
-    type: scenarioPresentation[draft.id].type,
-    priority: 9,
-    seasons: [scenarioPresentation[draft.id].season],
+    section: calendar.sectionId === "rituals" ? "riti_credenze_popolari" : "archivio_tradizioni",
+    type: presentation.type,
+    priority: presentation.priority,
+    seasons: presentation.season ? [presentation.season] : [],
     editorialStatus: "ready_it",
     languageStatus: { it: "approved", fur: "approved" },
     title: draft.title,
@@ -36,24 +39,29 @@ export function makeReviewScenarioRecord(draft, calendar) {
   };
 }
 
+export function getPendingDraftTrialRecords(draft) {
+  const previousId = draft.replacesCandidateId;
+  const baseline = previousId
+    ? baseDiscoverRecords.filter((record) => record.id !== previousId)
+    : baseDiscoverRecords;
+  return [...baseline, makeReviewScenarioRecord(draft, draft.calendarProposal)];
+}
+
 export const proposedDiscoverRecords = [
-  ...baseDiscoverRecords,
-  makeReviewScenarioRecord(marchDraft, { ...marchDraft.calendarProposal, recurrence: "date_range" }),
-  makeReviewScenarioRecord(septemberDraft, { ...septemberDraft.calendarProposal, recurrence: "date_range" }),
+  ...beforeFarraDiscoverRecords,
+  sanGiuseppeArchive,
+  septemberArchive,
 ];
 
 export const expandedDiscoverRecords = [
   ...proposedDiscoverRecords,
-  makeReviewScenarioRecord(aprilDraft, { ...aprilDraft.calendarProposal, recurrence: "date_range" }),
+  farraArchive,
   makeReviewScenarioRecord(julyDraft, julyDraft.calendarProposal),
 ];
 
 export const hayTrialDiscoverRecords = [
   ...expandedDiscoverRecords,
-  makeReviewScenarioRecord(hayDraft, hayDraft.calendarProposal),
+  clautArchive,
 ];
 
-export const marchEarlyTrialDiscoverRecords = [
-  ...hayTrialDiscoverRecords,
-  makeReviewScenarioRecord(marchEarlyDraft, marchEarlyDraft.calendarProposal),
-];
+export const marchEarlyTrialDiscoverRecords = [...hayTrialDiscoverRecords, magredisArchive];

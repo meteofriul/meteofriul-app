@@ -44,6 +44,16 @@ describe("institutional archive approved batches", () => {
 
     archive.forEach((record) => {
       const research = researchById.get(record.sourceId);
+      const historicalTemporal = research.promotionReview.runtimeTemporal;
+      const runtimeTemporal = record.id === "institutional-archive-maj-lucinico"
+        ? {
+          ...historicalTemporal,
+          recurrence: "nth_weekday",
+          dateRanges: [],
+          nthWeekdayDates: [{ month: 5, weekday: 0, ordinal: 1 }],
+          relativeNthWeekdayDates: [{ month: 5, weekday: 0, ordinal: 1, offsetDays: -1 }],
+        }
+        : historicalTemporal;
 
       expect(research).toBeTruthy();
       expect(record).toMatchObject({
@@ -57,7 +67,7 @@ describe("institutional archive approved batches", () => {
         editorialStatus: "ready_it",
         languageStatus: { it: "approved", fur: "approved" },
         readyForUi: true,
-        ...research.promotionReview.runtimeTemporal,
+        ...runtimeTemporal,
       });
       expect(record.title).toEqual(research.title);
       expect(record.text).toEqual(research.draftCopy);

@@ -16,8 +16,8 @@ describe("discover cultural records", () => {
 
     expect(ostermannRecords).toHaveLength(63);
     expect(institutionalRituals).toHaveLength(17);
-    expect(institutionalArchive).toHaveLength(29);
-    expect(records).toHaveLength(109);
+    expect(institutionalArchive).toHaveLength(34);
+    expect(records).toHaveLength(114);
     expect(new Set(records.map((record) => record.id)).size).toBe(records.length);
     expect(institutionalRituals.every((record) => (
       record.section === "riti_credenze_popolari" &&
@@ -32,6 +32,7 @@ describe("discover cultural records", () => {
       "institutional_archive",
       "institutional_museum",
       "institutional_publication",
+      "cultural_periodical",
       "municipal_cultural_portal",
       "institutional_park_portal",
       "local_tourism_consortium",

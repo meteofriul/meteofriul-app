@@ -2,10 +2,6 @@ import { marchEarlyTrialDiscoverRecords } from "./scopriSeasonalScenario";
 
 const MAJ_ID = "institutional-archive-maj-lucinico";
 
-function dateKey(date) {
-  return `${String(date.getUTCMonth() + 1).padStart(2, "0")}-${String(date.getUTCDate()).padStart(2, "0")}`;
-}
-
 export function getMajWeekendDates(year) {
   const firstMay = new Date(Date.UTC(year, 4, 1, 12));
   const firstSunday = new Date(Date.UTC(year, 4, 1 + (7 - firstMay.getUTCDay()) % 7, 12));
@@ -13,16 +9,18 @@ export function getMajWeekendDates(year) {
   return [previousSaturday, firstSunday];
 }
 
-// Review-only representation of a moving Saturday–Sunday interval. The runtime
-// catalog does not yet support this relative pair as one static record.
-export function getMajWeekendReviewRecords(date, sourceRecords = marchEarlyTrialDiscoverRecords) {
-  const [previousSaturday] = getMajWeekendDates(date.getUTCFullYear());
+// Reconstruct the prior editorial window for a side-by-side preview.
+export function getMajPreviousWindowRecords(sourceRecords = marchEarlyTrialDiscoverRecords) {
   return sourceRecords.map((record) => record.id === MAJ_ID
-    ? {
-      ...record,
-      dateAnchors: [dateKey(previousSaturday)],
-      dateRanges: [],
-      nthWeekdayDates: [{ month: 5, weekday: 0, ordinal: 1 }],
-    }
+    ? (() => {
+      const previous = { ...record };
+      delete previous.nthWeekdayDates;
+      delete previous.relativeNthWeekdayDates;
+      return { ...previous, recurrence: "date_range", dateRanges: ["04-30..05-07"] };
+    })()
     : record);
+}
+
+export function getMajWeekendReviewRecords(_date, sourceRecords = marchEarlyTrialDiscoverRecords) {
+  return sourceRecords;
 }

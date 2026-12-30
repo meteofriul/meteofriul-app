@@ -286,10 +286,10 @@
       "status": "runtime_context_gap",
       "priority": "medium",
       "currentSnapshot": {
-        "catalogRecords": 80,
-        "calendarizableRecords": 64,
+      "catalogRecords": 85,
+      "calendarizableRecords": 69,
         "weatherDependentRecords": 16,
-        "recordsUsedIn2028": 62,
+      "recordsUsedIn2028": 67,
         "daysShownIn2028": 366,
         "longestConsecutiveRepeatDays": 2,
         "exactRecordsCoveredByMemoryOfTheDay": 2

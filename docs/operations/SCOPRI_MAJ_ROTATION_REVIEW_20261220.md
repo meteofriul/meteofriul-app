@@ -32,3 +32,13 @@ L'[anteprima nel browser](http://127.0.0.1:5174/review/scopri-maj-window.html?da
 **Raccomandazione:** tenere intatto il testo approvato del Maj e preparare una regola di calendario limitata al sabato prima della prima domenica di maggio e alla domenica stessa, con prove pluriennali su date, precedenze e lingue prima di portarla nell'app. Magredis e le altre storie nuove restano bozze. Nessuna modifica runtime, Web o Android è stata pubblicata.
 
 Verifiche: `npx vitest --configLoader native run review/scopriSeasonalWindowSimulation.test.js`, `npm run lint`, risposta HTTP 200 della pagina e trasformazione Vite del modulo di anteprima.
+
+## Aggiornamento locale del 30 dicembre 2026
+
+La regola del Maj è ora nel **ramo Scopri locale**, non nell'app distribuita. Il catalogo seleziona la prima domenica di maggio e il sabato precedente tramite una regola relativa alla domenica. Quest'ultima gestisce anche il 30 aprile quando la prima domenica è il 1° maggio. Il testo IT/FUR già approvato e la fonte non cambiano. La scelta del sabato è una finestra editoriale: la fonte attesta la ricorrenza annuale nella prima domenica e documenta il rilievo su sabato e domenica nel 1973; non è un calendario di eventi correnti.
+
+La simulazione 2026–2027 è stata ripetuta dopo l'inserimento locale delle nuove schede di marzo, aprile, luglio e settembre. Ricostruendo la vecchia finestra nel confronto, il Maj passa da **9 a 4 apparizioni**, copre le prime domeniche del 2026 e 2027, e l'unica settimana con al massimo tre racconti distinti passa da **1 a 0**. Le ricorrenze esatte e mobili preesistenti non vengono spostate. Il test copre anche il caso 2033, con sabato 30 aprile e domenica 1° maggio.
+
+L'[anteprima aggiornata](http://127.0.0.1:5174/review/scopri-maj-window.html?date=2026-05-03) mostra **Prima** e **Ora sul ramo Scopri** nelle stesse card IT/FUR, senza cambiare disposizione. Il pilota locale è stato avviato con `scripts/start-local-weather-pilot.ps1` e l'orologio di prova `2026-09-04T21:00:00Z`, perché gli snapshot locali di settembre non coprono l'orologio reale di dicembre; la data del Maj resta selezionata esplicitamente nell'anteprima. Nessuna pubblicazione Web o Android.
+
+Verifiche del 30 dicembre: 46 test mirati in 5 file, `npm run lint`, `npm run build`, `git diff --check` e lettura visiva dell'anteprima in entrambe le lingue. La build emette l'avviso preesistente sul chunk grande e sull'import di Almanacco; non segnala errori di compilazione.

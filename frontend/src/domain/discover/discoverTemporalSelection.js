@@ -175,6 +175,34 @@ export function matchesDiscoverNthWeekdayDate(record, value) {
     && rule.ordinal === Math.floor((parts.day - 1) / 7) + 1);
 }
 
+export function matchesDiscoverRelativeNthWeekdayDate(record, value) {
+  const rules = record?.relativeNthWeekdayDates;
+  const parts = getDateParts(value);
+  if (!parts || !Array.isArray(rules) || !rules.length) return false;
+  const validRule = (rule) => rule
+    && Number.isInteger(rule.month) && rule.month >= 1 && rule.month <= 12
+    && Number.isInteger(rule.weekday) && rule.weekday >= 0 && rule.weekday <= 6
+    && Number.isInteger(rule.ordinal) && rule.ordinal >= 1 && rule.ordinal <= 5
+    && Number.isInteger(rule.offsetDays) && Math.abs(rule.offsetDays) <= 31;
+  if (!rules.every(validRule)) return false;
+
+  const selected = new Date(0);
+  selected.setUTCFullYear(parts.year, parts.month - 1, parts.day);
+  if (selected.getUTCFullYear() !== parts.year || selected.getUTCMonth() !== parts.month - 1
+    || selected.getUTCDate() !== parts.day) return false;
+
+  return rules.some((rule) => [parts.year - 1, parts.year, parts.year + 1].some((year) => {
+    const first = new Date(0);
+    first.setUTCFullYear(year, rule.month - 1, 1);
+    const day = 1 + (rule.weekday - first.getUTCDay() + 7) % 7 + (rule.ordinal - 1) * 7;
+    const anchor = new Date(0);
+    anchor.setUTCFullYear(year, rule.month - 1, day);
+    if (anchor.getUTCMonth() !== rule.month - 1) return false;
+    anchor.setUTCDate(anchor.getUTCDate() + rule.offsetDays);
+    return selected.getTime() === anchor.getTime();
+  }));
+}
+
 export function matchesDiscoverMovableDateRange(record, value) {
   const parts = getDateParts(value);
   if (!parts) return false;
@@ -205,11 +233,12 @@ export function getDiscoverTemporalRank(record, value) {
   if (record.dateAnchors?.includes(dateKey)) return 0;
   if (matchesDiscoverMovableDate(record, value)) return 1;
   if (matchesDiscoverNthWeekdayDate(record, value)) return 1;
+  if (matchesDiscoverRelativeNthWeekdayDate(record, value)) return 1;
   if (matchesDiscoverMovableDateRange(record, value)) return 2;
   if ((record.dateRanges || []).some((range) => matchesDateRange(dateKey, range))) return 2;
 
   // An explicit ordinal rule never becomes an annual/monthly fallback on a miss.
-  if (Object.hasOwn(record, "nthWeekdayDates")) return null;
+  if (Object.hasOwn(record, "nthWeekdayDates") || Object.hasOwn(record, "relativeNthWeekdayDates")) return null;
 
   const recurrence = record.recurrence || "";
   const months = getDiscoverRecordMonths(record);
@@ -231,7 +260,8 @@ export function getDiscoverTemporalRank(record, value) {
     record.dateAnchors?.length ||
     record.dateRanges?.length ||
     record.movableDateRanges?.length ||
-    record.movableDates?.length,
+    record.movableDates?.length ||
+    record.relativeNthWeekdayDates?.length,
   );
   if (!recurrence && !hasDateConstraint) return 4;
 
