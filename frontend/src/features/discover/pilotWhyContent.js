@@ -1,5 +1,6 @@
 import catalogData from "../../data/discover/pilotWhyCatalog.json";
 import firstQuestion from "../../data/discover/pilotWhyPalmanova.json";
+import sourceCorrections from "../../data/discover/pilotWhySourceCorrections.json";
 import { getDiscoverCardAnchor } from "./discoverCardAnchor";
 import { getDiscoverDateKey } from "../../domain/discover/discoverTemporalSelection";
 
@@ -8,11 +9,12 @@ const COPY = {
   fur: { rubric: "I parcè dal Friûl", cta: "Scuvierç", action: "Scuvierç la rispueste", sourcesLabel: "Fonts" },
 };
 
-const records = catalogData.records.map(record => (
-  record.id === "why-001"
-    ? { ...record, ...firstQuestion, catalogId: record.id }
-    : { ...record, catalogId: record.id }
-));
+const sourceCorrectionsById = new Map(sourceCorrections.records.map(record => [record.id, record]));
+const records = catalogData.records.map(record => ({
+  ...record,
+  ...(record.id === "why-001" ? firstQuestion : sourceCorrectionsById.get(record.id)),
+  catalogId: record.id,
+}));
 const recordsByCatalogId = new Map(records.map(record => [record.catalogId, record]));
 const recordsByPublicId = new Map(records.map(record => [record.id, record]));
 

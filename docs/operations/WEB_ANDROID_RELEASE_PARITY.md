@@ -1,12 +1,15 @@
 # Allineamento della Web App con Android
 
-**Scopri, audit locale del 30 dicembre 2026.** Il ramo editoriale della PR 101
+**Scopri, audit locale aggiornato al 31 dicembre 2026.** Il ramo editoriale della PR 101
 non è pronto per il merge: [inventario e lacune](SCOPRI_FULL_EDITORIAL_AUDIT_20261230.md).
 Nel ramo, 69 detti hanno ora spiegazioni IT/FUR. Il censimento ampliato include
-366 «perché» prima omessi e segnala 413 verifiche editoriali aperte.
+366 «perché» prima omessi e segnala 411 verifiche editoriali aperte.
+La [verifica delle fonti del 31 dicembre](SCOPRI_WHY_SOURCE_REVIEW_20261231.md)
+ha corretto nel ramo due risposte, Pignarûl e rugiada di San Giovanni, senza
+modificare il catalogo storico o le date. Le versioni pubblicate non cambiano.
 Il controllo locale della vista non equivale a una verifica di
 parità su Web pubblicata e Android reale.
-Nessun nuovo artefatto Web o Android è stato preparato o pubblicato; la parità
+Nessun artefatto di release Web o Android è stato preparato o pubblicato; la parità
 delle versioni pubblicate non cambia per questo audit.
 La rimozione della nota interna dalla scheda di San Giovanni è limitata al
 ramo Scopri e non costituisce una nuova verifica di parità Web/Android.

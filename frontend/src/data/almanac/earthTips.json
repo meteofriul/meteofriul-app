@@ -87,8 +87,24 @@
   ],
   "02": [
     {
-      "fur": "Tai dîs mancul frêts, controle lis vîts e i arbui di pomis: lis podis si fasin dome se nol è gjalât.",
-      "it": "Nei giorni più miti, controlla vite e alberi da frutto: le potature si fanno solo se non gela.",
+      "fur": "In Fevrâr controle lis vîts e i arbui di pomis. Prime di podâ, verifiche il period just pe specie e pes condizions dal lûc.",
+      "it": "A febbraio controlla vite e alberi da frutto. Prima di potare, verifica il periodo adatto alla specie e alle condizioni del luogo.",
+      "source": [
+        {
+          "label": "RHS · Potatura della vite",
+          "url": "https://www.rhs.org.uk/fruit/grapes/pruning-training"
+        },
+        {
+          "label": "RHS · Potatura delle drupacee",
+          "url": "https://www.rhs.org.uk/advice/grow-your-own/features/summer-pruning-trained-stone-fruit"
+        }
+      ],
+      "editorialReview": {
+        "it": "corrected_draft",
+        "fur": "assisted_draft",
+        "sourceCheckedAt": "2026-12-31",
+        "independentHumanReview": false
+      },
       "tags": [
         "potatura",
         "vite",

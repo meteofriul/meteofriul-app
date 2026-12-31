@@ -31,7 +31,10 @@ FORMULAIC_MEMORY = re.compile(
 )
 UNEXPECTED_SCRIPT = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
 WHY_ABSOLUTE = re.compile(r"\b(?:unico|unica|solo|sola|sempre|mai|nessun[oa]?)\b", re.IGNORECASE)
-WHY_HEALTH = re.compile(r"\b(?:medicina|cura|guar|salute|malattia|tossic)\w*", re.IGNORECASE)
+WHY_HEALTH = re.compile(
+    r"\b(?:terapeutic[aoie]|curativ[aoie]|salute|infezion[ei]|guarigion[ei]|"
+    r"guarire|malatti[ae]|medicina|velenos[oi])\b", re.IGNORECASE
+)
 ROWS: list[dict[str, str]] = []
 
 
@@ -128,10 +131,16 @@ def main() -> int:
 
     why_catalog = read("discover/pilotWhyCatalog.json")
     why_first = read("discover/pilotWhyPalmanova.json")
+    why_corrections = read("discover/pilotWhySourceCorrections.json")["records"]
     why_records = why_catalog["records"]
     why_schedule = why_catalog["schedule"]
     why_ids = [record["id"] for record in why_records]
     why_by_id = {record["id"]: record for record in why_records}
+    why_corrections_by_id = {record["id"]: record for record in why_corrections}
+    if (len(why_corrections_by_id) != len(why_corrections)
+            or not set(why_corrections_by_id).issubset(why_by_id)
+            or "why-001" in why_corrections_by_id):
+        raise ValueError("Le correzioni I perché hanno ID duplicati o sconosciuti")
     leap_days = {(date(2028, 1, 1) + timedelta(days=offset)).strftime("%m-%d")
                  for offset in range(366)}
     if len(why_ids) != len(why_by_id) or set(why_schedule) != leap_days or any(
@@ -141,9 +150,14 @@ def main() -> int:
         raise ValueError("Il calendario I perché ha date mancanti, ID sconosciuti o finestre incoerenti")
     scheduled_ids = set(why_schedule.values())
     for raw in why_records:
-        record = {**raw, **why_first} if raw["id"] == "why-001" else raw
+        correction = why_first if raw["id"] == "why-001" else why_corrections_by_id.get(raw["id"])
+        record = {**raw, **correction} if correction else raw
         review = record.get("review") or {}
-        source_checked = bool(review.get("sourceCheckedAt"))
+        cited_sources = record.get("sources") or []
+        source_checked = bool(review.get("sourceCheckedAt")) and bool(cited_sources) and all(
+            isinstance(source, dict) and str(source.get("url") or "").startswith("https://")
+            for source in cited_sources
+        )
         answer = record.get("answer") or {}
         body = {language: " ".join(answer.get(language)) if isinstance(answer.get(language), list)
                 else answer.get(language, "") for language in ("it", "fur")}
@@ -154,7 +168,9 @@ def main() -> int:
             it_status=review.get("method") or why_catalog["metadata"].get("editorialStatus"),
             fur_status=review.get("furReviewMethod") or why_catalog["metadata"].get("friulianReviewStatus"),
             path="discover/pilotWhyCatalog.json + discover/pilotWhyPalmanova.json"
-                if raw["id"] == "why-001" else "discover/pilotWhyCatalog.json",
+                if raw["id"] == "why-001" else
+                "discover/pilotWhyCatalog.json + discover/pilotWhySourceCorrections.json"
+                if correction else "discover/pilotWhyCatalog.json",
             flags=("why_source_review_open" if not source_checked else "",
                    "why_not_scheduled" if raw["id"] not in scheduled_ids else "",
                    "absolute_claim_candidate" if WHY_ABSOLUTE.search(body["it"]) else "",
@@ -225,14 +241,20 @@ def main() -> int:
 
     for month, tips in read("almanac/earthTips.json").items():
         for index, tip in enumerate(tips):
+            tip_review = tip.get("editorialReview") or {}
             add(surface="Scopri/Almanacco", kind="earth_tip",
                 record_id=f"{month}:{index + 1}", ready=True,
                 title={"it": "Consiglio della terra", "fur": "Consei de tiere"},
                 body=tip, source=tip.get("source"),
-                it_status=(tip.get("editorialReview") or {}).get("it"),
-                fur_status=(tip.get("editorialReview") or {}).get("fur"),
+                it_status=tip_review.get("it"),
+                fur_status=tip_review.get("fur"),
                 path="almanac/earthTips.json",
-                flags=("no_item_review_metadata" if not tip.get("editorialReview") else "",))
+                flags=("earth_tip_review_open" if not (
+                    tip_review.get("it") == "approved"
+                    and tip_review.get("fur") == "approved"
+                    and tip_review.get("sourceCheckedAt")
+                    and source_url(tip.get("source"))
+                ) else "",))
 
     saints = read("almanac/saints.json")
     for day, profile in read("almanac/saintProfiles.json").items():
@@ -272,7 +294,7 @@ def main() -> int:
                   "no_scopri_context", "it_not_approved",
                   "why_source_review_open", "why_not_scheduled",
                   "missing_title", "missing_body", "missing_source_metadata",
-                  "no_item_review_metadata"}
+                  "earth_tip_review_open"}
     blockers = [row for row in ROWS if row["surface"].startswith("Scopri")
                 and any(flag in hard_flags for flag in row["flags"].split("|"))]
     print(json.dumps({

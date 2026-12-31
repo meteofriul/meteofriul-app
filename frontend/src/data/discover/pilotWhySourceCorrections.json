@@ -1,0 +1,55 @@
+{
+  "records": [
+    {
+      "id": "why-003",
+      "question": {
+        "it": "Perché si accendono i pignarûi all'Epifania?",
+        "fur": "Parcè che si impiìn i pignarûi te Epifanie?"
+      },
+      "answer": {
+        "it": "I pignarûi sono falò propiziatori dell'Epifania friulana. Nella tradizione di Tarcento, il Vecchio Venerando interpreta la direzione del fumo come auspicio per l'anno nuovo e i raccolti.",
+        "fur": "I pignarûi a son fûcs propiziatoris de Epifanie furlane. Te tradizion di Tarcent, il Vieli Venerant al interprete la direzion dal fum come auspici pal an gnûf e pai racolts."
+      },
+      "sources": [
+        {
+          "label": "PromoTurismoFVG · Epifania friulana a Tarcento",
+          "url": "https://www.turismofvg.it/eventi/100a-epifania-friulana-a-tarcento"
+        },
+        {
+          "label": "PromoTurismoFVG · Castello di Coia",
+          "url": "https://www.turismofvg.it/fvglivexperience/il-castello-di-coia"
+        }
+      ],
+      "review": {
+        "sourceCheckedAt": "2026-12-31",
+        "method": "assisted_source_cross_check",
+        "furReviewMethod": "assisted_editorial_review_not_human_certification",
+        "independentHumanReview": false
+      }
+    },
+    {
+      "id": "why-205",
+      "question": {
+        "it": "Perché si raccoglieva la rugiada di San Giovanni?",
+        "fur": "Parcè che si cjapave la rosade di San Zuan?"
+      },
+      "answer": {
+        "it": "La tradizione attribuiva alla rugiada della notte di San Giovanni virtù curative e divinatorie. Raccoglierla era un gesto rituale legato all'inizio dell'estate.",
+        "fur": "La tradizion e atribuive a la rosade de gnot di San Zuan virtûts curativis e divinatoris. Cjapâle al jere un rît leât al inizi de istât."
+      },
+      "sources": [
+        {
+          "label": "PromoTurismoFVG · La notte di San Giovanni",
+          "url": "https://www.turismofvg.it/it/fvglivexperience/la-magia-della-notte-di-san-giovanni-in-friuli-venezia-giulia"
+        }
+      ],
+      "review": {
+        "sourceCheckedAt": "2026-12-31",
+        "method": "assisted_source_cross_check",
+        "furReference": "https://www.techefriulane.it/download.aspx?s=DTMI%2FRTIYIlDKL8dZZ%2BnA0a6S44olcVw1E3YhLalzh8BbAqACZ2Ibya96Ulpcl6W",
+        "furReviewMethod": "assisted_reference_check_not_human_certification",
+        "independentHumanReview": false
+      }
+    }
+  ]
+}

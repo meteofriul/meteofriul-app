@@ -1,5 +1,14 @@
 # Scopri: inventario completo e lacune editoriali — 30 dicembre 2026
 
+**Aggiornamento del 31 dicembre 2026.** La
+[verifica per fonte](SCOPRI_WHY_SOURCE_REVIEW_20261231.md) ha corretto nel ramo
+due «perché» selezionati (`why-003` e `why-205`) tramite overlay IT/FUR
+separato dal catalogo storico. Restano **363 «perché» senza verifica puntuale**
+e **411 blocchi Scopri** in totale. Sei «perché» fuori calendario sono stati
+letti sulle fonti: nessuno è stato assegnato automaticamente a una data.
+Le cifre 365/413 nelle sezioni datate 30 dicembre qui sotto descrivono lo stato
+precedente a queste due correzioni.
+
 ## Aggiornamento del ramo dopo il primo audit
 
 Il catalogo dei 69 proverbi riusati in «Si diceva che…» ha ora 69 spiegazioni
@@ -17,6 +26,10 @@ Una seconda ricognizione degli import della vista ha trovato il catalogo
 data. Il record `why-001` usa il testo sostitutivo di Palmanova, con controllo
 assistito delle fonti; gli altri 365 recano soltanto una fonte nominale e il
 catalogo stesso dichiara che non sono stati verificati singolarmente.
+La [prima verifica puntuale delle fonti del 31 dicembre](SCOPRI_WHY_SOURCE_REVIEW_20261231.md)
+esamina i sei record fuori calendario e tre affermazioni delicate già visibili;
+documenta contraddizioni e correzioni necessarie senza attribuire approvazioni
+premature ai record originali.
 Il calendario ha 366 date ma 360 ID distinti: sei domande compaiono due volte,
 sei non compaiono mai. Gli ID senza data sono `why-167`, `why-250`, `why-266`,
 `why-272`, `why-286` e `why-298`. Non assegno loro nuove date senza leggere
@@ -48,7 +61,7 @@ la PR 101 resta in bozza, senza merge né pubblicazione Web/Android.
 | Contratto Almanacco | Proverbi e santi | 95 + 2 | Completare revisione IT/FUR dei proverbi e fonte dei due profili; non sono conteggiati nei 413 blocchi di Scopri. |
 
 Per dare un ordine alla lettura dei «perché», il CSV segnala **25** risposte
-con parole assolute («unico», «sempre» ecc.) e **12** con lessico di salute o
+con parole assolute («unico», «sempre» ecc.) e **3** con lessico di salute o
 cura. Sono indizi lessicali, non errori accertati; le due code possono
 sovrapporsi. Nell'anteprima del 5 gennaio, per esempio, la risposta sul
 Pignarûl cita un'«origine celtica» ma mostra soltanto la fonte nominale
