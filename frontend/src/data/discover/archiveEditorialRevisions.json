@@ -1,0 +1,24 @@
+{
+  "reviewedAt": "2026-12-30",
+  "basis": "Source-grounded editorial revision; the original research drafts and historic archive digests remain unchanged. Friulian was checked with existing project references, without independent professional certification.",
+  "records": [
+    {
+      "id": "institutional-archive-cartoline-lignano",
+      "sourceUrl": "https://patrimonioculturale.regione.fvg.it/percorso-tematico/?s_id=597660",
+      "sha256JsonText": "fef94603e3d995abcd5b587cbdcd30689665e49be052f5d31ed94aaedbb3f33e",
+      "reason": "Show who sent the early postcards and why the Sunday visitors often did not need them."
+    },
+    {
+      "id": "institutional-archive-pettini-osso-andreis",
+      "sourceUrl": "https://www.parcodolomitifriulane.it/i-paesi-del-parco/andreis/",
+      "sha256JsonText": "ef801f355bff686303657c65a4c1f547ece603bfbc6c3f807aadb0274503ea5c",
+      "reason": "Place the bone combs beside the museum's reconstructed home and domestic tools."
+    },
+    {
+      "id": "institutional-archive-teche-racconti-popolari",
+      "sourceUrl": "https://www.techefriulane.it/biblioteca-digitale/racconti-popolari",
+      "sha256JsonText": "b8991b1d0017e597ade2b693476d3c2f252d9d99c0fd246468b241ca2d2fb5aa",
+      "reason": "Explain how searching by area and informant reconnects a transcription to its oral source."
+    }
+  ]
+}

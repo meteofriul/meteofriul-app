@@ -52,11 +52,17 @@
     {
       "fur": "Se al neve, no strenç la tiere: la nêf e je une cuvierte che e protêç.",
       "it": "Se nevica, non compattare la terra: la neve è una coperta che protegge.",
+      "requiresWeatherTag": "neve",
       "tags": [
         "neve",
         "terra",
         "protezione"
       ]
+    },
+    {
+      "fur": "Dicembar al invide a meti ordin: nete vasets e imprescj e prepare il materiâl pe stagjon gnove.",
+      "it": "Dicembre invita a fare ordine: pulisci vasi e attrezzi e prepara il materiale per la stagione nuova.",
+      "tags": ["attrezzi", "preparazione", "inverno"]
     }
   ],
   "01": [
@@ -70,8 +76,8 @@
       ]
     },
     {
-      "fur": "Se il timp al è sut, nete imprescj e cjasis di ort: si prepare la stagjon prime che la tiere si svei.",
-      "it": "Se il tempo è asciutto, pulisci attrezzi e ricoveri: la stagione si prepara prima che la terra si svegli.",
+      "fur": "Zenâr al è un bon moment par meti in ordin imprescj e cjasis di ort, prime dai lavôrs di primevere.",
+      "it": "Gennaio è un buon momento per mettere in ordine attrezzi e ricoveri, prima dei lavori di primavera.",
       "tags": [
         "attrezzi",
         "preparazione",
@@ -81,8 +87,24 @@
   ],
   "02": [
     {
-      "fur": "Tai dîs mancul frêts, controle lis vîts e i arbui di pomis: lis podis si fasin dome se nol è gjalât.",
-      "it": "Nei giorni più miti, controlla vite e alberi da frutto: le potature si fanno solo se non gela.",
+      "fur": "In Fevrâr controle lis vîts e i arbui di pomis. Prime di podâ, verifiche il period just pe specie e pes condizions dal lûc.",
+      "it": "A febbraio controlla vite e alberi da frutto. Prima di potare, verifica il periodo adatto alla specie e alle condizioni del luogo.",
+      "source": [
+        {
+          "label": "RHS · Potatura della vite",
+          "url": "https://www.rhs.org.uk/fruit/grapes/pruning-training"
+        },
+        {
+          "label": "RHS · Potatura delle drupacee",
+          "url": "https://www.rhs.org.uk/advice/grow-your-own/features/summer-pruning-trained-stone-fruit"
+        }
+      ],
+      "editorialReview": {
+        "it": "corrected_draft",
+        "fur": "assisted_draft",
+        "sourceCheckedAt": "2026-12-31",
+        "independentHumanReview": false
+      },
       "tags": [
         "potatura",
         "vite",
@@ -110,13 +132,19 @@
       ]
     },
     {
-      "fur": "Dopo une ploe lungje, vierç i solcs e lasse cjapâ ai cjamps un pôc di aiar.",
-      "it": "Dopo una pioggia lunga, apri i solchi e lascia prendere aria ai campi.",
+      "fur": "Se al plûf, spiete che i solcs si suin prime di lavorâ la tiere: intant tu puedis preparâ semencis e imprescj.",
+      "it": "Se piove, aspetta che i solchi asciughino prima di lavorare la terra: nel frattempo puoi preparare semi e attrezzi.",
+      "requiresWeatherTag": "pioggia",
       "tags": [
         "pioggia",
         "campo",
         "terreno"
       ]
+    },
+    {
+      "fur": "Març al è timp di preparatîfs: met in ordin semencis e imprescj prime dai lavôrs tal ort.",
+      "it": "Marzo è tempo di preparativi: riordina sementi e attrezzi prima dei lavori nell'orto.",
+      "tags": ["preparazione", "semina", "orto"]
     }
   ],
   "04": [
@@ -130,13 +158,19 @@
       ]
     },
     {
-      "fur": "Se il soreli al torne dopo la ploe, controle lis malerbis: a cressin prime di dut.",
-      "it": "Se il sole torna dopo la pioggia, controlla le erbacce: crescono prima di tutto.",
+      "fur": "Cu la ploie di Avrîl, cjale dulà che la aghe e reste tal ort e protêç i gjermois plui delicâts.",
+      "it": "Con la pioggia di aprile, osserva dove l'acqua ristagna nell'orto e proteggi i germogli più delicati.",
+      "requiresWeatherTag": "pioggia",
       "tags": [
-        "sole",
+        "orto",
         "pioggia",
-        "erbacce"
+        "germogli"
       ]
+    },
+    {
+      "fur": "Avrîl al è mês di trasplant: met une etichete dongje des plantis gnovis par ricuardâ la lôr varietât.",
+      "it": "Aprile è mese di trapianti: metti un'etichetta accanto alle nuove piante per ricordarne la varietà.",
+      "tags": ["trapianto", "primavera", "orto"]
     }
   ],
   "05": [
@@ -150,13 +184,19 @@
       ]
     },
     {
-      "fur": "Se il teren al reste umit, spiete une zornade plui sutte prime di lavorâlu.",
-      "it": "Se il terreno resta umido, aspetta una giornata più asciutta prima di lavorarlo.",
+      "fur": "Se al plûf, spiete che la tiere si sui prime di lavorâle; lis semenadis a puedin spietâ un dì.",
+      "it": "Se piove, aspetta che la terra asciughi prima di lavorarla; le semine possono attendere un giorno.",
+      "requiresWeatherTag": "pioggia",
       "tags": [
         "orto",
         "terreno",
         "primavera"
       ]
+    },
+    {
+      "fur": "Prime des semenadis di Mai, controle spazi e sostegns: lis plantis di istât a cressaran svelt.",
+      "it": "Prima delle semine di maggio, controlla spazio e sostegni: le piante estive cresceranno in fretta.",
+      "tags": ["semina", "piante", "orto"]
     }
   ],
   "06": [
@@ -190,13 +230,19 @@
       ]
     },
     {
-      "fur": "Dopo il temporâl, controle tutôrs e ramis: lis plantis cressudis a àn bisugne di sostegn.",
-      "it": "Dopo il temporale, controlla tutori e rami: le piante cresciute hanno bisogno di sostegno.",
+      "fur": "Se al rive un temporâl, controle dopo tutôrs e ramis: lis plantis cressudis a àn bisugne di sostegn.",
+      "it": "Se arriva un temporale, controlla poi tutori e rami: le piante cresciute hanno bisogno di sostegno.",
+      "requiresWeatherTag": "temporale",
       "tags": [
         "temporale",
         "piante",
         "sostegni"
       ]
+    },
+    {
+      "fur": "In Lui controle paciamadure e sostegns: il lavôr fat prime al jude tes setemanis plui cjaldinis.",
+      "it": "A luglio controlla pacciamatura e sostegni: il lavoro fatto in anticipo aiuta nelle settimane più calde.",
+      "tags": ["pacciamatura", "sostegni", "orto"]
     }
   ],
   "08": [
@@ -210,13 +256,19 @@
       ]
     },
     {
-      "fur": "Raccuei pomodôrs e verduris maduris prime dai temporâi: une ploe fuarte e pues spacâ lis pielis.",
-      "it": "Raccogli pomodori e verdure mature prima dei temporali: una pioggia forte può spaccare le bucce.",
+      "fur": "Se al è un temporâl, controle dopo pomodôrs e verduris maduris: une ploie fuarte e pues fâ dams ai fruts.",
+      "it": "Se c'è un temporale, controlla poi pomodori e verdure mature: una pioggia forte può danneggiare i frutti.",
+      "requiresWeatherTag": "temporale",
       "tags": [
         "raccolto",
         "temporale",
         "orto"
       ]
+    },
+    {
+      "fur": "In Avost controle dispès ce che al madure tal ort e raccuei par timp ce che al è pront.",
+      "it": "Ad agosto controlla spesso ciò che matura nell'orto e raccogli per tempo quello che è pronto.",
+      "tags": ["raccolto", "orto", "estate"]
     }
   ],
   "09": [
@@ -230,8 +282,8 @@
       ]
     },
     {
-      "fur": "Prepare la tiere pai ricolts di sierade: un teren ben smovit al ten miôr lis plovis.",
-      "it": "Prepara la terra per i raccolti autunnali: un terreno ben mosso trattiene meglio le piogge.",
+      "fur": "Prepare i spazis pes semenadis di sierade: gjave i rescj dai ricolts finîts e met in ordin i imprescj.",
+      "it": "Prepara gli spazi per le semine autunnali: togli i resti delle colture finite e riordina gli attrezzi.",
       "tags": [
         "autunno",
         "terreno",

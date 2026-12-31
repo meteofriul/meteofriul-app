@@ -3,6 +3,7 @@ import {
   getDiscoverSeasonForRecord,
   getDiscoverTemporalRank,
 } from "../../domain/discover/discoverTemporalSelection";
+import { getApprovedDiscoverStory } from "../../domain/discover/discoverStoryApproval";
 
 const SELECTION_KINDS = ["exact_date", "movable_date", "date_range", "seasonal", "rotation"];
 
@@ -77,14 +78,15 @@ function almanacProverb(calendar) {
 function almanacTradition(calendar, language) {
   if (!text(calendar.tradition?.body)) return null;
   const raw = calendar.raw?.tradition || {};
+  const story = getApprovedDiscoverStory(raw, language);
   const key = text(raw.candidateId) || text(raw.id) || "almanac-tradition";
   const date = calendar.raw?.date;
   const rank = date ? getDiscoverTemporalRank(raw, date) : null;
   return {
     id: text(raw.id) || "almanac-tradition",
     contentKey: key,
-    title: calendar.tradition.label,
-    text: calendar.tradition.body,
+    title: story?.title || calendar.tradition.label,
+    text: story?.body || calendar.tradition.body,
     type: raw.type,
     typeLabel: raw.type ? getDiscoverTypeLabel(raw.type, language) : "",
     seasonLabel: date ? getDiscoverSeasonLabel(getDiscoverSeasonForRecord(raw, date), language) : "",
@@ -113,10 +115,20 @@ export function buildPilotDiscoverCulture({
     if (saying) break;
   }
   if (!saying) saying = index.take(almanacProverb(calendar));
+  const selectedAlmanac = almanacTradition(calendar, languageKey);
+  const selectedAlmanacAliases = selectedAlmanac ? identityAliases(selectedAlmanac) : [];
+  const isSuperseded = [...cardsFor("rituals"), ...cardsFor("archive")]
+    .some((card) => selectedAlmanacAliases.includes(text(card.replacesCandidateId)));
+  const preferredStory = getApprovedDiscoverStory(calendar.raw?.tradition, languageKey)
+    ? selectedAlmanac : null;
+  const archiveCards = cardsFor("archive").map((card) => (
+    preferredStory && identityAliases(card).some((key) => identityAliases(preferredStory).includes(key))
+      ? preferredStory : card
+  ));
   const traditions = [
     ...cardsFor("rituals"),
-    ...cardsFor("archive"),
-    almanacTradition(calendar, languageKey),
+    ...archiveCards,
+    isSuperseded ? null : selectedAlmanac,
   ].map(card => index.take(card)).filter(Boolean);
   const tipKeys = new Set();
   const earthItems = (Array.isArray(calendar.earth?.items) ? calendar.earth.items : [])

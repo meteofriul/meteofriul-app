@@ -119,6 +119,7 @@ function getVerifiedSolarEventNotice(event, date, language) {
 }
 
 export function buildAlmanacViewModel({
+  avoidStoryIds = [],
   date = new Date(),
   language = "it",
   location,
@@ -128,7 +129,7 @@ export function buildAlmanacViewModel({
 } = {}) {
   const languageKey = language === "fur" ? "fur" : "it";
   const copy = getAlmanacCopy(languageKey);
-  const data = buildAlmanacData({ date, location, now, weather });
+  const data = buildAlmanacData({ avoidStoryIds, date, location, now, weather });
   const season = getAlmanacSeasonInfo(data.date, languageKey);
   const moonCycleProgress = Math.round(data.moon.cyclePercent * 100);
   const traditionBody =

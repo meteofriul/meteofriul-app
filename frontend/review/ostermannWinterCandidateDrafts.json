@@ -1,0 +1,56 @@
+[
+  {
+    "id": "ost-0060-ore-del-giorno",
+    "reviewStage": "candidate",
+    "sourceTextPage": 62,
+    "seasons": ["all"],
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "Quando il giorno aveva sette nomi", "fur": "Cuant che il dì al veve siet nons" },
+    "text": {
+      "it": "Nelle pagine di Ostermann, il giorno aveva sette nomi: alba, mattina, mezzodì, dopo gustât, sera, avemaria e ora di notte. Le campane suonavano a mezzogiorno e all'Ave Maria. In molti paesi, il sabato annunciavano la festa che iniziava. Le parole dividevano le ore; i rintocchi le facevano sentire a tutto il paese.",
+      "fur": "Tes pagjinis di Ostermann, il dì al veve siet nons: albe, matine, miesdì, dopo gustât, sere, avemarie e ore di gnot. Lis cjampanis a sunavin a miesdì e ae avemarie. In tancj paîs, il sabide a nunziavin la fieste che e scomençave. Lis peraulis a dividevin lis oris; i rintocs lis fasevin sintî a dut il paîs."
+    }
+  },
+  {
+    "id": "ost-0005-lessico-venti",
+    "reviewStage": "candidate",
+    "selectionFrequency730": 8,
+    "sourceTextPage": 69,
+    "sourcePdfPage": 94,
+    "sourceNote": "La pagina elenca nomi generici del vento e poi nomi legati alle direzioni, prima della rosa dei venti.",
+    "seasons": ["all"],
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "Dal refolo alla bufera", "fur": "Dal refui ae buere" },
+    "text": {
+      "it": "«Ajarin», «ventisèl», «reful», «buere», «trombe»: nella pagina di Ostermann il vento cambia nome molte volte. Prima si distinguono i suoi movimenti, poi la direzione da cui arriva: Levantin, garbin, tramontan. Dopo la lista compare una rosa dei venti. A un soffio leggero, a una raffica e all'aria che arriva da un punto preciso dell'orizzonte si dava ogni volta un nome diverso.",
+      "fur": "«Ajarin», «ventisèl», «reful», «buere», «trombe»: te pagjine di Ostermann il vint al cambie non tantis voltis. Prime si distinghin i siei moviments, po la direzion di dulà che al rive: Levantin, garbin, tramontan. Dopo de liste e comparìs une rose dai vints. A un soflâ lizêr, a une rafiche e al aiar che al rive di une direzion precise si dave ogni volte un non diferent."
+    }
+  },
+  {
+    "id": "ost-0021-segni-animali-vento",
+    "reviewStage": "candidate",
+    "sourceTextPage": 71,
+    "seasons": ["all"],
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "I corvi, le galline e il vento", "fur": "I corfs, lis gjalinis e il vint" },
+    "text": {
+      "it": "Per cercare indizi del vento si guardavano anche gli animali. Ostermann annota i corvi che gracchiano battendo le ali, le galline che si spolverano, le allodole che cantano più del solito e le anatre che si bagnano e si puliscono il becco. La pagina conserva quel modo di osservare la vita intorno a sé: sono segni della tradizione, non una previsione del tempo di oggi.",
+      "fur": "Par cirî i segns dal vint si cjalavin ancje i animâi. Ostermann al note i corfs che a fasin rumôr sbatint lis alis, lis gjalinis te polvar, lis lodulis che a cjantin plui dal solit e lis anadis che si bagnin e si netin cul bec. La pagjine e conserve chel mût di cjalâ la vite ator di sé: a son segns de tradizion, no une prevision dal timp di vuê."
+    }
+  },
+  {
+    "id": "ost-0056-candelora-inverno",
+    "reviewStage": "candidate",
+    "selectionFrequency730": 2,
+    "sourceTextPage": 34,
+    "sourcePdfPage": 59,
+    "sourceNote": "Il proverbio della Candelora e quello di San Biagio sono accostati sulla pagina: Ostermann segnala che le credenze stagionali possono contraddirsi.",
+    "seasons": ["inverno"],
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "La Candelora e l'inverno che tornava", "fur": "La Cjandelore e l'invier che al tornave" },
+    "text": {
+      "it": "Alla Candelora, il 2 febbraio, si guardava il cielo per capire quanto inverno restava: se era coperto, diceva il proverbio, se ne usciva; se era sereno, si era ancora a metà. Il diario di Del Negro riporta quel detto in molti anni. Ostermann ne accosta un altro per il giorno dopo, San Biagio: con il sole si sarebbe tornati dall'estate all'inverno. Due giorni vicini, due modi di interrogare la stagione, senza poterla prevedere.",
+      "fur": "Ae Cjandelore, ai 2 di Fevrâr, si cjalave il cîl par capî cetant invier che al restave: se al jere cuviert, al diseve il proverbi, si jessive dal invier; se al jere seren, si jere ancjemò a mieç. Il diari di Del Negro al riporte chel det in tancj agns. Ostermann al met dongje un altri det pal dì dopo, San Blâs: cul soreli, invezit di lâ viers la istât, si tornave tal invier. A jerin manieris di cjalâ la stagjon, no previsions siguris."
+    }
+  }
+]

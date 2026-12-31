@@ -87,6 +87,16 @@ describe("buildPilotDiscoverCulture", () => {
     expect(result.traditions.cards).toEqual([ritual]);
   });
 
+  it("keeps a local replacement without repeating the old Almanac story", () => {
+    const data = calendar();
+    data.raw.tradition.id = "old-story";
+    const replacement = { ...ritual, id: "local-story", contentKey: "local-story",
+      replacesCandidateId: "old-story", text: "Il nuovo racconto locale è completo e documentato." };
+    const result = buildPilotDiscoverCulture({ calendar: data,
+      sections: [{ id: "archive", cards: [replacement] }] });
+    expect(result.traditions.cards).toEqual([replacement]);
+  });
+
   it("preserves different ritual/archive records, metadata and source notes", () => {
     const archive = { ...ritual, id: "archive-one", contentKey: "archive-one", text: "Un documento diverso sulla vita nel paese.", type: "vita_quotidiana", selectionKind: "rotation", sourceLabel: "ERPAC FVG" };
     const result = buildPilotDiscoverCulture({
@@ -151,6 +161,66 @@ describe("buildPilotDiscoverCulture", () => {
       id: "almanac-rite", contentKey: "cultural-one", type: "rito", recurrence: "fixed_date",
       selectionKind: "exact_date", sourceLabel: ritual.sourceLabel, sourceNote: ritual.sourceNote,
     })]);
+  });
+
+  it("keeps draft stories out of Scopri until both new copies are approved", () => {
+    const data = calendar();
+    data.raw.tradition.discoverStory = {
+      it: { title: "La storia lunga", text: "Un racconto documentato e più completo per la scheda Scopri." },
+      fur: { title: "La storie lungje", text: "Un cont documentât e plui complet pe schede Scuvierç." },
+    };
+    data.raw.tradition.discoverStoryReview = { it: "approved", fur: "pending_human_review" };
+
+    for (const language of ["it", "fur"]) {
+      const selected = buildPilotDiscoverCulture({ calendar: data, language }).traditions.cards[0];
+      expect(selected.title).toBe(data.tradition.label);
+      expect(selected.text).toBe(data.tradition.body);
+    }
+  });
+
+  it("uses an approved bilingual story in Scopri while preserving the Almanacco summary", () => {
+    const data = calendar();
+    data.raw.tradition.discoverStory = {
+      it: { title: "La storia lunga", text: "Un racconto documentato e più completo per la scheda Scopri." },
+      fur: { title: "La storie lungje", text: "Un cont documentât e plui complet pe schede Scuvierç." },
+    };
+    data.raw.tradition.discoverStoryReview = { it: "approved", fur: "approved" };
+
+    expect(buildPilotDiscoverCulture({ calendar: data, language: "it" }).traditions.cards[0])
+      .toEqual(expect.objectContaining({ title: data.raw.tradition.discoverStory.it.title, text: data.raw.tradition.discoverStory.it.text }));
+    expect(buildPilotDiscoverCulture({ calendar: data, language: "fur" }).traditions.cards[0])
+      .toEqual(expect.objectContaining({ title: data.raw.tradition.discoverStory.fur.title, text: data.raw.tradition.discoverStory.fur.text }));
+    expect(data.tradition.body).toBe("Riassunto breve del rito.");
+  });
+
+
+  it("prefers the approved daily story when archive rotation selects the same record", () => {
+    const data = calendar();
+    data.raw.tradition.discoverStory = {
+      it: { title: "La storia lunga", text: "Un racconto documentato e più completo per la scheda Scopri." },
+      fur: { title: "La storie lungje", text: "Un cont documentât e plui complet pe schede Scuvierç." },
+    };
+    data.raw.tradition.discoverStoryReview = { it: "approved", fur: "approved" };
+    const archive = { ...ritual, title: "Riassunto archivio", text: "Scheda corta già scelta dall'archivio." };
+    const selected = buildPilotDiscoverCulture({ calendar: data, sections: [{ id: "archive", cards: [archive] }] });
+    expect(selected.traditions.cards).toHaveLength(1);
+    expect(selected.traditions.cards[0]).toMatchObject({
+      id: data.raw.tradition.id,
+      title: data.raw.tradition.discoverStory.it.title,
+      text: data.raw.tradition.discoverStory.it.text,
+    });
+  });
+
+  it("does not show a half-filled story even if both review flags say approved", () => {
+    const data = calendar();
+    data.raw.tradition.discoverStory = {
+      it: { title: "La storia lunga", text: "Un racconto documentato e più completo per la scheda Scopri." },
+      fur: { title: "La storie lungje", text: "" },
+    };
+    data.raw.tradition.discoverStoryReview = { it: "approved", fur: "approved" };
+
+    expect(buildPilotDiscoverCulture({ calendar: data, language: "it" }).traditions.cards[0].text)
+      .toBe(data.tradition.body);
   });
 
   it.each([

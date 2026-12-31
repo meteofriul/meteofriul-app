@@ -33,6 +33,7 @@ export function applyDiscoverWeatherEditorialPolicy(records, policy = weatherCon
       || record.movableDates?.length
       || record.movableDateRanges?.length
       || Object.hasOwn(record, "nthWeekdayDates")
+      || Object.hasOwn(record, "relativeNthWeekdayDates")
       || record.months?.length
       || review.override?.section !== "archivio_tradizioni"
       || !["always", "seasonal"].includes(review.override?.recurrence)) return record;

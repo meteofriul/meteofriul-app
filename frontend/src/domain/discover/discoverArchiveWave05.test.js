@@ -15,6 +15,7 @@ import { buildDiscoverViewModel } from "../../features/discover/discoverViewMode
 import culturalRecords from "./discoverCulturalRecords";
 import { isCuratedDiscoverPublished, isCuratedDiscoverUiReady } from "./discoverCulturalReadiness";
 import { getDiscoverTemporalRank } from "./discoverTemporalSelection";
+import { getHistoricalArchivePrefix } from "./discoverArchiveTestHelpers";
 
 const OSMER = "institutional-archive-osmer-previsioni-fax-1991";
 const ALPEGGIO = "institutional-archive-carnia-alpeggio-fieno-inverno";
@@ -29,8 +30,8 @@ const PRESERVED_DIGEST = "3ed64fd1dc30322cd96d8805bceb75485760ecf1ed384d65de541b
 const runtimeById = new Map(archive.map((record) => [record.id, record]));
 
 describe("discover archive wave 05", () => {
-  it("appends three climate-and-work stories without changing the first 26 records", () => {
-    expect(createHash("sha256").update(JSON.stringify(archive.slice(0, 26))).digest("hex"))
+  it("preserves the first 26 records apart from the reviewed Maj calendar correction", () => {
+    expect(createHash("sha256").update(JSON.stringify(getHistoricalArchivePrefix(archive, 26))).digest("hex"))
       .toBe(PRESERVED_DIGEST);
     expect(archive.slice(26, 29).map(({ id }) => id)).toEqual(IDS);
     expect(research.preservedCatalog).toEqual({ records: 26, sha256Json: PRESERVED_DIGEST });

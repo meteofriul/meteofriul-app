@@ -1,0 +1,94 @@
+[
+  {
+    "id": "ost-0001-nubi-pioggia",
+    "reviewStage": "candidate",
+    "selectionFrequency730": 8,
+    "sourceTextPage": 75,
+    "sourcePdfPage": 100,
+    "sourceNote": "La pagina parla della forma e direzione delle nubi, delle cime su cui si addensano e della credenza sui nembi dietro il Canin.",
+    "seasons": ["all"],
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "Le nubi sopra il Canin", "fur": "I nûi parsore dal Canin" },
+    "text": {
+      "it": "Le nubi si osservavano anche sulle cime: contavano la forma, la direzione e l'ora in cui comparivano. Ostermann registra questi indizi usati per pronosticare il tempo, poi racconta una credenza del Canale del Ferro. I nembi che sorgevano dietro le vette del Canin sarebbero stati il fiato dei dannati. Sulla stessa montagna si incontravano l'attenzione al cielo e un'immagine nata dalla tradizione.",
+      "fur": "I nûi si cjalavin ancje su lis spicis: a contavin la forme, la direzion e la ore che a comparivin. Ostermann al regjistre chescj segns doprâts par pronosticâ il timp, po al conte une credince dal Cjanâl dal Fier. I nûi che a saltavin fûr daûr des spicis dal Canin a saressin stâts il flât dai danâts. Su la stesse mont si cjatavin la atenzion pal cîl e une imagjin de tradizion."
+    }
+  },
+  {
+    "id": "ost-0009-luna-lavori-agricoli",
+    "reviewStage": "candidate",
+    "selectionFrequency730": 8,
+    "sourceTextPage": 18,
+    "sourcePdfPage": 43,
+    "sourceNote": "La pagina distingue fieno falciato in crescente, viti potate in pari o calante e legna tagliata in luna giovane o vecchia; cita febbraio e agosto.",
+    "seasons": ["all"],
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "Fieno, vite e legna sotto la luna", "fur": "Fen, vît e len sot de lune" },
+    "text": {
+      "it": "Nel calendario contadino riportato da Ostermann, la luna entrava nella stalla, nella vigna e nel bosco. Si credeva che il fieno falciato in crescente piacesse meno agli animali; che la vite potata in calante portasse più grappoli; che la legna tagliata con la luna giovane marcisse più facilmente. Le lune di febbraio e agosto erano ritenute favorevoli al taglio. Sono credenze sui lavori di un tempo, non indicazioni agricole per oggi.",
+      "fur": "Tal calendari dai contadins ripuartât di Ostermann, la lune e jentrave te stale, te vigne e tal bosc. Si crodeve che il fen taiât cu la lune cressinte al plasès mancul ai animâi; che la vît cuinçade cu la lune calante e puartàs plui graps; che il len taiât cu la lune zovine al marcìs plui facilmentri. Lis lunis di Fevrâr e Avost a jerin tignudis par buinis pal tai. A son credincis dai lavôrs di une volte, no indicazions par vuê."
+    }
+  },
+  {
+    "id": "ost-0014-proverbi-lunari-pioggia",
+    "reviewStage": "candidate",
+    "selectionFrequency730": 8,
+    "sourceTextPage": 24,
+    "sourcePdfPage": 49,
+    "sourceNote": "La pagina trascrive due detti sul primo martedì di luna: la pioggia di quel giorno e l'andamento della lunazione.",
+    "seasons": ["all"],
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "Il primo martedì di luna", "fur": "Il prin martars di lune" },
+    "text": {
+      "it": "Il primo martedì di luna era un giorno da osservare. Se pioveva, diceva un proverbio, per quella lunazione non sarebbe arrivato l'asciutto. Un secondo detto allargava la regola: come andava il primo martedì, così sarebbe andata tutta la luna. Bastava un giorno per immaginare le settimane successive. Ostermann li conserva insieme come pronostici popolari, non come una previsione attendibile.",
+      "fur": "Il prin martars di lune al jere un dì di cjalâ. Se al ploveve, al diseve un proverbi, par chê lune nol sarès rivât il sut. Un secont det al slargjave la regule: come che al leve il prin martars, cussì e sarès lade dute la lune. Al bastave un dì par imagjinâ lis setemanis dopo. Ostermann ju conserve insiemi come pronostics popolârs, no come une prevision sigure."
+    }
+  },
+  {
+    "id": "ost-0023-gallo-sole-rosso-nebbia",
+    "reviewStage": "candidate",
+    "selectionFrequency730": 8,
+    "sourceTextPage": 76,
+    "sourcePdfPage": 101,
+    "sourceNote": "La pagina cita il gallo di Nodares nel diario del 1767, il sole rosso al mattino o alla sera e la nebbia leggera che si alza all'alba.",
+    "seasons": ["all"],
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "Il gallo di Nodares e il sole rosso", "fur": "Il gjal di Nodares e il soreli ros" },
+    "text": {
+      "it": "Un gallo che cantava a ore insolite faceva pensare a un cambiamento del tempo. Nel diario citato da Ostermann, quello di Nodares cantò alle tre di notte, facendo sperare nella pioggia. Poi si guardava il sole: rosso al mattino annunciava pioggia per la sera, rosso al tramonto bel tempo per il giorno dopo. Una nebbia leggera che si alzava all'alba era invece un segno favorevole.",
+      "fur": "Un gjal che al cjantave fûr ore al faseve pensâ a un cambiament dal timp. Tal diari citât di Ostermann, chel di Nodares al cjantà a trê oris di gnot, fasint sperâ te ploie. Po si cjalave il soreli: ros la matine al nunziave ploie pe sere, ros al tramont biel timp pal dì dopo. Une fumate lizere che si jevave ae albe e jere invezit un bon segnâl."
+    }
+  },
+  {
+    "id": "ost-0053-uccelli-marini-pioggia",
+    "reviewStage": "candidate",
+    "selectionFrequency730": 8,
+    "sourceTextPage": 86,
+    "sourceAdditionalTextPage": 85,
+    "sourcePdfPage": 111,
+    "sourceAdditionalPdfPage": 110,
+    "sourceNote": "L'elenco dei presagi inizia a pagina 85 e continua a pagina 86: anatre, gru, uccelli d'acqua, cornacchie e allodole.",
+    "seasons": ["all"],
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "Gli uccelli prima della burrasca", "fur": "I uciei prime de burascje" },
+    "text": {
+      "it": "Anatre che si bagnavano e ripulivano le penne, gru in volo rapido e disordinato, uccelli d'acqua che lasciavano il mare per l'entroterra: per Ostermann erano segnali di burrasca. Sulla riva, le cornacchie camminavano verso il mare o gracchiavano; al mattino, le allodole cantavano più del solito. La pioggia veniva cercata nei movimenti e nelle voci degli uccelli, fra costa e terra.",
+      "fur": "Anadis che si bagnavin e si netavin lis plumis, gruis in svol svelt e cence ordin, uciei di aghe che a lassavin il mâr par lâ viers l'intern: par Ostermann a jerin segns di burascje. Su la rive, lis çoris a cjaminavin viers il mâr o a craçavin; la matine, lis lodulis a cjantavin plui dal solit. La ploie e vignive cirude tai moviments e tes vôs dai uciei, fra cueste e tiere."
+    }
+  },
+  {
+    "id": "ost-0057-alcione-igroscopio",
+    "reviewStage": "candidate",
+    "selectionFrequency730": 8,
+    "sourceTextPage": 274,
+    "sourcePdfPage": 299,
+    "sourceNote": "La pagina dice esplicitamente che si appendevano in casa alcioni uccisi; alle penne veniva attribuita la capacità di segnalare la pioggia.",
+    "seasons": ["all"],
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "L'alcione appeso in casa", "fur": "L'alcion picjât in cjase" },
+    "text": {
+      "it": "In alcune stanze si appendeva un alcione ucciso, ritenuto di buon augurio. Ostermann racconta che, secondo la credenza, le sue penne si sollevavano quando si avvicinava la pioggia e tornavano lisce col bel tempo. L'animale appeso diventava un presunto igroscopio domestico. La ricerca di segni del tempo arrivava così fin dentro casa, sulle sue penne.",
+      "fur": "In ciertis stancis si picjave un alcion copât, tignût di bon auguri. Ostermann al conte che, daûr de credince, lis sôs plumis si jevavin cuant che si svicinave la ploie e a tornavin lissis cul biel timp. L'animâl picjât al deventave un igroscopi di cjase, secont chel che si crodeve. La ricercje di segns dal timp e rivave cussì fin dentri cjase, su lis sôs plumis."
+    }
+  }
+]

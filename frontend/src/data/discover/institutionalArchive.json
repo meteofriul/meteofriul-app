@@ -187,8 +187,8 @@
       "fur": "Lis cartulinis a contin Lignan"
     },
     "text": {
-      "it": "Un percorso ERPAC raccoglie cartoline illustrate di Lignano datate dal 1904 al 1960. Nel loro insieme documentano la crescita della località balneare e i cambiamenti del paesaggio, delle vacanze e della società.",
-      "fur": "Un percors ERPAC al met dongje cartulinis ilustradis di Lignan datadis dal 1904 al 1960. Tal lôr insiemi a documentin la cressite de localitât balneâr e i cambiaments dal paisaç, des vacancis e de societât."
+      "it": "All'inizio del Novecento, da Lignano partivano cartoline illustrate dirette a chi era rimasto a casa. A comprarle erano soprattutto turisti stranieri: per molti friulani, invece, la spiaggia era una gita della domenica. Oggi quelle vedute raccontano anche come cambiavano la località e il modo di andare in vacanza.",
+      "fur": "Tal principi dal Nûfcent, di Lignan a partivin cartulinis ilustradis mandadis a cui che al jere restât a cjase. A comprâlis a jerin soredut turiscj forescj: par tancj furlans, invezit, la spiagje e jere une gjite de domenie. Vuê chês imagjins a contin ancje cemût che a cambiavin la localitât e il mût di lâ in vacance."
     },
     "appShort": {
       "it": "Le cartoline dal 1904 al 1960 raccontano la trasformazione balneare di Lignano.",
@@ -421,11 +421,11 @@
     "canonicalKey": "lucinico-maj-albero-maggio",
     "section": "archivio_tradizioni",
     "type": "rito",
-    "recurrence": "date_range",
+    "recurrence": "nth_weekday",
     "dateAnchors": [],
-    "dateRanges": [
-      "04-30..05-07"
-    ],
+    "dateRanges": [],
+    "nthWeekdayDates": [{ "month": 5, "weekday": 0, "ordinal": 1 }],
+    "relativeNthWeekdayDates": [{ "month": 5, "weekday": 0, "ordinal": 1, "offsetDays": -1 }],
     "movableDates": [],
     "movableDateRanges": [],
     "seasons": [
@@ -1500,8 +1500,8 @@
       "fur": "Pietins di vues fra i «sedonêrs» di Andreis"
     },
     "text": {
-      "it": "Il Museo etnografico di Andreis conserva testimonianze dei sedonêrs, artigiani che lavoravano il legno e l'osso. Tra gli oggetti ricordati ci sono anche pettini d'osso, accanto a utensili per la vita domestica.",
-      "fur": "Il Museu etnografic di Andreis al conserve testemoneancis dai «sedonêrs», artesans che a lavoravin il len e il vues. Jenfri i ogjets ricuardâts a son ancje pietins di vues, dongje di imprescj pe vite di cjase."
+      "it": "Nel museo etnografico di Andreis si può vedere la ricostruzione di una casa del paese. Accanto agli utensili domestici compaiono i pettini d'osso: oggetti piccoli, ma capaci di ricordare il lavoro dei sedonêrs e la vita quotidiana a cui era legato.",
+      "fur": "Tal museu etnografic di Andreis si pues viodi la ricostruzion di une cjase dal paîs. Dongje dai imprescj pe vite di cjase si cjatin i pietins di vues: ogjets piçui, ma bogns di ricuardâ il lavôr dai «sedonêrs» e la vite di ogni dì che e jere leade a chel lavôr."
     },
     "appShort": {
       "it": "Ad Andreis, anche i pettini d'osso raccontano l'artigianato dei sedonêrs.",
@@ -1818,8 +1818,8 @@
       "fur": "Un archivi di plui di 2.300 raconts"
     },
     "text": {
-      "it": "Teche Friulane riunisce in formato digitale oltre 2.300 racconti raccolti dalla viva voce degli informatori: leggende, fiabe, testi sacri e profani e filastrocche, trascritti nelle diverse varianti linguistiche locali.",
-      "fur": "L'archivi Teche Friulane al met dongje in formât digjitâl plui di 2.300 raconts racuelts de vive vôs dai informadôrs: liendis, flabis, tescj sacris e profans e filastrocjis, trascrits tes diviersis variantis linguistichis locâls."
+      "it": "Oltre 2.300 racconti sono passati dalla voce degli informatori alle trascrizioni conservate da Teche Friulane. Ci sono fiabe, leggende e filastrocche nelle diverse parlate locali. Cercando per zona o per informatore si può seguire il luogo e la voce da cui ogni racconto è arrivato fino a noi.",
+      "fur": "Plui di 2.300 raconts a son passâts de vôs dai informadôrs aes trascrizions conservadis di Teche Friulane. A son flabis, liendis e filastrocjis tes diviersis variantis locâls. Cirint par zone o par informadôr si pues seguî il lûc e la vôs di dulà che ogni cont al è rivât fin a nô."
     },
     "appShort": {
       "it": "Oltre 2.300 racconti conservano voci e varianti linguistiche del territorio.",
@@ -2465,6 +2465,365 @@
           { "url": "https://superdizionari.arlef.it/ricerca?term=struttura&language=it&gui=fur", "accessMethod": "direct_http_html", "note": "Struttura → struture; plurale struturis." },
           { "url": "https://superdizionari.arlef.it/ricerca?term=centro%20abitato&language=it&gui=fur", "accessMethod": "direct_http_html", "note": "Centro abitato → centri abitât; plurale centris abitâts." },
           { "url": "https://superdizionari.arlef.it/ricerca?term=Carso&language=it&gui=fur", "accessMethod": "direct_http_html", "note": "Carso → Cjars." }
+        ]
+      }
+    }
+  },
+  {
+    "id": "institutional-archive-farra-bachi-da-seta",
+    "sourceId": "review-april-silkworms",
+    "candidateId": "review-april-silkworms",
+    "canonicalKey": "farra-isonzo-bachicoltura-domestica",
+    "section": "archivio_tradizioni",
+    "type": "vita_quotidiana",
+    "recurrence": "date_range",
+    "dateRanges": ["04-01..04-30"],
+    "seasons": ["primavera"],
+    "areas": ["goriziano", "farra_d_isonzo"],
+    "priority": 9,
+    "editorialStatus": "ready_it",
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "readyForUi": true,
+    "title": {
+      "it": "Quando i bachi entravano in cucina",
+      "fur": "Cuant che i cavalîrs a jentravin in cusine"
+    },
+    "text": {
+      "it": "Nel Goriziano, quando in aprile spuntavano le prime foglie di gelso, le famiglie portavano al caldo le uova dei bachi da seta, tenute al fresco per tutto l'inverno. Il museo di Farra ricorda che, per farle schiudere, si consigliava di metterle nella parte più calda del letto, dove qualcuno aveva dormito. Appena nati, i bachi passavano in una scatola e ci restavano fino alla fine della prima muta. In cucina trovavano il calore di cui avevano bisogno. Nella prima settimana si davano loro foglie tenere a pezzetti, fino a otto volte nelle 24 ore, anche di notte. Anche bambini e anziani davano una mano a raccogliere le foglie e ad accudire i bachi.",
+      "fur": "Tal Gurizan, cuant che in Avrîl a vignivin fûr lis primis fueis dal morâr, lis fameis a metevin in cjalt i ûfs dai cavalîrs, tignûts tal fresc dut l'invier. Il museu di Fare al ricuarde che, par fâ nassi i cavalîrs, si conseave di meti i ûfs te part plui cjalde dal jet, là che cualchidun al veve durmît. A pene nassûts, i cavalîrs a passavin intune scjatule e a restavin lì fintremai ae fin de prime mude. In cusine a cjatavin il cjalt che ur coventave. Te prime setemane si ur dave di mangjâ fueis tenaris taiadis in tocuts, fin a vot voltis tes 24 oris, ancje di gnot. Ancje i fruts e i viei a judavin a racuei lis fueis e a stâ daûr dai cavalîrs."
+    },
+    "source": {
+      "label": "Comune di Farra d'Isonzo · L'allevamento del baco da seta",
+      "url": "https://www.comune.farradisonzo.go.it/it/cultura-14714/museo-di-documentazione-della-civilta-contadina-friulana-14715/sezioni-del-museo-25716/lallevamento-del-baco-da-seta-19747",
+      "type": "municipal_cultural_portal",
+      "checkedAt": "2026-12-29",
+      "rightsNote": "Testo originale basato sulla scheda del museo."
+    },
+    "sourceStatus": "controllato",
+    "sourceNote": "Il museo documenta la schiusa al comparire delle prime foglie di gelso in aprile. Il periodo 1–30 aprile è la finestra editoriale per raccontare l'inizio dell'allevamento nel Goriziano.",
+    "languageReview": {
+      "fur": {
+        "approvalBasis": "user_conditional_standard_reference_review",
+        "reviewMethod": "assisted_standard_reference_review",
+        "reviewer": "assistant",
+        "independentHumanReview": false,
+        "approvedAt": "2026-12-29",
+        "approvalNote": "Revisione assistita del testo completo seguita dal via libera condizionato all'integrazione sul ramo Scopri.",
+        "reviewDocument": "docs/operations/SCOPRI_APRIL_JULY_MATERIAL_REVIEW_20261220.md",
+        "references": [
+          { "url": "https://arlef.it/app/uploads/materiali/pianura-e-costa-friulane-quaderno.pdf#page=51", "note": "Cavalîrs e morârs nel contesto della bachicoltura." },
+          { "url": "https://arlef.it/app/uploads/documenti/DPReg_Toponimi_ALLEGATO.pdf#page=4", "note": "Fare è il toponimo in friulano comune." },
+          { "url": "https://lenghefurlane.eu/it/definizione/?diz=it-fur&leme=scatola", "note": "Scatola → scjatule." },
+          { "url": "https://lenghefurlane.eu/it/definizione/?diz=it-fur&leme=muta2", "note": "Muta zoologica → mude." },
+          { "url": "https://lenghefurlane.eu/it/definizione/?diz=it-fur&leme=accudire", "note": "Accudire → stâ daûr." }
+        ]
+      }
+    }
+  },
+  {
+    "id": "institutional-archive-magredis-potatura-vite",
+    "sourceId": "review-march-magredis-vine",
+    "candidateId": "review-march-magredis-vine",
+    "canonicalKey": "magredis-san-pietro-ciclo-mesi-potatura-vite",
+    "section": "archivio_tradizioni",
+    "type": "calendario",
+    "recurrence": "date_range",
+    "dateRanges": ["03-01..03-18"],
+    "seasons": ["primavera"],
+    "areas": ["magredis", "povoletto"],
+    "priority": 9,
+    "editorialStatus": "ready_it",
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "readyForUi": true,
+    "title": {
+      "it": "Marzo sul muro di Magredis",
+      "fur": "Març sul mûr di Magredis"
+    },
+    "text": {
+      "it": "Nell'affresco di marzo un uomo lavora su una scala. Con una roncola pota una vite che cresce appoggiata a un albero vivo. Alla cintura porta un mazzo di vimini per legare i tralci. Accanto a lui, una donna sembra preparare talee da cui far crescere altre viti. La scena fa parte del ciclo dei dodici mesi dipinto alla fine del Quattrocento nella chiesetta di San Pietro, a Magredis di Povoletto.",
+      "fur": "Tal afresc di Març un om al è su une scjale. Cuntune roncee al cuince une vît che e cres poiade suntun arbul vîf. Te cinture al ten un mac di vencs par leâ i vidiçons. Dongje di lui une femine e somee preparâ taleis par fâ cressi altris vîts. Cheste scene e fâs part dal cicli dai dodis mês, piturât ae fin dal Cuatricent te gleseute di San Pieri, a Magredis di Paulêt."
+    },
+    "source": {
+      "label": "Regione FVG · Tiere Furlane 27, p. 52",
+      "url": "https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/economia-imprese/agricoltura-foreste/tiere-furlane/allegati/TF27.pdf#page=53",
+      "type": "institutional_publication",
+      "checkedAt": "2026-12-29",
+      "rightsNote": "Testo originale. Il catalogo usa il riferimento alla fonte e la scheda è testuale."
+    },
+    "sourceStatus": "controllato",
+    "sourceNote": "ERPAC documenta il ciclo di fine Quattrocento. Tiere Furlane descrive la vite sostenuta dall'albero, i vimini e la possibile preparazione delle talee (n. 27, p. 52), e identifica la roncola (n. 28, p. 49). Il 1–18 marzo è la finestra editoriale per la scena di marzo.",
+    "languageReview": {
+      "fur": {
+        "approvalBasis": "user_delegated_assisted_editorial_review",
+        "reviewMethod": "assisted_standard_reference_review",
+        "reviewer": "assistant",
+        "independentHumanReview": false,
+        "approvedAt": "2026-12-29",
+        "approvalNote": "Decisione editoriale delegata per il ramo Scopri dopo confronto del testo completo con le fonti e verifica di entrambe le finestre.",
+        "reviewDocument": "docs/operations/SCOPRI_EARLY_MARCH_MATERIAL_REVIEW_20261220.md",
+        "references": [
+          { "url": "https://arlef.it/app/uploads/documenti/BUR_9_noLEGAL_TOPONIMI.pdf#page=141", "note": "Paulêt e Magredis in friulano comune." },
+          { "url": "https://lenghefurlane.eu/it/definizione/?diz=it-fur&leme=vite1", "note": "Potare una vite → cuinçâ une vît." },
+          { "url": "https://lenghefurlane.eu/it/definizione/?diz=it-fur&leme=roncola", "note": "Roncola → roncee." },
+          { "url": "https://lenghefurlane.eu/it/definizione/?diz=it-fur&leme=tralcio", "note": "Tralcio sulla vite → vidiçon." }
+        ]
+      }
+    }
+  },
+  {
+    "id": "institutional-archive-san-giuseppe-lumi",
+    "sourceId": "review-march-work",
+    "candidateId": "review-march-work",
+    "canonicalKey": "friuli-san-giuseppe-lumi-lavori-marzo",
+    "section": "archivio_tradizioni",
+    "type": "calendario",
+    "recurrence": "date_range",
+    "dateRanges": ["03-19..03-31"],
+    "seasons": ["primavera"],
+    "areas": ["friuli"],
+    "priority": 9,
+    "editorialStatus": "ready_it",
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "readyForUi": true,
+    "title": {
+      "it": "Quando si spegnevano i lumi",
+      "fur": "Cuant che si distudavin i lums"
+    },
+    "text": {
+      "it": "Nei cortili si mettevano in ordine carri e attrezzi. Nell'orto, le donne trapiantavano le piantine seminate sotto vetro o in un angolo riparato. Nel lunario di Mario Martinis, la festa di San Giuseppe, il 19 marzo, segnava per la gente dei campi il ritorno a giornate di lavoro più lunghe. Con il buio che arrivava più tardi, il lavoro all'aperto continuava fino a sera. In casa, i lumi delle veglie d'inverno restavano spenti.",
+      "fur": "Tai curtii si metevin a puest i cjars e i argagns. Tal ort lis feminis a straplantavin lis plantutis semenadis sot veri o intun cjanton riparât. Tal lunari di Mario Martinis, la fieste di Sant Josef, ai 19 di Març, e segnave pal mont contadin il tornâ aes zornadis di lavôr plui lungjis. Cu la soregnot che e rivave plui tarde, si lavorave tai cjamps fin sot sere. A cjase i lums des veglis di Invier a restavin distudâts."
+    },
+    "source": {
+      "label": "La Patrie dal Friûl · Lunari di març, Mario Martinis",
+      "url": "https://www.lapatriedalfriul.org/lunari-di-marc/",
+      "type": "cultural_periodical",
+      "checkedAt": "2026-12-29",
+      "rightsNote": "Parafrasi originale delle sezioni sul santo e sui lavori del mese."
+    },
+    "sourceStatus": "controllato",
+    "sourceNote": "Il lunario di Mario Martinis ricorda San Giuseppe come soglia stagionale nel calendario rurale friulano. La finestra 19–31 marzo è editoriale e mantiene la precedenza delle ricorrenze esatte e mobili.",
+    "languageReview": {
+      "fur": {
+        "approvalBasis": "user_delegated_assisted_editorial_review",
+        "reviewMethod": "assisted_standard_reference_review",
+        "reviewer": "assistant",
+        "independentHumanReview": false,
+        "approvedAt": "2026-12-29",
+        "approvalNote": "Decisione editoriale delegata per il ramo Scopri, dopo controllo del testo completo sulla fonte in friulano e confronto delle finestre.",
+        "reviewDocument": "docs/operations/SCOPRI_SEASONAL_WINDOW_SIMULATION_20261219.md",
+        "references": [
+          { "url": "https://arlef.it/app/uploads/stampa-friulana/patrie_marccca7_2024_cerce.pdf#page=3", "note": "Edizione a stampa, p. 7. Testimonianza in friulano sulle attività di marzo." },
+          { "url": "https://lenghefurlane.eu/it/definizione/?diz=it-fur&leme=attrezzo", "note": "Argagn è una resa attestata per attrezzo." },
+          { "url": "https://lenghefurlane.eu/it/definizione/?diz=it-fur&leme=trapiantare", "note": "Straplantâ une plantute nell'accezione orticola." },
+          { "url": "https://lenghefurlane.eu/definizion/?diz=it-fur&leme=spegnere", "note": "Distudâ nel senso di spegnere." }
+        ]
+      }
+    }
+  },
+  {
+    "id": "institutional-archive-settembre-scorte",
+    "sourceId": "review-september-stores",
+    "candidateId": "review-september-stores",
+    "canonicalKey": "friuli-settembre-raccolto-scorte-mais",
+    "section": "archivio_tradizioni",
+    "type": "agricoltura",
+    "recurrence": "date_range",
+    "dateRanges": ["09-01..09-30"],
+    "seasons": ["autunno"],
+    "areas": ["friuli", "fagagna"],
+    "priority": 9,
+    "editorialStatus": "ready_it",
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "readyForUi": true,
+    "title": {
+      "it": "Dal campo alle scorte",
+      "fur": "Dai cjamps aes scortis"
+    },
+    "text": {
+      "it": "Portare a casa il raccolto era solo una parte del lavoro. Nel suo racconto di settembre, Mario Martinis ricorda che frutta, patate e mais passavano dai campi ai cortili, dove si preparavano le scorte per l'inverno. A Fagagna, il museo Cjase Cocèl mostra che cosa si faceva con il mais. I chicchi si tenevano nel granaio e si macinavano al mulino a pietra. In cucina, sul fogolâr, la farina diventava polenta.",
+      "fur": "Puartâ a cjase la racuelte al jere dome une part dal lavôr. Tal so cont di Setembar, Mario Martinis al ricuarde che pomis, patatis e blave a rivavin dai cjamps tai curtîi, dulà che si preparavin lis scortis pal Invier. A Feagne, il museu di Cjase Cocèl al mostre ce che si faseve cu la blave. I grans si tignivin tal granâr e si masenavin tal mulin di piere. In cusine, sul fogolâr, cu la farine si faseve la polente."
+    },
+    "source": {
+      "label": "La Vita Cattolica · 18 settembre 2024, p. 31",
+      "url": "https://arlef.it/app/uploads/stampa-friulana/vc_18-09-2024.pdf#page=1",
+      "type": "cultural_periodical",
+      "checkedAt": "2026-12-29",
+      "rightsNote": "Testo originale basato sulla rubrica di Mario Martinis e sulla descrizione del percorso museale."
+    },
+    "sourceStatus": "controllato",
+    "sourceNote": "Martinis descrive il raccolto autunnale, i cortili e le provviste per l'inverno. Il percorso Il ciclo del mais del museo Cjase Cocèl di Fagagna documenta il granaio, la macinatura a pietra e la polenta sul fogolâr. Il 1–30 settembre è una finestra di rotazione editoriale.",
+    "languageReview": {
+      "fur": {
+        "approvalBasis": "user_delegated_assisted_editorial_review",
+        "reviewMethod": "assisted_standard_reference_review",
+        "reviewer": "assistant",
+        "independentHumanReview": false,
+        "approvedAt": "2026-12-29",
+        "approvalNote": "Decisione editoriale delegata per il ramo Scopri dopo confronto IT/FUR con le fonti e verifica di tre finestre di rotazione.",
+        "reviewDocument": "docs/operations/SCOPRI_SEASONAL_WINDOW_SIMULATION_20261219.md",
+        "references": [
+          { "url": "https://www.museocjasecocel.it/percorsi-didattici/il-ciclo-del-mais_39", "note": "Il percorso documenta gli ambienti e i gesti del ciclo del mais." },
+          { "url": "https://arlef.it/app/uploads/documenti/DPReg_Toponimi_ALLEGATO.pdf#page=88", "note": "Feagne è il toponimo in friulano comune." },
+          { "url": "https://arlef.it/app/uploads/materiali/lenghe-e-culture_3.pdf#page=43", "note": "Blave, farine e polente nel contesto dell'alimentazione friulana." },
+          { "url": "https://www.friulinelmondo.com/wp-content/uploads/2024/03/SLN-PDF.pdf#page=14", "note": "Mulin e masenâ nel contesto della macinatura dei cereali." }
+        ]
+      }
+    }
+  },
+  {
+    "id": "institutional-archive-claut-fieno-magro",
+    "sourceId": "review-july-claut-hay",
+    "candidateId": "review-july-claut-hay",
+    "canonicalKey": "claut-valcellina-fienagione-fieno-magro",
+    "section": "archivio_tradizioni",
+    "type": "agricoltura",
+    "recurrence": "date_range",
+    "dateRanges": ["07-21..08-10"],
+    "seasons": ["estate"],
+    "areas": ["claut", "valcellina"],
+    "priority": 9,
+    "editorialStatus": "ready_it",
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "readyForUi": true,
+    "title": {
+      "it": "Il fieno magro dei prati di Claut",
+      "fur": "Il fen magri dai prâts di Claut"
+    },
+    "text": {
+      "it": "Per arrivare ai prati più lontani di Claut si partiva prima dell'alba. Chi falciava portava la falce in spalla e il codèr alla cintura, con dentro la cote per affilare la lama. Nella grìpia, la grande gerla, si portavano l'acqua e le corde per legare il fieno. Dopo il taglio si spargeva l'erba a mano. La sera si facevano mucchi per proteggerla dalla rugiada. Il mattino dopo si stendeva di nuovo al sole. Nei prati non concimati si ricavava il «fieno magro» da un solo sfalcio, tra il 10 luglio e il 20 agosto.",
+      "fur": "Par rivâ tai prâts plui lontans di Claut si partive prime de albe. Cui che al falçave al veve la falç su la spale e il codèr ae cinture, cu la côt par uçâ la lame. Te grìpia, une grande ceste di puartâ su lis spalis, si puartavin la aghe e lis cuardis par leâ il fen. La jerbe falçade si sparniçave cu la man. Di sere si fasevin mûcs par che la rosade no le ruvinàs. La matine dopo si tornave a sparniçâle al soreli. Tai prâts no concimâts si faseve il «fen magri» cuntun tai sôl, jenfri i 10 di Lui e i 20 di Avost."
+    },
+    "source": {
+      "label": "Regione FVG · Tiere Furlane 25, Lucio Peressi",
+      "url": "https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/economia-imprese/agricoltura-foreste/tiere-furlane/allegati/TF25.pdf#page=32",
+      "type": "institutional_publication",
+      "checkedAt": "2026-12-29",
+      "rightsNote": "Racconto originale basato sullo studio di Lucio Peressi, senza riproduzione di fotografie e disegni."
+    },
+    "sourceStatus": "controllato",
+    "sourceNote": "La fienagione in Val Cellina, studio del 1962 ristampato in Tiere Furlane 25, documenta l'unico sfalcio sui prati non concimati dal 10 luglio al 20 agosto, gli attrezzi (pp. 32 e 35) e l'asciugatura su due giorni (p. 39). Il 21 luglio–10 agosto è la finestra editoriale per alternare il racconto con la Canicola.",
+    "languageReview": {
+      "fur": {
+        "approvalBasis": "user_delegated_assisted_editorial_review",
+        "reviewMethod": "assisted_standard_reference_review",
+        "reviewer": "assistant",
+        "independentHumanReview": false,
+        "approvedAt": "2026-12-29",
+        "approvalNote": "Decisione editoriale delegata per il ramo locale dopo confronto del testo completo IT/FUR e delle finestre di rotazione.",
+        "reviewDocument": "docs/operations/SCOPRI_APRIL_JULY_MATERIAL_REVIEW_20261220.md",
+        "references": [
+          { "url": "https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/economia-imprese/agricoltura-foreste/tiere-furlane/allegati/TF25.pdf#page=33", "note": "Codèr, grìpia e fegn magre nella parlata locale documentata da Peressi." },
+          { "url": "https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/economia-imprese/agricoltura-foreste/tiere-furlane/allegati/TF25.pdf#page=36", "note": "Uçâ e dâ di côt nella spiegazione dell'affilatura." },
+          { "url": "https://arlef.it/app/uploads/documenti/DPReg_Toponimi_ALLEGATO.pdf#page=25", "note": "Claut in friulano comune e Cjolt nella varietà locale." },
+          { "url": "https://dizionarifurlan.eu/headword/sparni%C3%A7%C3%A2", "note": "Sparniçâ nel senso di distribuire o spargere." },
+          { "url": "https://arlef.it/app/uploads/2020/12/dutparfurlan_lez-15-ita-def.pdf#page=8", "note": "Rosade attestato per la rugiada in grafia ufficiale." }
+        ]
+      }
+    }
+  },
+  {
+    "id": "institutional-archive-coderno-mietitura-pilacorte",
+    "sourceId": "review-july-carved-harvest",
+    "candidateId": "review-july-carved-harvest",
+    "canonicalKey": "coderno-santa-giuliana-mietitura-trebbiatura",
+    "section": "archivio_tradizioni",
+    "type": "agricoltura",
+    "recurrence": "seasonal",
+    "months": [6, 7],
+    "seasons": ["estate"],
+    "areas": ["coderno", "sedegliano"],
+    "priority": 10,
+    "editorialStatus": "ready_it",
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "readyForUi": true,
+    "title": {
+      "it": "La mietitura scolpita nella pietra",
+      "fur": "La sesoladure sculpide te piere"
+    },
+    "text": {
+      "it": "A Coderno, nella chiesa di Santa Giuliana, il piedistallo di un'acquasantiera del primo Cinquecento mostra le figure degli attrezzi usati nei campi. Lo studio pubblicato dalla Regione vi riconosce una falce per mietere il grano e un trebbiatoio con carrello; altri segni, consumati dal tempo, restano di interpretazione incerta. La scena racconta mietitura e trebbiatura, lavori che un tempo occupavano giugno e luglio. Negli anni Sessanta le mietitrebbie ridussero quel lavoro a poche ore.",
+      "fur": "A Coder, te glesie di Sante Zuliane, sul pedistâl di une pile de aghe sante dai prins dal Cinccent si viodin lis figuris dai imprescj doprâts tai cjamps. Il studi publicât de Regjon al ricognòs une sesule par sesolâ il forment e un imprest cun cjaruç pe batidure; altris segns, consumâts dal timp, a restin di interpretazion incierte. La sene e conte la sesoladure e la batidure, voris che une volte a ocupavin Jugn e Lui. Tai agns Sessante lis mietitrebiis a àn ridusût chel lavôr a pocjis oris."
+    },
+    "appShort": {
+      "it": "A Coderno, le figure incise nell'acquasantiera raccontano la mietitura e la trebbiatura del grano.",
+      "fur": "A Coder, lis figuris incidudis te pile de aghe sante a contin la sesoladure e la batidure dal forment."
+    },
+    "source": {
+      "label": "Regione FVG · Tiere Furlane 28, Giovanni Puppatti",
+      "url": "https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/economia-imprese/agricoltura-foreste/tiere-furlane/allegati/TF28.pdf#page=48",
+      "type": "institutional_publication",
+      "checkedAt": "2026-12-30",
+      "rightsNote": "Sintesi originale dello studio; nessuna immagine o figura riprodotta."
+    },
+    "sourceStatus": "controllato",
+    "sourceNote": "La fonte distingue le figure incise dagli attrezzi reali e segnala che alcuni segni sono incerti. I mesi giugno e luglio descrivono il lavoro agricolo storico e sono una finestra editoriale, non la datazione dell'opera o un evento attuale.",
+    "languageReview": {
+      "fur": {
+        "approvalBasis": "user_delegated_assisted_editorial_review",
+        "reviewMethod": "assisted_standard_reference_review",
+        "reviewer": "assistant",
+        "independentHumanReview": false,
+        "approvedAt": "2026-12-30",
+        "approvalNote": "Controllo assistito IT/FUR e della fonte su richiesta del proprietario; non è una certificazione linguistica indipendente.",
+        "reviewDocument": "docs/operations/SCOPRI_PENDING_SOURCE_DRAFTS_REVIEW_20261230.md",
+        "references": [
+          { "url": "https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/economia-imprese/agricoltura-foreste/tiere-furlane/allegati/TF28.pdf#page=48", "note": "Lo studio usa sesule, batidure e imprescj e documenta gli attrezzi raffigurati." },
+          { "url": "https://arlef.it/app/uploads/documenti/DPReg_Toponimi_ALLEGATO.pdf#page=154", "note": "Coder è il toponimo friulano ufficiale." },
+          { "url": "https://www2.ung.si/~jezik/furlanscina/Furlanska_slovnica_2008_Janez_Erat.pdf#page=28", "note": "Attestazione di cjaruç." },
+          { "url": "https://www.techefriulane.it/download.aspx?s=DTMI_RTIYIlDKL8dZZ-nAxY-EcuhNkwzkOXi_6ZhH_CEjjisVaqkWBGEWRcgKLod0#page=157", "note": "Attestazione di mietitrebie." }
+        ]
+      }
+    }
+  },
+  {
+    "id": "institutional-archive-san-giorgio-san-marco",
+    "sourceId": "review-george-mark",
+    "candidateId": "review-george-mark",
+    "replacesCandidateId": "ost-0050-san-giorgio-primavera",
+    "canonicalKey": "friuli-san-giorgio-san-marco-calendario-agricolo",
+    "section": "archivio_tradizioni",
+    "type": "calendario",
+    "recurrence": "fixed_date",
+    "dateAnchors": ["04-23"],
+    "seasons": ["primavera"],
+    "areas": ["friuli", "friuli_occidentale"],
+    "priority": 8,
+    "editorialStatus": "ready_it",
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "readyForUi": true,
+    "title": {
+      "it": "San Giorgio e San Marco: due soglie di primavera",
+      "fur": "Sant Zorç e Sant Marc: dôs sueis de Vierte"
+    },
+    "text": {
+      "it": "Il 23 e il 25 aprile, San Giorgio e San Marco segnavano una soglia del calendario agricolo. Con San Giorgio si apriva la stagione dei pascoli liberi; la festa di San Marco coincideva con la Rogazione maggiore, che benediceva la campagna nella nuova stagione. Nel Friuli occidentale, il 25 aprile era anche occasione per andare all'aperto e cucinare una frittata con il salame. Due date vicine tenevano insieme lavori, riti e gesti di festa, senza essere un'unica usanza identica in ogni paese.",
+      "fur": "Ai 23 e ai 25 di Avrîl, Sant Zorç e Sant Marc a segnavin une suee tal calendari agricûl. Cun Sant Zorç si vierzeve la stagjon dai pascui libars; la fieste di Sant Marc e colave adun cu la Rogazion Maiôr, che e consacrave la campagne te gnove stagjon. Tal Friûl di soreli a mont, ai 25 di Avrîl si lave ancje tal viert e si cusinave une fertaie cul salam. Dôs datis dongje a metevin adun voris, rîts e gjescj di fieste, cence jessi une usance compagne in ogni paîs."
+    },
+    "appShort": {
+      "it": "San Giorgio apriva i pascoli; San Marco univa rogazioni e gesti di festa.",
+      "fur": "Sant Zorç al vierzeve i pascui; Sant Marc al meteve adun rogazions e gjescj di fieste."
+    },
+    "source": {
+      "label": "La Vita Cattolica · Mario Martinis, 17 aprile 2024",
+      "url": "https://arlef.it/app/uploads/stampa-friulana/16_-_17-04-2024_vc-33.pdf#page=1",
+      "type": "cultural_periodical",
+      "checkedAt": "2026-12-30",
+      "rightsNote": "Racconto originale basato sull'articolo in friulano; nessuna immagine riprodotta."
+    },
+    "sourceStatus": "controllato",
+    "sourceNote": "La fonte distingue il 23 aprile (San Giorgio) dal 25 (San Marco e Rogazione maggiore). La scheda è proposta il 23; il 25 resta la scheda locale della Rogazione del Matajur nella sezione Riti. Sostituisce in Scopri il racconto Ostermann ambientato in tradizioni slovene, senza cambiare la fonte condivisa con l'Almanacco.",
+    "languageReview": {
+      "fur": {
+        "approvalBasis": "user_delegated_assisted_editorial_review",
+        "reviewMethod": "assisted_standard_reference_review",
+        "reviewer": "assistant",
+        "independentHumanReview": false,
+        "approvedAt": "2026-12-30",
+        "approvalNote": "Controllo assistito del racconto italiano e friulano direttamente sull'articolo friulano; non è una certificazione indipendente.",
+        "reviewDocument": "docs/operations/SCOPRI_PENDING_SOURCE_DRAFTS_REVIEW_20261230.md",
+        "references": [
+          { "url": "https://arlef.it/app/uploads/stampa-friulana/16_-_17-04-2024_vc-33.pdf#page=1", "note": "L'articolo documenta le due date, i pascoli, la Rogazion Maiôr e la fertaie cul salam." },
+          { "url": "https://arlef.it/app/uploads/stampa-friulana/patrie_avricc82l_2024_cerce.pdf#page=3", "note": "Conferma terminologia e data della Rogazion Maiôr in friulano." }
         ]
       }
     }

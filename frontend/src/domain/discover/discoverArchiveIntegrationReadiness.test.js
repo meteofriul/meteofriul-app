@@ -159,10 +159,20 @@ describe("discover archive integration preparation", () => {
     batch.forEach((record) => {
       const matches = culturalRecords.filter((active) => active.sourceId === record.id);
       expect(matches).toHaveLength(1);
+      const historicalTemporal = record.promotionReview.runtimeTemporal;
+      const runtimeTemporal = record.id === "archive-research-maj-lucinico"
+        ? {
+          ...historicalTemporal,
+          recurrence: "nth_weekday",
+          dateRanges: [],
+          nthWeekdayDates: [{ month: 5, weekday: 0, ordinal: 1 }],
+          relativeNthWeekdayDates: [{ month: 5, weekday: 0, ordinal: 1, offsetDays: -1 }],
+        }
+        : historicalTemporal;
       expect(matches[0]).toMatchObject({
         id: record.promotionReview.targetRecordId,
         canonicalKey: record.canonicalKey,
-        ...record.promotionReview.runtimeTemporal,
+        ...runtimeTemporal,
       });
       expect(isCuratedDiscoverPublished(matches[0])).toBe(true);
     });

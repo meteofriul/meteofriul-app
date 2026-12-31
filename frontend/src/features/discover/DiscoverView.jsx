@@ -11,6 +11,7 @@ import { getMunicipalityVisual } from "./municipalityVisuals";
 import { buildAlmanacViewModel } from "../almanac/almanacViewModel";
 import { isDefinitiveAppExperience } from "../../services/localWeatherPilot";
 import { buildPilotDiscoverCulture } from "./pilotDiscoverSections";
+import { buildPilotDiscoverSelection } from "./pilotDiscoverSelection";
 import { PilotDiscoverCard } from "./PilotDiscoverCard";
 import { PilotWhyCard } from "./PilotWhyCard";
 import { buildPilotCalendarSummary } from "./pilotCalendarSummary";
@@ -271,7 +272,13 @@ export function DiscoverView({
       deviceLocationStatus,
     })
     : null;
-  const model = buildDiscoverViewModel({
+  const selection = pilot ? buildPilotDiscoverSelection({
+    language,
+    location: activeLocation,
+    municipalityLocation: municipalityContext?.location || null,
+    today,
+  }) : null;
+  const model = selection?.model || buildDiscoverViewModel({
     language,
     location: activeLocation,
     municipalityLocation: pilot ? municipalityContext?.location || null : activeLocation,
@@ -283,7 +290,7 @@ export function DiscoverView({
   const why = pilot
     ? getPilotWhyContentForVisit({ date: today, language, visit: whyVisit })
     : null;
-  const almanac = buildAlmanacViewModel({ date: today, now: today, language, location: activeLocation });
+  const almanac = selection?.almanac || buildAlmanacViewModel({ date: today, now: today, language, location: activeLocation });
   // The pilot shows only the reviewed short description. Long biographies and
   // source references remain hidden; the shared legacy archive stays intact.
   const calendar = pilot ? buildPilotCalendarSummary(almanac) : almanac;

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "ost-0059-pareli-aloni-lunari",
+    "reviewStage": "candidate",
+    "selectionFrequency730": 7,
+    "sourceTextPage": 120,
+    "sourcePdfPage": 145,
+    "sourceNote": "La pagina riporta il proverbio sui tre soli del mattino e una cronaca di Roberto di Spilimbergo datata 5 aprile 1532; il seguito sugli aloni lunari è nella pagina successiva.",
+    "seasons": ["all"],
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "Tre soli al mattino", "fur": "Trê sorelis di buinore" },
+    "text": {
+      "it": "Il 5 aprile 1532, una cronaca di Roberto di Spilimbergo registrò in Friuli tre soli che durarono tre ore. Ostermann accosta a quell'episodio un proverbio: se i tre soli appaiono al mattino, si aspetta pioggia. La luce sembrava moltiplicarsi. La cronaca conserva quell'apparizione insolita; il proverbio la trasforma in un'attesa di pioggia.",
+      "fur": "Ai 5 di Avrîl dal 1532, une croniche di Roberto di Spilimbergo e regjistrà in Friûl trê sorelis che a durarin trê oris. Ostermann al met dongje a chel episodi un proverbi: se lis trê sorelis a comparivin di buinore, si spietave ploie. La lûs e someave moltiplicâsi. La croniche e conserve chê aparizion insolite; il proverbi le trasforme intune spiete di ploie."
+    }
+  },
+  {
+    "id": "ost-0045-arcobaleno-tempo",
+    "reviewStage": "candidate",
+    "selectionFrequency730": 6,
+    "sourceTextPage": 116,
+    "sourcePdfPage": 141,
+    "sourceNote": "Ostermann dice che l'arcobaleno era in genere segno di bel tempo; il diario di Del Negro del 1762 associa l'arco del 27 maggio a vento e quello del 9 giugno a pioggia.",
+    "seasons": ["all"],
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "Due arcobaleni, due pronostici", "fur": "Doi arcs di sant Marc, doi pronostics" },
+    "text": {
+      "it": "Di solito l'arcobaleno prometteva bel tempo, scrive Ostermann. Nel diario di Del Negro, però, l'arco del 27 maggio 1762 precedette tre giorni di vento; quello del 9 giugno fu seguito da tre giorni di pioggia. Il diarista annotava ciò che aveva visto e quello che accadde poi. Due apparizioni vicine, due memorie diverse: l'arco di San Marco non dava sempre la stessa risposta sul tempo in arrivo.",
+      "fur": "Di solit l'arc di sant Marc al prometeve biel timp, al scrîf Ostermann. Tal diari di Del Negro, però, l'arc ai 27 di Mai dal 1762 al rivà prime di trê dîs di vint; chel ai 9 di Jugn al fo seguît di trê dîs di ploie. Il diarist al notave ce che al veve viodût e ce che al sucedè dopo. Dôs aparizions dongje, dôs memoriis diferentis: l'arc di sant Marc nol dave simpri la stesse rispueste sul timp che al rivave."
+    }
+  },
+  {
+    "id": "ost-0043-brina-neve-valanghe",
+    "reviewStage": "candidate",
+    "selectionFrequency730": 6,
+    "sourceTextPage": 107,
+    "sourcePdfPage": 132,
+    "sourceNote": "La pagina riporta il detto sulla prima neve al piano e quello sulla neve sul mont Pinêt; non si riprendono le credenze sulle valanghe presenti più sotto.",
+    "seasons": ["inverno"],
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "La prima neve al piano", "fur": "La prime nêf al plan" },
+    "text": {
+      "it": "Quando la prima neve arrivava al piano, un proverbio raccolto da Ostermann lasciava aspettare poca neve per il resto dell'anno. Un altro guardava al mont Pinêt: se lassù c'era neve, si immaginava freddo ovunque. La neve non aveva dunque lo stesso significato nei due detti. Fra pianura e montagna, i proverbi davano forma alle attese dell'inverno guardando il luogo in cui la neve si fermava.",
+      "fur": "Cuant che la prime nêf e rivave al plan, un proverbi racuelt di Ostermann al faseve spietâ pocje nêf pal rest dal an. Un altri al cjalave il mont Pinêt: se lassù e jere nêf, si imagjinave frêt dapardut. La nêf no veve duncje il stes significât tai doi dets. Fra planure e mont, i proverbis a davin forme aes spietis dal invier cjalant dulà che la nêf e restave."
+    }
+  }
+]

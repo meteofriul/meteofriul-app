@@ -88,7 +88,8 @@ describe("Scopri saying reuse wave 03", () => {
     expect(matches).toHaveLength(1);
     expect(proverb).toMatchObject({ almanacEligible: true, editorialReview: { it: "approved", fur: "approved" } });
     expect(matches[0]).toMatchObject({
-      title: { it: proverb.it, fur: proverb.fur }, summary: { it: "", fur: "" },
+      title: { it: proverb.it, fur: proverb.fur },
+      summary: { it: expect.any(String), fur: expect.any(String) },
       original: { it: proverb.it, fur: proverb.fur_original || proverb.fur },
       recurrence: "always", dateAnchors: [], dateRanges: [], months: [], seasons: [], movableDates: [],
       source: { label: "Ostermann 1876", verifiedAgainst: proverb.source },
@@ -133,7 +134,8 @@ describe("Scopri saying reuse wave 03", () => {
       const cards = model.sections.find(({ id }) => id === "traditional-sayings").cards;
       expect(cards).toHaveLength(1);
       expect(cards[0]).toMatchObject({
-        id: `saying-almanac-${proverbId}`, title: proverb[language], text: "", sourceLabel: "Ostermann 1876",
+        id: `saying-almanac-${proverbId}`, title: proverb[language],
+        text: expect.any(String), sourceLabel: "Ostermann 1876",
         selectionKind: "rotation", isFurPending: false,
       });
       expect(getTraditionalSayingForDate({ language, date })).toMatchObject(cards[0]);

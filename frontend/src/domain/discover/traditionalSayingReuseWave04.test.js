@@ -93,7 +93,7 @@ describe("Scopri saying reuse wave 04", () => {
     expect(matches).toHaveLength(1);
     expect(matches[0]).toMatchObject({
       title: { it: proverb.it, fur: proverb.fur },
-      summary: { it: "", fur: "" },
+      summary: { it: expect.any(String), fur: expect.any(String) },
       original: { it: proverb.it, fur: proverb.fur_original || proverb.fur },
       recurrence: "always",
       dateAnchors: [],
@@ -167,7 +167,7 @@ describe("Scopri saying reuse wave 04", () => {
       expect(cards[0]).toMatchObject({
         id: `saying-almanac-${proverbId}`,
         title: proverb[language],
-        text: "",
+        text: expect.any(String),
         sourceLabel: "Ostermann 1876",
         selectionKind: "rotation",
         isFurPending: false,

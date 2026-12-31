@@ -13,6 +13,7 @@ import { buildDiscoverViewModel } from "../../features/discover/discoverViewMode
 import culturalRecords from "./discoverCulturalRecords";
 import { isCuratedDiscoverPublished, isCuratedDiscoverUiReady } from "./discoverCulturalReadiness";
 import { getDiscoverTemporalRank } from "./discoverTemporalSelection";
+import { getHistoricalArchivePrefix } from "./discoverArchiveTestHelpers";
 
 const ARROTINI_ID = "institutional-archive-arrotini-bicicletta-stolvizza";
 const TORCITOIO_ID = "institutional-archive-torcitoio-seta-gorizia";
@@ -34,8 +35,8 @@ const torcitoio = runtimeById.get(TORCITOIO_ID);
 const casoni = runtimeById.get(CASONI_ID);
 
 describe("discover archive wave 03", () => {
-  it("appends the three cards while preserving all twenty previous records byte-for-byte as JSON", () => {
-    expect(createHash("sha256").update(JSON.stringify(archive.slice(0, 20))).digest("hex"))
+  it("preserves the first twenty records apart from the reviewed Maj calendar correction", () => {
+    expect(createHash("sha256").update(JSON.stringify(getHistoricalArchivePrefix(archive, 20))).digest("hex"))
       .toBe(PRESERVED_DIGEST);
     expect(archive.slice(20, 23).map((record) => record.id)).toEqual(Object.values(PROMOTIONS));
     expect(research.preservedCatalog).toEqual({ records: 20, sha256Json: PRESERVED_DIGEST });

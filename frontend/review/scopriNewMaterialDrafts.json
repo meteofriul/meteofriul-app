@@ -1,0 +1,57 @@
+[
+  {
+    "id": "review-july-carved-harvest",
+    "reviewStage": "promoted",
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "title": { "it": "La mietitura scolpita nella pietra", "fur": "La sesoladure sculpide te piere" },
+    "text": {
+      "it": "A Coderno, nella chiesa di Santa Giuliana, il piedistallo di un'acquasantiera del primo Cinquecento mostra le figure degli attrezzi usati nei campi. Lo studio pubblicato dalla Regione vi riconosce una falce per mietere il grano e un trebbiatoio con carrello; altri segni, consumati dal tempo, restano di interpretazione incerta. La scena racconta mietitura e trebbiatura, lavori che un tempo occupavano giugno e luglio. Negli anni Sessanta le mietitrebbie ridussero quel lavoro a poche ore.",
+      "fur": "A Coder, te glesie di Sante Zuliane, sul pedistâl di une pile de aghe sante dai prins dal Cinccent si viodin lis figuris dai imprescj doprâts tai cjamps. Il studi publicât de Regjon al ricognòs une sesule par sesolâ il forment e un imprest cun cjaruç pe batidure; altris segns, consumâts dal timp, a restin di interpretazion incierte. La sene e conte la sesoladure e la batidure, voris che une volte a ocupavin Jugn e Lui. Tai agns Sessante lis mietitrebiis a àn ridusût chel lavôr a pocjis oris."
+    },
+    "period": { "it": "Giugno e luglio · mesi documentati e proposti", "fur": "Jugn e Lui · mês documentâts e proponûts" },
+    "calendarProposal": { "months": [6, 7], "recurrence": "seasonal", "sectionId": "archive" },
+    "section": { "it": "Archivio e tradizioni", "fur": "Archivi e tradizions" },
+    "source": {
+      "label": "Regione FVG · Tiere Furlane 28, pp. 47–50",
+      "url": "https://www.regione.fvg.it/rafvg/export/sites/default/RAFVG/economia-imprese/agricoltura-foreste/tiere-furlane/allegati/TF28.pdf#page=48"
+    },
+    "reviewNote": { "it": "Integrata nel catalogo locale dopo il controllo assistito IT/FUR e della rotazione; nessuna certificazione linguistica indipendente.", "fur": "Metude tal catalic locâl dopo il control assistît IT/FUR e de rotazion; cence certificazion linguistiche indipendente." }
+  },
+  {
+    "id": "review-july-rain-ritual",
+    "reviewStage": "promoted",
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "title": { "it": "Quando si chiamava la pioggia", "fur": "Cuant che si clamave la ploie" },
+    "text": {
+      "it": "Tra la Madonna del Carmine, il 16 luglio, e l'Assunta, il 15 agosto, la siccità era temuta per le coltivazioni. Mario Martinis racconta di messe, novene e processioni per chiedere la pioggia. C'erano anche cortei spontanei, senza sacerdote: attraversavano i campi arsi portando croci, immagini sacre o reliquie, fino ai corsi d'acqua in secca e alle cappelle vicine all'acqua. Il rito dava una forma collettiva all'attesa della pioggia e alla paura di perdere il raccolto.",
+      "fur": "Jenfri la Madone dal Carmin, ai 16 di Lui, e la Assunzion, ai 15 di Avost, il sut al jere un pericul pes coltivazions. Mario Martinis al conte di messis, novenis e processions par domandâ la ploie. A jerin ancje corteus spontanis, cence predi: a passavin pai cjamps brusâts dal sut cun crôs, imagjinis sacris o relicuiis, fin ai riui in secje e aes gleseutis dongje de aghe. Il rît al dave une forme comunitarie ae spiete de ploie e ae pôre di pierdi la racuelte."
+    },
+    "period": { "it": "16 luglio – 15 agosto · fonte verificata", "fur": "16 di Lui – 15 di Avost · font verificade" },
+    "calendarProposal": { "dateAnchors": ["07-16", "08-15"], "recurrence": "fixed_dates", "sectionId": "rituals" },
+    "section": { "it": "Riti e credenze · proposta", "fur": "Rîts e crodincis · propueste" },
+    "source": {
+      "label": "La Vita Cattolica · 27 luglio 2022, p. 29",
+      "url": "https://arlef.it/app/uploads/stampa-friulana/vc_27-07_pagjine-furlane-pag-29.pdf#page=1"
+    },
+    "reviewNote": { "it": "La scheda è nel catalogo locale dei Riti il 16 luglio e il 15 agosto, come richiamo al periodo storico. Non attribuisce a quei giorni una specifica processione.", "fur": "La schede e je tal catalic locâl dai Rîts ai 16 di Lui e ai 15 di Avost, come riclam al periodi storic. No met une procession precise in chês datis." }
+  },
+  {
+    "id": "review-george-mark",
+    "reviewStage": "promoted",
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "replacesCandidateId": "ost-0050-san-giorgio-primavera",
+    "title": { "it": "San Giorgio e San Marco: due soglie di primavera", "fur": "Sant Zorç e Sant Marc: dôs sueis de Vierte" },
+    "text": {
+      "it": "Il 23 e il 25 aprile, San Giorgio e San Marco segnavano una soglia del calendario agricolo. Con San Giorgio si apriva la stagione dei pascoli liberi; la festa di San Marco coincideva con la Rogazione maggiore, che benediceva la campagna nella nuova stagione. Nel Friuli occidentale, il 25 aprile era anche occasione per andare all'aperto e cucinare una frittata con il salame. Due date vicine tenevano insieme lavori, riti e gesti di festa, senza essere un'unica usanza identica in ogni paese.",
+      "fur": "Ai 23 e ai 25 di Avrîl, Sant Zorç e Sant Marc a segnavin une suee tal calendari agricûl. Cun Sant Zorç si vierzeve la stagjon dai pascui libars; la fieste di Sant Marc e colave adun cu la Rogazion Maiôr, che e consacrave la campagne te gnove stagjon. Tal Friûl di soreli a mont, ai 25 di Avrîl si lave ancje tal viert e si cusinave une fertaie cul salam. Dôs datis dongje a metevin adun voris, rîts e gjescj di fieste, cence jessi une usance compagne in ogni paîs."
+    },
+    "period": { "it": "23 e 25 aprile · date documentate", "fur": "23 e 25 di Avrîl · datis documentadis" },
+    "calendarProposal": { "dateAnchors": ["04-23"], "recurrence": "fixed_date", "sectionId": "archive" },
+    "section": { "it": "Correzione della bozza San Giorgio", "fur": "Corezion de propueste Sant Zorç" },
+    "source": {
+      "label": "La Vita Cattolica · 17 aprile 2024, p. 29",
+      "url": "https://arlef.it/app/uploads/stampa-friulana/16_-_17-04-2024_vc-33.pdf#page=1"
+    },
+    "reviewNote": { "it": "Nel catalogo locale sostituisce la selezione Scopri tratta da Ostermann il 23 aprile; il 25 resta la Rogazione del Matajur. Il catalogo Ostermann condiviso non cambia.", "fur": "Tal catalic locâl e sostituìs la selezion Scopri gjavade fûr di Ostermann ai 23 di Avrîl; ai 25 e reste la Rogazion dal Matajur. Il catalic Ostermann condividût nol cambie." }
+  }
+]

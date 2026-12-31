@@ -33,8 +33,8 @@ describe("getDiscoverFurReadinessSummary", () => {
   it("documents the current Scopri FUR coverage without publishing pending backlog", () => {
     const summary = getDiscoverFurReadinessSummary();
 
-    expect(summary.visibleCuratedRecords).toBe(109);
-    expect(summary.visibleCuratedFurApprovedRecords).toBe(109);
+    expect(summary.visibleCuratedRecords).toBe(116);
+    expect(summary.visibleCuratedFurApprovedRecords).toBe(116);
     expect(summary.visibleCuratedFurShortReadyRecords).toBe(0);
     expect(summary.hiddenInFurCuratedRecords).toBe(0);
     expect(summary.hiddenInFurCuratedRecordRefs).toEqual([]);

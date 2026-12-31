@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import catalogData from "../../data/discover/pilotWhyCatalog.json";
 import record from "../../data/discover/pilotWhyPalmanova.json";
+import sourceCorrections from "../../data/discover/pilotWhySourceCorrections.json";
 import {
   getPilotWhyContent,
   getPilotWhyContentById,
@@ -25,6 +26,25 @@ describe("daily pilot why content", () => {
     expect(getPilotWhyContentForDate("fur", "2028-02-29").id).toBe("why-366");
     expect(getPilotWhyContentForDate("it", "2026-02-21").id).toBe("why-palmanova-star");
     expect(getPilotWhyContentForDate("it", "2026-02-21").sources).toEqual(record.sources);
+  });
+
+  it("uses the sourced bilingual corrections without changing the historical catalog or dates", () => {
+    expect(sourceCorrections.records.map(item => item.id)).toEqual(["why-003", "why-205"]);
+    for (const [id, dateKey] of [["why-003", "01-05"], ["why-205", "06-21"]]) {
+      const correction = sourceCorrections.records.find(item => item.id === id);
+      const original = catalogData.records.find(item => item.id === id);
+      expect(catalogData.schedule[dateKey]).toBe(id);
+      expect(original.sources[0].url).toBeUndefined();
+      for (const language of ["it", "fur"]) {
+        const content = getPilotWhyContentForDate(language, `2026-${dateKey}`);
+        expect(content.id).toBe(id);
+        expect(content.question).toBe(correction.question[language]);
+        expect(content.answer).toEqual([correction.answer[language]]);
+        expect(content.sources).toEqual(correction.sources);
+      }
+    }
+    expect(getPilotWhyContentById("it", "why-003").answer[0]).not.toMatch(/origine celtica/u);
+    expect(getPilotWhyContentById("it", "why-205").answer[0]).not.toMatch(/infezioni/u);
   });
 
   it("keeps the selected identity available across midnight and language changes", () => {

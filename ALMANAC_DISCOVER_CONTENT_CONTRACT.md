@@ -55,6 +55,8 @@ Scopri è la superficie culturale e territoriale per:
 
 Un testo Ostermann può alimentare sia Almanacco sia Scopri. L'Almanacco lo usa come proverbio breve quotidiano; Scopri lo ripropone come patrimonio culturale o approfondimento. La presenza nelle due superfici non è considerata un doppione, purché la fonte testuale resti unica e il riuso sia dichiarato nel catalogo.
 
+Quando la scheda Scopri richiede un racconto più lungo del riassunto dell'Almanacco, il record può fornire `discoverStory.it` e `discoverStory.fur`, ciascuno con `title` e `text`. Scopri usa il racconto soltanto se `discoverStoryReview.it` e `discoverStoryReview.fur` sono entrambi `approved` e le due copie sono complete. In caso contrario conserva il riassunto già selezionato. L'approvazione del vecchio `appShort` non approva automaticamente un nuovo racconto. L'Almanacco continua a usare il testo breve.
+
 La selezione temporale comune segue questa precedenza:
 
 1. data esatta;

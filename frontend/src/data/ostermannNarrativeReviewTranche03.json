@@ -1,0 +1,143 @@
+[
+  {
+    "id": "ost-0042-vespe-neve-inverno",
+    "sourceTextPage": 106,
+    "sourceAdditionalTextPage": 167,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "recurrence": "weather",
+    "dateAnchors": [],
+    "dateRanges": [],
+    "seasons": ["estate", "inverno"],
+    "title": { "it": "Le vespe promettevano due futuri", "fur": "Lis jespis a prometevin doi futûrs" },
+    "text": {
+      "it": "Nel 1762 Francesco Del Negro annotò un detto: molte vespe d'estate avrebbero annunciato molta neve in inverno. Anni dopo, nello stesso diario, le vespe erano associate a vino forte e buona vendemmia. Ostermann conserva due letture diverse dello stesso insetto. Sono credenze del passato, non segnali per prevedere il tempo di oggi.",
+      "fur": "Tal 1762 Francesco Del Negro al notà un det: tantis jespis d'istât a varessin nunziât tante nêf tal invier. Agns dopo, tal stes diari, lis jespis a jerin leadis a vin fuart e buine vendemie. Ostermann al conserve dôs leturis diferentis dal stes inset. A son credincis dal passât, no segns par previodi il timp di vuê."
+    }
+  },
+  {
+    "id": "ost-0061-giornate-dei-santi",
+    "sourceTextPage": 32,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "recurrence": "seasonal",
+    "dateAnchors": [],
+    "dateRanges": [],
+    "seasons": ["inverno", "estate"],
+    "title": { "it": "La luce contata con i santi", "fur": "La lûs contade cui sants" },
+    "text": {
+      "it": "A San Tomas si diceva che il giorno fosse il più corto; da lì a Natale la luce cresceva «un passo di gallo». D'estate, San Giovanni era chiamato il giorno più lungo. Ostermann annotò che il massimo cadeva tre giorni prima, vicino a San Luigi. I nomi delle feste aiutavano a ricordare il cambiare della luce, anche quando il proverbio non coincideva con il cielo.",
+      "fur": "A San Tomâs si diseve che la zornade e fos la plui curte; di lì a Nadâl la lûs e cresseve «un pas di gjal». D'istât, San Zuan al jere clamât il dì plui lunc. Ostermann al notà che il massim al rivave trê dîs prime, dongje di San Luîs. I nons des fiestis a judavin a ricuardâ cemût che e cambiave la lûs, ancje cuant che il proverbi nol coincideve cul cîl."
+    }
+  },
+  {
+    "id": "ost-0022-bissaboga-trombe-vento",
+    "sourceTextPage": 73,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "recurrence": "seasonal",
+    "dateAnchors": [],
+    "dateRanges": [],
+    "seasons": ["estate"],
+    "title": { "it": "Due cronache della bissaboga", "fur": "Dôs cronichis de bissaboga" },
+    "text": {
+      "it": "Una cronaca del 1741 racconta un temporale con «bissabova» fra Beano, Pantianins e Villa-Orba: gli abitanti fuggirono con animali e cose mentre i campi bruciavano. Nel 1798 Del Negro chiamò «bissaboga» un vento che da Portis raggiunse Venzone, Gemona e Artegna, abbattendo gelsi. Sono due testimonianze storiche di fenomeni violenti; la parola da sola non ne stabilisce la classificazione meteorologica moderna.",
+      "fur": "Une croniche dal 1741 e conte un temporâl cun «bissabova» tra Beano, Pantianins e Villa-Orba: la int e scjampà cun animâi e robis intant che i cjamps a brusevin. Tal 1798 Del Negro al clamà «bissaboga» un vint che di Portis al rivà a Vençon, Glemone e Dartigne, butant jù morârs. A son dôs testemoneancis storichis di fenomens violents; la peraule, di bessole, no nus dîs ce fenomen meteorologjic che al jere."
+    }
+  },
+  {
+    "id": "ost-0063-erbe-nomi-buona-stagione",
+    "sourceTextPage": 209,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "recurrence": "seasonal",
+    "dateAnchors": [],
+    "dateRanges": [],
+    "seasons": ["primavera", "estate"],
+    "title": { "it": "Il lupino che faceva rumore", "fur": "Il luvin che al faseve rumôr" },
+    "text": {
+      "it": "Fra i nomi delle piante, Ostermann registra «Luise», «Luvin» e «Malegrame». Al lupino associa un racconto: durante la fuga in Egitto, le piante secche avrebbero fatto tanto rumore da mettere in pericolo Maria e i suoi compagni. Nella leggenda la pianta fu maledetta. Un nome dell'orto diventava così anche una storia da tramandare, senza che i suoi usi tradizionali diventino consigli per oggi.",
+      "fur": "Jenfri i nons des plantis, Ostermann al regjistre «Luise», «Luvin» e «Malegrame». Al luvin al lee un cont: dilunc de fughe in Egjit, lis plantis sechis a varessin fat tant rumôr di meti in pericul Marie e i siei compagns. Te liende la plante e fo maledete. Un non dal ort al deventave cussì ancje une storie di contâ, cence che i siei ûs tradizionâi a deventin conseis par vuê."
+    }
+  },
+  {
+    "id": "ost-0026-pioggia-grandine-streghe",
+    "sourceTextPage": 81,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "recurrence": "weather",
+    "dateAnchors": [],
+    "dateRanges": [],
+    "seasons": ["primavera", "estate"],
+    "title": { "it": "Accusata dopo la grandine", "fur": "Incolpade dopo de tampiere" },
+    "text": {
+      "it": "Una contadina lavò la scopa in un fosso dopo aver pulito casa. Quel pomeriggio la grandine colpì i campi e alcune vicine la accusarono di averla provocata. Anche i terreni affittati dalla sua famiglia erano stati danneggiati. Ostermann racconta che un medico convinse il cappellano a parlare contro quella credenza: il timore della grandine aveva trovato una colpevole innocente.",
+      "fur": "Une contadine e lavà la scove intun fossâl dopo vê netât cjase. Chel dopomisdì la tampiere e colpì i cjamps e cualchi vicine le incolpà di vêle provocade. Ancje i terens cjapâts in afit de sô famee a jerin stâts danegjâts. Ostermann al conte che un miedi al convinçè il capelan a fevelâ cuintri chê credince: la pôre de tampiere e veve cjatât une colpevole inocente."
+    }
+  },
+  {
+    "id": "ost-0048-palle-neve-slitte",
+    "sourceTextPage": 649,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "recurrence": "weather",
+    "dateAnchors": [],
+    "dateRanges": [],
+    "seasons": ["inverno"],
+    "title": { "it": "Quando le palle di neve erano vietate", "fur": "Cuant che lis balutis di nêf a jerin proibidis" },
+    "text": {
+      "it": "Nel febbraio 1348 il Comune di Udine vietò di giocare con la neve e di incitare altri a farlo, prevedendo una multa di cinquanta denari. Ostermann cita quel divieto per mostrare quanto fosse antico il gioco delle palle di neve. Nella stessa pagina descrive le slitte: piccole per i ragazzi, più grandi per trasportare fieno e legna. Sulla neve si lavorava e si giocava.",
+      "fur": "Tal Fevrâr dal 1348 il Comun di Udin al proibì di zuiâ cu la nêf e di incitâ altris a fâlu, cun une multe di cincuante denârs. Ostermann al cite chel diviet par mostrâ cetant che al jere antîc il zûc des balutis di nêf. Te stesse pagjine al descrîf lis slitis: piçulis pai fruts, plui grandis par puartâ fen e len. Su la nêf si lavorave e si zuiave."
+    }
+  },
+  {
+    "id": "ost-0004-san-giovanni",
+    "sourceTextPage": 213,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "recurrence": "date_range",
+    "dateAnchors": [],
+    "dateRanges": ["06-23..06-29"],
+    "seasons": ["estate"],
+    "title": { "it": "Il gelso nei fuochi di giugno", "fur": "Il morâr tai fûcs di Jugn" },
+    "text": {
+      "it": "Alla vigilia di San Giovanni e di San Pietro i fuochi si alimentavano con frasche secche di gelso. Nello stesso capitolo Ostermann ricorda quanto l'albero fosse diffuso nei campi friulani: una cronaca del Cinquecento racconta che alcuni toglievano le viti per piantare gelsi. Il ramo gettato nel fuoco delle feste veniva da un albero che aveva cambiato il paesaggio rurale.",
+      "fur": "Te vigjilie di San Zuan e di San Pieri i fûcs si impiavin cun ramaglis sechis di morâr. Tal stes cjapitul Ostermann al ricuarde cetant che l'arbul al jere difondût tai cjamps furlans: une croniche dal Cinccent e conte che cualchidun al gjavave lis vîts par plantâ morârs. Il ram butât tal fûc des fiestis al vignive di un arbul che al veve cambiât il paisaç rurâl."
+    }
+  },
+  {
+    "id": "ost-0013-luna-uccelli-bucato",
+    "sourceTextPage": 21,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "recurrence": "seasonal",
+    "dateAnchors": [],
+    "dateRanges": [],
+    "seasons": ["autunno", "all"],
+    "title": { "it": "Gli uccelli nel diario della luna", "fur": "I ucei tal diari de lune" },
+    "text": {
+      "it": "Nell'ottobre 1775 Francesco Del Negro attribuì le scarse catture di uccelli alla luna di settembre. Dieci anni dopo annotò ancora poche catture, ma questa volta proprio mentre la stessa luna avrebbe dovuto favorirle. Ostermann accosta le due note: una spiegazione che sembrava convincente in un anno non riusciva a spiegare il successivo. Il diario conservava anche le contraddizioni.",
+      "fur": "Tal Otubar dal 1775 Francesco Del Negro al dè la colpe des pocjis cjapadis di ucei ae lune di Setembar. Dîs agns dopo al notà ancjemò pocjis cjapadis, ma cheste volte propit cuant che la stesse lune e varès vût di judâlu. Ostermann al met dongje lis dôs notis: une spiegazion che e someave buine tun an no rivave a spiegâ chel altri. Tal diari a restavin ancje lis contradizions."
+    }
+  },
+  {
+    "id": "ost-0034-san-giovanni-sant-egidio",
+    "sourceTextPage": 38,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "recurrence": "fixed_date",
+    "dateAnchors": ["06-24", "09-01"],
+    "dateRanges": [],
+    "seasons": ["estate", "autunno"],
+    "title": { "it": "Due feste, un pronostico smentito", "fur": "Dôs fiestis, un pronostic no confermât" },
+    "text": {
+      "it": "Un proverbio diceva che il tempo di San Giovanni avrebbe accompagnato il mese successivo; un altro guardava a Sant'Egidio per immaginare settembre. Il 1° settembre 1775 Del Negro annotò la credenza che la pioggia di quel giorno durasse per gran parte dell'autunno. Il 24 ottobre scrisse che non era andata così: l'autunno era stato bello, asciutto e caldo. Nel diario il pronostico incontra la verifica.",
+      "fur": "Un proverbi al diseve che il timp di San Zuan al varès compagnât il mês dopo; un altri al cjalave a Sant'Egidi par imagjinâ Setembar. Ai 1 di Setembar dal 1775 Del Negro al notà la credince che la ploie di chel dì e duràs par une grande part de sierade. Ai 24 di Otubar al scrivè che no jere lade cussì: la sierade e jere stade biele, sute e cjalde. Tal diari il pronostic al cjate la verifiche."
+    }
+  },
+  {
+    "id": "ost-0029-natale-pasqua-fieno",
+    "sourceTextPage": 168,
+    "languageStatus": { "it": "approved", "fur": "approved" },
+    "recurrence": "fixed_date",
+    "dateAnchors": ["12-25"],
+    "dateRanges": [],
+    "seasons": ["inverno", "primavera"],
+    "title": { "it": "Il fieno tra Natale e Pasqua", "fur": "Il fen tra Nadâl e Pasche" },
+    "text": {
+      "it": "Una notte di Natale chiara di luna faceva sperare in molto fieno; la pioggia di Pasqua, secondo un altro detto, ne prometteva poco. Erano feste lontane, ma entrambe servivano a immaginare il lavoro nei prati. Nel 1779 Del Negro annotò un raccolto abbondante dopo un inverno senza neve e una campagna senza pioggia, contro le attese di molti. Anche il diario poteva smentire i segni dell'anno.",
+      "fur": "Une gnot di Nadâl clare di lune e faseve sperâ in tant fen; la ploie di Pasche, daûr di un altri det, e faseve spietâ pôc fen. A jerin fiestis lontanis, ma dutis dôs a servivin par imagjinâ il lavôr tai prâts. Tal 1779 Del Negro al notà un racolt abondant dopo di un invier cence nêf e cjamps cence ploie, cuintri lis spietis di tancj. Ancje il diari al podeve no confermâ i segns dal an."
+    }
+  }
+]

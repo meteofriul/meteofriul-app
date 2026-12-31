@@ -430,6 +430,42 @@ describe("almanac selection", () => {
     expect(tips[0].tags).toEqual(expect.arrayContaining(["irrigazione"]));
   });
 
+  it("keeps general monthly advice without weather and prefers matching conditional advice with weather", () => {
+    const first = pickEarthTips(new Date(2026, 11, 18, 12));
+    const second = pickEarthTips(new Date(2026, 11, 19, 12));
+    expect(first).toHaveLength(1);
+    expect(second).toHaveLength(1);
+    expect(first[0].it).toMatch(/^Dicembre è mese di cantina/u);
+    expect(second[0]).toBe(first[0]);
+    expect(pickEarthTips(new Date(2026, 11, 19, 12), { condition: "Neve" })[0].tags).toContain("neve");
+  });
+
+  it("alternates general earth tips in every month without displaying unobserved weather", () => {
+    for (let month = 0; month < 12; month += 1) {
+      const first = pickEarthTips(new Date(2026, month, 3, 12))[0];
+      const second = pickEarthTips(new Date(2026, month, 10, 12))[0];
+      expect(second).not.toBe(first);
+      for (const tip of [first, second]) {
+        expect(tip.requiresWeatherTag).toBeUndefined();
+        expect(tip.it?.trim()).toBeTruthy();
+        expect(tip.fur?.trim()).toBeTruthy();
+      }
+    }
+    expect(pickEarthTips(new Date(2026, 2, 10, 12), { condition: "Pioggia" })[0]
+      .requiresWeatherTag).toBe("pioggia");
+    expect(pickEarthTips(new Date(2026, 6, 10, 12), { condition: "Temporale" })[0]
+      .requiresWeatherTag).toBe("temporale");
+    expect(pickEarthTips(new Date(2026, 11, 10, 12), { condition: "Sereno" })[0]
+      .requiresWeatherTag).toBeUndefined();
+  });
+
+  it("keeps exact-date traditions even when they appeared the previous day", () => {
+    const date = new Date("2026-06-24T12:00:00+02:00");
+    const exact = pickDailyTradition(date);
+    expect(getDiscoverTemporalRank(exact, date)).toBeLessThan(2);
+    expect(pickDailyTradition(date, null, [exact.id]).id).toBe(exact.id);
+  });
+
   it("builds the domain contract without relying on UI fixtures", () => {
     const model = buildAlmanacData({
       date: new Date("2026-06-24T12:00:00+02:00"),

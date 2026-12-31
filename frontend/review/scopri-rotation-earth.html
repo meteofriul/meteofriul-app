@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scopri · rotazione e Consiglio della terra</title>
+    <style>
+      body { margin: 0; background: #c1e0ec; color: #153c55; font-family: system-ui, sans-serif; }
+      .review-shell { max-width: 860px; margin: auto; padding: 22px 18px 70px; }
+      .review-header, .review-day { background: white; border-radius: 20px; padding: 22px; box-shadow: 0 8px 20px #173a5718; }
+      .review-header h1 { margin: 0 0 8px; font-size: 1.6rem; }
+      .review-header p { margin: 0; line-height: 1.5; }
+      .review-controls { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+      .review-controls label { display: grid; gap: 5px; font-size: .85rem; font-weight: 700; }
+      .review-controls input, .review-controls select { min-height: 42px; border: 1px solid #9dbccd; border-radius: 10px; padding: 7px; font: inherit; }
+      .review-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 15px; }
+      .review-day h2 { margin: 0 0 14px; font-size: 1.1rem; }
+      .review-day h3 { font-size: .85rem; text-transform: uppercase; margin: 18px 0 8px; }
+      .review-day .mf-discover-card { margin-bottom: 12px; }
+      .review-tip { background: #eaf5e9; border-radius: 12px; padding: 13px; line-height: 1.5; }
+      .review-meta { font-size: .79rem; color: #466879; }
+      .review-empty { font-size: .85rem; color: #466879; }
+      .review-why { margin-top: 16px; border-top: 1px solid #d5e5ea; padding-top: 12px; }
+      .review-why summary { cursor: pointer; font-weight: 700; line-height: 1.4; }
+      .review-why .mf-discover-section { margin-top: 12px; }
+      @media(max-width: 520px) { .review-shell { padding: 12px 13px 50px; } .review-day, .review-header { padding: 16px; } }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./scopri-rotation-earth.jsx"></script>
+  </body>
+</html>

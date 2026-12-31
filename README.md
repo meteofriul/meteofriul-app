@@ -1,5 +1,18 @@
 # Meteo Friûl
 
+**Scopri, audit editoriale aggiornato al 31 dicembre 2026.** Il censimento ampliato di
+2.597 record include anche 366 domande «I perché del Friûl», omesse al primo
+controllo. Nel ramo sono state aggiunte spiegazioni IT/FUR per i 69 proverbi
+riusati e tolta una nota interna dalla scheda di San Giovanni. Il gate segnala
+411 verifiche aperte: 363 «perché», 17 Ostermann, 31 Consigli della terra.
+Le code di Memorie e Almanacco sono [registrate per record](docs/operations/SCOPRI_FULL_EDITORIAL_AUDIT_20261230.md).
+La [prima verifica puntuale dei «perché»](docs/operations/SCOPRI_WHY_SOURCE_REVIEW_20261231.md)
+ha trovato una scheda sul Lago di Cornino contraddetta dalla Riserva; i testi
+e il calendario di quella scheda restano in attesa di correzione IT/FUR.
+Due risposte selezionate, Pignarûl e rugiada di San Giovanni, sono state
+corrette nel ramo con fonti puntuali; la revisione FUR indipendente è aperta.
+La PR 101 resta in bozza; `main`, Web e Android pubblicati sono invariati.
+
 **ICON, recupero del 29 dicembre 2026.** I job FVG e nazionale sono tornati
 al ciclo `20261229T000000Z`; Scheduler riattivati e dati pubblici verificati.
 Il monitor delle 11:40 UTC ha confermato freschezza e copertura. Sono cambiati

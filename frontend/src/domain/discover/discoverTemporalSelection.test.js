@@ -10,6 +10,7 @@ import {
   matchesDiscoverMovableDate,
   matchesDiscoverMovableDateRange,
   matchesDiscoverNthWeekdayDate,
+  matchesDiscoverRelativeNthWeekdayDate,
   pickDiscoverTemporalRecord,
 } from "./discoverTemporalSelection";
 
@@ -38,6 +39,31 @@ describe("discover temporal selection", () => {
     expect(getDiscoverTemporalRank(tuesday, "2028-02-29")).toBe(1);
     expect(getDiscoverTemporalRank(tuesday, "2027-02-29")).toBeNull();
     expect(getDiscoverTemporalRank(tuesday, "2028-03-07")).toBeNull();
+  });
+
+  it("matches the Saturday before the first May Sunday, including April 30", () => {
+    const record = {
+      nthWeekdayDates: [{ month: 5, weekday: 0, ordinal: 1 }],
+      relativeNthWeekdayDates: [{ month: 5, weekday: 0, ordinal: 1, offsetDays: -1 }],
+    };
+    for (const [year, saturday, sunday] of [
+      [2026, "05-02", "05-03"], [2027, "05-01", "05-02"],
+      [2033, "04-30", "05-01"],
+    ]) {
+      expect(getDiscoverTemporalRank(record, `${year}-${saturday}`)).toBe(1);
+      expect(getDiscoverTemporalRank(record, `${year}-${sunday}`)).toBe(1);
+      const selected = [];
+      for (let day = 30; day <= 38; day += 1) {
+        const date = new Date(Date.UTC(year, 3, day, 12));
+        const iso = date.toISOString().slice(0, 10);
+        if (getDiscoverTemporalRank(record, iso) !== null) selected.push(iso);
+      }
+      expect(selected).toEqual([`${year}-${saturday}`, `${year}-${sunday}`]);
+    }
+    expect(matchesDiscoverRelativeNthWeekdayDate({ relativeNthWeekdayDates: [{ month: 5, weekday: 0,
+      ordinal: 1, offsetDays: "-1" }] }, "2026-05-02")).toBe(false);
+    expect(getDiscoverTemporalRank({ relativeNthWeekdayDates: [], recurrence: "always" }, "2026-05-02"))
+      .toBeNull();
   });
 
   it("validates ordinal fields as integers without coercion or generic fallback", () => {

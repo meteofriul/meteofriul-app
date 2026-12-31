@@ -19,6 +19,7 @@ import {
 } from "../../domain/discover/discoverTemporalSelection";
 import { isCuratedDiscoverUiReady } from "../../domain/discover/discoverCulturalReadiness";
 import { isDiscoverWeatherArchiveStory } from "../../domain/discover/discoverWeatherEditorialPolicy";
+import { getApprovedDiscoverStory } from "../../domain/discover/discoverStoryApproval";
 
 function getLanguageKey(language) {
   return language === "fur" ? "fur" : "it";
@@ -53,6 +54,7 @@ function buildCard(record, language, date) {
   const languageKey = getLanguageKey(language);
   const canUseRequestedLanguage = languageKey !== "fur" || isFurReady(record);
   const contentLanguage = canUseRequestedLanguage ? languageKey : "it";
+  const story = getApprovedDiscoverStory(record, contentLanguage);
 
   const temporalRank = getDiscoverTemporalRank(record, date);
   const selectionKinds = ["exact_date", "movable_date", "date_range", "seasonal", "rotation"];
@@ -60,8 +62,9 @@ function buildCard(record, language, date) {
   return {
     id: record.id,
     contentKey: record.candidateId || record.id,
-    title: localizedValue(record.title, contentLanguage),
-    text: localizedValue(record.text, contentLanguage),
+    replacesCandidateId: record.replacesCandidateId || "",
+    title: story?.title || localizedValue(record.title, contentLanguage),
+    text: story?.body || localizedValue(record.text, contentLanguage),
     type: record.type,
     typeLabel: getDiscoverTypeLabel(record.type, languageKey),
     seasonLabel: getDiscoverSeasonLabel(
@@ -134,6 +137,7 @@ function getPageSourceLine({ copy, focus, sections }) {
 }
 
 export function buildDiscoverViewModel({
+  avoidStoryIds = [],
   language = "it",
   location,
   localMemorySource,
@@ -208,11 +212,28 @@ export function buildDiscoverViewModel({
     excludedContentKeys: reservedDailyContentKeys,
   });
   if (dailyRitualRecord) reservedDailyContentKeys.add(getContentKey(dailyRitualRecord));
-  const dailyArchiveRecord = pickDiscoverTemporalRecord(archiveRecords, today, {
+  const archiveOptions = {
     blendBroader: true,
     excludedContentKeys: reservedDailyContentKeys,
     offset: 1,
-  });
+  };
+  const originalArchiveRecord = pickDiscoverTemporalRecord(archiveRecords, today, archiveOptions);
+  const avoidIds = new Set(avoidStoryIds);
+  const canRotateArchive = originalArchiveRecord
+    && getDiscoverTemporalRank(originalArchiveRecord, today) >= 2
+    && (avoidIds.has(originalArchiveRecord.id) || avoidIds.has(getContentKey(originalArchiveRecord)));
+  const alternateArchiveRecord = canRotateArchive
+    ? pickDiscoverTemporalRecord(archiveRecords, today, {
+      ...archiveOptions,
+      excludedContentKeys: new Set([
+        ...reservedDailyContentKeys,
+        ...archiveRecords
+          .filter((record) => avoidIds.has(record.id) || avoidIds.has(getContentKey(record)))
+          .map(getContentKey),
+      ]),
+    })
+    : null;
+  const dailyArchiveRecord = alternateArchiveRecord || originalArchiveRecord;
   const focus = municipalityProfile
     || locationFocus
     || (genericFocusRecord ? buildCard(genericFocusRecord, languageKey, today) : null);

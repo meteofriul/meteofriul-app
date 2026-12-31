@@ -1,0 +1,63 @@
+[
+  {
+    "id": "ost-0008-vento-aloni-neve",
+    "reviewStage": "candidate",
+    "selectionFrequency730": 4,
+    "sourceTextPage": 72,
+    "sourcePdfPage": 97,
+    "sourceNote": "La pagina collega il cerchio intorno al sole, le stelle velate e gli aloni lunari al vento; con cielo coperto, il vento che cessa era letto come segno di neve o pioggia. Sono credenze storiche, non previsioni attuali.",
+    "seasons": ["inverno", "all"],
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "Cerchi nel cielo", "fur": "Cerclis tal cîl" },
+    "text": {
+      "it": "Al levarsi o al calare del sole, un cerchio scuro attirava lo sguardo: secondo la credenza raccolta da Ostermann, il vento sarebbe arrivato dal punto in cui il cerchio si apriva. Di notte si osservavano anche le stelle velate e l'alone della luna. Se poi il vento si fermava sotto un cielo coperto, si aspettava neve o pioggia. Tre momenti diversi per cercare un segno nello stesso cielo, senza sapere davvero che tempo avrebbe fatto.",
+      "fur": "Cuant che il soreli al vignive sù o al lave jù, un cercli scûr al tirave il voli: daûr de crodince racuelte di Ostermann, il vint al sarès rivât de bande dulà che il cercli si vierzeve. Di gnot si cjalavin ancje lis stelis veladis e il cercli ator de lune. Se po il vint si fermave sot di un cîl cuviert, si spietavin nêf o ploie. Trê moments diferents par cirî un segn tal stes cîl, cence savê pardabon ce timp che al varès fat."
+    }
+  },
+  {
+    "id": "ost-0041-neve-abbondanza",
+    "reviewStage": "candidate",
+    "selectionFrequency730": 4,
+    "sourceTextPage": 105,
+    "sourceAdditionalTextPage": 106,
+    "sourcePdfPage": 130,
+    "sourceNote": "Ostermann registra il desiderio dei contadini di avere neve per i raccolti; nella pagina successiva osserva che la neve bagnava le scarpe e lasciava freddi i piedi. Il proverbio sul pane è già nella sezione «Si diceva che…» e qui non è ripetuto.",
+    "seasons": ["inverno"],
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "La neve attesa nei campi", "fur": "La nêf spietade tai cjamps" },
+    "text": {
+      "it": "I contadini di cui scrive Ostermann desideravano la neve: la legavano alla speranza di raccolti abbondanti. Nella pagina seguente, però, l'autore guarda ai piedi di chi camminava. L'umidità della neve, annota, attraversava il cuoio delle scarpe e faceva sentire il freddo. Per i campi era una promessa; per chi camminava, anche un disagio. Le due immagini convivono nello stesso racconto d'inverno.",
+      "fur": "I contadins di cui al scrîf Ostermann a desideravin la nêf: le leavin ae sperance di racolts bondants. Te pagjine dopo, però, l'autôr al cjale i pîts di cui che al cjaminave. L'umiditât de nêf, al note, e passave pal curam des scarpis e e faseve sintî il frêt. Pai cjamps e jere une promesse; par cui che al cjaminave, ancje un fastidi. Lis dôs imagjinis a vivin adun tal stes cont di invier."
+    }
+  },
+  {
+    "id": "ost-0020-vento-palme-annata",
+    "reviewStage": "candidate",
+    "selectionFrequency730": 2,
+    "sourceTextPage": 71,
+    "sourcePdfPage": 96,
+    "sourceNote": "In alcuni paesi il vento durante il canto del Passio nella Domenica delle Palme era letto come il vento che avrebbe dominato l'anno. La fonte non nomina i paesi; la credenza resta attribuita al suo contesto storico.",
+    "seasons": ["primavera"],
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "Il vento durante il Passio", "fur": "Il vint intant dal Passio" },
+    "text": {
+      "it": "Nella Domenica delle Palme, mentre in chiesa si cantava il Passio, qualcuno prestava attenzione al vento. Ostermann scrive che in alcuni paesi quel vento era considerato il segno di quello che avrebbe dominato l'intera annata. Il calendario religioso e l'aria fuori dalla chiesa si incontravano per un momento: un soffio di primavera diventava una domanda su tutti i mesi a venire.",
+      "fur": "Te Domenie des Palmis, intant che in glesie si cjantave il Passio, cualchidun al stave atent al vint. Ostermann al scrîf che in cualchi paîs chel vint al jere considerât il segn di chel che al varès dominât dute la anade. Il calendari religjôs e l'aiar fûr de glesie si cjatavin par un moment: un soflâ di primevere al deventave une domande su ducj i mês che a vevin di rivâ."
+    }
+  },
+  {
+    "id": "ost-0050-san-giorgio-primavera",
+    "reviewStage": "candidate",
+    "selectionFrequency730": 2,
+    "sourceTextPage": 583,
+    "sourcePdfPage": 608,
+    "sourceNote": "Ostermann cita un testo di Musoni sugli Sloveni e riferisce l'uscita al pascolo in alcuni luoghi. Non è documentata qui come usanza di tutto il Friuli: l'ambito territoriale va confermato prima di promuovere la scheda.",
+    "seasons": ["primavera"],
+    "languageStatus": { "it": "draft", "fur": "draft" },
+    "title": { "it": "Il pascolo di San Giorgio", "fur": "Il pascul di San Zorç" },
+    "text": {
+      "it": "Ostermann, in una pagina dedicata anche alle tradizioni slave, racconta che in alcuni luoghi la festa di San Giorgio segnava l'uscita degli animali dalle stalle. Dietro di loro andavano pastori e pastorelle, cantando e danzando, con fronde verdi addosso. La scena dà alla primavera un movimento preciso: dalle porte delle stalle al pascolo. La fonte la colloca in un contesto sloveno; non dice che fosse un'usanza di tutto il Friuli.",
+      "fur": "Ostermann, intune pagjine dedicade ancje aes tradizions slavis, al conte che in cualchi lûc la fieste di San Zorç e segnave la jessude dai animâi des stalis. Daûr di lôr a lavin pastôrs e pastorelis, cjantant e balant, cun frondis verdis indos. La sene e da ae primevere un moviment precîs: des puartis des stalis al pascul. La font le met intun contest sloven; no dîs che e fos une usance di dut il Friûl."
+    }
+  }
+]

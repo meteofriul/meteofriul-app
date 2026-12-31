@@ -57,6 +57,20 @@ describe("PilotDiscoverCard", () => {
     expect(html).not.toContain("mf-discover-quote-mark");
   });
 
+  it("shows a documented proverb as a quotation followed by its existing context", () => {
+    const card = {
+      id: "snow-saying", title: "Neve, pane e pioggia",
+      text: "Sotto la neve pane, sotto la pioggia fame: la neve era letta come promessa di raccolti.",
+      quotation: "Sotto la neve pane, sotto la pioggia fame.",
+      commentary: "la neve era letta come promessa di raccolti.",
+    };
+    const html = render(card, { sectionId: "traditional-sayings" });
+    expect(html).toContain("<blockquote><p>Sotto la neve pane, sotto la pioggia fame.</p></blockquote>");
+    expect(html).toContain('<p class="mf-discover-editorial-text">la neve era letta come promessa di raccolti.</p>');
+    expect(html).not.toContain("<h3>");
+    expect(html.match(/la neve era letta/g)).toHaveLength(1);
+  });
+
   it.each(["it", "fur"])("preserves the real San Macario title, commentary and source in %s", language => {
     const card = getTraditionalSayingForDate({ date: new Date("2026-01-02T12:00:00Z"), language });
     expect(card.id).toBe("saying-ostermann-san-macari-setembar");
@@ -83,6 +97,14 @@ describe("PilotDiscoverCard", () => {
     expect(html).toContain("Categoria originale");
     expect(html.indexOf("Categoria originale")).toBeLessThan(html.indexOf("8 settembre"));
     expect(html).toContain(memory.text);
+  });
+
+  it.each([["it", "Tutto l'anno"], ["fur", "Dut l'an"]])("omits the redundant evergreen label in %s traditions", (language, label) => {
+    const html = render({ ...memory, type: "vita_quotidiana", typeLabel: "Vita quotidiana", seasonLabel: label }, {
+      sectionId: "traditions", language,
+    });
+    expect(html).toContain("Vita quotidiana");
+    expect(html).not.toContain(label);
   });
 
   it("preserves long sources, missing metadata and text without adding empty slots", () => {

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import almanacProverbs from "../../data/almanac/proverbs.json";
+import sayingContexts from "../../data/discover/traditionalSayingContexts.json";
+import almanacReuse from "../../data/discover/traditionalSayingAlmanacReuse.json";
 
 import {
   getTraditionalSayingForDate,
@@ -32,6 +34,21 @@ const sourceWithPendingFur = {
 };
 
 describe("traditional sayings discover rubric", () => {
+  it("has a distinct IT/FUR explanation for every Almanacco proverb reused in Scopri", () => {
+    const expectedIds = almanacReuse.records.map(({ proverbId }) => proverbId);
+    const contextIds = sayingContexts.records.map(({ proverbId }) => proverbId);
+    expect(new Set(contextIds).size).toBe(69);
+    expect(contextIds.sort()).toEqual(expectedIds.sort());
+    expect(sayingContexts.review).toMatchObject({ it: "approved", fur: "approved", independentHumanReview: false });
+    const records = getTraditionalSayingRecords().filter(({ reusedFromAlmanac }) => reusedFromAlmanac);
+    for (const record of records) {
+      expect(record.summary.it.trim().length).toBeGreaterThan(30);
+      expect(record.summary.fur.trim().length).toBeGreaterThan(30);
+      expect(record.summary.it).not.toBe(record.title.it);
+      expect(record.summary.fur).not.toBe(record.title.fur);
+    }
+  });
+
   it("keeps 80 reviewed sayings in Scopri and reuses Almanacco copy from one source", () => {
     const summary = getTraditionalSayingsSummary();
     const records = getTraditionalSayingRecords();
@@ -106,7 +123,10 @@ describe("traditional sayings discover rubric", () => {
         expect(matches[0]).toMatchObject({
           id: `saying-almanac-${id}`,
           title: { it: proverb.it, fur: proverb.fur },
-          summary: { it: "", fur: "" },
+          summary: {
+            it: expect.any(String),
+            fur: expect.any(String),
+          },
           recurrence: "always",
           dateAnchors: [], dateRanges: [], movableDates: [], months: [], seasons: [],
           source: { verifiedAgainst: proverb.source, sourcePath: "frontend/src/data/almanac/proverbs.json" },
@@ -255,8 +275,18 @@ describe("traditional sayings discover rubric", () => {
     expect(card).toMatchObject({
       id: "saying-ostermann-neve-pane-pioggia",
       title: "Neve, pane e pioggia",
+      quotation: "Sotto la neve pane, sotto la pioggia fame.",
+      commentary: "La neve era letta come promessa di raccolti.",
       seasonLabel: "inverno",
       sourceLabel: "Ostermann 1894",
+    });
+    const sourceRecord = getTraditionalSayingRecords().find((record) => record.id === card.id);
+    const furCard = getTraditionalSayingForDate({
+      date: "2026-12-18", language: "fur", source: { records: [sourceRecord] },
+    });
+    expect(furCard).toMatchObject({
+      quotation: "Sot nêv pàn, sot ploe fan.",
+      commentary: "La nêf e jere lete come promesse di racolts.",
     });
   });
 

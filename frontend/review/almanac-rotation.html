@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scopri · prova rotazione Almanacco</title>
+    <style>
+      body { margin: 0; background: #c1e0ec; }
+      .rotation-shell { max-width: 720px; margin: auto; padding: 22px 18px 70px; }
+      .rotation-header, .rotation-panel { background: #fff; border-radius: 20px; padding: 22px; box-shadow: 0 8px 20px #173a5718; }
+      .rotation-header small { color: #146590; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+      .rotation-header h1 { margin: 8px 0; color: #103a59; font-size: 1.65rem; line-height: 1.2; }
+      .rotation-header p, .rotation-panel p { margin: 0; color: #486474; line-height: 1.55; }
+      .rotation-controls { display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 12px; margin: 20px 0; }
+      .rotation-controls label { display: grid; gap: 5px; color: #153c55; font-size: .79rem; font-weight: 800; }
+      .rotation-controls input, .rotation-controls select, .rotation-controls button { border: 1px solid #9dbccd; border-radius: 11px; background: #fff; color: #123b55; min-height: 44px; padding: 8px 12px; font: inherit; }
+      .rotation-controls button { cursor: pointer; font-weight: 800; }
+      .rotation-controls input, .rotation-controls select { width: 100%; box-sizing: border-box; }
+      .rotation-note { background: #fff7e5; color: #6a4d16; border-radius: 12px; padding: 12px 15px; font-size: .83rem; font-weight: 700; line-height: 1.5; }
+      .rotation-section { margin: 20px 0; }
+      .rotation-section > h2 { color: #153c55; font-size: .86rem; font-weight: 850; margin: 0 0 9px; text-transform: uppercase; }
+      .rotation-story-status { margin: 0 0 10px; color: #34576b; font-size: .79rem; font-weight: 700; }
+      .rotation-list { display: grid; gap: 6px; }
+      .rotation-row { display: grid; grid-template-columns: 82px 1fr auto; gap: 8px; align-items: center; padding: 11px 12px; background: #fff; border-radius: 11px; color: #183d54; font-size: .83rem; }
+      .rotation-row strong { font-weight: 750; }
+      .rotation-row span:last-child { color: #496272; font-size: .72rem; text-align: right; }
+      @media(max-width: 520px) { .rotation-shell { padding: 12px 13px 50px; } .rotation-header h1 { font-size: 1.45rem; } .rotation-controls { grid-template-columns: 1fr; } .rotation-row { grid-template-columns: 62px 1fr; } .rotation-row span:last-child { grid-column: 2; text-align: left; } }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./almanac-rotation.jsx"></script>
+  </body>
+</html>

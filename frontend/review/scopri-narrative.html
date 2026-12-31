@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scopri · revisione narrativa</title>
+    <style>
+      body { margin: 0; background: #c1e0ec; }
+      .review-shell { max-width: 720px; margin: auto; padding: 22px 18px 70px; }
+      .review-header { background: #fff; border-radius: 20px; padding: 22px; box-shadow: 0 8px 20px #173a5718; }
+      .review-header small { color: #146590; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+      .review-header h1 { margin: 8px 0; color: #103a59; font-size: 1.65rem; line-height: 1.2; }
+      .review-header p { margin: 0; color: #486474; line-height: 1.55; }
+      .review-controls { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px; margin: 22px 0; }
+      .review-controls label { display: grid; gap: 5px; color: #153c55; font-size: .79rem; font-weight: 800; }
+      .review-controls select, .review-controls button { border: 1px solid #9dbccd; border-radius: 11px; background: #fff; color: #123b55; min-height: 44px; padding: 8px 12px; font: inherit; }
+      .review-controls select { width: 100%; }
+      .review-controls button { cursor: pointer; font-weight: 800; }
+      .review-section { margin: 20px 0; }
+      .review-section > h2 { color: #153c55; font-size: .86rem; font-weight: 850; margin: 0 0 9px; text-transform: uppercase; }
+      .review-section > p { color: #496272; font-size: .82rem; margin: 10px 0; line-height: 1.5; }
+      .review-note { background: #fff7e5; color: #6a4d16; border-radius: 12px; padding: 12px 15px; font-size: .83rem; font-weight: 700; line-height: 1.5; }
+      @media(max-width: 520px) { .review-shell { padding: 12px 13px 50px; } .review-header h1 { font-size: 1.45rem; } .review-controls { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./scopri-narrative.jsx"></script>
+  </body>
+</html>

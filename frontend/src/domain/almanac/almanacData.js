@@ -3,15 +3,18 @@ import proverbs from "../../data/almanac/proverbs.json";
 import saintProfiles from "../../data/almanac/saintProfiles.json";
 import saints from "../../data/almanac/saints.json";
 import schedule from "../../data/almanac/schedule.json";
-import culturalItems from "../../data/ostermannCulturalDiscover.json";
+import originalCulturalItems from "../../data/ostermannCulturalDiscover.json";
 import {
+  getDiscoverRecordSeasons,
   getDiscoverTemporalRank,
   normalizeDiscoverSeason,
 } from "../discover/discoverTemporalSelection";
+import { applyApprovedOstermannNarratives } from "../discover/approvedOstermannNarratives";
 import { getMoonPhase } from "./moonPhase";
 import { getSunCycle } from "./sunCycle";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+const culturalItems = applyApprovedOstermannNarratives(originalCulturalItems);
 const DEFAULT_LOCATION = {
   latitude: 46.0711,
   longitude: 13.2346,
@@ -171,15 +174,16 @@ function matchesAlmanacPeriod(item, date) {
   const { monthKey } = formatAlmanacKey(date);
   const season = normalizeDiscoverSeason(getSeasonInfo(date).id);
   const months = Array.isArray(item.months) ? item.months : [];
-  const seasons = (Array.isArray(item.seasons) ? item.seasons : [])
-    .map(normalizeDiscoverSeason)
-    .filter(Boolean);
+  const seasons = getDiscoverRecordSeasons(item);
 
   if (months.length && !months.includes(monthKey)) return false;
   if (seasons.length && !seasons.includes("all") && !seasons.includes(season)) return false;
 
   return true;
 }
+
+const HISTORICAL_TRADITION_CADENCE = 4;
+const DATE_RANGE_TRADITION_CADENCE = 2;
 
 function pickFromPool(items, date, maxWindow = 7) {
   if (!items.length) return null;
@@ -191,42 +195,76 @@ function pickFromPool(items, date, maxWindow = 7) {
   return pool[getDayOfYear(date) % pool.length] || sorted[0];
 }
 
-export function pickDailyTradition(date, weather = null) {
-  const effectiveDate = toDate(date);
-  const weatherTags = new Set(getWeatherAlmanacTags(weather));
-  const items = Array.isArray(culturalItems) ? culturalItems.filter(isEligibleCulturalItem) : [];
+function pickHistoricalFromPool(items, date) {
+  if (!items.length) return null;
+  const specific = items.filter((item) => {
+    const seasons = getDiscoverRecordSeasons(item);
+    return seasons.length > 0 && !seasons.includes("all");
+  });
+  const general = items.filter((item) => !specific.includes(item));
+  const turn = Math.floor((getDayOfYear(date) + date.getFullYear()) / HISTORICAL_TRADITION_CADENCE);
+  const hasBothPools = specific.length > 0 && general.length > 0;
+  const pool = specific.length && (!general.length || turn % 2 === 0) ? specific : general;
+  const sorted = [...pool].sort((first, second) => (
+    Number(second.priority || 0) - Number(first.priority || 0)
+    || String(first.id).localeCompare(String(second.id))
+  ));
+  const slot = hasBothPools ? Math.floor(turn / 2) : turn;
+  return sorted[slot % sorted.length];
+}
+
+function selectDailyTradition(items, effectiveDate) {
   const rankedItems = items
     .map((item) => ({ item, rank: getDiscoverTemporalRank(item, effectiveDate) }))
     .filter(({ rank }) => rank !== null);
-  const contextualRank = rankedItems
-    .filter(({ rank }) => rank < 3)
-    .reduce((best, { rank }) => Math.min(best, rank), Number.POSITIVE_INFINITY);
-  const contextualItems = Number.isFinite(contextualRank)
-    ? rankedItems.filter(({ rank }) => rank === contextualRank).map(({ item }) => item)
-    : [];
+  const exactItems = rankedItems.filter(({ rank }) => rank < 2).map(({ item }) => item);
+  if (exactItems.length) return pickFromPool(exactItems, effectiveDate, 3);
 
-  if (contextualItems.length) return pickFromPool(contextualItems, effectiveDate, 3);
+  const rangeItems = rankedItems.filter(({ rank }) => rank === 2).map(({ item }) => item);
+  const periodRanks = rankedItems
+    .filter(({ item, rank }) => rank >= 3 && item.recurrence !== "weather"
+      && matchesAlmanacPeriod(item, effectiveDate));
+  const periodItems = periodRanks.map(({ item }) => item);
+  const periodSelection = pickFromPool(periodItems, effectiveDate);
+  const nearestPeriodRank = periodRanks.reduce((best, { rank }) => Math.min(best, rank), Infinity);
+  const nearestPeriodSelection = pickFromPool(
+    periodRanks.filter(({ rank }) => rank === nearestPeriodRank).map(({ item }) => item),
+    effectiveDate,
+  );
+  const historicalItems = items.filter((item) => (
+    item.recurrence === "weather" &&
+    matchesAlmanacPeriod(item, effectiveDate)
+  ));
+  const historicalSelection = pickHistoricalFromPool(historicalItems, effectiveDate);
+  const civilSlot = getDayOfYear(effectiveDate) + effectiveDate.getFullYear();
+  const historicalDay = historicalSelection
+    && civilSlot % HISTORICAL_TRADITION_CADENCE === 0;
 
-  if (weatherTags.size) {
-    const weatherItems = items.filter((item) => (
-      item.recurrence === "weather" &&
-      matchesAlmanacPeriod(item, effectiveDate) &&
-      Array.isArray(item.weatherTags) &&
-      item.weatherTags.some((tag) => weatherTags.has(tag))
-    ));
-    const selected = pickFromPool(weatherItems, effectiveDate);
-    if (selected) return selected;
+  // Keep the existing calendar pool. A long range takes alternate days;
+  // the remaining day can show the period or another historical story.
+  if (rangeItems.length) {
+    const rangeSelection = pickFromPool(rangeItems, effectiveDate, 3);
+    if (civilSlot % DATE_RANGE_TRADITION_CADENCE === 0) {
+      return (historicalDay ? historicalSelection : null) || nearestPeriodSelection || rangeSelection;
+    }
+    return rangeSelection;
   }
 
-  const periodItems = rankedItems
-    .filter(({ item, rank }) => (
-      rank >= 3 &&
-      item.recurrence !== "weather" &&
-      matchesAlmanacPeriod(item, effectiveDate)
-    ))
-    .map(({ item }) => item);
+  return (historicalDay ? historicalSelection : null) || periodSelection || historicalSelection;
+}
 
-  return pickFromPool(periodItems, effectiveDate);
+export function pickDailyTradition(date, weather = null, avoidStoryIds = []) {
+  // Weather tags cannot establish that a folk sign was observed.
+  void weather;
+  const effectiveDate = toDate(date);
+  const items = Array.isArray(culturalItems) ? culturalItems.filter(isEligibleCulturalItem) : [];
+  const selected = selectDailyTradition(items, effectiveDate);
+  const avoided = new Set(avoidStoryIds);
+  if (!selected || getDiscoverTemporalRank(selected, effectiveDate) < 2
+    || (!avoided.has(selected.id) && !avoided.has(selected.candidateId))) return selected;
+
+  const alternatives = items.filter((item) => !avoided.has(item.id) && !avoided.has(item.candidateId));
+  return selectDailyTradition(alternatives, effectiveDate) || selected;
 }
 
 function getProverbById(id) {
@@ -505,16 +543,28 @@ export function pickDailyProverb(date, weather = null, dailyProverbs = schedule.
 export function pickEarthTips(date, weather = null, count = 1) {
   const effectiveDate = toDate(date);
   const { monthKey } = formatAlmanacKey(effectiveDate);
-  const monthlyTips = earthTips[monthKey] || [];
+  const monthlyTips = earthTips[monthKey] || earthTips.default || [];
   const weatherTags = new Set(getWeatherAlmanacTags(weather));
-  const scored = monthlyTips.map((item, index) => ({
+  const general = monthlyTips.filter((item) => !item.requiresWeatherTag);
+  const matchingWeather = monthlyTips.filter((item) => (
+    item.requiresWeatherTag && weatherTags.has(item.requiresWeatherTag)
+  ));
+  const weekOffset = general.length
+    ? Math.floor((effectiveDate.getDate() - 1) / 7) % general.length : 0;
+  const scored = general.map((item, index) => ({
     item,
     index,
     score: Array.isArray(item.tags) ? item.tags.filter((tag) => weatherTags.has(tag)).length : 0,
   }));
-  const ordered = [...scored].sort((first, second) => second.score - first.score || first.index - second.index);
+  // Change general advice in weekly blocks; never infer rain or snow from the
+  // calendar alone. A matching observed condition takes precedence.
+  const orderedGeneral = [...scored].sort((first, second) => (
+    second.score - first.score
+    || (first.index - weekOffset + general.length) % general.length
+      - (second.index - weekOffset + general.length) % general.length
+  )).map((entry) => entry.item);
 
-  return ordered.slice(0, count).map((entry) => entry.item);
+  return [...matchingWeather, ...orderedGeneral].slice(0, count);
 }
 
 export function getSaintForDate(date) {
@@ -527,6 +577,7 @@ export function getSaintForDate(date) {
 }
 
 export function buildAlmanacData({
+  avoidStoryIds = [],
   date = new Date(),
   location = DEFAULT_LOCATION,
   now = new Date(),
@@ -551,7 +602,7 @@ export function buildAlmanacData({
       timeZone: location.timeZone || DEFAULT_LOCATION.timeZone,
     }),
     tips: pickEarthTips(effectiveDate, weather),
-    tradition: pickDailyTradition(effectiveDate, weather),
+    tradition: pickDailyTradition(effectiveDate, weather, avoidStoryIds),
   };
 }
 

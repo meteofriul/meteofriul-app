@@ -1,5 +1,6 @@
 import archive from "../../data/discover/traditionalSayings.json";
 import almanacReuse from "../../data/discover/traditionalSayingAlmanacReuse.json";
+import sayingContexts from "../../data/discover/traditionalSayingContexts.json";
 import almanacProverbs from "../../data/almanac/proverbs.json";
 import {
   getDiscoverDateKey,
@@ -61,6 +62,7 @@ function getReusedSourceReference(proverb) {
 
 function buildReusedAlmanacRecord(descriptor) {
   const proverb = almanacProverbs.find((record) => record.id === descriptor.proverbId);
+  const context = sayingContexts.records.find((record) => record.proverbId === descriptor.proverbId);
   const languagesApproved = proverb?.editorialReview?.it === "approved"
     && proverb?.editorialReview?.fur === "approved";
   if (!proverb || !languagesApproved) return null;
@@ -96,7 +98,9 @@ function buildReusedAlmanacRecord(descriptor) {
     recurrence,
     priority: descriptor.priority,
     title: { it: proverb.it, fur: proverb.fur },
-    summary: { it: "", fur: "" },
+    summary: sayingContexts.review?.it === "approved" && sayingContexts.review?.fur === "approved"
+      && context?.summary?.it && context?.summary?.fur
+      ? context.summary : { it: "", fur: "" },
     dateLabel: descriptor.dateLabel || { it: "", fur: "" },
     original: { it: proverb.it, fur: proverb.fur_original || proverb.fur },
     source: {
@@ -110,7 +114,8 @@ function buildReusedAlmanacRecord(descriptor) {
     languageStatus: { it: "approved", fur: "approved" },
     editorialReview: {
       reviewedAt: proverb.editorialReview.reviewedAt,
-      note: "Riuso editoriale controllato: la fonte testuale resta unica.",
+      note: "Riuso editoriale controllato: il proverbio conserva la fonte unica; la spiegazione è separata.",
+      contextReview: sayingContexts.review,
     },
     reusedFromAlmanac: true,
     readyForUi: true,
@@ -153,12 +158,24 @@ function buildTraditionalSayingCard(record, source, language, selectionKind) {
   const languageKey = getLanguageKey(language);
   const canUseRequestedLanguage = languageKey !== "fur" || isFurReady(record);
   const contentLanguage = canUseRequestedLanguage ? languageKey : "it";
+  const summary = localizedValue(record.summary, contentLanguage);
+  // This reviewed record stores the proverb before the colon and its context after it.
+  // Keep the source catalog untouched: historical audits pin its exact contents.
+  const quoteDivider = record.id === "saying-ostermann-neve-pane-pioggia"
+    ? summary.indexOf(":") : -1;
+  const quotation = quoteDivider > 0
+    ? localizedValue(record.original, contentLanguage).trim() : "";
+  const rawCommentary = quotation ? summary.slice(quoteDivider + 1).trim() : "";
+  const commentary = rawCommentary
+    ? rawCommentary[0].toUpperCase() + rawCommentary.slice(1)
+    : "";
 
   return {
     id: record.id,
     contentKey: record.candidateId || record.id,
     title: localizedValue(record.title, contentLanguage),
-    text: localizedValue(record.summary, contentLanguage),
+    text: summary,
+    ...(quotation && commentary ? { quotation, commentary } : {}),
     type: record.category,
     typeLabel: getCategoryLabel(record, source, languageKey),
     seasonLabel: localizedValue(record.dateLabel, contentLanguage),
